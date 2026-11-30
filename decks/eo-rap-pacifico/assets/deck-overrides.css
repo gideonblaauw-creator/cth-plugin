@@ -79,7 +79,12 @@
   font-size: 20px;
 }
 .reveal section[data-cth-type="stat-band"] .fp-note {
-  font-size: 17px;
-  margin-top: 10px !important;
+  font-size: 15px;
+  line-height: 1.28;
+  margin-top: 8px !important;
   max-width: 1680px;
+}
+.reveal section[data-cth-type="stat-band"] .cth-source {
+  font-size: 14px;
+  line-height: 1.3;
 }

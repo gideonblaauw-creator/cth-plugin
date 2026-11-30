@@ -16,9 +16,10 @@ Base: **Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025** (page 
 | Programa total | COP 40.441.150.683 — p. 9 |
 | MinTIC (componente) | COP 27.325.920.415 — p. 9 |
 | Gobernación de Bolívar (componente) | COP 15.450.580.030 — p. 9 (suma componentes 42,8 mil millones ≠ 40,4) |
-| Fase I ejecutada | 90 % — p. 9 |
-| Usuarios únicos conectados | 175.240 — p. 11 |
-| Hogares rurales conectividad comunitaria | 4.356 — pp. 5–6 |
+| Avance de obra | Superior al 83 % (jun. 2026) — [MinTIC / Caracol Radio, 11 jun. 2026](https://caracol.com.co/2026/06/11/ministra-tic-conoce-avances-tecnologicos-que-consolidan-a-mompox-como-ciudad-inteligente/) |
+| Usuarios únicos conectados | 175.240 — dossier p. 11 |
+| Hogares rurales | Meta 4.356; 3.021 con internet a jun. 2026 — Caracol Radio, 11 jun. 2026 (misma URL) |
+| Convenio FUTIC | 1405-2024, SECOP CO1.PCCNTR.6431643 — desglose en footnote lámina 6 |
 | Territorio en riesgo de inundación | 68,2 % — p. 4 |
 
 ## RAP Pacífico (piloto)
