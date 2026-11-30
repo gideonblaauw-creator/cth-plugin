@@ -9,15 +9,24 @@
 
 ## Mompox Inteligente figures (sole numeric set on slides)
 
-All use slide source line: **Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025**
+Base: **Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025** (page refs on slide tiles)
 
-- Programa 2024–2027: COP 40,4 mil millones
-- Componente MinTIC reportado: COP 27,3 mil millones
-- Componente Gobernación de Bolívar reportado: COP 15,5 mil millones (suma aritmética 42,8 ≠ 40,4 — documented in deck and PR)
-- Fase I: 90 % ejecutada
-- 175.240 usuarios
-- 4.356 hogares rurales con conectividad comunitaria
-- 68,2 % del territorio en riesgo de inundación (capa de análisis)
+| Figure | Citation |
+| --- | --- |
+| Programa total | COP 40.441.150.683 — p. 9 |
+| MinTIC (componente) | COP 27.325.920.415 — p. 9 |
+| Gobernación de Bolívar (componente) | COP 15.450.580.030 — p. 9 (suma componentes 42,8 mil millones ≠ 40,4) |
+| Fase I ejecutada | 90 % — p. 9 |
+| Usuarios únicos conectados | 175.240 — p. 11 |
+| Hogares rurales conectividad comunitaria | 4.356 — pp. 5–6 |
+| Territorio en riesgo de inundación | 68,2 % — p. 4 |
+
+## RAP Pacífico (piloto)
+
+| Source | Use on slide |
+| --- | --- |
+| RAP Pacífico, **Informe de Gestión 2025** | Observatorio e IDE de la Región Pacífico – Primera Etapa (Cauca, Chocó, Nariño, Valle del Cauca); SUIFP; concepto técnico inicial MinTIC |
+| RAP Pacífico, **nov. 2026** | Seminario RAP–AECID «Resurgir del Pacífico: aportes a la gestión del riesgo» (1–2 dic. 2026, Cali); Buenaventura como primer municipio sugerido |
 
 **Not used:** DIMAR data (excluded by ticket).
 
@@ -25,7 +34,7 @@ All use slide source line: **Fuente: Mompox Inteligente, Gobernación de Bolíva
 
 | File | Slide | Licence |
 | --- | --- | --- |
-| `assets/apaporis.jpg` | Cover | CC BY-SA 4.0 — Jucatili25, [Reserva Yaigojé Apaporis](https://commons.wikimedia.org/wiki/File:Cascada_-_Reserva_Yaigoj%C3%A9_Apaporis.jpg) |
+| `assets/apaporis.jpg` | Cover (full-bleed hero) | CC BY-SA 4.0 — Jucatili25, [Reserva Yaigojé Apaporis](https://commons.wikimedia.org/wiki/File:Cascada_-_Reserva_Yaigoj%C3%A9_Apaporis.jpg). **Verificado:** encuadre de cascada y bosque amazónico; **sin personas** en imagen. |
 | `assets/magdalena.jpg` | (reserve) | CC BY-SA 4.0 — Quillero1973, [Río Magdalena](https://commons.wikimedia.org/wiki/File:R%C3%ADo_Magdalena_en_la_ma%C3%B1ana_paisaje_1.jpg) |
 | `assets/chingaza.jpg` | (reserve) | CC BY-SA 4.0 — Jedidiahhorne, PNN Chingaza (WLE 2026 CO) |
 | `assets/captura-pendiente.svg` | Showcase | Generated placeholder — replace with gated Datalab capture when approved |
