@@ -37,7 +37,8 @@ Base: **Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025** (page 
 | `assets/apaporis.jpg` | Cover (full-bleed hero) | CC BY-SA 4.0 — Jucatili25, [Reserva Yaigojé Apaporis](https://commons.wikimedia.org/wiki/File:Cascada_-_Reserva_Yaigoj%C3%A9_Apaporis.jpg). **Verificado:** encuadre de cascada y bosque amazónico; **sin personas** en imagen. |
 | `assets/magdalena.jpg` | (reserve) | CC BY-SA 4.0 — Quillero1973, [Río Magdalena](https://commons.wikimedia.org/wiki/File:R%C3%ADo_Magdalena_en_la_ma%C3%B1ana_paisaje_1.jpg) |
 | `assets/chingaza.jpg` | (reserve) | CC BY-SA 4.0 — Jedidiahhorne, PNN Chingaza (WLE 2026 CO) |
-| `assets/captura-pendiente.svg` | Showcase | Generated placeholder — replace with gated Datalab capture when approved |
+| `assets/mompox-living-lab-c01-overview.png` | Showcase (slide 7) | `gideonblaauw-creator/cth-datalab` branch `mompox-living-lab` — `pilots/mompox-living-lab/screenshots/c01-overview.png` (PR #81). Caption: Living Lab Mompox (staging). |
+| `assets/captura-pendiente.svg` | (retired) | Superseded by Mompox overview capture |
 
 No people or team photos in hero frames.
 
