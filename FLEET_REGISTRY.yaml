@@ -1,7 +1,7 @@
 fleet_registry:
   version: 2026-11-25-active
   source: cth-bot-org-chart v1 + build-plan-2026-11-25.md Part 3.1
-  bot_count: 94
+  bot_count: 95
   tier_targets:
     '0': 2
     1a: 33
@@ -3148,6 +3148,38 @@ fleet_registry:
       provider: opencode
       slug: opencode-cloud-hands
       fast: true
+      enforcement: report_only
+    stateless: false
+    budget_share_cap: 67%
+    routines: []
+    enforcement: report_only
+  # PROPOSED — Deck Review Hands (draft PR). Replace id/id_full when Gideon registers the bot.
+  - id: TBD-on-registration
+    id_full: TBD-on-registration
+    name: Deck Review Hands
+    tier: '4'
+    type: cloud_hands
+    org_layer: Cloud Hands
+    parent:
+      id: 5dc64ea4
+    status: proposed
+    tools_whitelist:
+    - archive
+    - control_tower
+    max_context_tokens: 0
+    reset:
+      max_turns: 0
+      at_tokens: 0
+      clone_and_reset: false
+      enforcement: report_only
+    model:
+      model_tier: tier-execution
+      provider: cursor
+      slug: deck-review-hands
+      fast: false
+      enforcement: report_only
+    hands:
+      maker_ne_checker: true
       enforcement: report_only
     stateless: false
     budget_share_cap: 67%

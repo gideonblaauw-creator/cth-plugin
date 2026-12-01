@@ -1,0 +1,28 @@
+row_type,field_key,weight,score_or_status,points,evidence_line,source
+meta,company_name,,,,,ticket
+meta,deck_ref,,,,,ticket
+meta,score_date,,,,,ticket
+meta,verdict,,,,Maybe|Strong fit|No,
+meta,total_100,,,,,
+meta,benchmark_note,,,,Teclogi-like profile = 85,
+meta,willingness_cth,,,,Pass|Fail|Not found,
+gate,stage_lte_series_a,,Pass|Fail|Not found,,,
+gate,latam_hq_or_ops,,Pass|Fail|Not found,,,
+gate,cleantech_cth_sector,,Pass|Fail|Not found,,,
+gate,cash_flow_positive,,Pass|Fail|Not found,,,
+gate,arr_growth_gte_2x,,Pass|Fail|Not found,,,
+criterion,Team,20,,,,
+criterion,Impact,20,,,,
+criterion,Investors,20,,,,
+criterion,Market,20,,,,
+criterion,Finance,20,,,,
+criterion,TOTAL,100,,,,
+meta,strength_1,,,,,
+meta,strength_2,,,,,
+meta,strength_3,,,,,
+meta,gap_1,,,,,
+meta,gap_2,,,,,
+meta,gap_3,,,,,
+meta,cth_sell,,,,,
+meta,scorer_bc_id,,,,,
+meta,checker_bc_id,,,,,
