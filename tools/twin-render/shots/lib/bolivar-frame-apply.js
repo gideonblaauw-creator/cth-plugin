@@ -25,7 +25,6 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
   setR("#blab-gemelo-plume-wind-dir", windDir);
   setR("#blab-gemelo-plume-wind-spd", windSpd);
   setR("#blab-gemelo-plume-slider", 70 + 20 * Math.sin(t * Math.PI * 2));
-  if (typeof refreshPlume === "function") refreshPlume();
   const canvas = document.getElementById("cth-smoke-overlay");
   if (canvas) {
     const ctx = canvas.getContext("2d");
