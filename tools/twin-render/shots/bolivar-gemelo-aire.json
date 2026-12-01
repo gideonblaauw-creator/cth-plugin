@@ -1,0 +1,50 @@
+{
+  "name": "constructora-bolivar-gemelo-aire",
+  "url": "https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire",
+  "viewport": { "width": 1280, "height": 800 },
+  "fps": 30,
+  "duration_s": 11,
+  "capture_map": { "hook_maplibre": true },
+  "map": "(() => window.__cthTwinMap)()",
+  "output_basename": "gemelo-walkthrough",
+  "setup": [
+    { "type": "wait", "ms": 4000 },
+    { "type": "click", "selector": "#blab-gemelo-btn-fly", "waitMs": 2500 },
+  {
+      "type": "js",
+      "expression": "(() => { const r = document.querySelector('#blab-gemelo-btn-rotate'); if (r) r.disabled = true; window.__bolivarGemelo?.enablePlume?.(); document.querySelector('#blab-gemelo-ly-plume')?.click(); })()"
+    },
+    { "type": "wait", "ms": 1200 },
+    {
+      "type": "js",
+      "expression": "(() => { const map = window.__cthTwinMap; if (!map) return; window.__twinOrbit = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; if (window.__bolivarRotateTimer) { clearInterval(window.__bolivarRotateTimer); window.__bolivarRotateTimer = null; } })()"
+    }
+  ],
+  "tracks": [
+    {
+      "type": "map",
+      "map": "window.__cthTwinMap",
+      "property": "bearing",
+      "easing": "linear",
+      "keyframes": [{ "t": 0, "v": 0 }, { "t": 1, "v": 360 }]
+    },
+    {
+      "type": "selector",
+      "selector": "#blab-gemelo-plume-hour",
+      "keyframes": [{ "t": 0, "v": 7 }, { "t": 0.5, "v": 18 }, { "t": 1, "v": 7 }]
+    },
+    {
+      "type": "selector",
+      "selector": "#blab-gemelo-plume-wind-dir",
+      "keyframes": [{ "t": 0, "v": 45 }, { "t": 0.35, "v": 135 }, { "t": 0.7, "v": 225 }, { "t": 1, "v": 45 }]
+    },
+    {
+      "type": "selector",
+      "selector": "#blab-gemelo-plume-wind-spd",
+      "keyframes": [{ "t": 0, "v": 3.5 }, { "t": 0.5, "v": 6 }, { "t": 1, "v": 3.5 }]
+    }
+  ],
+  "frame_apply": {
+    "js": "({ t }) => { const map = window.__cthTwinMap; const o = window.__twinOrbit; if (!map || !o) return; const bearing = o.bearing + t * 360; map.setBearing(bearing); map.setPitch(o.pitch); map.setZoom(o.zoom); const hour = t < 0.5 ? 7 + (18 - 7) * (t / 0.5) : 18 - (18 - 7) * ((t - 0.5) / 0.5); const setR = (sel, v) => { const el = document.querySelector(sel); if (!el) return; el.value = String(Math.round(v * 10) / 10); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }; setR('#blab-gemelo-plume-hour', hour); const windDir = t < 0.35 ? 45 + (135-45)*(t/0.35) : t < 0.7 ? 135 + (225-135)*((t-0.35)/0.35) : 225 - (225-45)*((t-0.7)/0.3); setR('#blab-gemelo-plume-wind-dir', windDir); const windSpd = t < 0.5 ? 3.5 + (6-3.5)*(t/0.5) : 6 - (6-3.5)*((t-0.5)/0.5); setR('#blab-gemelo-plume-wind-spd', windSpd); }"
+  }
+}

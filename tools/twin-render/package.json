@@ -1,0 +1,27 @@
+{
+  "name": "@cth/twin-render",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deterministic frame-capture renderer for Datalab digital twins (Playwright + ffmpeg)",
+  "type": "module",
+  "bin": {
+    "twin-render": "render.mjs"
+  },
+  "scripts": {
+    "render": "node render.mjs",
+    "postinstall": "npx playwright install chromium 2>/dev/null || true"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
