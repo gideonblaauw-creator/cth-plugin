@@ -15,6 +15,19 @@ import bpy
 LOG = logging.getLogger("cth.blender.smoke")
 
 
+def srgb_to_linear(c: float) -> float:
+    """IEC 61966-2-1: sRGB companding → scene-linear for Blender material inputs."""
+    if c <= 0.04045:
+        return c / 12.92
+    return ((c + 0.055) / 1.055) ** 2.4
+
+
+def hex_to_rgba_linear(hex_color: str) -> tuple[float, float, float, float]:
+    h = hex_color.lstrip("#")
+    channels = [int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    return (*[srgb_to_linear(c) for c in channels], 1.0)
+
+
 def _configure_logging() -> None:
     logging.basicConfig(
         level=logging.INFO,
@@ -69,7 +82,7 @@ def main() -> int:
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     if bsdf:
-        bsdf.inputs["Base Color"].default_value = (0.047, 0.286, 0.541, 1.0)  # #0C498A
+        bsdf.inputs["Base Color"].default_value = hex_to_rgba_linear("#0C498A")
         bsdf.inputs["Roughness"].default_value = 0.45
     obj.data.materials.append(mat)
 

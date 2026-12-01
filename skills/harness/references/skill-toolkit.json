@@ -79,6 +79,16 @@
       "description": "Deploys and manages BookStack wiki via Docker and REST API. Use when: BookStack, wiki deployment, wiki.cleantechhub.net, knowledge base, shelves/books/chapters/pages."
     },
     {
+      "name": "blender-headless-video",
+      "category": "infrastructure",
+      "canonical": "skills/blender-headless-video/SKILL.md",
+      "claude_desktop": true,
+      "cursor": "stub",
+      "license": "MIT",
+      "version": "0.1.0-draft",
+      "description": "Scripted headless Blender (blender -b) on CPU-only Linux VPS for CTH explainers, digital-twin flyovers, and product hero loops. Use when: explainer 3D motion, OSM twin render, turntable MP4, VPS blender batch, CPU Eevee/Cycles render script. Do not use when: HeyGen presenter video, ComfyUI stills (oss-stills), or GPU-only setups."
+    },
+    {
       "name": "budget-comms",
       "category": "comms",
       "canonical": "skills/budget-comms/SKILL.md",

@@ -96,17 +96,41 @@ Distilled from the tutorial transcript: same **techniques**, expressed as minima
 | UV / texture | Smart UV + image | `bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.uv.smart_project();` then `tex = bpy.data.images.new("Tex", 1024, 1024)` |
 | Principled shading | Material nodes | See §3.1 |
 | Sprinkles / scatter | Geo Nodes on mesh | See §3.2 |
-| Lighting | Sun + area fill | See §5 (three-point rig) |
+| Lighting | Sun + area fill | See §6.4 (three-point rig) |
 | Camera + DOF | Camera data | `cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 5.0; cam.data.dof.aperture_fstop = 2.8` |
 
-### 3.1 Principled BSDF (icing / dough)
+### 3.1 Principled BSDF — scene-linear colours
+
+Blender **material** `Base Color` inputs are **scene-linear** RGB. Convert brand sRGB hex with IEC 61966-2-1 before assigning Principled BSDF defaults (do not paste 0–1 sRGB channel values directly).
+
+```python
+def srgb_to_linear(c: float) -> float:
+    if c <= 0.04045:
+        return c / 12.92
+    return ((c + 0.055) / 1.055) ** 2.4
+
+def hex_to_rgba_linear(hex_color: str) -> tuple[float, float, float, float]:
+    h = hex_color.lstrip("#")
+    sr = [int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    return (*[srgb_to_linear(c) for c in sr], 1.0)
+
+CTH_LINEAR = {
+    "#0C498A": hex_to_rgba_linear("#0C498A"),  # (0.0037, 0.0666, 0.2542, 1.0)
+    "#B2EEFA": hex_to_rgba_linear("#B2EEFA"),  # (0.4452, 0.8550, 0.9560, 1.0)
+    "#9DC384": hex_to_rgba_linear("#9DC384"),  # (0.3372, 0.5457, 0.2307, 1.0)
+    "#669348": hex_to_rgba_linear("#669348"),  # (0.1329, 0.2918, 0.0648, 1.0)
+    "#69B5FA": hex_to_rgba_linear("#69B5FA"),  # (0.1413, 0.4621, 0.9560, 1.0)
+}
+```
+
+Icing / dough example:
 
 ```python
 mat = bpy.data.materials.new("Icing")
 mat.use_nodes = True
 nt = mat.node_tree
 bsdf = nt.nodes["Principled BSDF"]
-bsdf.inputs["Base Color"].default_value = (0.698, 0.933, 0.518, 1.0)  # #9DC384 accent
+bsdf.inputs["Base Color"].default_value = CTH_LINEAR["#9DC384"]
 bsdf.inputs["Roughness"].default_value = 0.35
 bsdf.inputs["Specular IOR Level"].default_value = 0.5  # Blender 4.0+
 obj.data.materials.append(mat)
@@ -155,22 +179,127 @@ scene.cycles.denoiser = "OPENIMAGENOISE"
 scene.render.threads_mode = "AUTO"
 ```
 
-### Rough timing (1080p, single frame, **estimates** — measure on VPS)
+### Measured reference (720p animation, CPU)
 
-| Engine | Settings | Typical wall time (est.) |
+From the **Mompox pilot** (draft PR #202, branch `cursor/blender-mompox-pilot`, commit `9c585da`, `tools/blender-twin/`): Blender **4.3.2** headless, **Eevee Next**, CPU only — **390** frames at **1280×720 / 30 fps** (13 s clip) → **4285 s** wall (**~11.0 s/frame**); **666** buildings in one merged mesh; **~500 MB** temp PNGs; final H.264 **3.2 MB**.
+
+| Scope | Wall time | Notes |
 |---|---|---|
-| EEVEE | 64 TAA samples, simple scene | **15–45 s** |
-| EEVEE | complex geo + DOF | **45–120 s** |
-| Cycles CPU | 128 samples + OIDN | **3–15 min** |
-| Cycles CPU | 512 samples, GI glass | **15–60+ min** |
+| 720p EEVEE, full pilot scene | ~11.0 s/frame | **Measured** (Mompox) |
+| 1080p EEVEE, same scene | **~24.8 s/frame** *(extrapolation)* | ~2.25× pixels vs 720p; **not measured** |
+| 13 s @ 1080p extrapolation | **~48 min** *(extrapolation)* | 390 × 24.8 s |
 
-Mark any number not measured on `vps-4e96ec79` as **estimate** in tickets.
+Cycles CPU hero frames: budget separately; no Mompox Cycles numbers yet.
 
 ---
 
-## 5. Recipes
+## 5. Measured CPU timings and pilot lessons
 
-### 5.1 Camera orbit (turntable)
+**Source:** Mompox digital twin pilot — draft PR #202, branch `cursor/blender-mompox-pilot`, SHA `9c585da`, tree `tools/blender-twin/` (`fetch_data.py` Overpass + Datalab GeoJSON fallback, `render_mompox.py`, `run_pilot.sh`). Read that branch for CLI conventions; do not copy the pilot tree into this skill repo.
+
+**Visual review failed** the first pilot cut. Rules below are mandatory before another multi-hour CPU batch.
+
+### Lesson 1 — Logo alpha (black box)
+
+PNG logos lose alpha if treated as straight RGB in the sequencer. **Rule:** alpha-over in compositor or premultiplied alpha in VSE; or overlay in ffmpeg.
+
+Compositor (scene setup):
+
+```python
+scene.use_nodes = True
+tree = scene.node_tree
+rl = tree.nodes["Render Layers"]
+ov = tree.nodes.new("CompositorNodeAlphaOver")
+logo = tree.nodes.new("CompositorNodeImage")
+logo.image = bpy.data.images.load("/path/cth-logo.png")
+logo.image.colorspace_settings.name = "sRGB"
+tree.links.new(rl.outputs["Image"], ov.inputs[2])
+tree.links.new(logo.outputs["Image"], ov.inputs[1])
+tree.links.new(ov.outputs["Image"], tree.nodes["Composite"].inputs["Image"])
+```
+
+ffmpeg overlay (post):
+
+```bash
+ffmpeg -i base.mp4 -i cth-logo.png -filter_complex \
+  "[1:v]format=rgba[logo];[0:v][logo]overlay=W-w-40:40:format=auto" -c:v libx264 -crf 20 out.mp4
+```
+
+### Lesson 2 — Establishing camera (context)
+
+Pilot camera was too low and tight — no river/town context. **Rule:** first keyframe is a **high oblique establishing shot**; derive distance from scene bounds before dolly/orbit.
+
+```python
+import bpy
+from mathutils import Vector
+
+def scene_bbox():
+    coords = []
+    for ob in bpy.context.scene.objects:
+        if ob.type == "MESH":
+            for v in ob.bound_box:
+                coords.append(ob.matrix_world @ Vector(v))
+    mins = Vector((min(c[i] for c in coords) for i in range(3)))
+    maxs = Vector((max(c[i] for c in coords) for i in range(3)))
+    return mins, maxs, (maxs - mins).length / 2.0
+
+mins, maxs, radius = scene_bbox()
+center = (mins + maxs) / 2
+cam = bpy.context.scene.camera
+# High oblique: lift ~1.2× radius, back ~2.0× radius, look at center
+cam.location = center + Vector((radius * 0.6, -radius * 2.0, radius * 1.2))
+cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
+```
+
+### Lesson 3 — Contrast, water vs ground
+
+Output looked washed out; water did not read against terrain. **Rule:** AgX (or Filmic on older builds) + contrast look; **water** Principled darker/bluish with lower roughness than ground; **always** `hex_to_rgba_linear` for palette materials.
+
+```python
+view = bpy.context.scene.view_settings
+view.view_transform = "AgX"  # or "Filmic" if AgX unavailable
+view.look = "AgX Base Contrast"  # or "Medium High Contrast" on Filmic
+
+def water_material():
+    mat = bpy.data.materials.new("Water")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = hex_to_rgba_linear("#0C498A")
+    bsdf.inputs["Roughness"].default_value = 0.08
+    bsdf.inputs["IOR"].default_value = 1.33
+    return mat
+
+def ground_material():
+    mat = bpy.data.materials.new("Ground")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = hex_to_rgba_linear("#9DC384")
+    bsdf.inputs["Roughness"].default_value = 0.85
+    return mat
+```
+
+### Lesson 4 — Title text size
+
+Titles were unreadable; 9:16 crop made them worse. **Rule:** title geometry/text **≥ 6%** of frame height; captions **≥ 3.5%**; verify in a 9:16 center crop before full render.
+
+```python
+frame_h = bpy.context.scene.render.resolution_y
+title_px = max(int(frame_h * 0.06), 48)
+caption_px = max(int(frame_h * 0.035), 28)
+# Text object or mesh card: set size / scale so cap height ≈ title_px in camera view
+```
+
+### Pre-render checklist (before multi-hour CPU)
+
+1. **One-frame still** at final resolution: logo alpha, establishing framing, AgX/Filmic contrast, water vs ground, title/caption size (include 9:16 safe crop).
+2. **Low-res preview:** e.g. **640×360**, render **every 5th frame**, ffmpeg to a short MP4; QC freezes and motion in §9.
+3. Only then commit the full 720p/1080p frame range (expect **~11 s/frame** at 720p measured; **~24.8 s/frame** at 1080p extrapolated).
+
+---
+
+## 6. Recipes
+
+### 6.1 Camera orbit (turntable)
 
 ```python
 import math
@@ -183,11 +312,11 @@ for f in range(scene.frame_start, scene.frame_end + 1):
     empty.keyframe_insert("rotation_euler", frame=f)
 ```
 
-### 5.2 Dolly along path
+### 6.2 Dolly along path
 
 Parent camera to curve with **Follow Path** constraint (`constraint.target = curve_obj`; animate `offset_factor` 0→1).
 
-### 5.3 Keyframes + easing
+### 6.3 Keyframes + easing
 
 ```python
 for fc in obj.animation_data.action.fcurves:
@@ -196,7 +325,7 @@ for fc in obj.animation_data.action.fcurves:
         kp.easing = "EASE_IN_OUT"
 ```
 
-### 5.4 Three-point light rig
+### 6.4 Three-point light rig
 
 ```python
 def add_light(name, typ, loc, energy, color=(1,1,1)):
@@ -211,7 +340,7 @@ add_light("Fill", "AREA", (-3, -2, 3), 120.0)
 add_light("Rim", "SPOT", (0, 4, 5), 800.0)
 ```
 
-### 5.5 World HDRI / sky
+### 6.5 World HDRI / sky
 
 ```python
 world = bpy.context.scene.world
@@ -224,7 +353,7 @@ world.node_tree.links.new(env.outputs["Color"], bg.inputs["Color"])
 
 Use CTH palette grading in compositor or post-ffmpeg — avoid magenta/sunsets outside brand set.
 
-### 5.6 Animated water level (pilot)
+### 6.6 Animated water level (pilot)
 
 Align with `tools/blender-twin/`: separate **Water** mesh or plane; animate `location.z` or Geometry Nodes **Set Position** on Z.
 
@@ -236,11 +365,11 @@ water.location.z = 1.2
 water.keyframe_insert("location", frame=scene.frame_end)
 ```
 
-Combine with OSM terrain import + CTH title card mesh/text (palette §7).
+Combine with OSM terrain import + CTH title card mesh/text (palette §8).
 
 ---
 
-## 6. Output — PNG sequence → MP4
+## 7. Output — PNG sequence → MP4
 
 ### Render sequence
 
@@ -279,7 +408,7 @@ Ensure audio stream starts at **0** (`ffprobe -show_entries format=start_time`).
 
 ---
 
-## 7. CTH brand guardrails
+## 8. CTH brand guardrails
 
 | Token | Hex | Use |
 |---|---|---|
@@ -293,15 +422,15 @@ Ensure audio stream starts at **0** (`ffprobe -show_entries format=start_time`).
 
 **Typography (title cards in Blender or post):** Open Sans, PT Sans, Hind Bold — match `cleantechhub-brand`.
 
-Shader defaults should use the table hex → `default_value` RGBA (0–1). Public-facing renders: **Awaiting Gideon's approval**.
+Shader defaults: convert table hex with `hex_to_rgba_linear` (§3.1) — never raw sRGB 0–1 in `Base Color`. Public-facing renders: **Awaiting Gideon's approval**.
 
 ---
 
-## 8. QC checklist
+## 9. QC checklist
 
 | Check | Command / action | Pass criterion |
 |---|---|---|
-| Freeze / duplicate frames | `ffmpeg -i out.mp4 -vf freezedetect=n=0.003:n=-60dB -f null - 2>&1 \| grep freeze` | No unexpected long freezes |
+| Freeze / duplicate frames | `ffmpeg -i out.mp4 -vf freezedetect=n=0.003:d=1.5 -f null - 2>&1 \| grep freeze` | No unexpected long freezes |
 | Stills grid | `ffmpeg -i out.mp4 -vf "select='not(mod(n\,30))',scale=320:-1,tile=4x4" -frames:v 1 qc_grid.jpg` | Visual scan for pops, black frames |
 | A/V sync start | `ffprobe -v error -show_entries stream=start_time -of csv=p=0 out.mp4` | Video ≈ 0; if muxed, audio ≈ 0 |
 | Duration vs script | `ffprobe -show_entries format=duration` | Matches storyboard ±0.5 s |
