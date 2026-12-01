@@ -34,10 +34,16 @@ ffmpeg -y -hide_banner -loglevel error -framerate "$FPS" -i "$FRAMES/frame_%04d.
 
 ffmpeg -y -hide_banner -loglevel error -i "$MP4" -vf "select=eq(n\,$((${FPS}*6)))" -vframes 1 "$POSTER"
 
-# 6-frame contact sheet (evenly spaced across the clip)
-TOTAL=$((SECONDS * FPS))
-ffmpeg -y -hide-banner -loglevel error -i "$MP4" \
-  -vf "select='eq(mod(n\,max(floor(${TOTAL}/5)\,1)),0)',scale=320:-1,tile=3x2" -frames:v 1 "$CONTACT"
+# 6-frame contact sheet at 0,2,4,6,8,10 s
+rm -f /tmp/mompox_tile_*.png
+for i in 0 2 4 6 8 10; do
+  ffmpeg -y -hide_banner -loglevel error -ss "$i" -i "$MP4" -vf scale=320:-1 -vframes 1 "/tmp/mompox_tile_${i}.png"
+done
+ffmpeg -y -hide-banner -loglevel error \
+  -i /tmp/mompox_tile_0.png -i /tmp/mompox_tile_2.png -i /tmp/mompox_tile_4.png \
+  -i /tmp/mompox_tile_6.png -i /tmp/mompox_tile_8.png -i /tmp/mompox_tile_10.png \
+  -filter_complex "[0][1][2]hstack=inputs=3[row1];[3][4][5]hstack=inputs=3[row2];[row1][row2]vstack=inputs=2" \
+  -frames:v 1 "$CONTACT"
 
 ls -lh "$MP4" "$POSTER" "$CONTACT" 2>/dev/null || true
 python3 - <<PY
