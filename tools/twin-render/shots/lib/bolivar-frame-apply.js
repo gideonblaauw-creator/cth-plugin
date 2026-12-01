@@ -9,8 +9,6 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
     const el = document.querySelector(sel);
     if (!el) return;
     el.value = String(Math.round(v * 10) / 10);
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const hour =
     t < 0.5 ? 7 + (18 - 7) * (t / 0.5) : 18 - (18 - 7) * ((t - 0.5) / 0.5);
@@ -35,7 +33,7 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
     ]);
     const wind = (windDir * Math.PI) / 180;
     const spd = Math.max(1.5, windSpd);
-    const n = 120;
+    const n = 90;
     const fi = frame || Math.round(t * 360);
     for (let i = 0; i < n; i++) {
       const seed = (fi * 97 + i * 131) % 1000;

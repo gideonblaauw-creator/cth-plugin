@@ -47,7 +47,7 @@ export function stitchVideo(frameDir, fps, outBase, durationS) {
     "-b:v",
     "0",
     "-crf",
-    "52",
+    "56",
     "-an",
     webm,
   ]);

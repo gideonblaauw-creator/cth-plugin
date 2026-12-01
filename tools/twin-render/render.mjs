@@ -82,8 +82,9 @@ async function runSetup(page, setup) {
       await page.goto(step.url, { waitUntil: "networkidle", timeout: step.timeout || 180000 });
     } else if (step.type === "click") {
       await page.click(step.selector, {
-        timeout: step.timeout || 30000,
+        timeout: step.timeout || 60000,
         noWaitAfter: true,
+        force: step.force !== false,
       });
       if (step.waitMs) await page.waitForTimeout(step.waitMs);
     } else if (step.type === "wait") {
