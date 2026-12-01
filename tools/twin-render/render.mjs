@@ -12,6 +12,16 @@ import { WAIT_MAP_IDLE_FN } from "./lib/map-idle.js";
 import { stitchVideo, runFfmpeg } from "./lib/ffmpeg.js";
 import { labeledContactSheet } from "./lib/label-contact.js";
 import { bearingMatches } from "./lib/bearing.js";
+import { runFreezeDetect } from "./lib/freezedetect.js";
+import { BOLIVAR_SETUP_POLISH } from "./shots/lib/bolivar-setup-polish.js";
+import { BOLIVAR_FRAME_APPLY } from "./shots/lib/bolivar-frame-apply.js";
+import { MOMPOX_SETUP_POLISH } from "./shots/lib/mompox-setup-polish.js";
+import { MOMPOX_FRAME_APPLY } from "./shots/lib/mompox-frame-apply.js";
+
+const POLISH = {
+  bolivar: { setupTail: BOLIVAR_SETUP_POLISH, frameApply: BOLIVAR_FRAME_APPLY, pitch: 60 },
+  mompox: { setupTail: MOMPOX_SETUP_POLISH, frameApply: MOMPOX_FRAME_APPLY, pitch: 52 },
+};
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -113,9 +123,18 @@ function contactFrameIndices(total) {
   );
 }
 
+function applyPolishPreset(shot) {
+  const pack = shot.polish ? POLISH[shot.polish] : null;
+  if (!pack) return;
+  shot.setup = [...(shot.setup || []), { type: "js", expression: pack.setupTail }];
+  shot.frame_apply = { js: pack.frameApply };
+  if (shot.camera?.pitch == null) shot.camera = { ...shot.camera, pitch: pack.pitch };
+}
+
 async function main() {
   const { shotPath, outOverride, keepFrames } = parseArgs(process.argv.slice(2));
   const shot = loadShot(path.resolve(shotPath));
+  applyPolishPreset(shot);
   const fps = shot.fps ?? 30;
   const durationS = shot.duration_s ?? 11;
   const totalFrames = Math.round(durationS * fps);
@@ -169,15 +188,15 @@ async function main() {
   if (shot.disable_autoplay?.js) await page.evaluate(shot.disable_autoplay.js);
   if (shot.quiet?.js) await page.evaluate(shot.quiet.js);
 
-  if (shot.preflight?.plume_layer) {
-    const plume = await page.evaluate(({ layerId }) => {
-      const map = window.__cthTwinMap;
-      if (!map) return { ok: false, reason: "no map" };
-      const vis = map.getLayoutProperty(layerId, "visibility");
-      return { ok: vis === "visible", vis, layerId };
-    }, { layerId: shot.preflight.plume_layer });
-    if (!plume?.ok) throw new Error(`Plume preflight failed: ${JSON.stringify(plume)}`);
-    console.log("plume preflight", plume);
+  if (shot.preflight?.smoke_canvas) {
+    const ok = await page.evaluate(() => !!document.getElementById("cth-smoke-overlay"));
+    if (!ok) throw new Error("Smoke overlay canvas missing after polish setup");
+    console.log("smoke canvas preflight ok");
+  }
+  if (shot.preflight?.flood_hud) {
+    const ok = await page.evaluate(() => !!document.getElementById("cth-flood-hud"));
+    if (!ok) throw new Error("Flood HUD missing after polish setup");
+    console.log("flood HUD preflight ok");
   }
 
   const waitIdle = async () => {
@@ -283,7 +302,16 @@ async function main() {
     fs.copyFileSync(labeledContact, outputs.contact);
   }
 
-  console.log(JSON.stringify({ frames: totalFrames, log: logPath, ...outputs, labeledContact }, null, 2));
+  const freeze = runFreezeDetect(outputs.mp4);
+  const freezePath = path.join(outDir, "freeze-report.txt");
+  fs.writeFileSync(freezePath, freeze.stderrExcerpt || "(no freeze events)");
+  console.log(
+    JSON.stringify(
+      { frames: totalFrames, log: logPath, freeze: freezePath, freezedetect: freeze.stderrExcerpt, ...outputs, labeledContact },
+      null,
+      2
+    )
+  );
 
   if (!keepFrames) {
     for (const f of fs.readdirSync(framesDir)) {
