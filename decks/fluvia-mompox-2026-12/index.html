@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluvia × CleantechHUB — Mompox como banco de pruebas para medir el río</title>
-  <meta name="cth-deck-gated" content="true" />
-  <meta name="robots" content="noindex,nofollow" />
+  <meta name="cth-deck-gated" content="false" />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="reveal.js/dist/reveal.css" />
   <link rel="stylesheet" href="theme/cleantechhub.css" id="theme" />
   <link rel="stylesheet" href="assets/deck.css" />
@@ -27,9 +27,9 @@
       <p class="fp-cover__sub">Living Lab inundación · gemelo 3D del Brazo de Mompox · piloto con sensores Fluvia en puntos acordados del territorio.</p>
       <p class="fp-cover__meta">CleantechHUB Datalab · 1 dic 2026</p>
     </div>
-    <figure class="fp-cover__art" style="background-image:url('assets/hero-mompox-river.jpg')" aria-label="Río y horizonte Mompox"></figure>
+    <figure class="fp-cover__art fp-cover__art--river" style="background-image:url('assets/mompox-river-landscape.jpg')" aria-label="Brazo de Mompox, río Magdalena"></figure>
   </div>
-  <p class="fp-credit" style="position:absolute;right:72px;bottom:52px;color:#669348">Brazo de Mompox · imagen de referencia · CTH Datalab assets</p>
+  <p class="fp-credit" style="position:absolute;right:72px;bottom:52px;color:#669348">Brazo de Mompox · <a href="https://commons.wikimedia.org/wiki/File:Mompox_-_Vista_dal_Rio_Magdalena.jpg" style="color:#669348">Wikimedia / O--o</a> · CC BY 3.0</p>
   <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Fluvia × Mompox · CTH Datalab</span></footer>
 </section>
 
@@ -37,10 +37,10 @@
   <img class="fp-statement__logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
   <div class="fp-statement__body">
     <p class="fp-eyebrow fp-eyebrow--light">El territorio</p>
-    <p class="fp-statement__text">Santa Cruz de Mompox — centro histórico Patrimonio de la Humanidad UNESCO (1995) — está en el Brazo de Mompox del Magdalena y enfrenta riesgo de inundación en un territorio fluvial.</p>
-    <p class="fp-statement__text fragment fade-in" style="font-size:38px;margin-top:24px"><strong>Mompox Inteligente</strong> (noticia pública, jun 2026): el avance global del proyecto supera el <strong>83&nbsp;%</strong>; <strong>3.021</strong> de <strong>4.356</strong> hogares meta ya conectados. El Centro de Monitoreo Inteligente integra <strong>4 sensores ambientales</strong>, <strong>20 cámaras</strong>, <strong>2 sistemas de control vial</strong> y <strong>1 dron</strong> — sin estaciones de nivel o caudal en el río.</p>
-    <p class="fp-statement__text fragment fade-in" style="font-size:34px;margin-top:18px">Ahí está el hueco que Fluvia puede cerrar: mediciones de agua en el gemelo de inundación, no solo sensores ambientales del centro de monitoreo.</p>
-    <p class="cth-source" style="margin-top:16px;font-size:22px">Fuente Mompox Inteligente: <a href="https://caracol.com.co/2026/06/11/ministra-tic-conoce-avances-tecnologicos-que-consolidan-a-mompox-como-ciudad-inteligente/">Caracol Radio, 11 jun 2026</a>. Patrimonio UNESCO: centro histórico de Santa Cruz de Mompox (1995).</p>
+    <p class="fp-statement__text">Santa Cruz de Mompox — Patrimonio UNESCO (1995) en el Brazo de Mompox — enfrenta riesgo de inundación.</p>
+    <p class="fp-statement__text fp-statement__text--sub"><strong>Mompox Inteligente</strong> (Caracol, jun 2026): avance &gt;83&nbsp;%; 3.021 de 4.356 hogares conectados; monitoreo sin estaciones de nivel en el río.</p>
+    <p class="fp-statement__text fp-statement__text--sub">Fluvia cierra ese hueco con mediciones de agua en el gemelo de inundación.</p>
+    <p class="cth-source">Fuente Mompox Inteligente: <a href="https://caracol.com.co/2026/06/11/ministra-tic-conoce-avances-tecnologicos-que-consolidan-a-mompox-como-ciudad-inteligente/">Caracol Radio, 11 jun 2026</a>. UNESCO: <a href="https://whc.unesco.org/en/list/742/">centro histórico Mompox</a>.</p>
   </div>
   <figure class="fp-statement__panel" style="background-image:url('assets/mompox-river-landscape.jpg')" aria-label="Paisaje fluvial Mompox"></figure>
   <footer class="fp-foot fp-foot--dark"><span class="fp-conf">Confidencial</span><span>Contexto territorial</span></footer>
@@ -130,7 +130,7 @@
   <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Fluvia × sandbox</span></footer>
 </section>
 
-<section class="fp fp-key-facts fp-key-facts--photo" data-cth-type="key-facts" data-background-color="#FFFFFF">
+<section class="fp fp-key-facts fp-key-facts--grid" data-cth-type="key-facts" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
       <p class="fp-eyebrow">Valor</p>
@@ -138,12 +138,13 @@
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
-  <figure class="fp-key-facts__panel" style="background-image:url('assets/mompox-centre-buildings.png')" aria-label="Centro histórico en el mapa"></figure>
-  <div class="fp-body fp-facts">
-    <article class="fp-fact"><span class="fp-fact__icon">1</span><div><p class="fp-fact__label">Ciudad UNESCO con gemelo público</p><p class="fp-fact__text">Escaparate verificable ante comunidad, turismo y prensa.</p></div></article>
-    <article class="fp-fact"><span class="fp-fact__icon">2</span><div><p class="fp-fact__label">Puerta a la Gobernación de Bolívar</p><p class="fp-fact__text">Encaje con Mompox Inteligente (avance &gt;83&nbsp;% en conectividad, Caracol jun 2026) y la agenda de ciudad inteligente ya en marcha.</p></div></article>
-    <article class="fp-fact"><span class="fp-fact__icon">3</span><div><p class="fp-fact__label">Dato de río donde hoy hay hueco</p><p class="fp-fact__text">Complementa el Centro de Monitoreo sin sustituir sensores ambientales existentes.</p></div></article>
-    <article class="fp-fact"><span class="fp-fact__icon">4</span><div><p class="fp-fact__label">Sandbox con salida operativa</p><p class="fp-fact__text">Alertas y mapas de inundación útiles para gestión diaria, no solo visualización.</p></div></article>
+  <div class="fp-body fp-key-facts__layout">
+    <div class="fp-facts">
+      <article class="fp-fact"><span class="fp-fact__icon">1</span><p class="fp-fact__label">Ciudad UNESCO con gemelo público verificable.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">2</span><p class="fp-fact__label">Encaje con Mompox Inteligente y Gobernación de Bolívar.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">3</span><p class="fp-fact__label">Mediciones de río donde el monitoreo actual no llega.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">4</span><p class="fp-fact__label">Alertas de inundación útiles para gestión diaria.</p></article>
+    </div>
   </div>
   <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Ventaja competitiva Fluvia</span></footer>
 </section>
@@ -188,13 +189,13 @@
     <div class="fp-offer__price">
       <p class="fp-offer__value">Por confirmar con Fluvia</p>
       <p class="fp-offer__currency">N sensores · X semanas · puntos acordados · precio</p>
-      <p class="fp-offer__sub">Instalación, línea base, alertas e informe mensual + gemelo en vivo durante el piloto.</p>
     </div>
     <ul class="fp-checks">
       <li>Selección conjunta de puntos con la Gobernación y operadores locales.</li>
       <li>Integración de series al Living Lab Mompox en Datalab.</li>
       <li>Tablero de inundación alimentado por niveles medidos.</li>
-      <li>Decisión de escala tras el piloto (HITL entre Fluvia, cliente y CTH).</li>
+      <li>Gemelo en vivo durante el piloto; informe mensual e instalación.</li>
+      <li>Decisión de escala tras el piloto: decisión conjunta de Fluvia, el cliente y CTH.</li>
     </ul>
   </div>
   <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Oferta piloto</span></footer>
@@ -204,7 +205,7 @@
   <header class="fp-head">
     <div class="fp-head__text">
       <p class="fp-eyebrow">Calendario</p>
-      <h2 class="fp-title">Fases del piloto sin fechas inventadas</h2>
+      <h2 class="fp-title">Cuatro fases del piloto</h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
@@ -221,7 +222,7 @@
   <div class="fp-closing__body">
     <img class="fp-closing__logo" src="assets/cth-logo-white.png" alt="CleantechHUB" style="height:88px;margin-bottom:36px" />
     <p class="fp-closing__text" style="font-size:52px;color:#fff">Inspire. Act. Transform.</p>
-    <p class="fp-closing__tag" style="color:#9DC384;font-size:28px;margin-top:28px">gideon.blaauw@cleantechhub.net · cleantechhub.net</p>
+    <p class="fp-closing__tag" style="color:#9DC384;font-size:28px;margin-top:28px">cleantechhub.net</p>
     <p class="fp-closing__tag" style="color:#B2EEFA;font-size:24px;margin-top:18px"><a href="https://datalab.cleantechhub.net/pilot/mompox/" style="color:#B2EEFA">Abrir Living Lab Mompox</a></p>
   </div>
   <footer class="fp-foot fp-foot--dark"><span class="fp-conf">Confidencial</span><span>Fundación CleantechHUB</span></footer>
