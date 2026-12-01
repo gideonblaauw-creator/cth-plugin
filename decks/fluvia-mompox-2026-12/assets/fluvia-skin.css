@@ -1,0 +1,291 @@
+/* Fluvia × Mompox × Air4U — FODESEP fp frame @ 1440×810, Titillium titles, hero panels sin scrim */
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/TitilliumWeb-Bold.ttf") format("truetype");
+}
+
+:root {
+  --pdf-dl-bg: #669348;
+  --pdf-dl-focus: #0c498a;
+  --cth-navy: #002855;
+  --cth-blue: #0c498a;
+  --cth-cyan: #b2eefa;
+  --cth-lime: #9dc384;
+  --cth-green: #669348;
+  --cth-sky: #69b5fa;
+}
+
+.pdf-dl-btn {
+  background: var(--pdf-dl-bg) !important;
+  border: 2px solid #9dc384 !important;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal .fp-title,
+.reveal .fp-cover__title {
+  font-family: "Titillium Web", "Open Sans", sans-serif !important;
+  text-transform: none !important;
+}
+
+/* Canvas */
+.reveal .slides section.fp {
+  width: 1440px !important;
+  height: 810px !important;
+  padding: 48px 72px 72px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.reveal .fp-title {
+  font-size: 46px;
+  font-weight: 700;
+}
+
+.reveal .fp-cover__title {
+  font-size: 64px;
+  line-height: 1.06;
+}
+
+.reveal .fp-head__logo {
+  height: 48px;
+}
+
+.reveal .fp-foot {
+  left: 72px;
+  right: 160px;
+  bottom: 22px;
+}
+
+/* Auto-height cards (PDF-friendly) */
+.reveal .fp-card,
+.reveal .fp-fact,
+.reveal .fp-step,
+.reveal .fp-eco__node,
+.reveal .fp-tl__item,
+.reveal .fp-stat {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.reveal .fp-facts,
+.reveal .fp-steps,
+.reveal .fp-tl,
+.reveal .fp-eco__row {
+  align-content: start;
+}
+
+body.deck-static .fragment {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.fp-key-facts .fp-fact {
+  padding: 20px 22px;
+}
+
+.fp-key-facts .fp-fact__label {
+  font-size: 24px;
+}
+
+.fp-key-facts .fp-fact__text {
+  font-size: 20px;
+}
+
+.fp-key-facts .fp-facts {
+  gap: 16px;
+}
+
+/* Hero half-slide — no scrim, no text on photo */
+.fp-hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  flex: 1;
+  align-items: stretch;
+  margin-top: 28px;
+  min-height: 560px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid var(--cth-cyan);
+}
+
+.fp-hero-split__text {
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+}
+
+.fp-hero-split__photo {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 560px;
+}
+
+.fp-hero-split__credit {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(0, 40, 85, 0.65);
+  padding: 6px 10px;
+  border-radius: 8px;
+  max-width: 92%;
+}
+
+/* Cover: image panel only on right */
+.fp-cover--hero.fp-cover {
+  padding-bottom: 56px;
+}
+
+.fp-cover--hero .fp-cover__main {
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+}
+
+.fp-cover--hero .fp-cover__art {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid var(--cth-cyan);
+  min-height: 420px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Video showcase */
+.fp-video-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.fp-video-wrap video {
+  width: 100%;
+  max-width: 1180px;
+  border-radius: 16px;
+  border: 3px solid var(--cth-cyan);
+  box-shadow: 0 12px 36px rgba(12, 73, 138, 0.18);
+  background: var(--cth-navy);
+}
+
+.fp-video-cap {
+  font-size: 20px;
+  color: var(--cth-green);
+  text-align: center;
+  max-width: 1100px;
+}
+
+/* Chips */
+.fp-chip--example {
+  display: inline-block;
+  background: var(--cth-cyan);
+  color: var(--cth-blue);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Offer placeholder price */
+.fp-offer__value {
+  font-size: 72px !important;
+  line-height: 1.1;
+  color: var(--cth-cyan) !important;
+}
+
+/* PDF / decktape */
+body.print-pdf.deck-bolivar-airtwin-2026-12 .fp-video-wrap video {
+  display: none;
+}
+
+body.print-pdf.deck-bolivar-airtwin-2026-12 .fp-video-poster-print {
+  display: block !important;
+  width: 100%;
+  max-width: 1180px;
+  border-radius: 16px;
+  border: 3px solid var(--cth-cyan);
+}
+
+.fp-video-poster-print {
+  display: none;
+}
+
+/* Statement + key-facts — site panels (no text on photo) */
+.fp-statement--split {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: 1fr auto;
+  gap: 0 28px;
+  align-items: center;
+  padding-right: 56px !important;
+}
+
+.fp-statement--split .fp-statement__logo {
+  grid-column: 1 / -1;
+}
+
+.fp-statement--split .fp-statement__body {
+  max-width: none;
+}
+
+.fp-statement--split .fp-statement__text {
+  font-size: 48px;
+}
+
+.fp-statement__panel {
+  grid-row: 2;
+  grid-column: 2;
+  min-height: 520px;
+  border-radius: 16px;
+  border: 3px solid var(--cth-lime);
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 48px;
+}
+
+.fp-key-facts--photo {
+  position: relative;
+}
+
+.fp-key-facts__panel {
+  position: absolute;
+  right: 72px;
+  top: 140px;
+  width: 320px;
+  height: 420px;
+  border-radius: 16px;
+  border: 3px solid var(--cth-cyan);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.fp-key-facts--photo .fp-head,
+.fp-key-facts--photo .fp-body.fp-facts,
+.fp-key-facts--photo .fp-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.fp-key-facts--photo .fp-body.fp-facts {
+  padding-right: 340px;
+}
+
+body.print-pdf.deck-bolivar-airtwin-2026-12 .reveal .slides section.fp {
+  overflow: hidden !important;
+  height: 810px !important;
+}
