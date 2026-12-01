@@ -47,6 +47,10 @@ if [[ -f "$DECK_ROOT/deck-meta.json" ]]; then
   cp "$DECK_ROOT/deck-meta.json" "$DIST/"
 fi
 
+if [[ -f "$DECK_ROOT/favicon.ico" ]]; then
+  cp "$DECK_ROOT/favicon.ico" "$DIST/"
+fi
+
 # Optional deck-local assets (logos, data, custom JS)
 for sub in assets logos data; do
   if [[ -d "$DECK_ROOT/$sub" ]]; then
