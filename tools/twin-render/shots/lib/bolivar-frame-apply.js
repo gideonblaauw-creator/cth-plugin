@@ -9,6 +9,7 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
     const hid = "plume-haze-" + hi;
     if (map.getLayer(hid)) map.setLayoutProperty(hid, "visibility", "none");
   }
+  if (map.getLayer("pin-col")) map.setLayoutProperty("pin-col", "visibility", "none");
   const setR = (sel, v) => {
     const el = document.querySelector(sel);
     if (!el) return;

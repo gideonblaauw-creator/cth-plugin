@@ -9,6 +9,9 @@ export const BOLIVAR_SETUP_POLISH = `(() => {
       map.setLayoutProperty(id, "visibility", "none");
     }
   }
+  if (map.getLayer("pin-col")) {
+    map.setLayoutProperty("pin-col", "visibility", "none");
+  }
   const host =
     document.querySelector(".blab-gemelo-map-wrap") ||
     document.querySelector(".maplibregl-map")?.parentElement ||
@@ -22,7 +25,7 @@ export const BOLIVAR_SETUP_POLISH = `(() => {
       canvas.width = 1280;
       canvas.height = 800;
       canvas.style.cssText =
-        "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4";
+        "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9998";
       host.appendChild(canvas);
     }
   }
