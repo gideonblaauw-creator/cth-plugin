@@ -10,4 +10,5 @@ Solo fuentes **públicas**.
 | S4 | Centro de Monitoreo Inteligente: **4 sensores ambientales**, 20 cámaras, 2 sistemas de control vial, 1 dron | Misma nota Caracol |
 | S5 | Hueco de monitoreo hidrológico (interpretación CTH a partir de S4 + Living Lab) | Elaboración CTH |
 | S6 | Living Lab Mompox (capas, gemelo 3D, inundación) | CTH Datalab — https://datalab.cleantechhub.net/pilot/mompox/ · capturas 1 dic 2026 |
-| S7 | Gemelo 3D con escenario `?flood=2` (+2 m) | https://datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=2 · video 1 dic 2026 |
+| S7 | Gemelo 3D con escenario `?flood=2` (+2 m) | https://datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=2 · video 1 dic 2026 · controles `__mompoxMapCtl` (órbita, `setFloodLevel`) y slider `#flood-slider` |
+| S8 | Slide oferta / demo — **sin precios** | Invitación a demo en vivo (dic 2026); cifras comerciales omitidas a propósito |

@@ -89,12 +89,12 @@
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-video-wrap">
-    <video autoplay muted loop playsinline poster="assets/gemelo-walkthrough-poster.jpg">
+    <video class="fp-showcase__video" muted loop playsinline poster="assets/gemelo-walkthrough-poster.jpg">
       <source src="assets/gemelo-walkthrough.webm" type="video/webm" />
       <source src="assets/gemelo-walkthrough.mp4" type="video/mp4" />
     </video>
     <img class="fp-video-poster-print" src="assets/gemelo-walkthrough-poster.jpg" alt="Fotograma del gemelo 3D Mompox" />
-    <p class="fp-video-cap" data-i18n="s4.cap">Grabación en vivo (mudo, ~18 s) · gemelo 3D con escenario +2 m · órbita de cámara</p>
+    <p class="fp-video-cap" data-i18n="s4.cap">Grabación en vivo (mudo, ~22 s) · órbita 360° vista Magdalena · nivel 0→+2 m en el control de inundación</p>
   </div>
   <footer class="fp-foot"><span data-i18n="footer.main">CleantechHUB Datalab · dic 2026</span></footer>
 </section>
@@ -191,22 +191,22 @@
 <section class="fp fp-offer" data-cth-type="offer" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow" data-i18n="s8.eyebrow">Propuesta</p>
-      <h2 class="fp-title" data-i18n="s8.title">Piloto de sensores en el Brazo de Mompox</h2>
+      <p class="fp-eyebrow" data-i18n="s8.eyebrow">Siguiente paso</p>
+      <h2 class="fp-title" data-i18n="s8.title">Le invitamos a una demo en vivo del Living Lab Mompox</h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-offer__grid">
-    <div class="fp-offer__price">
-      <p class="fp-offer__value" data-i18n="s8.price">Por confirmar con Fluvia</p>
-      <p class="fp-offer__currency" data-i18n="s8.sub">Número de sensores · duración · puntos · precio</p>
+    <div class="fp-offer__panel">
+      <p class="fp-offer__lead" data-i18n="s8.price">Demo en vivo · 45 min</p>
+      <p class="fp-offer__sub" data-i18n="s8.sub">Datalab · CleantechHUB × Fluvia</p>
     </div>
     <ul class="fp-checks">
-      <li data-i18n="s8.c1">Selección conjunta de puntos con la Gobernación y operadores locales.</li>
-      <li data-i18n="s8.c2">Integración de series al Living Lab Mompox en Datalab.</li>
-      <li data-i18n="s8.c3">Tablero de inundación alimentado por niveles medidos.</li>
-      <li data-i18n="s8.c4">Gemelo en vivo durante el piloto; informe mensual e instalación.</li>
-      <li data-i18n="s8.c5">Decisión de escala tras el piloto: decisión conjunta de Fluvia, el usuario final y CTH.</li>
+      <li data-i18n="s8.c1">Capas del Living Lab Mompox y el gemelo 3D en navegación en vivo.</li>
+      <li data-i18n="s8.c2">Escenario de inundación +2 m sobre el gemelo con la vista en órbita.</li>
+      <li data-i18n="s8.c3">Cómo niveles de río medidos alimentarían el tablero de inundación.</li>
+      <li data-i18n="s8.c4">Cómo podría ejecutarse un piloto de sensores en el Brazo de Mompox con la Gobernación y operadores locales.</li>
+      <li data-i18n="s8.c5">Q&amp;A con el equipo CTH Datalab; sin compromiso comercial en la sesión.</li>
     </ul>
   </div>
   <footer class="fp-foot"><span data-i18n="footer.main">CleantechHUB Datalab · dic 2026</span></footer>
@@ -265,6 +265,22 @@
     });
     if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
     if (isDecktape) document.body.classList.add("deck-static");
+
+    function syncShowcaseVideo() {
+      if (isPrinting || isDecktape) return;
+      const slide = document.querySelector("section.fp-showcase");
+      if (!slide) return;
+      const video = slide.querySelector("video");
+      if (!video) return;
+      if (slide.classList.contains("present")) {
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+    Reveal.on("ready", syncShowcaseVideo);
+    Reveal.on("slidechanged", syncShowcaseVideo);
   </script>
 </body>
 </html>

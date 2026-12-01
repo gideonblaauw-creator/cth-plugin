@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record 15–20s Mompox flood twin walkthrough (1280×800) via Playwright."""
+"""Record Mompox flood twin walkthrough (1280×800) via Playwright + MapLibre API."""
 from __future__ import annotations
 
 import subprocess
@@ -9,12 +9,78 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-URL = "https://datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=2"
+URL = "https://datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=0"
 RAW_WEBM = ASSETS / "gemelo-walkthrough-raw.webm"
 MP4 = ASSETS / "gemelo-walkthrough.mp4"
 WEBM = ASSETS / "gemelo-walkthrough.webm"
 POSTER = ASSETS / "gemelo-walkthrough-poster.jpg"
-DURATION_S = 18
+DURATION_S = 22
+
+GL_ARGS = [
+    "--no-sandbox",
+    "--use-angle=swiftshader",
+    "--use-gl=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--autoplay-policy=no-user-gesture-required",
+]
+
+ORBIT_JS = """
+() => {
+  const map = window.__mompoxMap;
+  const ctl = window.__mompoxMapCtl;
+  if (!map || !ctl) return { ok: false, reason: "missing map or ctl" };
+  if (window.__mompoxOrbitTimer) {
+    clearInterval(window.__mompoxOrbitTimer);
+    window.__mompoxOrbitTimer = null;
+  }
+  ctl.stopRotate && ctl.stopRotate();
+  ctl.flyMagdalena();
+  const durationMs = %d;
+  const waitFly = () => new Promise((resolve) => {
+    const start = performance.now();
+    const tick = () => {
+      if (performance.now() - start > 2800) return resolve();
+      requestAnimationFrame(tick);
+    };
+    tick();
+  });
+  return waitFly().then(() => {
+    const startBearing = map.getBearing();
+    const startPitch = map.getPitch();
+    const startZoom = map.getZoom();
+  ctl.setFloodLevel(0);
+    const slider = document.getElementById("flood-slider");
+    const setSlider = (lv) => {
+      if (!slider) return;
+      slider.value = String(lv);
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    setSlider(0);
+    const t0 = performance.now();
+    window.__mompoxOrbitTimer = setInterval(() => {
+      const t = Math.min(1, (performance.now() - t0) / durationMs);
+      map.setBearing(startBearing + t * 360);
+      map.setPitch(startPitch);
+      map.setZoom(startZoom);
+      let lv = 0;
+      if (t < 0.12) lv = 0;
+      else if (t < 0.45) lv = Math.min(2, Math.round(((t - 0.12) / 0.33) * 2));
+      else if (t < 0.78) lv = 2;
+      else lv = Math.max(0, Math.round(2 - ((t - 0.78) / 0.22) * 2));
+      ctl.setFloodLevel(lv);
+      setSlider(lv);
+      if (t >= 1) {
+        clearInterval(window.__mompoxOrbitTimer);
+        window.__mompoxOrbitTimer = null;
+        map.setBearing(startBearing);
+        ctl.setFloodLevel(0);
+        setSlider(0);
+      }
+    }, 50);
+    return { ok: true, startBearing, startPitch, startZoom };
+  });
+}
+""" % (DURATION_S * 1000,)
 
 
 def ensure_playwright() -> None:
@@ -33,14 +99,15 @@ def main() -> None:
     tmp_video = ASSETS / "_record_tmp"
     tmp_video.mkdir(exist_ok=True)
 
-    note = "Orbit at flood level +2 m (?flood=2); page has no scripted water-rise animation in capture."
-    print(note)
+    print(
+        "Controls: __mompoxMapCtl.flyMagdalena(), setFloodLevel(0–3), map.setBearing(); "
+        "#flood-slider 0–3 m; btn-rotate uses built-in spin (not used — manual 360° orbit)."
+    )
+
+    mid_poster = [False]
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-gpu", "--autoplay-policy=no-user-gesture-required"],
-        )
+        browser = p.chromium.launch(headless=True, args=GL_ARGS)
         context = browser.new_context(
             viewport={"width": 1280, "height": 800},
             record_video_dir=str(tmp_video),
@@ -50,29 +117,37 @@ def main() -> None:
         )
         page = context.new_page()
         page.goto(URL, wait_until="networkidle", timeout=180000)
-        page.wait_for_timeout(4000)
+        page.wait_for_timeout(3500)
+        page.evaluate(ORBIT_JS)
+        # poster at mid-orbit (~11 s)
+        for _ in range(int(DURATION_S * 10)):
+            page.wait_for_timeout(100)
+            if not mid_poster[0] and _ >= int(DURATION_S * 5):
+                page.screenshot(path=str(POSTER), type="jpeg", quality=88)
+                mid_poster[0] = True
+        page.wait_for_timeout(500)
 
-        canvas = page.locator("canvas").first
-        if canvas.count():
-            box = canvas.bounding_box()
-            if box:
-                cx = box["x"] + box["width"] * 0.55
-                cy = box["y"] + box["height"] * 0.5
-                page.mouse.move(cx, cy)
-                page.mouse.down()
-                steps = 36
-                for i in range(steps):
-                    angle = (i / steps) * 6.283
-                    page.mouse.move(cx + 120 * __import__("math").cos(angle), cy + 40 * __import__("math").sin(angle))
-                    page.wait_for_timeout(int((DURATION_S * 1000) / steps))
-                page.mouse.up()
-        else:
-            page.wait_for_timeout(DURATION_S * 1000)
-
-        page.screenshot(path=str(POSTER), type="jpeg", quality=88)
         video_path = page.video.path() if page.video else None
         context.close()
         browser.close()
+
+    if not mid_poster[0]:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                str(DURATION_S / 2),
+                "-i",
+                str(video_path or MP4),
+                "-vframes",
+                "1",
+                "-q:v",
+                "2",
+                str(POSTER),
+            ],
+            check=False,
+        )
 
     if not video_path or not Path(video_path).exists():
         raise SystemExit("Playwright did not produce a video file")
@@ -123,10 +198,13 @@ def main() -> None:
     RAW_WEBM.unlink(missing_ok=True)
 
     mb = MP4.stat().st_size / (1024 * 1024)
+    wb = WEBM.stat().st_size / (1024 * 1024)
     print(f"MP4: {MP4} ({mb:.2f} MB)")
-    if mb >= 8:
-        raise SystemExit("MP4 exceeds 8 MB — re-encode with higher CRF")
-    print(f"WEBM: {WEBM}")
+    print(f"WEBM: {WEBM} ({wb:.2f} MB)")
+    if mb > 4:
+        print("WARNING: MP4 exceeds 4 MB target")
+    if wb > 5:
+        print("WARNING: WEBM exceeds 5 MB target")
     print(f"Poster: {POSTER}")
 
 
