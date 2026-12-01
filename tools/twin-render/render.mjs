@@ -9,7 +9,9 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { getEasing, sampleKeyframes } from "./lib/easing.js";
 import { WAIT_MAP_IDLE_FN } from "./lib/map-idle.js";
-import { stitchVideo } from "./lib/ffmpeg.js";
+import { stitchVideo, runFfmpeg } from "./lib/ffmpeg.js";
+import { labeledContactSheet } from "./lib/label-contact.js";
+import { bearingMatches } from "./lib/bearing.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -52,13 +54,11 @@ async ({ tracksPayload, t }) => {
     if (tr.type === "map") {
       const map = new Function("return " + tr.mapExpr)();
       if (!map) continue;
-      if (tr.bearing != null && typeof map.setBearing === "function") map.setBearing(tr.bearing);
-      if (tr.pitch != null && typeof map.setPitch === "function") map.setPitch(tr.pitch);
-      if (tr.zoom != null && typeof map.setZoom === "function") map.setZoom(tr.zoom);
-      if (tr.center != null && typeof map.setCenter === "function") map.setCenter(tr.center);
+      if (tr.bearing != null) map.jumpTo?.({ bearing: tr.bearing }) || map.setBearing(tr.bearing);
+      if (tr.pitch != null) map.setPitch(tr.pitch);
+      if (tr.zoom != null) map.setZoom(tr.zoom);
     } else if (tr.type === "selector") {
-      const el = document.querySelector(tr.selector);
-      dispatchInput(el, tr.value);
+      dispatchInput(document.querySelector(tr.selector), tr.value);
     } else if (tr.type === "eval") {
       await new Function("t", "value", tr.body)(t, tr.value);
     }
@@ -71,7 +71,10 @@ async function runSetup(page, setup) {
     if (step.type === "goto") {
       await page.goto(step.url, { waitUntil: "networkidle", timeout: step.timeout || 180000 });
     } else if (step.type === "click") {
-      await page.click(step.selector, { timeout: step.timeout || 30000 });
+      await page.click(step.selector, {
+        timeout: step.timeout || 30000,
+        noWaitAfter: true,
+      });
       if (step.waitMs) await page.waitForTimeout(step.waitMs);
     } else if (step.type === "wait") {
       await page.waitForTimeout(step.ms || 1000);
@@ -91,28 +94,23 @@ function buildTrackValues(tracks, tNorm) {
     const v = sampleKeyframes(tr.keyframes, tNorm, ease);
     if (tr.type === "map") {
       const row = { type: "map", mapExpr: tr.map };
-      if (tr.property === "bearing" || tr.properties?.includes("bearing")) row.bearing = v;
-      else if (tr.property === "pitch") row.pitch = v;
-      else if (tr.property === "zoom") row.zoom = v;
-      else row.bearing = tr.property === "bearing" ? v : undefined;
       if (tr.property === "bearing") row.bearing = v;
       if (tr.property === "pitch") row.pitch = v;
       if (tr.property === "zoom") row.zoom = v;
-      if (tr.property === "hour") {
-        /* handled via paired eval track */
-      }
       payload.push(row);
     } else if (tr.type === "selector") {
       payload.push({ type: "selector", selector: tr.selector, value: v });
     } else if (tr.type === "eval") {
       payload.push({ type: "eval", body: tr.body, value: v });
-    } else if (tr.type === "map" && tr.property) {
-      const row = { type: "map", mapExpr: tr.map };
-      row[tr.property] = v;
-      payload.push(row);
     }
   }
   return payload;
+}
+
+function contactFrameIndices(total) {
+  return [0, 1, 2, 3, 4, 5].map((i) =>
+    Math.min(total, Math.max(1, Math.round((i / 6) * total) + (i === 0 ? 1 : 0)))
+  );
 }
 
 async function main() {
@@ -128,9 +126,12 @@ async function main() {
     path.join(__dirname, "out", path.basename(shotPath, ".json"));
   const framesDir = path.join(outDir, "frames");
   fs.mkdirSync(framesDir, { recursive: true });
+  const logPath = path.join(outDir, "frame-log.jsonl");
+  fs.writeFileSync(logPath, "");
 
   const chromiumArgs = [...DEFAULT_GL, ...(shot.chromium_args || [])];
   const mapExpr = shot.map || shot.map_idle?.map;
+  const pitchLock = shot.camera?.pitch ?? 60;
 
   const browser = await chromium.launch({ headless: true, args: chromiumArgs });
   const context = await browser.newContext({
@@ -165,43 +166,124 @@ async function main() {
   const initialSetup = [{ type: "goto", url: shot.url }, ...(shot.setup || [])];
   await runSetup(page, initialSetup);
 
-  if (shot.disable_autoplay?.js) {
-    await page.evaluate(shot.disable_autoplay.js);
-  }
-  if (shot.quiet?.js) {
-    await page.evaluate(shot.quiet.js);
+  if (shot.disable_autoplay?.js) await page.evaluate(shot.disable_autoplay.js);
+  if (shot.quiet?.js) await page.evaluate(shot.quiet.js);
+
+  if (shot.preflight?.plume_layer) {
+    const plume = await page.evaluate(({ layerId }) => {
+      const map = window.__cthTwinMap;
+      if (!map) return { ok: false, reason: "no map" };
+      const vis = map.getLayoutProperty(layerId, "visibility");
+      return { ok: vis === "visible", vis, layerId };
+    }, { layerId: shot.preflight.plume_layer });
+    if (!plume?.ok) throw new Error(`Plume preflight failed: ${JSON.stringify(plume)}`);
+    console.log("plume preflight", plume);
   }
 
   const waitIdle = async () => {
     if (!mapExpr) {
-      await page.waitForTimeout(16);
+      await page.waitForTimeout(32);
       return;
     }
-    await page.evaluate(WAIT_MAP_IDLE_FN, {
+    await page.evaluate(async ({ mapExpr, timeoutMs }) => {
+      const resolveMap = new Function("return " + mapExpr)();
+      const map = typeof resolveMap === "function" ? resolveMap() : resolveMap;
+      if (!map) return { ok: false, reason: "no map" };
+      const timeout = timeoutMs || 8000;
+      const raf2 = () =>
+        new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const start = performance.now();
+      const moving = () =>
+        typeof map.isMoving === "function" ? map.isMoving() : false;
+      const loaded = () =>
+        typeof map.loaded === "function" ? map.loaded() : true;
+      while (performance.now() - start < timeout) {
+        if (loaded() && !moving()) {
+          await raf2();
+          return { ok: true };
+        }
+        await new Promise((r) => {
+          if (typeof map.once === "function") {
+            const done = () => r();
+            map.once("idle", done);
+            setTimeout(done, 120);
+          } else setTimeout(r, 50);
+        });
+      }
+      await raf2();
+      return { ok: true, timedOut: true };
+    }, {
       mapExpr,
-      timeoutMs: shot.map_idle?.timeout_ms ?? 8000,
+      timeoutMs: shot.map_idle?.timeout_ms ?? 2500,
     });
   };
 
+  const frameMeta = [];
+
   for (let frame = 0; frame < totalFrames; frame++) {
     const tNorm = frame / totalFrames;
+    let meta = { frame: frame + 1, t: tNorm };
+
     if (shot.frame_apply?.js) {
-      await page.evaluate(shot.frame_apply.js, { t: tNorm, frame, fps, durationS });
+      const result = await page.evaluate(async ({ source, args }) => {
+        const fn = (0, eval)("(" + source + ")");
+        return fn(args);
+      }, {
+        source: shot.frame_apply.js,
+        args: { t: tNorm, frame: frame + 1, fps, durationS, pitch: pitchLock },
+      });
+      meta = { ...meta, ...result };
+      if (result?.targetBearing != null && result?.actualBearing != null) {
+        if (!bearingMatches(result.targetBearing, result.actualBearing, shot.verify?.bearing_tol ?? 3)) {
+          console.warn(
+            `bearing mismatch frame ${frame + 1}: target=${result.targetBearing} actual=${result.actualBearing}`
+          );
+        }
+      }
     } else {
       const tracksPayload = buildTrackValues(shot.tracks, tNorm);
       await page.evaluate(APPLY_TRACKS_FN, { tracksPayload, t: tNorm });
     }
+
     await waitIdle();
     const fname = path.join(framesDir, `frame_${String(frame + 1).padStart(6, "0")}.png`);
     await page.screenshot({ path: fname, type: "png" });
-    if (frame % 30 === 0) console.log(`frame ${frame + 1}/${totalFrames}`);
+    fs.appendFileSync(logPath, `${JSON.stringify(meta)}\n`);
+    frameMeta.push(meta);
+    if (frame % 30 === 0) {
+      console.log(
+        `frame ${frame + 1}/${totalFrames}`,
+        meta.targetBearing != null ? `bearing=${Math.round(meta.actualBearing)}°` : "",
+        meta.flood != null ? `flood=${meta.flood}` : "",
+        meta.hour != null ? `hour=${meta.hour}` : ""
+      );
+    }
   }
 
   await browser.close();
 
   const outBase = path.join(outDir, shot.output_basename || "walkthrough");
   const outputs = stitchVideo(framesDir, fps, outBase, durationS);
-  console.log(JSON.stringify({ frames: totalFrames, ...outputs }, null, 2));
+
+  const pickIdx = contactFrameIndices(totalFrames);
+  const pickPaths = pickIdx.map((n) => path.join(framesDir, `frame_${String(n).padStart(6, "0")}.png`));
+  const labels = pickIdx.map((n) => {
+    const m = frameMeta[n - 1] || {};
+    const parts = [`f${String(n).padStart(3, "0")}`];
+    if (m.targetBearing != null) parts.push(`brg ${Math.round(m.actualBearing)}°`);
+    if (m.flood != null) parts.push(`flood +${m.flood}m`);
+    if (m.filterLevel != null) parts.push(`flt ${m.filterLevel}`);
+    if (m.hour != null) parts.push(`hr ${m.hour}`);
+    if (m.windDir != null) parts.push(`wind ${m.windDir}°`);
+    return parts.join(" · ");
+  });
+  const labeledContact = `${outBase}-contact-labeled.png`;
+  if (pickPaths.every((p) => fs.existsSync(p))) {
+    labeledContactSheet(pickPaths, labels, labeledContact);
+    fs.copyFileSync(labeledContact, outputs.contact);
+  }
+
+  console.log(JSON.stringify({ frames: totalFrames, log: logPath, ...outputs, labeledContact }, null, 2));
 
   if (!keepFrames) {
     for (const f of fs.readdirSync(framesDir)) {

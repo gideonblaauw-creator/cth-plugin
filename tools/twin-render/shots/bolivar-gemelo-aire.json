@@ -4,21 +4,20 @@
   "viewport": { "width": 1280, "height": 800 },
   "fps": 30,
   "duration_s": 11,
+  "camera": { "pitch": 60 },
   "capture_map": { "hook_maplibre": true },
   "map": "(() => window.__cthTwinMap)()",
+  "preflight": { "plume_layer": "plume-haze-0" },
   "output_basename": "gemelo-walkthrough",
   "setup": [
-    { "type": "wait", "ms": 4000 },
-    { "type": "click", "selector": "#blab-gemelo-btn-fly", "waitMs": 2500 },
-  {
-      "type": "js",
-      "expression": "(() => { const r = document.querySelector('#blab-gemelo-btn-rotate'); if (r) r.disabled = true; window.__bolivarGemelo?.enablePlume?.(); document.querySelector('#blab-gemelo-ly-plume')?.click(); })()"
-    },
-    { "type": "wait", "ms": 1200 },
+    { "type": "wait", "ms": 4500 },
+    { "type": "click", "selector": "#blab-gemelo-btn-fly", "waitMs": 1200 },
+    { "type": "click", "selector": "#blab-gemelo-btn-fly-close", "waitMs": 2500 },
     {
       "type": "js",
-      "expression": "(() => { const map = window.__cthTwinMap; if (!map) return; window.__twinOrbit = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; if (window.__bolivarRotateTimer) { clearInterval(window.__bolivarRotateTimer); window.__bolivarRotateTimer = null; } })()"
-    }
+      "expression": "(() => { const map = window.__cthTwinMap; if (!map) throw new Error('no __cthTwinMap'); const rotate = document.querySelector('#blab-gemelo-btn-rotate'); if (rotate) { rotate.disabled = true; } window.__bolivarGemelo?.enablePlume?.(); if (typeof refreshPlume === 'function') refreshPlume(); map.stop(); window.__twinBase = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; })()"
+    },
+    { "type": "wait", "ms": 2500 }
   ],
   "tracks": [
     {
@@ -45,6 +44,6 @@
     }
   ],
   "frame_apply": {
-    "js": "({ t }) => { const map = window.__cthTwinMap; const o = window.__twinOrbit; if (!map || !o) return; const bearing = o.bearing + t * 360; map.setBearing(bearing); map.setPitch(o.pitch); map.setZoom(o.zoom); const hour = t < 0.5 ? 7 + (18 - 7) * (t / 0.5) : 18 - (18 - 7) * ((t - 0.5) / 0.5); const setR = (sel, v) => { const el = document.querySelector(sel); if (!el) return; el.value = String(Math.round(v * 10) / 10); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }; setR('#blab-gemelo-plume-hour', hour); const windDir = t < 0.35 ? 45 + (135-45)*(t/0.35) : t < 0.7 ? 135 + (225-135)*((t-0.35)/0.35) : 225 - (225-45)*((t-0.7)/0.3); setR('#blab-gemelo-plume-wind-dir', windDir); const windSpd = t < 0.5 ? 3.5 + (6-3.5)*(t/0.5) : 6 - (6-3.5)*((t-0.5)/0.5); setR('#blab-gemelo-plume-wind-spd', windSpd); }"
+    "js": "({ t, pitch }) => { const map = window.__cthTwinMap; const base = window.__twinBase; if (!map || !base) return { ok: false, reason: 'no map/base' }; const targetBearing = base.bearing + t * 360; map.jumpTo({ bearing: targetBearing, pitch: pitch || 60, zoom: base.zoom }); map.stop(); const setR = (sel, v) => { const el = document.querySelector(sel); if (!el) return; el.value = String(Math.round(v * 10) / 10); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }; const hour = t < 0.5 ? 7 + (18 - 7) * (t / 0.5) : 18 - (18 - 7) * ((t - 0.5) / 0.5); setR('#blab-gemelo-plume-hour', hour); const windDir = t < 0.35 ? 45 + (90) * (t / 0.35) : t < 0.7 ? 135 + (90) * ((t - 0.35) / 0.35) : 225 - (180) * ((t - 0.7) / 0.3); setR('#blab-gemelo-plume-wind-dir', windDir); const windSpd = t < 0.5 ? 3.5 + 2.5 * (t / 0.5) : 6 - 2.5 * ((t - 0.5) / 0.5); setR('#blab-gemelo-plume-wind-spd', windSpd); setR('#blab-gemelo-plume-slider', 55 + 25 * Math.sin(t * Math.PI * 2)); if (typeof refreshPlume === 'function') refreshPlume(); const actualBearing = map.getBearing(); const plumeVisible = map.getLayoutProperty('plume-haze-0', 'visibility'); return { ok: true, targetBearing, actualBearing, hour: Math.round(hour), windDir: Math.round(windDir), windSpd: Math.round(windSpd * 10) / 10, plumeVisible }; }"
   }
 }

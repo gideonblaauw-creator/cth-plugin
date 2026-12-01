@@ -4,18 +4,19 @@
   "viewport": { "width": 1280, "height": 800 },
   "fps": 30,
   "duration_s": 11,
+  "camera": { "pitch": 60 },
   "map": "(() => window.__mompoxMap)()",
   "output_basename": "gemelo-walkthrough",
   "setup": [
     { "type": "wait", "ms": 3500 },
     {
       "type": "js",
-      "expression": "(() => { const ctl = window.__mompoxMapCtl; ctl?.stopRotate?.(); ctl?.flyMagdalena?.(); })()"
+      "expression": "(() => { const map = window.__mompoxMap; const ctl = window.__mompoxMapCtl; ctl?.stopRotate?.(); if (window.__mompoxOrbitTimer) clearInterval(window.__mompoxOrbitTimer); ctl?.flyMagdalena?.(); })()"
     },
-    { "type": "wait", "ms": 3000 },
+    { "type": "wait", "ms": 3500 },
     {
       "type": "js",
-      "expression": "(() => { const map = window.__mompoxMap; if (!map) return; window.__twinOrbit = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; if (window.__mompoxOrbitTimer) { clearInterval(window.__mompoxOrbitTimer); window.__mompoxOrbitTimer = null; } window.__mompoxMapCtl?.setFloodLevel?.(0); })()"
+      "expression": "(() => { const map = window.__mompoxMap; const ctl = window.__mompoxMapCtl; map?.stop?.(); window.__twinBase = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; ctl?.setFloodLevel?.(0); })()"
     }
   ],
   "tracks": [
@@ -33,6 +34,6 @@
     }
   ],
   "frame_apply": {
-    "js": "({ t }) => { const map = window.__mompoxMap; const ctl = window.__mompoxMapCtl; const o = window.__twinOrbit; if (!map || !o || !ctl) return; map.setBearing(o.bearing + t * 360); map.setPitch(o.pitch); map.setZoom(o.zoom); let lv = 0; if (t < 0.15) lv = 0; else if (t < 0.5) lv = Math.min(2, ((t - 0.15) / 0.35) * 2); else if (t < 0.85) lv = 2; else lv = Math.max(0, 2 - ((t - 0.85) / 0.15) * 2); ctl.setFloodLevel(lv); const slider = document.getElementById('flood-slider'); if (slider) { slider.value = String(lv); slider.dispatchEvent(new Event('input', { bubbles: true })); slider.dispatchEvent(new Event('change', { bubbles: true })); } }"
+    "js": "({ t, pitch }) => { const map = window.__mompoxMap; const ctl = window.__mompoxMapCtl; const base = window.__twinBase; if (!map || !base || !ctl) return { ok: false, reason: 'no map/ctl' }; const targetBearing = base.bearing + t * 360; map.jumpTo({ bearing: targetBearing, pitch: pitch || 60, zoom: base.zoom }); map.stop(); let flood = 0; if (t < 0.15) flood = 0; else if (t < 0.5) flood = Math.min(2, ((t - 0.15) / 0.35) * 2); else if (t < 0.85) flood = 2; else flood = Math.max(0, 2 - ((t - 0.85) / 0.15) * 2); const lv = Math.round(flood * 10) / 10; ctl.setFloodLevel(lv); const slider = document.getElementById('flood-slider'); if (slider) { slider.value = String(lv); slider.dispatchEvent(new Event('input', { bubbles: true })); slider.dispatchEvent(new Event('change', { bubbles: true })); } const filter = map.getFilter('flood-water-fill'); const filterLevel = Array.isArray(filter) ? filter[2] : null; const actualBearing = map.getBearing(); return { ok: true, targetBearing, actualBearing, flood: lv, filterLevel }; }"
   }
 }
