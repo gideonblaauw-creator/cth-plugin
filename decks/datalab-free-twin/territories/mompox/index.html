@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Living Lab Mompox — gemelo digital (piloto) · CTH Datalab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261201simfixc" />
+  <link rel="stylesheet" href="../../shared/css/capture.css" />
+  <meta name="cth-lead-endpoint" content="/api/territory-lead" />
+  <script>
+    (function () {
+      var h = (location.hash || "#mapa").replace(/^#/, "").toLowerCase();
+      if (h === "simulacion" || h.indexOf("simulacion") === 0) {
+        document.documentElement.classList.add("lab-boot-simulacion");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <section class="hero" role="img" aria-label="Vista arquitectónica de Mompox"></section>
+      <div class="hero-title-card" id="hero-title-card">
+        <div class="hero-title-main">
+          <img class="brand-logo" src="assets/datalab-logo-wordmark-on-navy.png?v=20261130e" width="240" height="52" alt="Datalab powered by CleantechHUB" />
+          <h1 data-territory-title>Living Lab Mompox — gemelo digital (piloto)</h1>
+          <p class="hero-sub" data-territory-subtitle>Santa Cruz de Mompox (DANE 13468) · Brazo de Mompox · centro histórico UNESCO 742</p>
+        </div>
+        <div id="guided-tour" class="guided-tour guided-tour--header" hidden aria-hidden="true" role="region" aria-label="Recorrido guiado" aria-labelledby="tour-dialog-title">
+          <div class="tour-panel tour-panel--header">
+            <header class="tour-panel__head">
+              <h2 id="tour-dialog-title" class="tour-panel__title" data-tour-title></h2>
+              <button type="button" class="tour-close" data-tour-close aria-label="Cerrar recorrido (Esc)">×</button>
+            </header>
+            <p class="tour-body" data-tour-body></p>
+            <footer class="tour-panel__foot">
+              <span class="tour-counter" data-tour-counter aria-live="polite"></span>
+              <div class="tour-nav">
+                <button type="button" class="btn btn-tour-nav" data-tour-prev>Anterior</button>
+                <button type="button" class="btn btn-primary btn-tour-nav" data-tour-next>Siguiente</button>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+      <p class="hero-credit">
+        Foto: <a href="https://commons.wikimedia.org/wiki/File:Parque_San_Franciso_in_Mompox,_Colombia.jpg" target="_blank" rel="noopener">Parque San Francisco, Mompox</a>
+        — Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+      </p>
+    </header>
+
+    <nav class="lab-view-tabs" id="lab-view-tabs" aria-label="Vistas del Living Lab" role="tablist">
+      <a href="#mapa" role="tab" id="tab-mapa" class="lab-tab is-active" aria-selected="true" aria-current="page">Mapa piloto</a>
+      <a href="#simulacion" role="tab" id="tab-simulacion" class="lab-tab" aria-selected="false">Simulación de inundación</a>
+    </nav>
+
+    <section id="sim-stage" class="sim-stage" aria-label="Simulación de inundación 3D" aria-hidden="true">
+      <p class="sim-intro">
+        <span class="chip chip-proxy">simulación ilustrativa</span>
+        Gemelo digital 3D MapLibre con niveles +1 / +2 / +3 m sobre el brazo de Mompox y calles bajas del centro UNESCO.
+        <span class="chip-ejemplo">dato de ejemplo</span> en activos FIWARE del panel del gemelo.
+      </p>
+      <div class="sim-iframe-wrap">
+        <iframe
+          id="twin-embed"
+          title="Simulación de inundación — gemelo digital 3D Mompox"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+      <p class="sim-foot">
+        <a class="btn" href="gemelo-3d/" target="_blank" rel="noopener">Abrir gemelo 3D en página completa</a>
+      </p>
+    </section>
+
+    <main class="layout" id="layout-mapa">
+      <aside class="side" id="side-panel">
+        <section class="card" id="card-dossier">
+          <h2>Contexto Mompox Inteligente</h2>
+          <p>
+            Proyecto de apropiación tecnológica liderado por la <strong>Gobernación de Bolívar</strong>
+            (Secretaría TIC, julio 2025): conectividad, gobernanza de datos e infraestructura para territorio inteligente
+            en Santa Cruz de Mompox.
+          </p>
+          <ul class="facts">
+            <li>Fase I: 14 zonas Wi‑Fi, 6 puntos inteligentes, 20 CCTV, 4 estaciones ambientales, 1 centro de control, ~5 km vía inteligente, 12 nodos rurales.</li>
+            <li>4.356 hogares rurales previstos en modelo de conectividad comunitaria (dossier).</li>
+            <li>Postulación Cintel Smart City Innovator Awards — «mejor iniciativa de ciudad emergente».</li>
+          </ul>
+          <p class="cite">Fuente: dossier «Mompox Inteligente: digital y conectado» (Gobernación de Bolívar, jul 2025), carpeta <code>input/</code> del estudio de factibilidad.</p>
+        </section>
+
+        <section class="card highlight" id="card-poblacion">
+          <h2>Población (CNPV 2018)</h2>
+          <dl class="dl-stats">
+            <div><dt>Total municipal</dt><dd>44.442 hab.</dd></div>
+            <div><dt>Urbano / rural (desagregado)</dt><dd class="pendiente">pendiente — consulta perfil DANE</dd></div>
+            <div><dt>NBI (% hogares)</dt><dd class="pendiente">pendiente — consulta perfil DANE</dd></div>
+          </dl>
+          <p class="cite">
+            Total: DANE, Censo Nacional de Población y Vivienda 2018, municipio Mompós (13468) =
+            44.442 personas.
+            <a href="https://sitios.dane.gov.co/cnpv/" target="_blank" rel="noopener">Explorador CNPV</a>;
+            tabla de referencia en documento MinJusticia/DANE (Ley 2126 de 2021).
+          </p>
+        </section>
+
+        <section class="card" id="card-cliente">
+          <h2>Capa Cliente <span class="layer-tier layer-tier--cliente">Cliente</span></h2>
+          <p>
+            Integración prevista con las <strong>4 estaciones de monitoreo ambiental</strong>, el
+            <strong>centro de control</strong> y la plataforma <strong>FIWARE</strong> de Mompox Inteligente (Fase I),
+            más capas de socios: servicios públicos, patrimonio y turismo.
+          </p>
+          <dl class="dl-stats mock-fiware">
+            <div><dt>Estación ambiental 1</dt><dd>PM2.5 · <span class="chip-ejemplo">dato de ejemplo</span> — ilustrativo</dd></div>
+            <div><dt>Estación ambiental 2</dt><dd>Ruido · <span class="chip-ejemplo">dato de ejemplo</span> — ilustrativo</dd></div>
+            <div><dt>Context broker</dt><dd class="pendiente">NGSI-LD — requiere credenciales Bolívar</dd></div>
+          </dl>
+          <p class="cite">Ubicaciones y lecturas ilustrativas; no son datos operativos en tiempo real.</p>
+        </section>
+
+        <section class="card" id="card-innovacion">
+          <h2>Capa Innovación <span class="layer-tier layer-tier--innovacion">Innovación</span></h2>
+          <p>
+            Startups y universidades ensayan sobre el gemelo digital: <strong>alerta temprana</strong>,
+            <strong>defensas basadas en naturaleza</strong> y <strong>drenaje compatible con patrimonio</strong>
+            antes de obra en campo.
+          </p>
+          <ul class="facts">
+            <li>Escenarios de inundación sobre centro histórico UNESCO 742 — <a href="#simulacion">simulación 3D en este Living Lab</a>.</li>
+            <li>Rutas de evacuación y movilidad fluvial en temporada de creciente.</li>
+            <li>Pruebas A/B de intervenciones con datos abiertos + capa Cliente.</li>
+          </ul>
+        </section>
+
+        <section class="card highlight" id="card-invitacion">
+          <h2>La invitación</h2>
+          <p>
+            Convoquemos a la <strong>alcaldía</strong>, la <strong>gobernación de Bolívar</strong>,
+            <strong>MinTIC</strong> (Fase II: gobernanza de datos) y un <strong>financiador</strong> para un
+            plan de <strong>90 días</strong> con responsable único y entregables medibles.
+          </p>
+          <p>
+            <a class="btn btn-cta" href="https://www.cleantechhub.net" target="_blank" rel="noopener">
+              Contactar a CleantechHUB
+            </a>
+          </p>
+        </section>
+
+        <section class="card" id="card-abierto">
+          <h2>Qué es abierto vs qué requiere a Bolívar</h2>
+          <p><strong>Abierto en este piloto:</strong> OSM, huellas COL.pmtiles (VIDA/Source Cooperative), límites municipales OSM, polígono ilustrativo UNESCO 742, estadística CNPV 2018 publicada.</p>
+          <p><strong>Requiere Bolívar / operador:</strong> coordenadas y lecturas en tiempo real de Mompox Inteligente (FIWARE/NGSI-LD, centro de control, sensores, CCTV, app turística).</p>
+          <p class="note-smart">Ubicaciones ilustrativas — requieren datos de la Gobernación de Bolívar (FIWARE/NGSI-LD).</p>
+        </section>
+
+        <section class="card">
+          <h2>Cómo se replica en un municipio del Pacífico</h2>
+          <p>
+            El patrón CTH combina capas abiertas (OSM + huellas satelitales + límites oficiales) con un conector municipal
+            para activos inteligentes y sensores. Un municipio costero del Pacífico puede reutilizar el mismo shell Leaflet,
+            sustituir el bbox/DANE, publicar GeoJSON derivados pequeños (&lt;3 MB) y enlazar su propio context broker
+            sin almacenar ortofotos pesadas ni datos hidrográficos restringidos en el VPS.
+          </p>
+        </section>
+
+        <section class="card panel-layers">
+          <h2>Capas</h2>
+          <details open>
+            <summary>1. Territorio</summary>
+            <div id="layers-territorio" class="layer-list"></div>
+          </details>
+          <details open>
+            <summary>2. Población</summary>
+            <div id="layers-poblacion" class="layer-list"></div>
+          </details>
+          <details open>
+            <summary>3. Ciudad inteligente (ejemplo)</summary>
+            <p class="layer-note">Activos del dossier con chip <span class="chip-ejemplo">dato de ejemplo</span>.</p>
+            <div id="layers-ciudad" class="layer-list"></div>
+          </details>
+          <details open id="panel-agua-riesgo">
+            <summary>4. Agua y riesgo</summary>
+            <div id="layers-agua" class="layer-list"></div>
+            <div id="raster-panel" class="raster-panel" aria-live="polite"></div>
+          </details>
+          <details>
+            <summary>5. Relieve</summary>
+            <div id="layers-relieve" class="layer-list"></div>
+          </details>
+        </section>
+      </aside>
+
+      <section class="map-column">
+        <div id="panel-mapa" class="lab-panel" data-lab-panel="mapa">
+        <div class="map-toolbar" id="map-toolbar-mapa">
+          <fieldset class="basemap-toggle">
+            <legend>Mapa base</legend>
+            <label><input type="radio" name="basemap" id="basemap-osm" checked /> OpenStreetMap</label>
+            <label><input type="radio" name="basemap" id="basemap-esri" /> Esri World Imagery</label>
+          </fieldset>
+          <button type="button" class="btn" id="btn-recorrido" aria-expanded="false" aria-controls="guided-tour">
+            Recorrido guiado
+          </button>
+          <button type="button" class="btn" id="btn-centro-historico">Centro histórico + huellas</button>
+          <button type="button" class="btn" id="btn-activos-ejemplo">Ver activos ejemplo</button>
+        </div>
+        <div id="map-wrap">
+          <div id="map-layer-tiers" class="map-layer-tiers" aria-label="Leyenda de capas CTH"></div>
+          <aside id="map-legend-ejemplo" class="map-legend-ejemplo" aria-live="polite">
+            <h3>Ciudad inteligente</h3>
+            <p><span class="chip-ejemplo">dato de ejemplo</span> Ubicaciones ilustrativas del dossier; no son datos operativos de FIWARE, CCTV, estaciones ni conectividad.</p>
+          </aside>
+          <div id="map" role="application" aria-label="Mapa Living Lab Mompox"></div>
+          <footer class="attrib-bar">
+            <strong>Atribución</strong> —
+            © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL);
+            Google Open Buildings / Microsoft (VIDA COL.pmtiles,
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
+            <a href="https://source.coop/vida/google-microsoft-open-buildings" target="_blank" rel="noopener">Source Cooperative</a>);
+            Esri World Imagery / hillshade (términos Esri);
+            límite municipal <a href="https://www.openstreetmap.org/relation/1326239" target="_blank" rel="noopener">OSM relación 1326239</a> (ODbL);
+            centro histórico UNESCO 742 — <em>perímetro ilustrativo</em> (<a href="https://whc.unesco.org/en/list/742" target="_blank" rel="noopener">ref. WHC</a>);
+            agua/riesgo <a href="https://global-surface-water.appspot.com" target="_blank" rel="noopener">JRC Global Surface Water</a> (Copernicus);
+            relieve Terrarium (<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS open data</a>);
+            biodiversidad <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (CC0/CC BY en capa piloto; 145/300 muestra, 12.478 total API bbox);
+            población <a href="https://www.dane.gov.co" target="_blank" rel="noopener">DANE</a> CNPV 2018;
+            dossier Mompox Inteligente Gobernación de Bolívar (jul 2025);
+            foto hero Wikimedia CC BY-SA 4.0;
+            Living Lab CTH Datalab · gemelo digital piloto Mompox.
+            Capas oficiales colombianas restringidas no incluidas en capa abierta de este piloto.
+          </footer>
+        </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+  <script type="module" src="js/lab-views-boot.js?v=20261201simfixc"></script>
+  <script type="module" src="js/app.js?v=20261201wedge"></script>
+</body>
+</html>
