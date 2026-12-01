@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Fallback PDF: screenshot each Reveal slide @ 1440×810, merge with img2pdf. */
+/** Screenshot each Reveal slide @ 1440×810; optional DECK_LANG=es|en. */
 import fs from "fs";
 import path from "path";
 import http from "http";
@@ -10,6 +10,7 @@ import { createRequire } from "module";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
 const SLUG = "constructora-bolivar-airtwin-2026-12";
+const deckLang = (process.env.DECK_LANG || "es").toLowerCase() === "en" ? "en" : "es";
 const require = createRequire(
   path.resolve(DECK_ROOT, "../../tools/reveal/package.json")
 );
@@ -76,18 +77,21 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 810, deviceScaleFactor: 1 });
 
-await page.goto(`${baseUrl}index.html?decktape=1#/`, {
+const langQuery = `decktape=1&lang=${deckLang}`;
+await page.goto(`${baseUrl}index.html?${langQuery}#/`, {
   waitUntil: "networkidle0",
   timeout: 120000,
 });
 await waitForSlide(page, 0);
 const total = await page.evaluate(() => Reveal.getTotalSlides());
 
-const reviewDir = path.join(DECK_ROOT, "review");
+const reviewDir =
+  deckLang === "en" ? path.join(DECK_ROOT, "review", "en") : path.join(DECK_ROOT, "review");
+fs.mkdirSync(reviewDir, { recursive: true });
 const shots = [];
 for (let i = 0; i < total; i++) {
   const hash = i === 0 ? "#/" : `#/${i}`;
-  await page.goto(`${baseUrl}index.html?decktape=1${hash}`, {
+  await page.goto(`${baseUrl}index.html?${langQuery}${hash}`, {
     waitUntil: "networkidle0",
     timeout: 120000,
   });
@@ -96,10 +100,17 @@ for (let i = 0; i < total; i++) {
   await page.screenshot({ path: out, type: "png" });
   shots.push(out);
 }
-const pdfOut = path.join(DECK_ROOT, `${SLUG}.pdf`);
-execSync(`python3 -m img2pdf -o ${JSON.stringify(pdfOut)} ${shots.map((s) => JSON.stringify(s)).join(" ")}`, {
-  stdio: "inherit",
-});
+const pdfOut =
+  deckLang === "en"
+    ? path.join(DECK_ROOT, `${SLUG}-en.pdf`)
+    : path.join(DECK_ROOT, `${SLUG}.pdf`);
+try {
+  execSync(`python3 -m img2pdf -o ${JSON.stringify(pdfOut)} ${shots.map((s) => JSON.stringify(s)).join(" ")}`, {
+    stdio: "inherit",
+  });
+} catch {
+  console.warn("img2pdf unavailable; PNGs written, PDF skipped");
+}
 await browser.close();
 server.close();
-console.log(`PDF ${pdfOut} (${total} pages)`);
+console.log(`PDF ${pdfOut} (${total} pages, lang=${deckLang})`);

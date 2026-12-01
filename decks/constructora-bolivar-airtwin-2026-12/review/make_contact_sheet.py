@@ -2,8 +2,12 @@
 from pathlib import Path
 from PIL import Image
 
+import sys
+
 review = Path(__file__).resolve().parent
-slides = sorted(review.glob("slide-*.png"))
+subdir = sys.argv[1] if len(sys.argv) > 1 else ""
+base = review / subdir if subdir else review
+slides = sorted(base.glob("slide-*.png"))
 if not slides:
     raise SystemExit("Run pdftoppm first")
 tile_w, tile_h = 360, 202
@@ -22,6 +26,7 @@ for i, path in enumerate(slides):
     x = gap + c * (tile_w + gap)
     y = gap + r * (tile_h + gap)
     canvas.paste(im, (x, y))
-out = review / "contact-sheet.png"
+out_name = "contact-sheet-en.png" if subdir == "en" else "contact-sheet.png"
+out = review / out_name
 canvas.save(out)
 print(out, len(slides), "slides")

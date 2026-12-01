@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-deck-lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,9 +10,15 @@
   <link rel="stylesheet" href="theme/cleantechhub.css" id="theme" />
   <link rel="stylesheet" href="assets/deck.css" />
   <link rel="stylesheet" href="assets/bolivar-skin.css" />
+  <link rel="stylesheet" href="assets/deck-lang.css" />
   <link rel="stylesheet" href="assets/pdf-download.css" />
+  <script src="assets/deck-lang.js"></script>
 </head>
 <body class="deck-bolivar-airtwin-2026-12">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
   <div class="reveal">
     <div class="slides">
 
@@ -23,57 +29,82 @@
   </div>
   <div class="fp-cover__main">
     <div class="fp-cover__text">
-      <h1 class="fp-cover__title">Medir el aire de cada obra</h1>
-      <p class="fp-cover__sub">Living Lab Baviera · gemelo digital de calidad del aire · piloto con sensores Air4U en perímetro de obra.</p>
-      <p class="fp-cover__meta">CleantechHUB Datalab · 1 dic 2026</p>
+      <h1 class="fp-cover__title">
+        <span class="t-es">Medir el aire de cada obra</span>
+        <span class="t-en">Measure the air at every construction site</span>
+      </h1>
+      <p class="fp-cover__sub">
+        <span class="t-es">Living Lab Baviera · gemelo digital de calidad del aire · piloto con sensores Air4U en perímetro de obra.</span>
+        <span class="t-en">Baviera Living Lab · digital air-quality twin · pilot with Air4U sensors on the site perimeter.</span>
+      </p>
     </div>
-    <figure class="fp-cover__art fp-photo-hero" style="background-image:url('assets/bolivar-web/baviera-fachada-exterior.png')" aria-label="Render fachada Baviera Park"></figure>
+    <figure class="fp-cover__art fp-photo-hero" style="background-image:url('assets/bolivar-web/baviera-fachada-exterior.png')" aria-label="Baviera Park façade render"></figure>
   </div>
-  <p class="fp-cover__photo-source">Fuente: <a href="https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park">constructorabolivar.com · Baviera Park</a></p>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Constructora Bolívar × Air4U · CTH Datalab</span></footer>
-  <aside class="notes">Apertura: perímetro propio vs estación pública.</aside>
+  <p class="fp-cover__photo-source">
+    <span class="t-es">Fuente: <a href="https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park">constructorabolivar.com · Baviera Park</a></span>
+    <span class="t-en">Source: <a href="https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park">constructorabolivar.com · Baviera Park</a></span>
+  </p>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-statement fp-statement--split fp--dark" data-cth-type="statement" data-background-color="#0C498A">
   <img class="fp-statement__logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
   <div class="fp-statement__body">
-    <p class="fp-eyebrow fp-eyebrow--light">El problema</p>
-    <p class="fp-statement__text">Polvo de obra: quejas de vecinos, la SDA y los indicadores ESG que ya reportan.</p>
-    <p class="fp-statement__text fp-statement__text--sub">Hoy solo ven la estación RMCAB más cercana, no su perímetro.</p>
+    <p class="fp-eyebrow fp-eyebrow--light"><span class="t-es">El problema</span><span class="t-en">The challenge</span></p>
+    <p class="fp-statement__text">
+      <span class="t-es">Polvo de obra: quejas de vecinos, la SDA y los indicadores ESG que ya reportan.</span>
+      <span class="t-en">Construction dust: neighbor complaints, the district environment authority, and ESG metrics you already report.</span>
+    </p>
+    <p class="fp-statement__text fp-statement__text--sub">
+      <span class="t-es">Hoy solo ven la estación RMCAB más cercana, no su perímetro.</span>
+      <span class="t-en">Today you only see the nearest public RMCAB station, not your site perimeter.</span>
+    </p>
   </div>
-  <figure class="fp-statement__panel" style="background-image:url('assets/bolivar-baviera-capas-map.png')" aria-label="Mapa capas Baviera, Living Lab Constructora Bolívar"></figure>
-  <footer class="fp-foot fp-foot--dark"><span class="fp-conf">Confidencial</span><span>Constructora Bolívar × Air4U</span></footer>
+  <figure class="fp-statement__panel" style="background-image:url('assets/bolivar-baviera-capas-map.png')" aria-label="Baviera layers map, Constructora Bolívar Living Lab"></figure>
+  <footer class="fp-foot fp-foot--dark"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-title-bullets" data-cth-type="showcase" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
       <p class="fp-eyebrow">Living Lab</p>
-      <h2 class="fp-title">Ya pueden ver el gemelo aire de Baviera en vivo</h2>
+      <h2 class="fp-title">
+        <span class="t-es">Ya puede ver el gemelo aire de Baviera en vivo</span>
+        <span class="t-en">You can already view Baviera's live air twin</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-hero-split">
     <div class="fp-hero-split__text">
       <ul class="fp-bullets">
-        <li>Pestaña <strong>Gemelo aire</strong> en el Living Lab Constructora Bolívar.</li>
-        <li>Modelo 3D Baviera con lecturas abiertas RMCAB y OpenAQ.</li>
-        <li>La estación de referencia no está en la obra: hoy es Guaymaral (~3&nbsp;km), según el propio gemelo.</li>
-        <li>Pluma ilustrativa (modelo gaussiano de código abierto) para escenarios, no pronóstico regulatorio.</li>
+        <li><span class="t-es">Pestaña <strong>Gemelo aire</strong> en el Living Lab Constructora Bolívar.</span><span class="t-en"><strong>Air twin</strong> tab in the Constructora Bolívar Living Lab.</span></li>
+        <li><span class="t-es">Modelo 3D Baviera con lecturas abiertas RMCAB y OpenAQ.</span><span class="t-en">3D Baviera model with open RMCAB and OpenAQ readings.</span></li>
+        <li><span class="t-es">La estación de referencia no está en la obra: hoy es Guaymaral (~3&nbsp;km), según el propio gemelo.</span><span class="t-en">The reference station is not on site: today it is Guaymaral (~3&nbsp;km), per the twin itself.</span></li>
+        <li><span class="t-es">Pluma ilustrativa (modelo gaussiano de código abierto) para escenarios, no pronóstico regulatorio.</span><span class="t-en">Illustrative plume (open-source Gaussian model) for scenarios, not a regulatory forecast.</span></li>
       </ul>
-      <p class="cth-source" style="margin-top:20px">Fuente: <a href="https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire">datalab.cleantechhub.net · gemelo aire</a></p>
+      <p class="cth-source" style="margin-top:20px">
+        <span class="t-es">Fuente: <a href="https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire">datalab.cleantechhub.net · gemelo aire</a></span>
+        <span class="t-en">Source: <a href="https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire">datalab.cleantechhub.net · air twin</a></span>
+      </p>
     </div>
-    <div class="fp-hero-split__photo fp-photo-hero" style="background-image:url('assets/bolivar-web/baviera-planta-urbana.png')" aria-label="Planta urbana Baviera Park"></div>
+    <div class="fp-hero-split__photo fp-photo-hero" style="background-image:url('assets/bolivar-web/baviera-planta-urbana.png')" aria-label="Baviera Park urban plan"></div>
   </div>
-  <p class="fp-cover__photo-source" style="margin-top:12px">Fuente: <a href="https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park">constructorabolivar.com · Baviera Park</a></p>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Living Lab Baviera</span></footer>
+  <p class="fp-cover__photo-source" style="margin-top:12px">
+    <span class="t-es">Fuente: <a href="https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park">constructorabolivar.com · Baviera Park</a></span>
+    <span class="t-en">Source: <a href="https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park">constructorabolivar.com · Baviera Park</a></span>
+  </p>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-showcase" data-cth-type="showcase" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Recorrido</p>
-      <h2 class="fp-title">Orbite el gemelo con la pluma activa</h2>
+      <p class="fp-eyebrow"><span class="t-es">Recorrido</span><span class="t-en">Walkthrough</span></p>
+      <h2 class="fp-title">
+        <span class="t-es">Orbite el gemelo con la pluma activa</span>
+        <span class="t-en">Orbit the twin with the plume active</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
@@ -82,17 +113,23 @@
       <source src="assets/gemelo-walkthrough.webm" type="video/webm" />
       <source src="assets/gemelo-walkthrough.mp4" type="video/mp4" />
     </video>
-    <img class="fp-video-poster-print" src="assets/gemelo-walkthrough-poster.jpg" alt="Fotograma del recorrido gemelo aire" />
-    <p class="fp-video-cap">Grabación en vivo (mudo, 18&nbsp;s) · Datalab gemelo aire · perfil frío ilustrativo · 1280×800</p>
+    <img class="fp-video-poster-print" src="assets/gemelo-walkthrough-poster.jpg" alt="Air twin walkthrough frame" />
+    <p class="fp-video-cap">
+      <span class="t-es">Grabación en vivo (mudo, 18&nbsp;s) · Datalab gemelo aire · perfil frío ilustrativo · 1280×800</span>
+      <span class="t-en">Live capture (muted, 18&nbsp;s) · Datalab air twin · illustrative cold profile · 1280×800</span>
+    </p>
   </div>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Video: Datalab en vivo, 1 dic 2026</span></footer>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-process" data-cth-type="process" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Sandbox Aire</p>
-      <h2 class="fp-title">Air4U suma sensores en obra y simulación útil para programar</h2>
+      <p class="fp-eyebrow"><span class="t-es">Sandbox Aire</span><span class="t-en">Air Sandbox</span></p>
+      <h2 class="fp-title">
+        <span class="t-es">Air4U suma sensores en obra y simulación útil para programar</span>
+        <span class="t-en">Air4U adds on-site sensors and simulation that helps you plan</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
@@ -101,129 +138,161 @@
       <article class="fp-step">
         <div class="fp-step__head"><span class="fp-step__n">1</span><span class="fp-step__label">Delta</span></div>
         <div class="fp-step__body">
-          <p class="fp-step__line"><strong>En obra</strong> Sensores Air4U en perímetro vs estación pública RMCAB — diferencia de datos, como en la demo Air4U en Ramo.</p>
+          <p class="fp-step__line t-es"><strong>En obra</strong> Sensores Air4U en perímetro vs estación pública RMCAB — diferencia de datos, como en la demo Air4U en Ramo.</p>
+          <p class="fp-step__line t-en"><strong>On site</strong> Air4U perimeter sensors vs public RMCAB station — data delta, as in the Air4U @ Ramo demo.</p>
         </div>
       </article>
       <article class="fp-step">
-        <div class="fp-step__head"><span class="fp-step__n">2</span><span class="fp-step__label">Pluma</span></div>
+        <div class="fp-step__head"><span class="fp-step__n">2</span><span class="fp-step__label"><span class="t-es">Pluma</span><span class="t-en">Plume</span></span></div>
         <div class="fp-step__body">
-          <p class="fp-step__line"><strong>Programar</strong> Simulación de dispersión (pluma gaussiana ilustrativa) para ventanas con polvo y ubicación de barreras.</p>
+          <p class="fp-step__line t-es"><strong>Programar</strong> Simulación de dispersión (pluma gaussiana ilustrativa) para ventanas con polvo y ubicación de barreras.</p>
+          <p class="fp-step__line t-en"><strong>Plan</strong> Dispersion simulation (illustrative Gaussian plume) for dust windows and barrier placement.</p>
         </div>
       </article>
       <article class="fp-step">
-        <div class="fp-step__head"><span class="fp-step__n">3</span><span class="fp-step__label">Queja</span></div>
+        <div class="fp-step__head"><span class="fp-step__n">3</span><span class="fp-step__label"><span class="t-es">Queja</span><span class="t-en">Complaint</span></span></div>
         <div class="fp-step__body">
-          <p class="fp-step__line"><strong>Evidencia</strong> Serie local y contexto de viento cuando llega una queja de vecino o de la SDA.</p>
+          <p class="fp-step__line t-es"><strong>Evidencia</strong> Serie local y contexto de viento cuando llega una queja de vecino o de la SDA.</p>
+          <p class="fp-step__line t-en"><strong>Evidence</strong> Local time series and wind context when a neighbor or authority complaint arrives.</p>
         </div>
       </article>
       <article class="fp-step">
-        <div class="fp-step__head"><span class="fp-step__n">4</span><span class="fp-step__label">Interior</span></div>
+        <div class="fp-step__head"><span class="fp-step__n">4</span><span class="fp-step__label"><span class="t-es">Interior</span><span class="t-en">Indoor</span></span></div>
         <div class="fp-step__body">
-          <p class="fp-step__line"><strong>Add-on</strong> Air4U interior y purificadores para viviendas terminadas (oferta comercial aparte del piloto de obra).</p>
+          <p class="fp-step__line t-es"><strong>Add-on</strong> Air4U interior y purificadores para viviendas terminadas (oferta comercial aparte del piloto de obra).</p>
+          <p class="fp-step__line t-en"><strong>Add-on</strong> Air4U indoor units and purifiers for finished homes (commercial offer separate from the site pilot).</p>
         </div>
       </article>
     </div>
   </div>
-  <p class="cth-source">Referencia demo: Living Lab Air4U @ Ramo (mismo patrón delta estación vs obra).</p>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Air4U × Baviera</span></footer>
+  <p class="cth-source t-es">Referencia demo: Living Lab Air4U @ Ramo (mismo patrón delta estación vs obra).</p>
+  <p class="cth-source t-en">Demo reference: Air4U @ Ramo Living Lab (same station-vs-site delta pattern).</p>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-key-facts fp-key-facts--grid" data-cth-type="key-facts" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Valor</p>
-      <h2 class="fp-title">Bolívar puede liderar con datos de aire por proyecto</h2>
+      <p class="fp-eyebrow"><span class="t-es">Valor</span><span class="t-en">Value</span></p>
+      <h2 class="fp-title">
+        <span class="t-es">Bolívar puede liderar con datos de aire por proyecto</span>
+        <span class="t-en">Bolívar can lead with air data per project</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-key-facts__layout">
-    <figure class="fp-key-facts__hero fp-photo-hero" style="background-image:url('assets/bolivar-web/baviera-obra-enero-2026-1-hero.png')" aria-label="Avance de obra Baviera Park, vista aérea"></figure>
+    <figure class="fp-key-facts__hero fp-photo-hero" style="background-image:url('assets/bolivar-web/baviera-obra-enero-2026-1-hero.png')" aria-label="Baviera Park construction progress, aerial view"></figure>
     <div class="fp-facts">
-      <article class="fp-fact"><span class="fp-fact__icon">1</span><p class="fp-fact__label">Primera constructora con aire medido por obra y replicable.</p></article>
-      <article class="fp-fact"><span class="fp-fact__icon">2</span><p class="fp-fact__label">Reporte ESG con serie local, no solo proxy regional.</p></article>
-      <article class="fp-fact"><span class="fp-fact__icon">3</span><p class="fp-fact__label">Evidencia ante SDA y vecinos cuando piden explicación.</p></article>
-      <article class="fp-fact"><span class="fp-fact__icon">4</span><p class="fp-fact__label">«Medimos el aire de tu edificio» — diferenciador en preventa.</p></article>
-      <article class="fp-fact"><span class="fp-fact__icon">5</span><p class="fp-fact__label">Air4U interior y purificadores tras entregar la unidad.</p></article>
-      <article class="fp-fact"><span class="fp-fact__icon">6</span><p class="fp-fact__label">Tablero Datalab para técnicos, comunidad y aliados.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">1</span><p class="fp-fact__label t-es">Primera constructora con aire medido por obra y replicable.</p><p class="fp-fact__label t-en">First builder with measured, replicable air data per site.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">2</span><p class="fp-fact__label t-es">Reporte ESG con serie local, no solo proxy regional.</p><p class="fp-fact__label t-en">ESG reporting with a local series, not only a regional proxy.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">3</span><p class="fp-fact__label t-es">Evidencia ante SDA y vecinos cuando piden explicación.</p><p class="fp-fact__label t-en">Evidence for authorities and neighbors when they ask why.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">4</span><p class="fp-fact__label t-es">«Medimos el aire de tu edificio» — diferenciador en preventa.</p><p class="fp-fact__label t-en">“We measure your building's air” — pre-sales differentiator.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">5</span><p class="fp-fact__label t-es">Air4U interior y purificadores tras entregar la unidad.</p><p class="fp-fact__label t-en">Air4U indoor and purifiers after unit handover.</p></article>
+      <article class="fp-fact"><span class="fp-fact__icon">6</span><p class="fp-fact__label t-es">Tablero Datalab para técnicos, comunidad y aliados.</p><p class="fp-fact__label t-en">Datalab dashboard for technicians, community, and partners.</p></article>
     </div>
   </div>
-  <p class="fp-cover__photo-source">Fuente: <a href="https://www.constructorabolivar.com/avance-de-obra/bogota/baviera-park">constructorabolivar.com · avance de obra Baviera</a> (recorte sin personas)</p>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Por qué gana Bolívar</span></footer>
+  <p class="fp-cover__photo-source">
+    <span class="t-es">Fuente: <a href="https://www.constructorabolivar.com/avance-de-obra/bogota/baviera-park">constructorabolivar.com · avance de obra Baviera</a></span>
+    <span class="t-en">Source: <a href="https://www.constructorabolivar.com/avance-de-obra/bogota/baviera-park">constructorabolivar.com · Baviera construction progress</a></span>
+  </p>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-ecosystem" data-cth-type="ecosystem" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Roles</p>
-      <h2 class="fp-title">Tres partes, un dato custodiado con neutralidad</h2>
+      <p class="fp-eyebrow"><span class="t-es">Roles</span><span class="t-en">Roles</span></p>
+      <h2 class="fp-title">
+        <span class="t-es">Tres partes, un dato custodiado con neutralidad</span>
+        <span class="t-en">Three parties, one neutrally stewarded dataset</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-eco">
-    <p class="fp-eco__centre">Datos de aire · Baviera · piloto 8–12 semanas</p>
+    <p class="fp-eco__centre">
+      <span class="t-es">Datos de aire · Baviera · piloto 8–12 semanas</span>
+      <span class="t-en">Air data · Baviera · 8–12 week pilot</span>
+    </p>
     <div class="fp-eco__row">
-      <article class="fp-card fp-eco__node fp-eco__node--outer"><p class="fp-card__title">Air4U</p><p class="fp-card__text">Proveedor de sensores, analítica y sandbox; conserva datos crudos según contrato.</p></article>
-      <article class="fp-card fp-eco__node fp-eco__node--core"><p class="fp-card__title">Constructora Bolívar</p><p class="fp-card__text">Socio implementador en obra, acceso a sitio y uso operativo de informes.</p></article>
-      <article class="fp-card fp-eco__node fp-eco__node--outer"><p class="fp-card__title">Fundación CleantechHUB</p><p class="fp-card__text">Custodio neutral del Living Lab; publicación anonimizada solo con OK de las tres partes.</p></article>
+      <article class="fp-card fp-eco__node fp-eco__node--outer"><p class="fp-card__title">Air4U</p><p class="fp-card__text t-es">Proveedor de sensores, analítica y sandbox; conserva datos crudos según contrato.</p><p class="fp-card__text t-en">Sensor vendor, analytics, and sandbox; retains raw data per contract.</p></article>
+      <article class="fp-card fp-eco__node fp-eco__node--core"><p class="fp-card__title"><span class="t-es">Constructora Bolívar</span><span class="t-en">Constructora Bolívar</span></p><p class="fp-card__text t-es">Socio implementador en obra, acceso a sitio y uso operativo de informes.</p><p class="fp-card__text t-en">Implementation partner on site, site access, and operational use of reports.</p></article>
+      <article class="fp-card fp-eco__node fp-eco__node--outer"><p class="fp-card__title"><span class="t-es">Fundación CleantechHUB</span><span class="t-en">CleantechHUB Foundation</span></p><p class="fp-card__text t-es">Custodio neutral del Living Lab; publicación anonimizada solo con OK de las tres partes.</p><p class="fp-card__text t-en">Neutral Living Lab steward; anonymized release only with all three parties' OK.</p></article>
     </div>
   </div>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Ecosistema</span></footer>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-offer" data-cth-type="offer" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Propuesta</p>
-      <h2 class="fp-title">Piloto pagado pequeño en Baviera, luego escala a otras obras</h2>
+      <p class="fp-eyebrow"><span class="t-es">Propuesta</span><span class="t-en">Proposal</span></p>
+      <h2 class="fp-title">
+        <span class="t-es">Piloto pagado pequeño en Baviera, luego escala a otras obras</span>
+        <span class="t-en">Small paid Baviera pilot, then scale to other sites</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-offer__grid">
     <div class="fp-offer__price">
-      <p class="fp-offer__value">Por confirmar con Air4U</p>
-      <p class="fp-offer__currency">Precio · número de sensores · capacidad PM₁₀</p>
+      <p class="fp-offer__value"><span class="t-es">Por confirmar con Air4U</span><span class="t-en">To be confirmed with Air4U</span></p>
+      <p class="fp-offer__currency"><span class="t-es">Precio · número de sensores · capacidad PM₁₀</span><span class="t-en">Price · sensor count · PM₁₀ capacity</span></p>
     </div>
     <ul class="fp-checks">
-      <li>Piloto de 8–12 semanas · pocos sensores · informe mensual y gemelo en vivo.</li>
-      <li>Instalación en perímetro Baviera y línea base.</li>
-      <li>Informes mensuales para obra, vecinos y ESG.</li>
-      <li>Gemelo aire actualizado en Datalab durante el piloto.</li>
-      <li>Plan de despliegue a otras obras si el piloto cumple criterios conjuntos.</li>
+      <li><span class="t-es">Piloto de 8–12 semanas · pocos sensores · informe mensual y gemelo en vivo.</span><span class="t-en">8–12 week pilot · few sensors · monthly report and live twin.</span></li>
+      <li><span class="t-es">Instalación en perímetro Baviera y línea base.</span><span class="t-en">Installation on Baviera perimeter and baseline.</span></li>
+      <li><span class="t-es">Informes mensuales para obra, vecinos y ESG.</span><span class="t-en">Monthly reports for the site, neighbors, and ESG.</span></li>
+      <li><span class="t-es">Gemelo aire actualizado en Datalab durante el piloto.</span><span class="t-en">Air twin updated in Datalab throughout the pilot.</span></li>
+      <li><span class="t-es">Plan de despliegue a otras obras si el piloto cumple criterios conjuntos.</span><span class="t-en">Rollout plan to other sites if the pilot meets joint criteria.</span></li>
     </ul>
   </div>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Oferta piloto</span></footer>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-timeline" data-cth-type="timeline" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Calendario</p>
-      <h2 class="fp-title">Un piloto de ocho a doce semanas</h2>
+      <p class="fp-eyebrow"><span class="t-es">Calendario</span><span class="t-en">Timeline</span></p>
+      <h2 class="fp-title">
+        <span class="t-es">Un piloto de ocho a doce semanas</span>
+        <span class="t-en">An eight- to twelve-week pilot</span>
+      </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-tl">
-    <article class="fp-tl__item"><span class="fp-tl__dot"></span><p class="fp-tl__date">Semanas 1–2</p><p class="fp-tl__label">Instalación</p><p class="fp-tl__text">Sensores, conectividad y georreferencia en Baviera.</p></article>
-    <article class="fp-tl__item"><span class="fp-tl__dot"></span><p class="fp-tl__date">Semanas 3–4</p><p class="fp-tl__label">Línea base</p><p class="fp-tl__text">Serie local vs RMCAB/OpenAQ; ajuste de paneles.</p></article>
-    <article class="fp-tl__item fp-tl__item--key"><span class="fp-tl__dot"></span><p class="fp-tl__date">Mes 2–3</p><p class="fp-tl__label">Informes</p><p class="fp-tl__text">Informes mensuales y revisión con obra y Air4U.</p></article>
-    <article class="fp-tl__item"><span class="fp-tl__dot"></span><p class="fp-tl__date">Cierre</p><p class="fp-tl__label">Decisión</p><p class="fp-tl__text">Decisión conjunta de las tres partes sobre despliegue ampliado.</p></article>
+    <article class="fp-tl__item"><span class="fp-tl__dot"></span><p class="fp-tl__date"><span class="t-es">Semanas 1–2</span><span class="t-en">Weeks 1–2</span></p><p class="fp-tl__label"><span class="t-es">Instalación</span><span class="t-en">Install</span></p><p class="fp-tl__text t-es">Sensores, conectividad y georreferencia en Baviera.</p><p class="fp-tl__text t-en">Sensors, connectivity, and geolocation at Baviera.</p></article>
+    <article class="fp-tl__item"><span class="fp-tl__dot"></span><p class="fp-tl__date"><span class="t-es">Semanas 3–4</span><span class="t-en">Weeks 3–4</span></p><p class="fp-tl__label"><span class="t-es">Línea base</span><span class="t-en">Baseline</span></p><p class="fp-tl__text t-es">Serie local vs RMCAB/OpenAQ; ajuste de paneles.</p><p class="fp-tl__text t-en">Local series vs RMCAB/OpenAQ; panel tuning.</p></article>
+    <article class="fp-tl__item fp-tl__item--key"><span class="fp-tl__dot"></span><p class="fp-tl__date"><span class="t-es">Mes 2–3</span><span class="t-en">Months 2–3</span></p><p class="fp-tl__label"><span class="t-es">Informes</span><span class="t-en">Reports</span></p><p class="fp-tl__text t-es">Informes mensuales y revisión con obra y Air4U.</p><p class="fp-tl__text t-en">Monthly reports and review with site and Air4U.</p></article>
+    <article class="fp-tl__item"><span class="fp-tl__dot"></span><p class="fp-tl__date"><span class="t-es">Cierre</span><span class="t-en">Close</span></p><p class="fp-tl__label"><span class="t-es">Decisión</span><span class="t-en">Decision</span></p><p class="fp-tl__text t-es">Decisión conjunta de las tres partes sobre despliegue ampliado.</p><p class="fp-tl__text t-en">Joint decision by all three parties on wider deployment.</p></article>
   </div>
-  <footer class="fp-foot"><span class="fp-conf">Confidencial</span><span>Timeline piloto</span></footer>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-closing fp--dark" data-cth-type="closing" data-background-color="#002855">
   <div class="fp-closing__body">
     <img class="fp-closing__logo" src="assets/cth-logo-white.png" alt="CleantechHUB" style="height:88px;margin-bottom:36px" />
-    <p class="fp-closing__text" style="font-size:52px;color:#fff">Inspire. Act. Transform.</p>
+    <p class="fp-closing__text" style="font-size:52px;color:#fff">
+      <span class="t-es">Inspira. Actúa. Transforma.</span>
+      <span class="t-en">Inspire. Act. Transform.</span>
+    </p>
     <p class="fp-closing__tag" style="color:#9DC384;font-size:28px;margin-top:28px">cleantechhub.net</p>
-    <p class="fp-closing__tag" style="color:#B2EEFA;font-size:24px;margin-top:18px"><a href="https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire" style="color:#B2EEFA">Abrir gemelo aire Baviera</a></p>
+    <p class="fp-closing__tag" style="color:#B2EEFA;font-size:24px;margin-top:18px">
+      <span class="t-es"><a href="https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire" style="color:#B2EEFA">Abrir gemelo aire Baviera</a></span>
+      <span class="t-en"><a href="https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire" style="color:#B2EEFA">Open Baviera air twin</a></span>
+    </p>
   </div>
-  <footer class="fp-foot fp-foot--dark"><span class="fp-conf">Confidencial</span><span>CleantechHUB Foundation</span></footer>
+  <footer class="fp-foot fp-foot--dark"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
     </div>
   </div>
-  <a class="pdf-dl-btn pdf-dl-fixed" href="constructora-bolivar-airtwin-2026-12.pdf" download="constructora-bolivar-airtwin-2026-12.pdf" aria-label="Descargar PDF">Download PDF</a>
+  <a class="pdf-dl-btn pdf-dl-fixed" href="constructora-bolivar-airtwin-2026-12.pdf" download="constructora-bolivar-airtwin-2026-12.pdf" aria-label="Download PDF">
+    <span class="t-es">Descargar PDF</span>
+    <span class="t-en">Download PDF</span>
+  </a>
   <script src="reveal.js/dist/reveal.js"></script>
   <script>
     const isPrinting = /print-pdf/.test(window.location.search);
