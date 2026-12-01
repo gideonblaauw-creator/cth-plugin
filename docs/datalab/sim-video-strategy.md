@@ -11,7 +11,7 @@
 
 ## 1. Recommendation (one paragraph)
 
-Ship the money-shot package as a **CPU-only, deterministic browser pipeline**: polish **in-twin** flood/plume readability (Strategy 1) on live MapLibre twins, capture **clean passes** with `twin-render`, then **brand and punch up motion** in a fixed Remotion template (Strategy 2 fallback: ffmpeg + MLT on the VPS). Optionally add a **Cesium/deck.gl reference scene** (Strategy 3) only where extruded OSM buildings or alternate terrain sell the story better than MapLibre 3D; reuse the same shot JSON and idle-wait contract. Use **AI keyframe teasers** (Strategy 5) sparingly for 5–10 s social hooks, always composited under the illustrative label and never as the sole “proof” clip. Budget stays near zero: one OVH VPS, SwiftShader Chromium, ffmpeg, Remotion CLI — no paid render farm.
+Ship the money-shot package as a **CPU-only, deterministic browser pipeline**: polish **in-twin** flood/plume readability (Strategy 1) on live MapLibre twins, capture **clean passes** with `twin-render`, then **brand and punch up motion** in a fixed Remotion template (Strategy 2 fallback: ffmpeg + MLT on the VPS). Optionally add a **Cesium/deck.gl reference scene** (Strategy 3) only where extruded OSM buildings or alternate terrain sell the story better than MapLibre 3D; reuse the same shot JSON and idle-wait contract. Use **Strategy 5 (CPU-only open-source)** sparingly for 5–10 s social hooks: honest default is a **hybrid** (depth parallax + Remotion water/smoke + RIFE), not full diffusion on CPU. Always composite under the illustrative label. Budget stays near zero: OVH VPS (**assume 8–16 vCPU, 32–64 GB RAM**, no GPU), SwiftShader Chromium, ffmpeg, Remotion CLI — no rented GPU, no paid API tiers.
 
 ### Pipeline diagram
 
@@ -130,29 +130,101 @@ ffmpeg -i hero_master.mp4 -vf "scale=1080:-2" -c:v libx264 -crf 26 -preset slow 
 
 ---
 
-### Strategy 5 — AI video from keyframe (teasers only)
+### Strategy 5 — open-source AI video on CPU (teasers only)
 
-| Dimension | Detail |
-|-----------|--------|
-| **Produces** | 5–10 s stylized motion from one clean twin still (rising water, drifting smoke) for paid/organic social **teasers**, merged under illustrative label in Strategy 2. |
-| **Tools (research Dec 2025)** | |
+**Scope:** 5–10 s **illustrative marketing** teasers from a **twin still** (water rising, smoke drifting). **Hard constraints for this desk:** open weights + open inference code, **commercial use cleared**, **CPU-only** on the OVH VPS (no GPU, no rented GPU, no paid-service free tiers). **VPS planning assumption:** 8–16 vCPU, 32–64 GB RAM (adjust times if the box is smaller).
 
-| Provider | Free / low cost | Commercial use (summary) | Fit for CTH |
-|----------|-----------------|---------------------------|-------------|
-| [Runway](https://runway.com/pricing) | 125 one-time credits on Free | Terms allow commercial outputs; Free tier watermarked ([terms](https://runway.com/terms-of-use)) | Fast tests; budget watermark removal needs paid plan |
-| [Google Veo](https://deepmind.google/technologies/veo/) | API / Gemini bundles vary | Google API terms; verify plan before ads | Good motion quality; confirm org billing |
-| [Kling AI](https://klingai.com/) | Limited free | **Commercial requires Standard+** (per vendor docs) | Use only if Gideon approves subscription |
-| [Luma Dream Machine](https://lumalabs.ai/dream-machine) | Free tier credits | **Personal use on Free/Lite**; commercial on Plus+ | Teasers only with Plus license if used in ads |
-| [LTX Video](https://ltx.io/) / LTX-2.x weights | Self-host on CPU/GPU | Free under **$10M ARR** ([community license](https://ltx.io/model/license)); Attachment A use restrictions | Best **owned** stack long-term on VPS if hardware allows |
-| [Wan 2.x](https://github.com/Wan-Video/Wan2.1) (open) | Self-host | **Apache 2.0** — commercial friendly | Preferred OSS path for Hands experiments |
+**Bottom line:** No mainstream **image-to-video diffusion** model is **practical on CPU** for a 5 s, 480p/720p, geography-locked clip in interactive time. LTX 2B distilled reports **~126 s** for **8 denoise steps on 3 frames** at 512×320 on CPU, with **BF16 VAE decode >20 min** per clip ([CPU/NPU bake-off note](https://gitcode.com/weasonlee/ltx-video)). Wan **I2V** needs **14B** (I2V-480P/720P) or **Wan2.2 TI2V-5B** — both are **GPU-first**; Wan2.1 **T2V-1.3B** is Apache-2.0 but **text-only** (no twin still conditioning). **Recommended pick is a hybrid**, not pure diffusion.
 
-| Dimension | Detail |
-|-----------|--------|
-| **Cost** | **$0–20/mo** if staying on free tiers + occasional Runway Standard; **$0** if Wan/LTX self-hosted (electricity only). |
-| **Time per clip** | **20–60 min** (prompt, gen, pick take, composite). |
-| **Quality vs benchmark** | **2.5–4 / 5** — can look cinematic but may **break** geo fidelity; always label illustrative; never imply measured forecast. |
-| **Risks** | Licence breach, hallucinated geography, uncanny water, platform ToS on map screenshots; **always** composite under Strategy 2 label + logo. |
-| **When to use** | Optional **ongoing** social hooks; not for pilot PDFs, grant evidence, or “data proof” moments. |
+#### Comparison table (open-source / open-weights)
+
+| Model / route | Repo | Licence (commercial) | Params | I2V? | CPU feasibility (evidence) | Est. wall time 5 s 480p–720p @24–30 fps on 8–16 vCPU | Water / smoke quality | Risks |
+|---------------|------|----------------------|--------|------|---------------------------|------------------------------------------------------|----------------------|-------|
+| [Wan2.1-T2V-1.3B](https://github.com/Wan-Video/Wan2.1) | [Wan-Video/Wan2.1](https://github.com/Wan-Video/Wan2.1) | **Apache-2.0** | 1.3B | **No** (T2V only) | MLX: **~90 s/DiT step**, ~10 GB RAM (81 frames); x86 CPU ≫ GPU time | **3–12 h** overnight guess (40–50 steps × 81 latents); not interactive | Can look fluid; **geometry drifts** off twin still | Wrong task for map still; Colombia/EU ops still OK on Apache |
+| [Wan2.1-I2V-14B-480P](https://github.com/Wan-Video/Wan2.1) | same | **Apache-2.0** | 14B | **Yes** | Official tables are **GPU-only**; MLX I2V **~250 s/step**, ~39 GB RAM | **Days** on CPU | Strong I2V motion | Impractical on VPS CPU |
+| [Wan2.2-TI2V-5B](https://github.com/Wan-Video/Wan2.2) | [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2) | **Apache-2.0** | 5B | **Yes** (TI2V) | 720p@24fps on **RTX 4090-class** GPU in docs; **no credible CPU timing** | **12–48 h+** guess | Good motion if it finishes | Weight download ~10 GB+; still CPU-hostile |
+| [LTX-Video 2B distilled](https://github.com/Lightricks/LTX-Video) | Lightricks/LTX-Video | **Community license**: OK commercial if CTH **&lt;$10M ARR** ([terms](https://ltx.io/model/license)); Attachment A restrictions | 2B | Yes (I2V workflows) | **~126 s** for 8 steps × **3 frames** 512×320; **VAE decode impractical on CPU** | **&gt;30 min–2 h+** per short clip if VAE runs on CPU | Stylized; water OK | Licence threshold; VAE bottleneck |
+| [LTX-2.x](https://github.com/Lightricks/LTX-2) (if used open) | Lightricks | Same community **$10M** gate for weights | 2B+ | Yes | GPU-oriented; CPU parity unknown | Not practical CPU | — | Do not assume Apache on weights |
+| [CogVideoX-2B](https://github.com/zai-org/CogVideo) | zai-org/CogVideo | **Apache-2.0** (2B) | 2B | **No** | GPU **~90 s**/clip A100 @50 steps; `sequential_cpu_offload` = “very slow” | **Many hours** | T2V only | No twin still lock-in |
+| [CogVideoX-5B-I2V](https://github.com/zai-org/CogVideo) | same | **CogVideoX LICENSE** (not Apache); review card | 5B | **Yes** | Same CPU offload pattern | **Many hours** | Better I2V | Custom licence; legal review |
+| [HunyuanVideo-1.5 step-distill I2V](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5) | Tencent-Hunyuan/HunyuanVideo-1.5 | **Tencent Hunyuan Community**; **not EU/UK/KR**; commercial allowed elsewhere | ~8.3B class | **Yes** (8–12 step distill) | GPU-first 480p/720p | CPU **not viable** | Strong | Territory + licence geography |
+| [Mochi 1](https://github.com/genmoai/mochi) | genmoai/mochi | **Apache-2.0** | ~10B | **No** (T2V) | **~60 GB VRAM** even with `cpu_offload` (still needs GPU) | N/A on CPU VPS | Smoke-like T2V | Text-only; GPU RAM |
+| [Stable Video Diffusion XT](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) | diffusers | **Stability AI Open Community** (review) | ~1B UNet | **Yes** | Docs assume CUDA + `cpu_offload`; CPU-only path undocumented | **Hours+** | Good generic motion | Licence + CPU pain |
+| [AnimateDiff + SD1.5](https://github.com/guoyww/AnimateDiff) / [Lightning](https://huggingface.co/ByteDance/AnimateDiff-Lightning) | diffusers / [tt-animatediff](https://github.com/tenstorrent/tt-animatediff) | **CreativeML OpenRAIL-M** (use restrictions) | ~1B + adapter | Weak I2V (img2img hack) | CPU Lightning **~20 s/frame** reported (4-step, 512², 8 frames) | **~30–90 min** for short GIF-scale; **not 5 s 720p** without heavy interpolation | Abstract smoke OK | Not map-faithful; OpenRAIL |
+| [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) + [parallax-anything](https://github.com/working-codes-demo/parallax-anything) | see repos | **Apache-2.0** (ViT-S only; Base/Large **CC-BY-NC**) | 25M depth | N/A (2.5D) | **Explicit CPU path** `--device cpu` | **5–15 min** for 5 s 720p30 incl. depth | Parallax “AI feel”; **water needs overlay** | Depth errors on flat water; use Remotion flood mask |
+| [Practical-RIFE](https://github.com/hzwer/Practical-RIFE) | hzwer/Practical-RIFE | **MIT** | ~30M | N/A (interp) | CPU **~0.34 s/frame** @720p cited (MNN-CPU); PyTorch higher | **1–5 min** to 4× between sparse keys | Smooths motion; **no new physics** | Smear on large motion |
+| [FILM](https://github.com/google-research/frame-interpolation) | google-research/frame-interpolation | **Apache-2.0** (archived) | — | N/A | OpenVINO notebook **~7 s/frame** CPU (Ultra 7) | **~6–12 min** for 150 frames if 1 mid/frame | Interpolation only | Repo archived; TF2 stack |
+| [OpenVINO FILM notebook](https://docs.openvino.ai/) | Intel | Apache-2.0 model | — | N/A | CPU-optimized path | Similar to FILM | — | Extra Intel stack on VPS |
+| ComfyUI **CPU** + SVD / Wan | community | varies | — | Yes | Theoretic; **no production CPU SLA** | Unbounded | — | Ops complexity |
+| [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) video | leejet/stable-diffusion.cpp | Per bundled weights | varies | Partial / experimental | Community reports **GPU-first**; CPU video immature | **Unknown**, treat as R&D | — | Not Hands-ready |
+
+#### Recommended pick (primary)
+
+**Hybrid — “2.5D twin teaser” (CPU-practical, Apache/MIT stack):**
+
+1. **Input:** `gemelo-walkthrough-poster.jpg` from `tools/twin-render` (Mompox flood hero bearing).
+2. **Depth parallax:** [Depth Anything V2 **Small** (ViT-S)](https://github.com/DepthAnything/Depth-Anything-V2) + [parallax-anything](https://github.com/working-codes-demo/parallax-anything) — motion `dolly` or `crane`, **5 s**, **720p**, `--device cpu`.
+3. **Illustrative flood / plume (non-diffusion):** Remotion (Strategy 2) — masked cyan water rise or haze drift **on top of** parallax plate (same colours as MapLibre twin); export sparse keyframes (e.g. 0 / +2 m / 0) if needed.
+4. **Temporal polish:** [Practical-RIFE](https://github.com/hzwer/Practical-RIFE) **4.25** or **4.25.lite** — `multi=2` or `multi=4` between key states (MIT, CPU-friendly).
+5. **Finish:** Remotion comp — bilingual **Simulación ilustrativa / Illustrative simulation**, Datalab logo, ≤10 MB / ≤4 MB exports.
+
+**Why:** Preserves **twin geography** (no diffusion hallucination), meets **licence** bar (Apache-2.0 depth + MIT RIFE), and fits **8–16 vCPU** wall times (**~8–20 min** end-to-end per 5 s 720p teaser once scripted).
+
+**Expected render time (primary):** **8–20 min/clip** warm cache; first depth download + model load add **~5–10 min**.
+
+**Licence (primary stack):** Depth Anything V2 **Small** — **Apache-2.0**; parallax-anything — **Apache-2.0**; Practical-RIFE — **MIT**; Remotion — MIT (tooling).
+
+#### Fallback pick
+
+**Raster keyframe bridge (no diffusion):** Export **6–10 PNG keyframes** from the live twin (flood slider / plume params via `twin-render` or manual Playwright stills) → **Practical-RIFE** `multi=4` to 5 s @24 fps → Remotion label pass.
+
+**Why:** Same fidelity as Strategy 1; fastest CPU path (**~3–8 min/clip**); zero generative licence risk beyond MIT.
+
+**Optional overnight R&D only (not default):** **Wan2.1-T2V-1.3B** text prompt inspired by the still — **Apache-2.0**, but **not I2V**; run only as a **B-roll abstract** layer under heavy illustrative labelling if Gideon wants a one-off experiment (**3–12 h** CPU).
+
+#### Minimal pipeline diagram (Strategy 5)
+
+```text
+twin still (PNG) ──► Depth Anything V2 Small (CPU) ──► parallax-anything (5 s MP4)
+                                                           │
+Remotion masks (water / smoke FX) ◄────────────────────────┘
+         │
+         ▼
+Practical-RIFE (optional tighten) ──► Remotion (label + logo + CTA) ──► mp4/webm
+```
+
+#### Hands ticket skeleton — VPS CPU smoke test (Mompox poster)
+
+```yaml
+desk: CTH Datalab
+folder: /opt/claude-files/Projects/Datalab/video-teaser-cpu-smoke
+cursor_workspace: cth-plugin
+done-when: >
+  One 5 s teaser at 1280×720 (or 854×480 if RAM-bound) from Mompox
+  gemelo-walkthrough-poster.jpg using Depth Anything V2 Small + parallax-anything
+  on CPU only; wall time logged; MP4 composited in Remotion with bilingual
+  illustrative label full duration; total job wall time ≤ 90 min; artifact paths
+  in PR/review only — no public deploy.
+model: composer-2.5 (fast=false)
+files:
+  - docs/datalab/sim-video-strategy.md
+  - tools/twin-render/README.md
+  - review/mompox-teaser-cpu/**
+read-budget: 30 files / 200 KB max per file
+lane: github-pr
+tier: 0
+hitl: nothing sent/posted/paid/deployed
+context: |
+  VPS: OVH CPU-only, no apt GPU drivers, no rented GPU. Clone parallax-anything +
+  Depth-Anything-V2 (ViT-S weights only). Input still from twin-render output or
+  decks/datalab-free-twin/review screenshot. Time cap: abort and document if any
+  single stage exceeds 45 min (likely diffusion); hybrid path must finish ≤90 min.
+  Commercial licence check in PR body. Do not install Runway/Veo/Kling/Luma APIs.
+prove_eng: before-after
+reviewer: CTH Datalab
+```
+
+**Produces:** 5–10 s stylized motion for social only; **never** the sole pilot proof. **Quality vs Hightopo:** hybrid **~3/5** motion glamour, **~4.5/5** geo fidelity; pure CPU diffusion **not competitive**.
 
 **Keyframe source:** `gemelo-walkthrough-poster.jpg` or dedicated `still_4k.png` from Playwright at hero bearing.
 
@@ -230,8 +302,8 @@ hitl: nothing sent/posted/paid/deployed
 
 | Ticket theme | `done-when` | Est. steps |
 |--------------|-------------|------------|
-| O-a OSS Wan smoke | 5 s clip from Mompox poster on CPU/cloud sandbox | ~10 |
-| O-b Licence log | Markdown table of provider + Gideon pick | ~4 |
+| O-a CPU hybrid smoke | 5 s Mompox poster teaser per Strategy 5 Hands skeleton; wall time ≤90 min | ~12 |
+| O-b RIFE keyframe path | 6-key Mompox flood stills → RIFE → Remotion label | ~8 |
 | O-c Composite SOP | Teaser always routed through Remotion template | ~6 |
 
 **Total Hands estimate (first package):** ~**99 steps** across phases (within ~50-step cap **per ticket**, not one mega-ticket).
