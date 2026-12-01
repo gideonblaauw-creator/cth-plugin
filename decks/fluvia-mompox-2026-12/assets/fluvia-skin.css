@@ -375,12 +375,36 @@ img.fp-closing__panel {
   color: #b2eefa;
 }
 
-.fp-statement--hero .fp-statement__logo {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  height: 52px;
-  margin: 0 0 16px;
+.fp-statement--hero .fp-head--statement-dark {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.fp-statement--hero .fp-head--statement-dark .fp-head__logo {
+  height: 48px;
+  width: auto;
+}
+
+.fp-credit--above-foot {
+  position: absolute;
+  right: 72px;
+  bottom: 92px;
+  z-index: 3;
+  color: #669348;
+  font-size: 13px;
+  max-width: 340px;
+  text-align: right;
+}
+
+.fp-key-facts--split .fp-credit--above-foot {
+  right: 96px;
+}
+
+.fp-closing--photo .fp-credit--above-foot {
+  right: 72px;
+  bottom: 92px;
+  color: #9dc384;
+  font-size: 14px;
 }
 
 .fp-statement-hero-split {
