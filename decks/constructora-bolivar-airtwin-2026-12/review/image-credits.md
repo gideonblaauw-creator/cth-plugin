@@ -1,26 +1,23 @@
 # Image credits — constructora-bolivar-airtwin-2026-12
 
-## Constructora Bolívar — Informe de Sostenibilidad 2025
+## Constructora Bolívar — Baviera Park (sitio web público)
 
-Fuente oficial: [constructorabolivar.com/sostenibilidad](https://www.constructorabolivar.com/sostenibilidad)  
-PDF: [Informe 2025 FINAL (PDF)](https://cbolivarstoragedev.blob.core.windows.net/fileslive-2023-20-11/2026-02/Informe%202025%20FINAL%20(Junio%201%20-%202026).pdf)
+| Archivo | Slide | Uso | Fuente |
+|---|---:|---|---|
+| `assets/bolivar-web/baviera-fachada-exterior.png` | 1 | Hero portada (`fp-photo-hero`, sin scrim) | https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park |
+| `assets/bolivar-web/baviera-planta-urbana.png` | 3 | Panel foto Living Lab (`fp-photo-hero`) | https://www.constructorabolivar.com/proyectos-vivienda/bogota/baviera-park |
+| `assets/bolivar-web/baviera-obra-enero-2026-1-hero.png` | 6 | Columna hero valor (`fp-photo-hero`; recorte superior 72 %, sin personas) | https://www.constructorabolivar.com/avance-de-obra/bogota/baviera-park |
 
-| Archivo | Slide | Pág. | Uso | Crédito |
-|---|---:|---:|---|---|
-| `assets/bolivar-report/sostenibilidad-2025-p05-viviendas-terrazas.png` | 1 (portada) | 5 | Hero derecho, sin texto sobre foto | Fuente: Constructora Bolívar, Informe de Sostenibilidad 2025 |
-| `assets/bolivar-report/sostenibilidad-2025-p36-vivero-slide3.png` | 3 | 36 | Panel foto Living Lab (texto a la izquierda) | Fuente: Constructora Bolívar, Informe de Sostenibilidad 2025 |
-| `assets/bolivar-report/sostenibilidad-2025-p36-desarrollo-slide6.png` | 6 | 36 | Columna hero valor (2×3 tarjetas) | Fuente: Constructora Bolívar, Informe de Sostenibilidad 2025 |
-| `assets/bolivar-report/sostenibilidad-2025-p01-complejo-residencial-aereo-crop.png` | — | 1 | Archivo (portada informe; recorte sin bloque editorial) | Fuente: Constructora Bolívar, Informe de Sostenibilidad 2025 |
+Origen descarga: renders `.webp` del sitio; conversión PNG para el deck. **No** se usa `baviera-plazoleta` (personas en render original).
 
-Originales extraídos (PyMuPDF): `sostenibilidad-2025-p05-viviendas-terrazas-raw.png`, `sostenibilidad-2025-p01-complejo-residencial-aereo.png`, `sostenibilidad-2025-p36-vivero-apartments-green.png`, `sostenibilidad-2025-p36-desarrollo-urbano-aereo.png` en `assets/bolivar-report/`. Recortes sin personas, marcos chevron o bloques de foto editorial.
+## Datalab (gemelo / mapa)
 
-## Datalab (gemelo / mapa — solo donde muestra el gemelo)
-
-| Archivo | Slide | Crédito |
+| Archivo | Slide | Fuente |
 |---|---|---|
-| `assets/bolivar-baviera-capas-map.png` | 2 | Recorte Datalab · capas Baviera · 1 dic 2026 |
-| `assets/gemelo-walkthrough-poster.jpg` / video | 4 | Datalab gemelo aire · 1 dic 2026 |
-| `assets/bolivar-baviera-contexto-3d.png`, `hero-baviera-map-*.png` | — | Archivo; reemplazados en héroes por informe 2025 |
+| `assets/bolivar-baviera-capas-map.png` | 2 | https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire · capas Baviera · 1 dic 2026 |
+| `assets/gemelo-walkthrough-poster.jpg` | 4 | Misma URL (fotograma) |
+| `assets/gemelo-walkthrough.mp4` | 4 | Grabación Playwright sobre gemelo aire · 1 dic 2026 |
+| `assets/gemelo-walkthrough.webm` | 4 | Misma grabación |
 
 ## Marca CTH
 
@@ -28,4 +25,4 @@ Originales extraídos (PyMuPDF): `sostenibilidad-2025-p05-viviendas-terrazas-raw
 |---|---|
 | `assets/cth-logo.png`, `assets/cth-logo-white.png` | Cabecera / statement / cierre |
 
-No se usan fotos con personas, equipos ni manos en héroes del deck.
+Héroes sin personas ni manos; sin texto superpuesto sobre la foto (crédito bajo el panel).
