@@ -1,0 +1,19 @@
+{
+  "name": "@cth/datalab-engine-scene",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Territory.json-driven 3D skyline orbit (CPU / SwiftShader) for Datalab sim clips",
+  "type": "module",
+  "scripts": {
+    "bench": "node bench.mjs",
+    "render": "node render.mjs",
+    "postinstall": "npx playwright install chromium 2>/dev/null || true"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
