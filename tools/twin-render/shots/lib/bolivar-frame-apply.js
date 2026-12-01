@@ -5,6 +5,10 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
   const targetBearing = base.bearing + t * 360;
   map.jumpTo({ bearing: targetBearing, pitch: pitch || 60, zoom: base.zoom });
   map.stop();
+  for (let hi = 0; hi < 16; hi++) {
+    const hid = "plume-haze-" + hi;
+    if (map.getLayer(hid)) map.setLayoutProperty(hid, "visibility", "none");
+  }
   const setR = (sel, v) => {
     const el = document.querySelector(sel);
     if (!el) return;
@@ -33,7 +37,7 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
     ]);
     const wind = (windDir * Math.PI) / 180;
     const spd = Math.max(1.5, windSpd);
-    const n = 90;
+    const n = 110;
     const fi = frame || Math.round(t * 360);
     for (let i = 0; i < n; i++) {
       const seed = (fi * 97 + i * 131) % 1000;
@@ -49,7 +53,7 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
         Math.sin(wind * 1.1 + i * 0.3) * (4 + age * 8);
       const w = 6 + age * 38;
       const h = 4 + age * 24;
-      const alpha = (1 - age) * (0.12 + (i % 5) * 0.04);
+      const alpha = (1 - age) * (0.22 + (i % 5) * 0.05);
       const g = 228 + (i % 4) * 6;
       ctx.fillStyle = "rgba(" + g + "," + g + "," + (g + 4) + "," + alpha + ")";
       ctx.beginPath();
@@ -57,7 +61,7 @@ export const BOLIVAR_FRAME_APPLY = `({ t, frame, pitch }) => {
       ctx.fill();
     }
     for (let layer = 0; layer < 5; layer++) {
-      const la = 0.07 * (1 - layer / 5);
+      const la = 0.14 * (1 - layer / 5);
       const ly = src.y - layer * 22 - (fi % 11) * 2;
       const lx = src.x + Math.sin(wind) * layer * 25;
       const grad = ctx.createRadialGradient(lx, ly, 4, lx, ly, 55 + layer * 20);

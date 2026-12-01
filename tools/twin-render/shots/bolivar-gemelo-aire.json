@@ -16,7 +16,7 @@
     { "type": "click", "selector": "#blab-gemelo-btn-fly-close", "waitMs": 2500 },
     {
       "type": "js",
-      "expression": "(() => { const map = window.__cthTwinMap; if (!map) throw new Error('no __cthTwinMap'); const rotate = document.querySelector('#blab-gemelo-btn-rotate'); if (rotate) rotate.disabled = true; window.__bolivarGemelo?.enablePlume?.(); if (typeof refreshPlume === 'function') refreshPlume(); map.stop(); window.__twinBase = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; })()"
+      "expression": "(() => { const map = window.__cthTwinMap; if (!map) throw new Error('no __cthTwinMap'); const rotate = document.querySelector('#blab-gemelo-btn-rotate'); if (rotate) rotate.disabled = true; window.__bolivarGemelo?.disablePlume?.(); map.stop(); window.__twinBase = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; })()"
     },
     { "type": "wait", "ms": 2000 }
   ]

@@ -1,6 +1,7 @@
 export const BOLIVAR_SETUP_POLISH = `(() => {
   const map = window.__cthTwinMap;
   if (!map) throw new Error("no __cthTwinMap");
+  window.__bolivarGemelo?.disablePlume?.();
   window.__smokeSource = { lng: -74.05119, lat: 4.7578 };
   for (let i = 0; i < 16; i++) {
     const id = "plume-haze-" + i;
