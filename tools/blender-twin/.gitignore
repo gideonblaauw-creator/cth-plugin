@@ -1,5 +1,8 @@
 data/*.geojson
 data/overpass_*.json
-output/
+output/*
+!output/.gitkeep
+!output/mompox-blender.mp4
+!output/mompox-blender-contact-labelled.png
 *.blend
 *.log

@@ -56,6 +56,6 @@ nice -n 19 ionice -c3 \
 
 **Disk:** ~500 MB scratch for 390 PNG frames at 1280×720; delete `frames/` after encode.
 
-**CPU:** Pilot on this Cloud VM (CPU-only, Blender 4.3.2 Eevee Next): **~11.0 s/frame**, **~71 min wall** for 390 frames (13 s @ 30 fps, 1280×720, 666 OSM buildings). A **4–8 vCPU VPS nightly slot (~90 min)** is practical; weekly is fine if other jobs share the host.
+**CPU:** After visual-fix pass (Standard transform, compositor logo via ffmpeg, 3 EEVEE samples): **~5.8 s/frame**, **~38 min wall** for 390 frames @ 1280×720. QC: `freezedetect=n=0.003:d=1.5`, labelled contact sheet via `make_contact_sheet.py` (`skills/blender-headless-video` §9).
 
 **GPU:** Intentionally skipped; use `blender -b` only (EEVEE CPU; Cycles CPU fallback can be set in `render_mompox.py` if Eevee headless fails).
