@@ -39,6 +39,8 @@ export_pdf() {
   node "$ROOT/review/export-pdf.mjs" "$lang" "$out"
 }
 
+rm -f "$ROOT/review/slide-es-"*.png "$ROOT/review/slide-en-"*.png "$ROOT/review/slide-"[0-9]*.png 2>/dev/null || true
+
 export_pdf es "$ROOT/$SLUG.pdf"
 export_pdf en "$ROOT/${SLUG}-en.pdf"
 

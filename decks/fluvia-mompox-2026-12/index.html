@@ -113,13 +113,13 @@
         </div>
       </article>
       <article class="fp-step">
-        <div class="fp-step__head"><span class="fp-step__n">2</span><span class="fp-step__label" data-i18n="s5.s2h">Twin</span></div>
+        <div class="fp-step__head"><span class="fp-step__n">2</span><span class="fp-step__label" data-i18n="s5.s2h">Integrar</span></div>
         <div class="fp-step__body">
           <p class="fp-step__line" data-i18n="s5.s2b">Las series entran al Living Lab y actualizan la simulación de inundación.</p>
         </div>
       </article>
       <article class="fp-step">
-        <div class="fp-step__head"><span class="fp-step__n">3</span><span class="fp-step__label" data-i18n="s5.s3h">Alertar</span></div>
+        <div class="fp-step__head"><span class="fp-step__n">3</span><span class="fp-step__label" data-i18n="s5.s3h">Operar</span></div>
         <div class="fp-step__body">
           <p class="fp-step__line" data-i18n="s5.s3b">Umbrales, mapas de calles anegadas y avisos para operadores municipales.</p>
         </div>
@@ -247,6 +247,7 @@
     const isPrinting = /print-pdf/.test(window.location.search);
     const isDecktape = /decktape=1/.test(window.location.search);
     if (window.MompoxI18n) MompoxI18n.applyDeckLang(MompoxI18n.parseLang());
+    if (isDecktape) document.querySelector(".pdf-dl-fixed")?.remove();
     Reveal.initialize({
       hash: true,
       slideNumber: "c/t",

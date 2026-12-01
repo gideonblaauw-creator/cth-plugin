@@ -201,6 +201,13 @@
     const enBtn = document.querySelector('.lang-toggle [data-lang="en"]');
     if (esBtn) esBtn.setAttribute("aria-pressed", lang === "es" ? "true" : "false");
     if (enBtn) enBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    const pdfBtn = document.querySelector(".pdf-dl-fixed");
+    if (pdfBtn) {
+      const file = lang === "en" ? "fluvia-mompox-2026-12-en.pdf" : "fluvia-mompox-2026-12.pdf";
+      pdfBtn.href = file;
+      pdfBtn.setAttribute("download", file);
+      if (table["pdf.dl"]) pdfBtn.setAttribute("aria-label", table["pdf.dl"]);
+    }
   }
 
   window.MompoxI18n = { applyDeckLang, parseLang, STR };

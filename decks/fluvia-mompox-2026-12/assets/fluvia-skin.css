@@ -24,6 +24,13 @@
   border: 2px solid #9dc384 !important;
 }
 
+body.print-pdf .pdf-dl-btn,
+body.print-pdf .pdf-dl-fixed,
+body.deck-static .pdf-dl-btn,
+body.deck-static .pdf-dl-fixed {
+  display: none !important;
+}
+
 .reveal h1,
 .reveal h2,
 .reveal .fp-title,
