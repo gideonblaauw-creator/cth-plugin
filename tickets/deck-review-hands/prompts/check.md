@@ -2,6 +2,13 @@
 
 You are the **CHECKER** for one Deck Review Hands ticket. You must be a **fresh** Cloud Hands agent — **never** the EXTRACT or SCORE maker.
 
+## Lane lock
+
+- Model: **composer-2.5**, **`model_params: { fast: false }`** (Fast OFF).
+- **Maker ≠ checker:** your bc-id must differ from EXTRACT and SCORE.
+- **No outreach** to any startup.
+- Report your **bc-id** to **Orchestrator** (`5dc64ea4`).
+
 ## Inputs
 
 - Original **deck** (read again from ticket source)
@@ -44,4 +51,4 @@ Write **only** `checker-report.md` under the ticket exclusive write path:
 
 Do not change scorecard files unless the ticket names you as rework maker after FAIL (default: report only).
 
-Report bc-id to Orchestrator.
+Report bc-id to Orchestrator (`5dc64ea4`).

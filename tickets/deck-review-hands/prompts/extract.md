@@ -2,6 +2,13 @@
 
 You are the **EXTRACT** agent for one Deck Review Hands ticket. You are **not** the scorer or checker.
 
+## Lane lock
+
+- Model: **composer-2.5**, **`model_params: { fast: false }`** (Fast OFF).
+- Launch as a **fresh** Cloud Hands agent (one orchestrating agent per deck; one fresh agent per sub-agent role).
+- **No outreach** to any startup.
+- Report your **bc-id** to **Orchestrator** (`5dc64ea4`).
+
 ## Rules
 
 - Read **only** the deck file named on the ticket (and nothing else unless the ticket lists supporting files).
@@ -43,4 +50,4 @@ Use this structure:
 - ...
 ```
 
-Stop when `extracted-facts.md` is complete. Report bc-id to Orchestrator when the parent run closes.
+Stop when `extracted-facts.md` is complete. Report bc-id to Orchestrator (`5dc64ea4`) when the parent run closes.

@@ -39,7 +39,7 @@ context:
     - id: check
       prompt: tickets/deck-review-hands/prompts/check.md
       fresh_agent: true
-      maker_ne_checker: false
+      maker_ne_checker: true
 files:
   - {deck file — read only}
   - docs/deck-review/RUBRIC.md
