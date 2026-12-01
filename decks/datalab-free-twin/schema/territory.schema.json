@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cleantechhub.net/schemas/datalab-territory-twin-v1.json",
+  "title": "Datalab territory twin config",
+  "type": "object",
+  "required": ["id", "name", "centre", "bbox", "map", "layers", "scenarios", "capture"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "daneCode": { "type": ["string", "null"] },
+    "centre": {
+      "type": "object",
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      }
+    },
+    "bbox": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[south, west, north, east]"
+    },
+    "map": {
+      "type": "object",
+      "properties": {
+        "zoom": { "type": "number" },
+        "historicZoom": { "type": "number" },
+        "pitch": { "type": "number" },
+        "bearing": { "type": "number" },
+        "dataBaseUrl": { "type": "string", "description": "Optional prefix for bundled GeoJSON (local or CDN)" }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "properties": {
+        "osmBuildingsPmtiles": { "type": "boolean" },
+        "terrainTerrarium": { "type": "boolean" },
+        "jrcSurfaceWater": { "type": "boolean" },
+        "gbifBiodiversity": { "type": "boolean" },
+        "ideamRiverPanel": { "type": "boolean" },
+        "municipioGeojson": { "type": ["string", "null"] },
+        "unescoGeojson": { "type": ["string", "null"] },
+        "twin3dPath": { "type": ["string", "null"] }
+      }
+    },
+    "scenarios": {
+      "type": "object",
+      "properties": {
+        "floodLevelsM": { "type": "array", "items": { "type": "number" } },
+        "defaultFloodM": { "type": "number" }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "properties": {
+        "leadEndpointEnvKey": {
+          "type": "string",
+          "description": "Infisical / runtime env name only — never a secret value"
+        },
+        "leadEndpointStub": { "type": "string", "description": "Local dev / draft PR sink URL" },
+        "reportPdfUrl": { "type": ["string", "null"] },
+        "reportGated": { "type": "boolean" }
+      }
+    },
+    "sourceTwinUrl": { "type": "string" }
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gemelo digital 3D Mompox · CTH Datalab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/twin.css?v=20261201embed" />
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.documentElement.classList.add("embed-mode");
+      }
+    })();
+  </script>
+</head>
+<body data-flood-level="0">
+  <div id="app">
+    <header class="site-header">
+      <img class="brand-logo" src="assets/datalab-logo-wordmark-on-navy.png?v=20261201live" width="240" height="52" alt="Datalab powered by CleantechHUB" />
+      <div>
+        <h1>Gemelo digital 3D — Living Lab Mompox</h1>
+        <p class="hero-sub">Santa Cruz de Mompox (DANE 13468) · centro histórico UNESCO 742 · brazo de Mompox</p>
+      </div>
+      <p class="hero-nav"><a class="btn" href="../">← Living Lab Mompox (mapa piloto)</a></p>
+    </header>
+
+    <main class="layout">
+      <aside class="side">
+        <section class="card tier-comunidad">
+          <h2><span class="chip chip-tier-comunidad">Comunidad</span> Capas abiertas</h2>
+          <p>Relieve Terrarium (AWS), huellas OSM extruidas, agua superficial JRC, biodiversidad GBIF e hidrología abierta.</p>
+          <dl class="dl-stats" id="river-panel">
+            <div><dt>Estación hidrológica</dt><dd id="river-station">pendiente (IDEAM)</dd></div>
+            <div><dt>Última lectura</dt><dd id="river-value">Sin datos recientes</dd></div>
+            <div><dt>Actualizado</dt><dd id="river-ts">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="card tier-cliente">
+          <h2><span class="chip chip-tier-cliente">Cliente</span> Mompox Inteligente</h2>
+          <p>Activos FIWARE / CCTV / estaciones ambientales como marcadores ilustrativos del dossier Fase I (jul 2025).</p>
+          <p><span class="chip chip-ejemplo">dato de ejemplo</span> No son lecturas operativas NGSI-LD.</p>
+        </section>
+
+        <section class="card tier-innovacion">
+          <h2><span class="chip chip-tier-innovacion">Innovación</span> Escenario de inundación</h2>
+          <div id="flood-slider-wrap">
+            <label for="flood-slider">Nivel del río simulado (+1 / +2 / +3 m)</label>
+            <input type="range" id="flood-slider" min="0" max="3" value="0" step="1" />
+            <p class="slider-hint"><span class="chip chip-proxy">simulación ilustrativa</span> Agua desde el brazo del Magdalena hacia calles bajas; edificios permanecen visibles.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Leyenda</h2>
+          <p>Centro UNESCO en <strong style="color:#9DC384">verde claro</strong>. Alturas sin tag OSM: <em>altura estimada</em>. Motor MapLibre; prueba Cesium en <a href="cesium/">cesium/</a>.</p>
+        </section>
+      </aside>
+
+      <section class="map-column">
+        <div class="map-toolbar">
+          <button type="button" class="btn btn-primary" id="btn-vista-magdalena">Vista Magdalena + centro</button>
+          <button type="button" class="btn" id="btn-centro-historico">Centro histórico</button>
+          <button type="button" class="btn" id="btn-rotate">Rotar</button>
+          <label class="layer-toggle"><input type="checkbox" id="toggle-jrc" checked /> JRC agua</label>
+          <label class="layer-toggle"><input type="checkbox" id="toggle-gbif" checked /> GBIF</label>
+        </div>
+        <div id="map-wrap">
+          <div id="mapContainer"></div>
+        </div>
+        <footer class="attrib-bar">
+          <strong>Atribución</strong> —
+          MapLibre GL JS (BSD);
+          relieve <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener" target="_blank">Terrarium AWS</a>;
+          © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> (ODbL);
+          agua <a href="https://global-surface-water.appspot.com" rel="noopener" target="_blank">JRC Global Surface Water</a> (Copernicus);
+          biodiversidad <a href="https://www.gbif.org" rel="noopener" target="_blank">GBIF</a>;
+          inundación ilustrativa · polígonos locales `flood-levels.geojson`;
+          hidrología IDEAM pendiente (espejo datos.gov.co no tabular).
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="vendor/maplibre-gl/maplibre-gl.js"></script>
+  <script type="module" src="js/twin.js?v=20261201embed"></script>
+</body>
+</html>

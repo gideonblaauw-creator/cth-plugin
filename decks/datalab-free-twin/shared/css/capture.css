@@ -1,0 +1,102 @@
+.capture-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  background: #0c498a;
+  color: #fff;
+}
+.capture-bar .btn-capture {
+  font: 600 0.9rem/1.2 "Open Sans", system-ui, sans-serif;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: #95d5b2;
+  color: #1b4332;
+}
+.capture-bar .btn-capture--ghost {
+  background: transparent;
+  color: #b2eefa;
+  border: 1px solid #69b5fa;
+}
+.capture-dialog {
+  border: 0;
+  border-radius: 10px;
+  padding: 0;
+  max-width: 520px;
+  width: calc(100% - 24px);
+  box-shadow: 0 12px 40px rgba(12, 73, 138, 0.35);
+}
+.capture-dialog::backdrop {
+  background: rgba(27, 67, 50, 0.45);
+}
+.capture-form {
+  padding: 20px 22px 18px;
+  font-family: "Open Sans", system-ui, sans-serif;
+  color: #1b4332;
+}
+.capture-form h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: #0c498a;
+}
+.capture-form label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.capture-form input,
+.capture-form textarea,
+.capture-form select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #9dc384;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+.capture-form textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.capture-honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+}
+.capture-consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 14px 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.capture-consent input {
+  width: auto;
+  margin-top: 3px;
+}
+.capture-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.capture-status {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+.capture-status--ok {
+  color: #2d6a4f;
+}
+.capture-status--err {
+  color: #b42318;
+}

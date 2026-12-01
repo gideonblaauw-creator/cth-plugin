@@ -1,0 +1,90 @@
+:root {
+  --cth-green: #2d6a4f;
+  --cth-dark: #1b4332;
+  --cth-lime: #95d5b2;
+  --cth-blue: #0c498a;
+}
+body {
+  margin: 0;
+  font-family: "Open Sans", system-ui, sans-serif;
+  color: var(--cth-dark);
+  background: #f7faf8;
+}
+.dept-hero {
+  padding: 16px 20px 12px;
+  background: linear-gradient(135deg, var(--cth-blue), var(--cth-green));
+  color: #fff;
+}
+.dept-hero h1 {
+  margin: 8px 0 4px;
+  font-size: 1.35rem;
+}
+.hero-sub {
+  margin: 0;
+  opacity: 0.92;
+}
+.dept-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  gap: 0;
+  min-height: calc(100vh - 120px);
+}
+.dept-side {
+  padding: 16px;
+  border-right: 1px solid #d8e8dc;
+  background: #fff;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e2eee6;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(27, 67, 50, 0.06);
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--cth-blue);
+}
+.dept-map-wrap {
+  position: relative;
+  min-height: 480px;
+}
+#map {
+  height: calc(100vh - 130px);
+  min-height: 420px;
+}
+.attrib {
+  font-size: 0.72rem;
+  padding: 6px 10px;
+  background: #fff;
+  border-top: 1px solid #e2eee6;
+}
+.layer-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 6px 0;
+  font-size: 0.85rem;
+}
+.chip {
+  display: inline-block;
+  background: #e8f5ef;
+  color: var(--cth-green);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.hint {
+  font-size: 0.8rem;
+  color: #4a6358;
+}
+@media (max-width: 900px) {
+  .dept-layout {
+    grid-template-columns: 1fr;
+  }
+  #map {
+    height: 55vh;
+  }
+}

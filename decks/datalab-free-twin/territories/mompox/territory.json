@@ -1,0 +1,43 @@
+{
+  "id": "mompox",
+  "name": "Santa Cruz de Mompox",
+  "subtitle": "DANE 13468 · Brazo de Mompox · centro histórico UNESCO 742",
+  "daneCode": "13468",
+  "centre": { "lat": 9.241486, "lng": -74.425155 },
+  "bbox": [9.12, -74.55, 9.35, -74.28],
+  "map": {
+    "zoom": 14,
+    "historicZoom": 16,
+    "pitch": 60,
+    "bearing": 35,
+    "dataBaseUrl": "./"
+  },
+  "layers": {
+    "osmBuildingsPmtiles": true,
+    "terrainTerrarium": true,
+    "jrcSurfaceWater": true,
+    "gbifBiodiversity": true,
+    "ideamRiverPanel": true,
+    "municipioGeojson": "data/municipio-13468.geojson",
+    "unescoGeojson": "data/unesco-centro-historico-742.geojson",
+    "twin3dPath": "gemelo-3d/"
+  },
+  "openLayers": [
+    { "id": "osm", "label": "OpenStreetMap (mapa base)", "defaultOn": true },
+    { "id": "esri", "label": "Esri World Imagery", "defaultOn": false },
+    { "id": "limite", "label": "Límite municipal OSM (DANE 13468)", "defaultOn": true },
+    { "id": "unesco", "label": "Centro histórico UNESCO 742 (ilustrativo)", "defaultOn": true },
+    { "id": "huellas", "label": "Huellas VIDA COL.pmtiles (≥ zoom 14)", "defaultOn": false }
+  ],
+  "scenarios": {
+    "floodLevelsM": [0, 1, 2, 3],
+    "defaultFloodM": 0
+  },
+  "capture": {
+    "leadEndpointEnvKey": "N8N_WEBHOOK_TERRITORY_TWIN_LEAD",
+    "leadEndpointStub": "/api/territory-lead",
+    "reportPdfUrl": "reports/mompox-living-lab-resumen.pdf",
+    "reportGated": true
+  },
+  "sourceTwinUrl": "https://datalab.cleantechhub.net/pilot/mompox/"
+}

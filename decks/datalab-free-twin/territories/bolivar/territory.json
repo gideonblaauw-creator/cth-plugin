@@ -1,0 +1,42 @@
+{
+  "id": "bolivar",
+  "name": "Departamento de Bolívar",
+  "subtitle": "Costa Caribe · DANE 13 · Cartagena, Mompox y corredor del Magdalena",
+  "daneCode": "13",
+  "centre": { "lat": 10.25, "lng": -75.1 },
+  "bbox": [7.8, -75.85, 11.05, -73.45],
+  "map": {
+    "zoom": 8,
+    "historicZoom": 11,
+    "pitch": 50,
+    "bearing": 0,
+    "dataBaseUrl": "./"
+  },
+  "layers": {
+    "osmBuildingsPmtiles": true,
+    "terrainTerrarium": true,
+    "jrcSurfaceWater": true,
+    "gbifBiodiversity": true,
+    "ideamRiverPanel": true,
+    "municipioGeojson": null,
+    "unescoGeojson": null,
+    "twin3dPath": null
+  },
+  "openLayers": [
+    { "id": "osm", "label": "OpenStreetMap (mapa base ODbL)", "defaultOn": true },
+    { "id": "jrc", "label": "JRC Global Surface Water (proxy IDEAM/Copernicus)", "defaultOn": true },
+    { "id": "bbox", "label": "Perímetro departamental (bbox territory.json)", "defaultOn": true },
+    { "id": "centre", "label": "Centro configurado del gemelo", "defaultOn": true }
+  ],
+  "scenarios": {
+    "floodLevelsM": [0, 1, 2],
+    "defaultFloodM": 0
+  },
+  "capture": {
+    "leadEndpointEnvKey": "N8N_WEBHOOK_TERRITORY_TWIN_LEAD",
+    "leadEndpointStub": "/api/territory-lead",
+    "reportPdfUrl": "reports/bolivar-territory-overview.pdf",
+    "reportGated": true
+  },
+  "sourceTwinUrl": "https://datalab.cleantechhub.net/pilot/bolivar/"
+}
