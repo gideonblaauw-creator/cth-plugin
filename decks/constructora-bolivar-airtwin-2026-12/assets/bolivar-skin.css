@@ -286,24 +286,58 @@ body.print-pdf.deck-bolivar-airtwin-2026-12 .fp-video-poster-print {
   margin: 0 0 56px;
 }
 
+.fp-photo-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.fp-cover__photo-source {
+  font-size: 14px;
+  color: var(--cth-green);
+  margin: 0 !important;
+  align-self: flex-start;
+}
+
+.fp-hero-split__photo.fp-photo-hero::before,
+.fp-cover__art.fp-photo-hero::before,
+.fp-key-facts__hero.fp-photo-hero::before {
+  display: none !important;
+}
+
+.fp-hero-split__photo.fp-photo-hero .fp-hero-split__credit {
+  display: none !important;
+}
+
 .reveal .fp-key-facts--grid .fp-key-facts__layout {
-  display: block !important;
+  display: grid !important;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
   flex: 1 1 auto;
   min-height: 0;
-  justify-content: flex-start !important;
+  justify-content: start !important;
   margin-top: 0;
+  align-items: stretch;
 }
 
 .reveal .fp-key-facts--grid .fp-head {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+
+.reveal .fp-key-facts__hero {
+  min-height: 0;
+  height: auto;
+  border-radius: 16px;
+  border: 3px solid var(--cth-cyan);
+  margin: 0;
 }
 
 .reveal .fp-key-facts--grid .fp-facts {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, auto) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto) !important;
   grid-auto-rows: auto;
-  gap: 16px 18px;
+  gap: 12px 14px;
   padding-right: 0;
   align-content: start;
 }
