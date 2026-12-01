@@ -10,6 +10,8 @@ import { createRequire } from "module";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
 const SLUG = "fluvia-mompox-2026-12";
+const LANG = (process.argv[2] || "es").toLowerCase() === "en" ? "en" : "es";
+const PDF_ARG = process.argv[3];
 const TOTAL = 10;
 const require = createRequire(path.resolve(DECK_ROOT, "../../tools/reveal/package.json"));
 const puppeteer = require("puppeteer-core");
@@ -78,13 +80,13 @@ const reviewDir = path.join(DECK_ROOT, "review");
 const shots = [];
 for (let i = 0; i < TOTAL; i++) {
   const hash = i === 0 ? "#/" : `#/${i}`;
-  await page.goto(`${baseUrl}index.html?decktape=1${hash}`, { waitUntil: "networkidle0", timeout: 120000 });
+  await page.goto(`${baseUrl}index.html?decktape=1&lang=${LANG}${hash}`, { waitUntil: "networkidle0", timeout: 120000 });
   await waitForSlide(page, i);
-  const out = path.join(reviewDir, `slide-${String(i + 1).padStart(2, "0")}.png`);
+  const out = path.join(reviewDir, `slide-${LANG}-${String(i + 1).padStart(2, "0")}.png`);
   await page.screenshot({ path: out, type: "png" });
   shots.push(out);
 }
-const pdfOut = path.join(DECK_ROOT, `${SLUG}.pdf`);
+const pdfOut = PDF_ARG || path.join(DECK_ROOT, LANG === "en" ? `${SLUG}-en.pdf` : `${SLUG}.pdf`);
 execSync(`python3 -m img2pdf -o ${JSON.stringify(pdfOut)} ${shots.map((s) => JSON.stringify(s)).join(" ")}`, {
   stdio: "inherit",
 });
