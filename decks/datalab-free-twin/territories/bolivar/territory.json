@@ -22,6 +22,12 @@
     "unescoGeojson": null,
     "twin3dPath": null
   },
+  "openLayers": [
+    { "id": "osm", "label": "OpenStreetMap (mapa base ODbL)", "defaultOn": true },
+    { "id": "jrc", "label": "JRC Global Surface Water (proxy IDEAM/Copernicus)", "defaultOn": true },
+    { "id": "bbox", "label": "Perímetro departamental (bbox territory.json)", "defaultOn": true },
+    { "id": "centre", "label": "Centro configurado del gemelo", "defaultOn": true }
+  ],
   "scenarios": {
     "floodLevelsM": [0, 1, 2],
     "defaultFloodM": 0

@@ -1,4 +1,5 @@
 import "./territory-boot.js";
+import { attachBasemapWithFallback, signalMapReady } from "../../../shared/js/map-basemap.js";
 import { buildExampleAssets, EXAMPLE_CHIP } from "./smart-city-examples.js";
 import { mountRasterModules } from "./raster-mounts.js";
 import { initGbifLayer } from "./gbif-biodiversity.js";
@@ -153,8 +154,7 @@ function initPmtilesOverlay(map, register) {
 }
 
 function initBasemaps(map) {
-  const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
+  const osm = attachBasemapWithFallback(map, {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   });
   const esri = L.tileLayer(
@@ -164,7 +164,6 @@ function initBasemaps(map) {
       attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, USDA, USGS, AeroGRID, IGN, GIS Community",
     }
   );
-  osm.addTo(map);
   let current = "osm";
   document.getElementById("basemap-osm").addEventListener("change", () => {
     if (document.getElementById("basemap-osm").checked) {
@@ -431,6 +430,8 @@ async function main() {
 
   mountGuidedTour();
   mountLayerLegendTiers();
+  signalMapReady(map, "__MOMPOX_MAP_READY__");
+  map.on("cth:basemap-fallback", () => console.info("Mompox twin: offline basemap fallback active"));
 
   window.__MOMPOX_LIVING_LAB__ = { map, layerUi };
 }

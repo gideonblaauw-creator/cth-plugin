@@ -17,8 +17,7 @@ html, body { margin: 0; min-height: 100%; font-family: "Open Sans", system-ui, s
   position: sticky; top: 0; z-index: 2500;
 }
 .hero {
-  position: relative; min-height: 200px;
-  background: url("../assets/hero-mompox.jpg") center/cover no-repeat;
+  display: none;
 }
 .hero-title-card {
   background: var(--navy); color: #fff; padding: 16px 20px 14px; max-width: 100%;

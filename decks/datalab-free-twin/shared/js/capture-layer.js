@@ -123,7 +123,8 @@ function pilotFormFields(cfg) {
     "<option>Agricultura / uso del suelo</option>" +
     "<option>Otro</option></select>" +
     '<label for="cap-msg">Mensaje (opcional)</label><textarea id="cap-msg" name="message"></textarea>' +
-  consentHtml();
+    consentHtml()
+  );
 }
 
 function reportFormFields(cfg) {
@@ -132,7 +133,8 @@ function reportFormFields(cfg) {
     "<p>Ingrese su correo para recibir el enlace del informe del territorio.</p>" +
     '<label for="rep-email">Correo</label><input id="rep-email" name="email" type="email" required autocomplete="email" />' +
     '<input type="hidden" name="use_case" value="report-download" />' +
-  consentHtml();
+    consentHtml()
+  );
 }
 
 export function mountCaptureLayer(cfg) {
