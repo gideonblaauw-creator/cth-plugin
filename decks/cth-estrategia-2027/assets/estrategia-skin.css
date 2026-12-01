@@ -1,0 +1,166 @@
+/* 2027 Strategy Brief — interactive layer on FODESEP fp frame (Open Sans only; no photo scrim) */
+:root {
+  --cth-navy: #0c498a;
+  --cth-deep: #002855;
+  --cth-cyan: #b2eefa;
+  --cth-lime: #9dc384;
+  --cth-forest: #669348;
+  --cth-sky: #69b5fa;
+}
+
+.reveal .fp-split-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+.reveal .fp-split-hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.reveal .fp-split-hero__photo {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid var(--cth-cyan);
+  align-self: center;
+  max-height: 720px;
+}
+.reveal .fp-split-hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 720px;
+  object-fit: cover;
+  margin: 0;
+}
+.reveal .fp-photo-credit {
+  font-size: 15px;
+  color: var(--cth-sky);
+  margin-top: 8px !important;
+  text-align: right;
+}
+
+.reveal .fp-ix-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+.reveal .fp-ix-chart {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  max-height: 620px;
+}
+.reveal .fp-ix-chart canvas {
+  max-height: 580px;
+}
+.reveal .fp-ix-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  font-size: 22px;
+}
+.reveal .fp-ix-toggle {
+  display: inline-flex;
+  border: 2px solid var(--cth-navy);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+.reveal .fp-ix-toggle button {
+  all: unset;
+  cursor: pointer;
+  padding: 8px 20px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--cth-navy);
+}
+.reveal .fp-ix-toggle button.is-active {
+  background: var(--cth-navy);
+  color: #fff;
+}
+.reveal .fp-ix-slider {
+  flex: 1 1 280px;
+  min-width: 240px;
+}
+.reveal .fp-ix-slider label {
+  display: block;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.reveal .fp-ix-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--cth-forest);
+  height: 8px;
+}
+.reveal .fp-ix-readout {
+  background: var(--cth-deep);
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-size: 26px;
+  font-weight: 700;
+}
+.reveal .fp-ix-readout small {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cth-cyan);
+  margin-top: 6px;
+}
+.reveal .fp-ix-tag {
+  display: inline-block;
+  background: var(--cth-lime);
+  color: var(--cth-deep);
+  font-size: 17px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-left: 8px;
+}
+.reveal .fp-ix-tag--warn {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+.reveal .fp-year-toggle .fp-stat {
+  min-height: 380px;
+  transition: opacity 0.2s;
+}
+.reveal .fp-year-hidden {
+  display: none !important;
+}
+.reveal .fp-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  align-content: center;
+}
+.reveal .fp-pillar-card {
+  min-height: 480px;
+  border-color: var(--cth-navy);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.reveal .fp-pillar-card .fp-card__title {
+  font-size: 34px;
+}
+
+body.deck-static .fp-ix-toggle button,
+body.print-pdf .fp-ix-toggle button {
+  pointer-events: none;
+}
+html.export .fp-ix-slider input {
+  pointer-events: none;
+}
