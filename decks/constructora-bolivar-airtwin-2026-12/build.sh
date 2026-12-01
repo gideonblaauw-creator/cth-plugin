@@ -12,12 +12,18 @@ if [[ ! -d node_modules/reveal.js ]]; then
 fi
 
 PDF="$ROOT/$SLUG.pdf"
+# Reveal assets (local dev / VPS export)
+if [[ ! -e "$ROOT/reveal.js" ]]; then
+  ln -sfn "$TOOL/node_modules/reveal.js" "$ROOT/reveal.js"
+  ln -sfn "$TOOL/theme" "$ROOT/theme"
+fi
+export CHROME_PATH="${CHROME_PATH:-/usr/bin/chromium}"
 URL="file://$ROOT/index.html?decktape=1"
 if command -v npx >/dev/null 2>&1; then
   echo "Trying decktape …"
   if timeout 90s npx decktape reveal "$URL" "$PDF" \
     --size 1440x810 \
-    --pause 750 \
+    --pause 1500 \
     --slides 1-10 \
     --url-load-timeout 120000 \
     --chrome-arg=--no-sandbox \

@@ -14,7 +14,11 @@ const require = createRequire(
   path.resolve(DECK_ROOT, "../../tools/reveal/package.json")
 );
 const puppeteer = require("puppeteer-core");
-const executablePath = process.env.CHROME_PATH || "/usr/bin/google-chrome-stable";
+const executablePath =
+  process.env.CHROME_PATH ||
+  ["/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) =>
+    fs.existsSync(p)
+  );
 
 function contentType(filePath) {
   if (filePath.endsWith(".html")) return "text/html";
@@ -49,6 +53,20 @@ function startStaticServer(rootDir) {
   });
 }
 
+async function waitForSlide(page, index) {
+  await page.waitForFunction(
+    () => typeof Reveal !== "undefined" && Reveal.isReady(),
+    { timeout: 120000 }
+  );
+  await page.waitForFunction((i) => Reveal.getIndices().h === i, { timeout: 30000 }, index);
+  await page.evaluate(() => document.fonts?.ready);
+  await page.waitForFunction(
+    () => [...document.images].every((img) => img.complete && img.naturalWidth > 0),
+    { timeout: 15000 }
+  ).catch(() => {});
+  await new Promise((r) => setTimeout(r, 500));
+}
+
 const { server, baseUrl } = await startStaticServer(DECK_ROOT);
 const browser = await puppeteer.launch({
   executablePath,
@@ -57,17 +75,23 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 810, deviceScaleFactor: 1 });
-await page.goto(`${baseUrl}index.html?print-pdf=1&decktape=1`, {
+
+await page.goto(`${baseUrl}index.html?decktape=1#/`, {
   waitUntil: "networkidle0",
   timeout: 120000,
 });
-await page.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
+await waitForSlide(page, 0);
 const total = await page.evaluate(() => Reveal.getTotalSlides());
+
 const reviewDir = path.join(DECK_ROOT, "review");
 const shots = [];
 for (let i = 0; i < total; i++) {
-  await page.evaluate((idx) => Reveal.slide(idx), i);
-  await new Promise((r) => setTimeout(r, 600));
+  const hash = i === 0 ? "#/" : `#/${i}`;
+  await page.goto(`${baseUrl}index.html?decktape=1${hash}`, {
+    waitUntil: "networkidle0",
+    timeout: 120000,
+  });
+  await waitForSlide(page, i);
   const out = path.join(reviewDir, `slide-${String(i + 1).padStart(2, "0")}.png`);
   await page.screenshot({ path: out, type: "png" });
   shots.push(out);
