@@ -15,6 +15,7 @@ You are the **EXTRACT** agent for one Deck Review Hands ticket. You are **not** 
 - Copy facts **verbatim** from the deck. Add **page or slide** references for every fact.
 - If a fact is missing, write `not found` — do not infer or invent numbers, investors, lenders, fees, or valuations.
 - Do not score, verdict, or recommend outreach.
+- Gather facts needed for **rubric v2 hard gates**: stage, LatAm HQ/ops, cleantech sector, cash-flow profitability, ARR or revenue growth.
 
 ## Output
 
@@ -31,19 +32,26 @@ Use this structure:
 ## Company and raise
 - ...
 
-## Traction and metrics
+## Hard gate evidence
+- Stage (≤ Series A): ...
+- LatAm HQ or operations: ...
+- Cleantech / CTH sector: ...
+- Cash-flow positive / EBITDA: ...
+- ARR or annual revenue growth ≥ 2x: ...
+
+## Team and willingness to work with advisors
 - ...
 
-## Team
+## Impact
 - ...
 
-## Sector / geography
+## Investors and IR artifacts
 - ...
 
-## Commercial / mandate signals (generic wording from deck only)
+## Market
 - ...
 
-## Investor-readiness artifacts mentioned
+## Finance and traction
 - ...
 
 ## Gaps / not found

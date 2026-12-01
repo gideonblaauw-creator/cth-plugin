@@ -1,176 +1,184 @@
-# Deck Review — Next-Teclogi rubric
+# Deck Review — Next-Teclogi rubric v2
 
 **Lane:** Deck Review Hands (Cursor Cloud Hands)  
-**Owner desk:** CTH International (ticketed on Gideon GO)  
-**Purpose:** Score a startup pitch deck as a possible client for CleantechHUB (CTH) International growth services — investor readiness, Series A support, and investor relations (IR). “Next Teclogi” means a strong commercial fit for those services, not a copy of any one prior client.
+**Owner desk:** CTH International  
+**Version:** 2.0 (adopted 30 Nov 2026 — Gideon GO)  
+**Purpose:** Score a startup pitch deck as a possible client for CleantechHUB International growth services (investor readiness, Series A support, investor relations). **Next Teclogi** means a strong commercial fit for those services. **Teclogi-like profile = 85** (benchmark score out of 100; no client figures in this doc).
 
-**Status:** Adopted for the standing lane (draft PR). Do not merge to `main` without Gideon GO.
+**Status:** v2 on draft PR `feat/deck-review-hands`. Do not merge to `main` without desk GO.
+
+## v1 changelog (summary)
+
+v1 used seven weighted criteria (Stage 15, Traction 15, Raise size 10, Sector fit 15, Team 10, Ability to pay 20, IR gaps 15) and bands at **70 / 45**. v2 replaces them with **five equal criteria at 20 points each** (Team, Impact, Investors, Market, Finance), scores **1–5 in half steps**, and moves stage, geography, sector, cash-flow, and growth into **hard gates**. Ability to pay is a **Strong-fit commercial condition** (capacity + willingness to work with CTH), not a weight. Raise size is evidence only. IR gaps are folded into Investors. Traction is folded into Finance and Market.
 
 ## Scope and handoffs
 
 - This screener scores the startup and its deck as a **CTH growth-services client**.
-- Investor mapping (angels, funds, family offices, DFIs, lists, events) belongs to the **Investor Matching** desk (58782071), after Gideon greenlights a company.
-- Contracting entity for international growth services is **CLEANTECHHUB INTERNATIONAL S.L.**, not the Colombian foundation.
-- **Investor appetite / fundability** is **not scored** in this version. Criteria for that factor are owed by Investor Matching. Do not invent weights or anchors here.
+- Investor mapping (angels, funds, family offices, DFIs, lists, events) belongs to the **Investor Matching** desk after desk GO on a Strong fit.
+- Contracting entity for international growth services is **CLEANTECHHUB INTERNATIONAL S.L.**
+- **Investor appetite / fundability** is **not scored** here (criteria owed by Investor Matching).
 
-### Handoff to Investor Matching (after Strong fit + Gideon GO)
-
-Send a minimal packet:
+### Handoff to Investor Matching (Strong fit + desk GO)
 
 | Field | Source |
 | --- | --- |
 | Company name | Deck or ticket |
-| Stage | Rubric Stage score + evidence |
-| Raise size | Rubric Raise size score + evidence |
-| Sector | Rubric Sector fit score + evidence |
+| Stage | Gate + Investors evidence |
+| Sector | Gate + Impact / Market evidence |
 | Deck location | Drive file id and/or archive path from the ticket |
 
-No outreach to the startup. Investor Matching picks up fundability and mapping only after Gideon GO.
+No outreach to the startup from this lane.
 
 ## HITL rules
 
-- **No outreach** to any startup (no email, DM, or contact) from this lane.
-- **No merge** of lane artifacts or registry activation to `main` without **Gideon GO**.
+- **No outreach** to any startup from this lane.
+- **No merge** of lane artifacts to `main` without desk GO.
 - Score only from the deck and paths named on the ticket. Do not invent figures, fee rates, valuations, or investor or lender names.
-- Missing facts: score the gap honestly and mark evidence **not found**.
+- Missing facts: mark **not found**; do not invent.
 
 ## How the score is built
 
-Each criterion is scored **0–5** from evidence in the deck (and cited supporting files allowed on the ticket). Weighted points = `(score / 5) × weight`. Sum weighted points. **Maximum 100.**
+1. Run **hard gates** first. Any gate **Fail** forces verdict **No**, even if the numeric score is high. Record each gate as **Pass**, **Fail**, or **Not found**.
+2. Score each of the five criteria on **1–5** (half points allowed, e.g. 3.5). Use **1** when evidence is very weak; use **not found** in the evidence line and score **1** unless the company does not exist as a contracting party (hard red flag).
+3. Points per criterion = `(score / 5) × 20`. **Total maximum = 100** (simple average × 20).
+4. Apply **verdict bands** and **red flags**.
+5. Every score needs a one-line **evidence** note (slide/page ref or `not found`).
 
-Every score needs a one-line **evidence** note (deck page or slide ref, file path, or `not found`).
+### Weights
 
-| Criterion | Weight |
-| --- | ---: |
-| Stage | 15 |
-| Traction | 15 |
-| Raise size | 10 |
-| Sector fit (cleantech / LATAM) | 15 |
-| Team | 10 |
-| Ability to pay | 20 |
-| Investor-readiness gaps CTH can fill | 15 |
-| Investor appetite / fundability | *reserved — Investor Matching desk* |
-| **Total of scored weights** | **100** |
+| Criterion | Weight | Points formula |
+| --- | ---: | --- |
+| Team | 20 | score / 5 × 20 |
+| Impact | 20 | score / 5 × 20 |
+| Investors | 20 | score / 5 × 20 |
+| Market | 20 | score / 5 × 20 |
+| Finance | 20 | score / 5 × 20 |
+| **Total** | **100** | |
 
-Red flags are a **gate**, not a weighted criterion.
+## Hard gates
 
-### Verdict bands
+Apply before or alongside the score.
+
+| Gate | Pass | Fail |
+| --- | --- | --- |
+| Stage ≤ Series A | Pre-seed through Series A, or a clearly labelled preparing-Series-A process | Series B or later as the current round |
+| LatAm HQ or operations | HQ or material operations in Latin America or the Caribbean | No LatAm HQ and no LatAm operations |
+| Cleantech / CTH sector | Climate, clean energy, circular economy, resilience, or climate-adjacent model with a stated climate hook CTH can stand behind | Generic tech with only a green label, or outside CTH sector |
+| Cash-flow positive | Deck or file shows cash-flow positive or EBITDA-positive with a dated source | Still burning cash with no path shown, or pre-revenue |
+| ARR growth ≥ 2x | ARR (or clearly equivalent annual revenue run-rate) grew ≥ 2× vs prior year, dated | Growth below 2×, or only projection without trailing evidence |
+
+**Gate Not found:** does not automatically Fail; it **caps the verdict at Maybe** until confirmed (unless another rule forces **No**).
+
+**Any gate Fail → No.**
+
+### Strong-fit commercial condition
+
+Ability to pay is not a sixth weight. For **Strong fit** the company must show:
+
+- **Capacity** to pay for growth services (usually implied when Finance is strong and the cash-flow gate passes); and
+- **Willingness** to work with CTH (Team / collaboration evidence). If capacity is clear but willingness is **not found**, cap the verdict at **Maybe**, even when total ≥ 80.
+
+## Verdict bands
 
 | Band | Rule |
 | --- | --- |
-| **Strong fit** | Weighted score ≥ 70, no hard red flag, and Ability to pay ≥ 3 |
-| **Maybe** | Weighted score 45–69, or score ≥ 70 but Ability to pay is 2, or only soft red flags |
-| **No** | Weighted score < 45, or any hard red flag, or Ability to pay ≤ 1 |
+| **Strong fit** | Total ≥ **80**, **all hard gates Pass**, no hard red flag, willingness to work with CTH evidenced; **85** is the Teclogi-like benchmark, not a second cut |
+| **Maybe** | Total **56–79** with no gate **Fail** (gates may be Pass or **Not found**); **or** total ≥ 80 but willingness **not found**; **or** any gate **Not found** when score would otherwise be Strong |
+| **No** | Any gate **Fail**; or any hard red flag; or total **< 56** |
 
-## Criteria — anchors (0–5)
+## Criteria — anchors (1–5, half steps)
 
-### 1. Stage (weight 15)
+### 1. Team (weight 20)
 
-Is the startup in, or clearly preparing, an institutional growth round?
-
-| Score | Anchor |
-| ---: | --- |
-| 5 | Live Series A (or equivalent growth equity) process, or a parallel institutional mezzanine / debt raise already in market |
-| 4 | Clearly preparing a Series A or equivalent in the next two quarters, with a current investor deck |
-| 3 | Later-stage (for example Series B/C) still needing IR, or a growth raise that is real but paused or being re-sequenced (equity deferred for debt, or similar) |
-| 2 | Seed or pre-A; institutional raise is a stretch |
-| 1 | Accelerator, prize, or competition stage only (for example a short Climate Launchpad or hackathon pitch) |
-| 0 | Pre-product idea, or no raise planned (`not found`) |
-
-### 2. Traction (weight 15)
+Commitment, coachability, collaboration with CTH. If leaders are not named, use a scale proxy (headcount, prior institutional rounds, named finance or ops roles).
 
 | Score | Anchor |
 | ---: | --- |
-| 5 | Post-revenue and profitable at EBITDA (or equivalent), with recent growth cited to a dated source |
-| 4 | Post-revenue at meaningful scale, growth evidenced, profitability not yet shown but not contradicted |
-| 3 | Early revenue or contracted backlog, figures internally consistent |
-| 2 | Pilot, users, or letters of intent only; little or no revenue |
-| 1 | Traction claimed but figures conflict or lack a source |
-| 0 | No traction, or `not found` |
+| 5 | Named founders plus finance / data-room counterpart; clear commitment; evidence they will work with an advisor |
+| 4 | Named founders running the company or raise; collaboration plausible but not yet evidenced |
+| 3 | Real team (names or solid proxy) but thin bios, coachability, or willingness |
+| 2 | One founder only, or team without names and weak proxy |
+| 1 | Team slide missing or generic, and no proxy |
 
-### 3. Raise size (weight 10)
+### 2. Impact (weight 20)
 
-| Score | Anchor |
-| ---: | --- |
-| 5 | Ask of US$10M+ or a staged plan with a first close of at least US$5M plus a clearly larger facility behind it |
-| 4 | Ask of at least US$5M |
-| 3 | Ask of US$2M–under US$5M |
-| 2 | Ask under US$2M |
-| 1 | Grant-only, prize, or unspecified ticket |
-| 0 | No raise stated (`not found`) |
-
-### 4. Sector fit — cleantech / LATAM (weight 15)
+Quality of the impact case (not the sector gate alone). Do not award 5 on narrative alone without measured or clearly measurable impact.
 
 | Score | Anchor |
 | ---: | --- |
-| 5 | LATAM operator in cleantech / climate, with proprietary operating or underwriting data |
-| 4 | LATAM + clear climate or cleantech fit, or a climate-adjacent model (logistics, mobility, embedded finance) with a stated climate hook |
-| 3 | Either a strong LATAM base or a strong climate fit, but not both |
-| 2 | Loose adjacency only (generic tech with a green label) |
-| 1 | Outside LATAM and outside climate / cleantech |
-| 0 | Sector and geography `not found` |
+| 5 | Material climate problem plus measured indicators (or credible sourced method in use) plus hard-to-copy approach |
+| 4 | Clear climate problem and measured indicators or well-specified measurement plan |
+| 3 | Relevant problem but indicators generic or missing |
+| 2 | Loose green claim; impact doubtful |
+| 1 | No climate or impact case found |
 
-### 5. Team (weight 10)
+### 3. Investors (weight 20)
 
-| Score | Anchor |
-| ---: | --- |
-| 5 | Named founders plus a finance / data-room lead, with roles clear in the deck |
-| 4 | Named founders who are clearly running the raise; finance lead implied or named elsewhere |
-| 3 | Founders named, roles thin, bios missing |
-| 2 | One founder only, or team described without names |
-| 1 | Team slide missing or generic |
-| 0 | `not found` |
-
-### 6. Ability to pay (weight 20)
-
-Commercial gate for growth services (generic patterns from prior engagements — no client names or fee rates in this doc).
+IR readiness and CTH’s role. If the pack is complete and CTH has no role, cap at 3 and say so.
 
 | Score | Anchor |
 | ---: | --- |
-| 5 | Evidence the company can support a success-only mandate (post-revenue and profitable, or equivalent capacity) and is willing to contract across equity / mezzanine / debt |
-| 4 | Clear capacity and willingness to pay a retainer plus success fee, or success-only with only minor structure gaps |
-| 3 | Capacity exists (operations, a live raise, or a sponsor) but the fee structure is unsigned or still in negotiation |
-| 2 | Verbal interest only; no mandate and weak evidence of capacity |
-| 1 | Prior unpaid or stalled billing on comparable work, or only a grant close-out relationship |
-| 0 | No mandate found, or explicit refusal to contract (`not found` counts as 0 unless a path to a mandate is documented) |
+| 5 | Raise type clear; core documents exist; CTH can improve the pack and make aligned introductions |
+| 4 | Credible raise and usable deck; standard IR gaps; clear CTH role |
+| 3 | Raise stated but documents thin, or pack complete with little for CTH to add |
+| 2 | Vague ask, no instrument, or no realistic CTH network fit |
+| 1 | No raise intent, or not found |
 
-### 7. Investor-readiness gaps CTH can fill (weight 15)
-
-CTH growth-services offer (generic): data-room evaluation and Q&A lists; investor data room; locked positioning and IR narrative; financial-model or debt-coverage support; funds-flow diagrams; investor CRM; term-sheet negotiation support.
+### 4. Market (weight 20)
 
 | Score | Anchor |
 | ---: | --- |
-| 5 | Clear, named gaps (data room, model, narrative, CRM, or term-sheet support) and a willingness to let CTH fill them |
-| 4 | Several standard IR gaps; company is cooperative |
-| 3 | Some gaps, or a partially built data room that still needs work |
-| 2 | Either almost nothing is ready and the company cannot supply basics, or almost everything is already done |
-| 1 | Core facts conflict and there is no agreed path to reconcile them |
-| 0 | No IR need found, or CTH has no role |
+| 5 | Large, well-specified market; demonstrated necessity; clear differentiation in mapped competition |
+| 4 | Credible market and differentiation; customer evidence; competition acknowledged |
+| 3 | Market described but TAM / competition / differentiation generic |
+| 2 | Crowded market with no edge, or niche too small |
+| 1 | Market not found or not believable |
+
+### 5. Finance (weight 20)
+
+Consistent with hard gates: a company that fails cash-flow or ARR gates should not receive 5 here.
+
+| Score | Anchor |
+| ---: | --- |
+| 5 | Cash-flow or EBITDA positive at meaningful scale, with sourced growth at or above 2× ARR equivalent |
+| 4 | Post-revenue and profitable or clearly near it, with strong sub-2× growth, or 2× growth shy of proven cash-flow positivity |
+| 3 | Real sales and viable model; profitability or growth uneven or partly evidenced |
+| 2 | Pre-sales, pilots, or very small revenue; scale still a plan |
+| 1 | No sales, no usable financials, or irreconcilable figures |
 
 ### Reserved: Investor appetite / fundability
 
-Not scored. Ask **Investor Matching** (58782071) for criteria if this factor is required later.
+Not scored. Investor Matching owns criteria if needed later.
+
+## Benchmark
+
+**Teclogi-like profile = 85** out of 100: LatAm climate-adjacent operator at or preparing Series A, cash-generative, strong growth, real IR pack CTH can still improve—without embedding any client figures in repo artifacts.
 
 ## Red flags
 
 ### Hard (force **No**)
 
-- No identifiable contracting party, or a refusal to put a mandate in writing.
-- Core traction or financial figures that cannot be reconciled, with no owner committed to fix them.
-- Not a company (idea, student project, or one-off competition entry with no operating entity).
-- Another advisor already has exclusivity over the same growth-services / IR mandate.
-- The only relationship on offer is grant administration or audit close-out, with no growth-services mandate.
+- No identifiable contracting party, or refusal to put a mandate in writing.
+- Core financial figures irreconcilable, with no owner committed to fix.
+- Not a company (idea, student project, competition entry only).
+- Another advisor has exclusivity on the same growth-services / IR mandate.
+- Only grant administration or audit close-out, with no growth-services mandate.
 
-### Soft (cap at **Maybe** unless the rest of the score is strong and the flag is owned)
+### Soft (cap at **Maybe** unless owned)
 
-- Engagement is cooling: unsigned amendments, “readiness” (updated deck and data room) not delivered, or contact only through third parties.
-- Billing entity does not match the contract party, or invoices have gone unpaid or un-reconciled.
-- A corporate spin-off or group reorganisation leaves the counterparty unclear.
-- Existing-investor fee benchmarks are likely to cap success-fee leverage; flag for commercial negotiation (do not invent a rate).
+- Engagement cooling: unsigned amendments, readiness materials not delivered, contact only via third parties.
+- Billing entity mismatches contract party, or unpaid invoices.
+- Group reorganisation leaves counterparty unclear.
 
-## Templates and ticket
+## Templates and one-pager
 
-- Scorecard CSV: `templates/deck-review/scorecard.csv`
-- Scorecard Markdown: `templates/deck-review/scorecard.md`
-- Standing ticket: `tickets/deck-review-hands/TICKET_TEMPLATE.md`
-- Lane skill: `skills/deck-review-hands/SKILL.md`
+| Artifact | Path |
+| --- | --- |
+| Scorecard CSV | `templates/deck-review/scorecard.csv` |
+| Scorecard Markdown | `templates/deck-review/scorecard.md` |
+| One-pager HTML template | `templates/deck-review/onepager.html` |
+| Render script (PDF + PNG) | `scripts/deck-review/render_onepager.py` |
+| Standing ticket | `tickets/deck-review-hands/TICKET_TEMPLATE.md` |
+| Lane skill | `skills/deck-review-hands/SKILL.md` |
+
+Layout rules for the one-pager: CTH palette (Deep Blue `#0C498A`, Light Cyan `#B2EEFA`, Light Green `#9DC384`, Forest Green `#669348`, Sky Blue `#69B5FA`), Open Sans, **no red** for Fail or No. Mark **Confidential — internal CTH**. Show benchmark tick at **85** only.

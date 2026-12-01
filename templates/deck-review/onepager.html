@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Next-Teclogi scoring card</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+@page { size: A4 portrait; margin: 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Open Sans', 'PT Sans', sans-serif; color: #0C498A; font-size: 9.5pt; line-height: 1.35; }
+.header { background: #0C498A; color: #fff; padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.header h1 { margin: 0; font-size: 13pt; font-weight: 700; }
+.header .sub { font-size: 9pt; opacity: .95; }
+.header .meta { text-align: right; font-size: 8pt; }
+.logo { font-weight: 700; font-size: 11pt; }
+.company { font-size: 15pt; font-weight: 700; margin: 10px 14px 6px; }
+.deck-file { font-size: 8.5pt; margin: 0 14px 8px; }
+.verdict-row { display: flex; align-items: center; gap: 14px; padding: 0 14px 10px; flex-wrap: wrap; }
+.chip { padding: 6px 14px; border-radius: 4px; font-weight: 700; font-size: 10pt; }
+.chip-strong { background: #669348; color: #fff; }
+.chip-maybe { background: #9DC384; color: #0C498A; }
+.chip-no { background: #0C498A; color: #fff; }
+.score-big { font-size: 22pt; font-weight: 700; color: #0C498A; }
+.bench { flex: 1; min-width: 180px; }
+.bench-bar { height: 10px; background: #B2EEFA; border-radius: 5px; position: relative; margin: 4px 0; }
+.bench-fill { height: 100%; border-radius: 5px; }
+.bench-fill-strong { background: #669348; }
+.bench-fill-other { background: #0C498A; }
+.bench-tick { position: absolute; left: 85%; top: -3px; width: 2px; height: 16px; background: #69B5FA; }
+.bench-cap { font-size: 7.5pt; }
+.gates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 14px 10px; }
+.gate { border: 1px solid #B2EEFA; padding: 5px; font-size: 7.5pt; background: #fff; }
+.gate-name { font-weight: 600; font-size: 7pt; }
+.gate-ev { color: #0C498A; opacity: .85; min-height: 2.6em; }
+.gate-mark { font-weight: 700; margin-top: 2px; }
+.gate-pass { color: #669348; }
+.gate-fail, .gate-nf { color: #0C498A; }
+table { width: calc(100% - 28px); margin: 0 14px 8px; border-collapse: collapse; font-size: 8.5pt; }
+th { background: #0C498A; color: #fff; padding: 5px 6px; text-align: left; }
+td { padding: 4px 6px; border-bottom: 1px solid #B2EEFA; }
+tr:nth-child(even) td { background: #B2EEFA33; }
+tr.total td { border-top: 2px solid #0C498A; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
+.cols h3 { margin: 0 0 4px; font-size: 9pt; color: #0C498A; border-bottom: 2px solid #69B5FA; }
+.cols ul { margin: 0; padding-left: 1.1em; }
+.sell { margin: 8px 14px; padding: 8px 10px; background: #B2EEFA; font-size: 8.5pt; }
+.sell strong { display: block; margin-bottom: 4px; }
+.footer { margin: 10px 14px 0; font-size: 7pt; border-top: 4px solid; border-image: linear-gradient(90deg,#669348,#69B5FA,#B2EEFA,#0C498A) 1; padding-top: 6px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div><div class="logo">CleantechHUB</div><h1>Next-Teclogi screener</h1><div class="sub">Scoring card</div></div>
+  <div class="meta">Confidential — internal CTH<br/>{{SCORE_DATE}}</div>
+</div>
+<div class="company">{{COMPANY_NAME}}</div>
+<div class="deck-file">Deck: {{DECK_REF}}</div>
+<div class="verdict-row">
+  <div class="chip {{VERDICT_CHIP_CLASS}}">{{VERDICT}}</div>
+  <div class="score-big">{{TOTAL}} / 100</div>
+  <div class="bench">
+    <div class="bench-bar">
+      <div class="bench-fill {{BENCH_FILL_CLASS}}" style="width:{{BENCH_FILL_PCT}}%"></div>
+      <div class="bench-tick" title="Teclogi-like profile = 85"></div>
+    </div>
+    <div class="bench-cap">Teclogi benchmark 85 · {{BENCH_DELTA}}</div>
+  </div>
+</div>
+{{GATES_HTML}}
+<table>
+<tr><th>Criterion</th><th>Score / 5</th><th>Weight</th><th>Points</th></tr>
+{{CRITERIA_ROWS}}
+</table>
+<div class="cols">
+  <div><h3>Top strengths</h3><ul>{{STRENGTHS_LIST}}</ul></div>
+  <div><h3>Top gaps</h3><ul>{{GAPS_LIST}}</ul></div>
+</div>
+<div class="sell"><strong>What CTH could sell them</strong>{{CTH_SELL}}</div>
+<div class="footer">
+  Scorer: {{SCORER_ID}} · Checker: {{CHECKER_ID}} · Rubric: Next-Teclogi rubric v2<br/>
+  Not a fundability opinion. Investor mapping sits with Investor Matching after desk GO.<br/>
+  No outreach without desk GO. · Inspira. Actúa. Transforma. · www.cleantechhub.net
+</div>
+</body>
+</html>
