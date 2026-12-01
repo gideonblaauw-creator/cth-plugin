@@ -146,15 +146,15 @@
 
 /* tables */
 .reveal .fp-table-wrap { display: flex; flex-direction: column; min-height: 0; }
-.reveal .fp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 22px; line-height: 1.32; margin: 0; border: 3px solid #B2EEFA; border-radius: 16px; overflow: hidden; }
-.reveal .fp-table th { background: #0C498A; color: #FFFFFF; font-weight: 700; text-align: left; padding: 16px 20px; font-size: 21px; border: none; }
+.reveal .fp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 24px; line-height: 1.32; margin: 0; border: 3px solid #B2EEFA; border-radius: 16px; overflow: hidden; }
+.reveal .fp-table th { background: #0C498A; color: #FFFFFF; font-weight: 700; text-align: left; padding: 16px 20px; font-size: 24px; border: none; }
 .reveal .fp-table td { padding: 14px 20px; vertical-align: top; border: none; border-top: 2px solid #B2EEFA; color: #0C498A; }
 .reveal .fp-table tbody tr:nth-child(even) td { background: rgba(178, 238, 250, 0.28); }
 .reveal .fp-table td:first-child { font-weight: 700; }
 .reveal .fp-table__total td { background: #9DC384 !important; font-weight: 700; }
 .reveal .fp-table td:last-child { white-space: normal; }
 .reveal .fp-table--c4 td:last-child { font-weight: 600; }
-.reveal .fp-note { font-size: 21px; line-height: 1.4; color: #0C498A; margin-top: 18px !important; padding-left: 18px; border-left: 5px solid #9DC384; }
+.reveal .fp-note { font-size: 24px; line-height: 1.4; color: #0C498A; margin-top: 18px !important; padding-left: 18px; border-left: 5px solid #9DC384; }
 .reveal .fp-note--box { border: 3px dashed #69B5FA; border-radius: 14px; padding: 18px 22px; margin-top: 26px !important; }
 
 /* offer */
@@ -219,8 +219,8 @@
 .reveal .fp-stats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .reveal .fp-stat { min-height: 470px; }
 .reveal .fp-stat__value { font-size: 78px; white-space: normal; }
-.reveal .fp-table--c5 { font-size: 20px; line-height: 1.28; }
-.reveal .fp-table--c5 th { padding: 12px 16px; font-size: 20px; }
+.reveal .fp-table--c5 { font-size: 24px; line-height: 1.28; }
+.reveal .fp-table--c5 th { padding: 12px 16px; font-size: 24px; }
 .reveal .fp-table--c5 td { padding: 10px 16px; }
 .reveal .fp-table--c5 td:first-child { width: 190px; }
 .reveal .fp-data-table .fp-head { margin-bottom: 30px; }

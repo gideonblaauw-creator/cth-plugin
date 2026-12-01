@@ -17,6 +17,8 @@
   var UPSIDE = { Programs: 500, Growth: 0, Datalab: 0, Nexus: 0 };
   var TARGET_LINE = 500;
   var BASE_TOTAL = 340;
+  var BASELINE_PILOTS = 10;
+  var BASELINE_PROGRAMS = 100;
 
   function $(s, r) {
     return (r || document).querySelector(s);
@@ -35,7 +37,7 @@
         labels: ["2026 raise", "2027 raise target"],
         datasets: [
           {
-            label: "USD [verificar]",
+            label: "USD",
             data: [6, 20],
             backgroundColor: [S, F],
             borderColor: B,
@@ -58,7 +60,7 @@
         scales: {
           y: {
             beginAtZero: true,
-            title: { display: true, text: "USD M [verificar]", font: { size: 18 } },
+            title: { display: true, text: "USD M", font: { size: 18 } },
             ticks: { font: { size: 18 } },
           },
           x: { ticks: { font: { size: 20, weight: "600" } } },
@@ -76,12 +78,12 @@
         labels: PILLARS,
         datasets: [
           {
-            label: "Base (USD [verificar])",
+            label: "Baseline (USD)",
             data: [BASE.Programs, BASE.Growth, BASE.Datalab, BASE.Nexus],
             backgroundColor: B,
           },
           {
-            label: "Upside (USD [verificar])",
+            label: "Upside (USD)",
             data: [UPSIDE.Programs, UPSIDE.Growth, 0, 0],
             backgroundColor: C,
             borderColor: B,
@@ -100,7 +102,7 @@
           x: { stacked: false, ticks: { font: { size: 18 } } },
           y: {
             beginAtZero: true,
-            title: { display: true, text: "USD K [verificar]" },
+            title: { display: true, text: "USD K" },
             ticks: { font: { size: 16 } },
           },
         },
@@ -122,7 +124,7 @@
             ctx.stroke();
             ctx.fillStyle = F;
             ctx.font = "700 16px Open Sans";
-            ctx.fillText("~500K target", chart.chartArea.right - 120, y - 8);
+            ctx.fillText("Target (with upside) ~500K", chart.chartArea.left + 12, y - 8);
             ctx.restore();
           },
         },
@@ -131,9 +133,9 @@
     var note = $("#revenue-bars-note");
     if (note)
       note.textContent =
-        "Base total ~" +
+        "Baseline USD " +
         BASE_TOTAL +
-        "K vs ~500K target. Datalab upgrades not quantified.";
+        "K (Growth 200K + Datalab 40K + Programs 100K + Nexus 0). Target (with upside) ~500K needs Datalab upgrades or GIZ GreenTech. Full Programs upside → ~740K.";
   }
 
   var radarChart;
@@ -161,7 +163,7 @@
         labels: PILLARS,
         datasets: [
           {
-            label: "Base 2027 (USD K [verificar])",
+            label: "Baseline 2027 (USD K)",
             data: [BASE.Programs, BASE.Growth, BASE.Datalab, BASE.Nexus],
             backgroundColor: "rgba(12,73,138,0.25)",
             borderColor: B,
@@ -222,6 +224,10 @@
     var out = $("#scenario-total");
     if (!prog || !sand || !out) return;
 
+    function isBaseline(pVal, pilots) {
+      return pVal === BASELINE_PROGRAMS && pilots === BASELINE_PILOTS;
+    }
+
     function render() {
       var pVal = Number(prog.value);
       var pilots = Number(sand.value);
@@ -235,17 +241,24 @@
         progLabel.textContent =
           moneyK(pVal) + (pVal >= 500 ? " (GIZ upside, unconfirmed)" : " base");
       if (sandLabel) sandLabel.textContent = pilots + " × USD 4K";
-      out.innerHTML =
-        "Live total: <strong>" +
-        moneyK(total) +
-        " USD [verificar]</strong> vs ~500K target" +
-        (pVal >= 500
-          ? '<small>Full Programs upside → total ~740K</small>'
-          : '<small>Growth fixed ~200K; Nexus 0</small>');
+      if (isBaseline(pVal, pilots)) {
+        out.innerHTML =
+          '<strong class="fp-ix-baseline">Baseline USD 340K</strong><small>Growth USD 200K · Programs USD 100K · Datalab 10 × USD 4K · Nexus 0</small>';
+      } else {
+        out.innerHTML =
+          "Live total: <strong>USD " +
+          moneyK(total) +
+          "</strong> vs target (with upside) ~500K" +
+          (pVal >= 500 && pilots === 10
+            ? '<small>Full Programs upside → total ~740K</small>'
+            : pVal >= 500
+              ? '<small>Full Programs upside at max pilots → check total</small>'
+              : '<small>Growth fixed USD 200K; Nexus 0</small>');
+      }
     }
     if (isStatic) {
-      prog.value = prog.max;
-      sand.value = sand.max;
+      prog.value = String(BASELINE_PROGRAMS);
+      sand.value = String(BASELINE_PILOTS);
     }
     prog.addEventListener("input", render);
     sand.addEventListener("input", render);

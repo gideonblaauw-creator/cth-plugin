@@ -62,6 +62,18 @@ const cases = [
     },
   },
   {
+    id: "scenario-default",
+    slide: 13,
+    async run(page) {
+      await page.evaluate(() => {
+        const p = document.getElementById("slider-programs");
+        const s = document.getElementById("slider-sandbox");
+        if (p) { p.value = "100"; p.dispatchEvent(new Event("input")); }
+        if (s) { s.value = "10"; s.dispatchEvent(new Event("input")); }
+      });
+    },
+  },
+  {
     id: "scenario-min",
     slide: 13,
     async run(page) {
