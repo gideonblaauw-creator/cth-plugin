@@ -1,7 +1,7 @@
 fleet_registry:
   version: 2026-11-25-active
   source: cth-bot-org-chart v1 + build-plan-2026-11-25.md Part 3.1
-  bot_count: 94
+  bot_count: 95
   tier_targets:
     '0': 2
     1a: 33
@@ -3177,6 +3177,9 @@ fleet_registry:
       provider: cursor
       slug: deck-review-hands
       fast: false
+      enforcement: report_only
+    hands:
+      maker_ne_checker: true
       enforcement: report_only
     stateless: false
     budget_share_cap: 67%
