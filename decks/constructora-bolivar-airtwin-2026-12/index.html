@@ -109,7 +109,7 @@
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-video-wrap">
-    <video autoplay muted loop playsinline poster="assets/gemelo-walkthrough-poster.jpg">
+    <video class="fp-showcase__video" muted loop playsinline poster="assets/gemelo-walkthrough-poster.jpg">
       <source src="assets/gemelo-walkthrough.webm" type="video/webm" />
       <source src="assets/gemelo-walkthrough.mp4" type="video/mp4" />
     </video>
@@ -227,25 +227,24 @@
 <section class="fp fp-offer" data-cth-type="offer" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow"><span class="t-es">Propuesta</span><span class="t-en">Proposal</span></p>
+      <p class="fp-eyebrow"><span class="t-es">Siguiente paso</span><span class="t-en">Next step</span></p>
       <h2 class="fp-title">
-        <span class="t-es">Piloto pagado pequeño en Baviera, luego escala a otras obras</span>
-        <span class="t-en">Small paid Baviera pilot, then scale to other sites</span>
+        <span class="t-es">Le invitamos a una demo en vivo del gemelo aire de Baviera</span>
+        <span class="t-en">We invite you to a live demo of the Baviera air twin</span>
       </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-offer__grid">
-    <div class="fp-offer__price">
-      <p class="fp-offer__value"><span class="t-es">Por confirmar con Air4U</span><span class="t-en">To be confirmed with Air4U</span></p>
-      <p class="fp-offer__currency"><span class="t-es">Precio · número de sensores · capacidad PM₁₀</span><span class="t-en">Price · sensor count · PM₁₀ capacity</span></p>
+    <div class="fp-offer__panel">
+      <p class="fp-offer__lead"><span class="t-es">Demo en vivo · 45 min</span><span class="t-en">Live demo · 45 min</span></p>
+      <p class="fp-offer__sub"><span class="t-es">Datalab · CleantechHUB × Air4U</span><span class="t-en">Datalab · CleantechHUB × Air4U</span></p>
     </div>
     <ul class="fp-checks">
-      <li><span class="t-es">Piloto de 8–12 semanas · pocos sensores · informe mensual y gemelo en vivo.</span><span class="t-en">8–12 week pilot · few sensors · monthly report and live twin.</span></li>
-      <li><span class="t-es">Instalación en perímetro Baviera y línea base.</span><span class="t-en">Installation on Baviera perimeter and baseline.</span></li>
-      <li><span class="t-es">Informes mensuales para obra, vecinos y ESG.</span><span class="t-en">Monthly reports for the site, neighbors, and ESG.</span></li>
-      <li><span class="t-es">Gemelo aire actualizado en Datalab durante el piloto.</span><span class="t-en">Air twin updated in Datalab throughout the pilot.</span></li>
-      <li><span class="t-es">Plan de despliegue a otras obras si el piloto cumple criterios conjuntos.</span><span class="t-en">Rollout plan to other sites if the pilot meets joint criteria.</span></li>
+      <li><span class="t-es">Gemelo aire en vivo con la pluma sobre Baviera.</span><span class="t-en">Live air twin with the plume over Baviera.</span></li>
+      <li><span class="t-es">Lecturas RMCAB y OpenAQ para el sitio.</span><span class="t-en">RMCAB and OpenAQ readings for the site.</span></li>
+      <li><span class="t-es">Cómo se verían los informes mensuales para obra, vecinos y ESG.</span><span class="t-en">What monthly reports for the site, neighbors, and ESG would look like.</span></li>
+      <li><span class="t-es">Cómo podría ejecutarse un piloto en Baviera y después en otras obras.</span><span class="t-en">How a pilot could run at Baviera and later at other sites.</span></li>
     </ul>
   </div>
   <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
@@ -311,6 +310,22 @@
     });
     if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
     if (isDecktape) document.body.classList.add("deck-static");
+
+    function syncShowcaseVideo() {
+      if (isPrinting || isDecktape) return;
+      const slide = document.querySelector("section.fp-showcase");
+      if (!slide) return;
+      const video = slide.querySelector("video");
+      if (!video) return;
+      if (slide.classList.contains("present")) {
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+    Reveal.on("ready", syncShowcaseVideo);
+    Reveal.on("slidechanged", syncShowcaseVideo);
   </script>
 </body>
 </html>

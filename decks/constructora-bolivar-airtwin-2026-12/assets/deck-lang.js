@@ -33,9 +33,20 @@
   window.setDeckLang = applyDeckLang;
 
   const printing = /decktape=1|print-pdf/.test(window.location.search);
-  if (!printing) {
+
+  function bindDeckLangToggle() {
+    if (printing) return;
     document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      if (btn.dataset.deckLangBound === "1") return;
+      btn.dataset.deckLangBound = "1";
       btn.addEventListener("click", () => applyDeckLang(btn.getAttribute("data-set-lang")));
     });
+    applyDeckLang(document.documentElement.getAttribute("data-deck-lang") || lang);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindDeckLangToggle);
+  } else {
+    bindDeckLangToggle();
   }
 })();
