@@ -29,7 +29,7 @@
       "s4.eyebrow": "Recorrido",
       "s4.title": "Orbite el gemelo con inundación +2 m",
       "s4.cap":
-        "Grabación en vivo (mudo, ~22 s) · órbita 360° vista Magdalena · nivel 0→+2 m en el control de inundación",
+        "Captura determinista (mudo, 11 s, 30 fps) · órbita 360° vista Magdalena · nivel 0→+2 m en el control de inundación",
       "s5.eyebrow": "Sandbox agua",
       "s5.title": "Fluvia alimenta el gemelo con niveles medidos",
       "s5.s1h": "Medir",
@@ -113,7 +113,7 @@
       "s3.credit": "Living Lab capture · Datalab · 1 Dec 2026",
       "s4.eyebrow": "Walkthrough",
       "s4.title": "Orbit the twin with +2 m flood",
-      "s4.cap": "Live recording (muted, ~22 s) · 360° Magdalena view orbit · flood level 0→+2 m on the inundation control",
+      "s4.cap": "Deterministic capture (muted, 11 s, 30 fps) · 360° Magdalena view orbit · flood level 0→+2 m on the inundation control",
       "s5.eyebrow": "Water sandbox",
       "s5.title": "Fluvia feeds the twin with measured levels",
       "s5.s1h": "Measure",
