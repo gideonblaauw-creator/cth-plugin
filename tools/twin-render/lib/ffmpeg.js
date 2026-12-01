@@ -27,7 +27,7 @@ export function stitchVideo(frameDir, fps, outBase, durationS) {
     "-preset",
     "medium",
     "-crf",
-    "24",
+    "30",
     "-pix_fmt",
     "yuv420p",
     "-an",
@@ -47,7 +47,7 @@ export function stitchVideo(frameDir, fps, outBase, durationS) {
     "-b:v",
     "0",
     "-crf",
-    "32",
+    "52",
     "-an",
     webm,
   ]);
