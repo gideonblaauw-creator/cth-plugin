@@ -160,18 +160,18 @@
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
-  <div class="fp-video-wrap fp-video-wrap--cilog">
-    <video class="fp-showcase__video" muted loop playsinline preload="none" poster="assets/cilog-twin-still.png">
+  <div class="fp-video-wrap fp-video-wrap--cilog fp-cilog-media">
+    <video class="fp-showcase__video fp-cilog-media__live" muted loop playsinline preload="none" poster="assets/cilog-twin-still.png">
       <source src="assets/video/cilog-plume-v1.webm" type="video/webm" />
       <source src="assets/video/cilog-plume-v1-720p.mp4" type="video/mp4" />
     </video>
-    <img class="fp-video-poster-print" src="assets/cilog-twin-still.png" alt="CILOG plume still" />
-    <img class="fp-video-poster-screen" src="assets/cilog-twin-still.png" alt="CILOG plume poster for reduced motion" />
-    <p class="fp-video-cap">
-      <span class="t-es">Simulación ilustrativa · no es medición</span>
-      <span class="t-en">Illustrative simulation · not a measurement</span>
-    </p>
+    <img class="fp-video-poster-print fp-cilog-media__print" src="assets/cilog-twin-still.png" alt="" aria-hidden="true" />
+    <img class="fp-video-poster-screen fp-cilog-media__still" src="assets/cilog-twin-still.png" alt="" aria-hidden="true" />
   </div>
+  <p class="fp-video-cap fp-video-cap--cilog">
+    <span class="t-es">Simulación ilustrativa · no es medición</span>
+    <span class="t-en">Illustrative simulation · not a measurement</span>
+  </p>
   <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
@@ -246,15 +246,15 @@
   </header>
   <div class="fp-proof-trio--agv">
     <figure>
-      <img src="assets/proof-overview.png" alt="AGV living lab overview" />
+      <div class="fp-proof-crop" style="background-image: url('assets/proof-overview.png')" role="img" aria-label="AGV living lab overview"></div>
       <p class="cth-source"><span class="t-es"><a href="https://datalab.cleantechhub.net/app/#/lab/agv/overview">panorama AGV</a></span><span class="t-en"><a href="https://datalab.cleantechhub.net/app/#/lab/agv/overview">AGV overview</a></span></p>
     </figure>
     <figure>
-      <img src="assets/proof-living-lab-air.png" alt="AGV air tab" />
+      <div class="fp-proof-crop" style="background-image: url('assets/proof-living-lab-air.png')" role="img" aria-label="AGV air tab"></div>
       <p class="cth-source"><span class="t-es"><a href="https://datalab.cleantechhub.net/app/#/lab/agv/air">pestaña Aire</a></span><span class="t-en"><a href="https://datalab.cleantechhub.net/app/#/lab/agv/air">Air tab</a></span></p>
     </figure>
     <figure>
-      <img src="assets/cilog-twin-still.png" alt="AGV Air4U sandbox still" />
+      <div class="fp-proof-crop" style="background-image: url('assets/cilog-twin-still.png')" role="img" aria-label="AGV Air4U sandbox still"></div>
       <p class="cth-source"><span class="t-es"><a href="https://datalab.cleantechhub.net/app/#/sandbox/agv-air4u">sandbox Air4U</a></span><span class="t-en"><a href="https://datalab.cleantechhub.net/app/#/sandbox/agv-air4u">Air4U sandbox</a></span></p>
     </figure>
   </div>
