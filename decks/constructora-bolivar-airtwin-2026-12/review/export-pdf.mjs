@@ -65,7 +65,22 @@ async function waitForSlide(page, index) {
     () => [...document.images].every((img) => img.complete && img.naturalWidth > 0),
     { timeout: 15000 }
   ).catch(() => {});
-  await new Promise((r) => setTimeout(r, 500));
+  await page.evaluate(() =>
+    new Promise((resolve) => {
+      const target = document.querySelector(".slides");
+      if (!target) return resolve();
+      let done = false;
+      const finish = () => {
+        if (!done) {
+          done = true;
+          resolve();
+        }
+      };
+      target.addEventListener("transitionend", finish, { once: true });
+      setTimeout(finish, 3000);
+    })
+  );
+  await new Promise((r) => setTimeout(r, 1500));
 }
 
 const { server, baseUrl } = await startStaticServer(DECK_ROOT);

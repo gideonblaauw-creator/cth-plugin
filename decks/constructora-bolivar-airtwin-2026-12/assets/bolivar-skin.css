@@ -504,3 +504,13 @@ body.print-pdf.deck-bolivar-airtwin-2026-12 .reveal .slides section.fp {
   overflow: hidden !important;
   height: 810px !important;
 }
+
+/* Reveal fade keeps past/future at opacity:0 but display:flex — scaled viewports composited cover bleed */
+body.deck-bolivar-airtwin-2026-12 .reveal .slides > section.fp.past,
+body.deck-bolivar-airtwin-2026-12 .reveal .slides > section.fp.future {
+  visibility: hidden;
+}
+
+body.deck-bolivar-airtwin-2026-12 .reveal .slides > section.fp.present {
+  visibility: visible;
+}
