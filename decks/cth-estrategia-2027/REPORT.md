@@ -66,3 +66,16 @@ All **&lt; 50 MB** — no transcode. Playback: `controls`, `preload="none"`, `mu
 - `[PENDIENTE]` items retained wherever sources mark them (BDO audit, CLP metrics, Luma attendance, EO Otrosí, Nexus reconciliation, Academy LMS, HR transitions, risk matrix).
 
 **Checker:** do not treat this report as PASS.
+
+## Checker fix pass (2 Dec 2026 Hands — PR #210 conditional)
+
+| Fix | Action |
+|-----|--------|
+| Unsourced stats | Removed **9 cities**, **105 country-prefix** breakdown, and **38 org / 6 confirmations** from slide copy (not in `SOURCES.md`; no corroborating row in repo). Retained sourced neighbours (MubOn 115/411,752/14,000/157; Nexus **478**; Datalab **3** datasets). |
+| Nexus hero | Replaced `datalab-data-first.webp` (unsourced chart percentages) with `magdalena.webp` + credit from `image-credits.md`. |
+| Split-hero layout (slides 5, 6, 9, 12) | Shorter hero crop (`max-height: 440px`); `overflow: visible` on figure so credits print; tighter head/bullet/details spacing in `estrategia-skin.css`. |
+| Ecosystem subtitles | Explicit `.fp-ecosystem .fp-pillar-card .fp-card__text { font-size: 24px; }`; card min-height 440px. |
+
+### Legacy assets (advisory)
+
+Unreferenced by `index.html` / build output (kept on disk): `cacao.jpg`, `magdalena.jpg`, `chingaza.jpg`, `baviera-fachada.png`, `cocora.jpg` (webp variants used on slides where applicable). `datalab-data-first.webp` no longer on slides but retained under `assets/` for provenance.
