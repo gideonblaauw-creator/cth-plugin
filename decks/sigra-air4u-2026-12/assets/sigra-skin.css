@@ -611,3 +611,92 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
   border-radius: 16px;
   border: 3px solid var(--cth-cyan);
 }
+
+.fp-innov-grid--gaps {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.fp-innov-grid--gaps .fp-card__text {
+  font-size: 18px !important;
+  line-height: 1.38 !important;
+}
+
+.fp-innov-grid--layers {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.fp-innov-grid--layers .fp-card {
+  min-height: 220px;
+}
+
+.reveal .slides section.fp.fp-gap-deck,
+.reveal .slides section.fp.fp-living-lab {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 88px;
+}
+
+.reveal .slides section.fp.fp-gap-deck .fp-head,
+.reveal .slides section.fp.fp-living-lab .fp-head {
+  margin-bottom: 22px;
+}
+
+.reveal .slides section.fp.fp-data-table {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 88px;
+}
+
+.reveal .fp-data-table .fp-stat-band {
+  margin-bottom: 14px;
+}
+
+.reveal .fp-data-table .fp-stat-band article {
+  padding: 12px 22px;
+}
+
+.reveal .fp-data-table .fp-stat-band strong {
+  font-size: 36px;
+}
+
+.fp-table-wrap--compact {
+  flex: 0 1 auto;
+  max-height: 380px;
+  overflow: hidden;
+}
+
+.reveal .fp-table--compact {
+  font-size: 17px;
+  line-height: 1.22;
+}
+
+.reveal .fp-table--compact th {
+  padding: 8px 12px;
+  font-size: 16px;
+}
+
+.reveal .fp-table--compact td {
+  padding: 6px 12px;
+}
+
+.reveal .fp-data-table > .cth-source {
+  margin-top: 10px !important;
+  margin-bottom: 42px !important;
+  font-size: 14px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.fp-cover--hero .fp-cover__photo-source {
+  margin-bottom: 44px !important;
+}
+
+.fp-photo-hero--unblocked::before {
+  display: none !important;
+}
