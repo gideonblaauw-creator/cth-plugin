@@ -152,7 +152,7 @@
   border: 3px solid var(--cth-cyan);
   min-height: 420px;
   background-size: cover;
-  background-position: 28% center;
+  background-position: center center;
 }
 
 /* Language toggle above Reveal UI */
@@ -712,6 +712,22 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
 
 .fp-cover--hero .fp-cover__photo-source {
   margin-bottom: 44px !important;
+}
+
+/* ES cover: longer title/sub — keep source line above footer */
+html[data-deck-lang="es"] .fp-cover--hero.fp-cover {
+  padding-bottom: 92px;
+}
+
+html[data-deck-lang="es"] .fp-cover--hero .fp-cover__sub {
+  font-size: 30px;
+  line-height: 1.28;
+  margin-bottom: 18px !important;
+}
+
+html[data-deck-lang="es"] .fp-cover--hero .fp-cover__photo-source {
+  margin-bottom: 54px !important;
+  max-width: calc(100% - 200px);
 }
 
 .fp-photo-hero--unblocked::before {
