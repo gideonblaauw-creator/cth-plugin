@@ -184,15 +184,20 @@ body.deck-static .fragment {
   min-height: 0;
 }
 
+.reveal .slides section.fp.fp-showcase {
+  padding-bottom: 108px;
+}
+
 .fp-showcase .fp-video-wrap {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
+  max-height: calc(810px - 250px);
   justify-content: flex-start;
   align-items: flex-start;
   width: min(1180px, 100%);
   margin-left: auto;
   margin-right: auto;
-  padding-bottom: 96px;
+  padding-bottom: 0;
   box-sizing: border-box;
 }
 
@@ -201,7 +206,7 @@ body.deck-static .fragment {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
 }
 
