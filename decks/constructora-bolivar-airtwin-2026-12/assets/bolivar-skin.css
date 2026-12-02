@@ -171,6 +171,30 @@
   gap: 12px;
 }
 
+.fp-video-frame {
+  position: relative;
+  display: inline-block;
+  max-width: min(1180px, 100%);
+}
+
+.fp-video-chip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-block;
+  background: rgba(12, 73, 138, 0.88);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  pointer-events: none;
+}
+
 .fp-showcase {
   display: flex;
   flex-direction: column;
@@ -285,6 +309,24 @@ body.print-pdf.deck-bolivar-airtwin-2026-12 .fp-video-poster-print {
 
 .fp-video-poster-print {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.print-pdf).deck-bolivar-airtwin-2026-12 .fp-video-wrap--sim video {
+    display: none !important;
+  }
+
+  body:not(.print-pdf).deck-bolivar-airtwin-2026-12 .fp-video-wrap--sim .fp-video-poster-print {
+    display: block !important;
+    width: auto;
+    max-width: min(1180px, 100%);
+    max-height: min(400px, calc((810px - 300px) * 0.85));
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    border: 3px solid var(--cth-cyan);
+    box-shadow: 0 12px 36px rgba(12, 73, 138, 0.18);
+  }
 }
 
 /* Statement + key-facts — site panels (no text on photo) */

@@ -132,12 +132,15 @@
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
-  <div class="fp-video-wrap">
-    <video class="fp-showcase__video" muted loop playsinline controls preload="metadata" poster="assets/baviera-plume-orbit-poster.jpg">
-      <source src="assets/baviera-plume-orbit.webm" type="video/webm" />
-      <source src="assets/baviera-plume-orbit.mp4" type="video/mp4" />
-    </video>
-    <img class="fp-video-poster-print" src="assets/baviera-plume-orbit-poster.jpg" alt="Plume orbit over Baviera Park" />
+  <div class="fp-video-wrap fp-video-wrap--sim">
+    <div class="fp-video-frame">
+      <video class="fp-showcase__video fp-sim-video" muted loop playsinline preload="none" poster="assets/video/bolivar-aire-v4-poster.jpg">
+        <source src="assets/video/bolivar-aire-v4.webm" type="video/webm" />
+        <source src="assets/video/bolivar-aire-v4-720p.mp4" type="video/mp4" />
+      </video>
+      <span class="fp-video-chip" aria-hidden="true"><span class="t-es">simulación ilustrativa</span><span class="t-en">illustrative simulation</span></span>
+    </div>
+    <img class="fp-video-poster-print" src="assets/video/bolivar-aire-v4-poster.jpg" alt="Plume orbit over Baviera Park" />
     <p class="fp-video-cap">
       <span class="t-es">Simulación ilustrativa · Modelo gaussiano de pluma + edificaciones OpenStreetMap · no es una medición</span>
       <span class="t-en">Illustrative simulation · Gaussian plume model + OpenStreetMap buildings · not a measurement</span>
@@ -334,8 +337,11 @@
     if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
     if (isDecktape) document.body.classList.add("deck-static");
 
+    const reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     function syncShowcaseVideo() {
-      if (isPrinting || isDecktape) return;
+      if (isPrinting || isDecktape || reduceMotion) return;
       document.querySelectorAll("section.fp-showcase").forEach((slide) => {
         const video = slide.querySelector("video");
         if (!video) return;
