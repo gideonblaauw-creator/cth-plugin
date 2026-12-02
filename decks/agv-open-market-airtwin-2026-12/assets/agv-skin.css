@@ -635,13 +635,144 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
   min-height: 220px;
 }
 
+.reveal .slides section.fp.fp-cover--navy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 88px 80px;
+  background: #002855 !important;
+}
+
+.fp-cover__logo--navy {
+  height: 72px;
+  width: auto;
+  margin: 12px 0 28px;
+}
+
+.fp-cover__title--navy {
+  font-size: 52px !important;
+  line-height: 1.14 !important;
+  color: #ffffff !important;
+  max-width: 1240px;
+  margin: 0 0 24px !important;
+}
+
+.fp-cover__sub--navy {
+  font-size: 26px !important;
+  line-height: 1.38 !important;
+  color: #b2eefa !important;
+  max-width: 1100px;
+  margin: 0 0 0 !important;
+}
+
+.fp-cilog-video .fp-video-wrap--cilog {
+  width: calc(100% - 16px);
+  margin: 8px 8px 52px;
+  max-height: 540px;
+}
+
+.fp-cilog-video .fp-showcase__video,
+.fp-cilog-video .fp-video-poster-print,
+.fp-cilog-video .fp-video-poster-screen {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 3px solid var(--cth-cyan);
+  display: block;
+}
+
+.fp-air4u-slide {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 72px !important;
+  overflow: hidden;
+}
+
+.fp-air4u-slide .fp-head {
+  margin-bottom: 10px !important;
+}
+
+.fp-air4u-slide .fp-title {
+  font-size: 34px !important;
+  line-height: 1.12 !important;
+}
+
+.fp-air4u-slide .fp-nx-card {
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.fp-air4u-slide .fp-nx-card__logo {
+  width: 130px;
+}
+
+.fp-air4u-slide .fp-card__text {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  margin-bottom: 6px !important;
+}
+
+.fp-air4u-slide .fp-nx-ribbon {
+  margin: 8px 0 6px;
+}
+
+.fp-air4u-slide .fp-nx-ribbon span {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+
+.fp-air4u-slide .fp-nx-wrap {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+  margin-bottom: 0;
+  flex: 0 0 auto;
+}
+
+.fp-air4u-slide .fp-nx-wrap .fp-card {
+  padding: 10px 11px !important;
+  min-height: 0 !important;
+}
+
+.fp-air4u-slide .fp-nx-wrap .fp-card__title {
+  font-size: 14px !important;
+  margin-bottom: 4px !important;
+}
+
+.fp-air4u-slide .fp-nx-wrap .fp-card__text {
+  font-size: 12.5px !important;
+  line-height: 1.32 !important;
+}
+
+.fp-air4u-slide .cth-source {
+  margin-top: 4px !important;
+  margin-bottom: 0 !important;
+  font-size: 14px !important;
+}
+
+.fp-proof-slide {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 68px !important;
+  overflow: hidden;
+}
+
+.fp-proof-slide .fp-head {
+  margin-bottom: 8px !important;
+}
+
 .fp-proof-trio--agv {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin: 0 8px 52px;
+  gap: 12px;
+  margin: 0 4px 48px;
   align-items: stretch;
-  height: min(520px, calc(100% - 200px));
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(810px - 188px);
 }
 
 .fp-proof-trio--agv figure {
@@ -654,8 +785,9 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
 .fp-proof-trio--agv img {
   flex: 1 1 auto;
   width: 100%;
-  min-height: 380px;
-  max-height: 480px;
+  min-height: 460px;
+  max-height: 560px;
+  height: 100%;
   object-fit: contain;
   border-radius: 12px;
   border: 3px solid var(--cth-cyan);
