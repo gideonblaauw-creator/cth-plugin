@@ -31,7 +31,8 @@
 .reveal .fp-foot { position: absolute; left: 96px; right: 220px; bottom: 30px; display: flex; gap: 32px; font-size: 18px; color: #69B5FA; z-index: 2; }
 .reveal .fp-foot .fp-conf { font-weight: 700; color: #0C498A; text-transform: uppercase; letter-spacing: 0.08em; }
 .reveal .fp-foot--dark, .reveal .fp-foot--dark .fp-conf { color: #B2EEFA; }
-.reveal .slide-number { font-family: "Open Sans", sans-serif; font-size: 18px; background: #0C498A; color: #FFFFFF; border-radius: 20px; padding: 6px 14px; right: 40px; bottom: 26px; }
+.reveal .slide-number { font-family: "Open Sans", sans-serif; font-size: 18px; background: #0C498A; color: #FFFFFF; border-radius: 20px; padding: 6px 14px; right: 132px; bottom: 30px; z-index: 1; }
+.reveal .controls { z-index: 3; }
 .reveal .slide-number a { color: #FFFFFF; }
 
 /* decorative */

@@ -32,6 +32,13 @@ body.deck-fluvia-mompox-2026-12 .pdf-dl-fixed {
 }
 
 @media (max-width: 480px) {
+  body.deck-fluvia-mompox-2026-12 .reveal .slide-number {
+    right: 112px;
+    bottom: 32px;
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+
   body.deck-fluvia-mompox-2026-12 .pdf-dl-fixed {
     padding: 10px 14px;
     font-size: 10px;
