@@ -30,6 +30,7 @@ function smoothPoly(feature) {
 
 function main() {
   const raw = JSON.parse(fs.readFileSync(floodIn, "utf8"));
+  const buildings = JSON.parse(fs.readFileSync(buildingsIn, "utf8"));
   const byLevel = [...raw.features].sort((a, b) => a.properties.level - b.properties.level);
   const cum = {};
   let cumulative = null;
@@ -40,17 +41,46 @@ function main() {
     cumulative = cumulative ? turf.union(turf.featureCollection([cumulative, sm])) : sm;
     cum[lv] = cumulative;
   }
+  const floodedBuildings = buildings.features.filter((b) => b.properties?.flood_affected);
+
+  /** Water geometry = buffered flood_affected footprints inside illustrative levels (not the raw strip polygon). */
+  const clippedCum = {};
+  for (const lv of [1, 2, 3]) {
+    if (!cum[lv]) continue;
+    const parts = [];
+    for (const b of floodedBuildings) {
+      try {
+        const c = turf.centroid(b);
+        if (!turf.booleanPointInPolygon(c, cum[lv])) continue;
+        parts.push(
+          turf.feature(b.geometry, { level: lv, kind: "flood", footprint: true }),
+        );
+      } catch {
+        /* skip */
+      }
+    }
+    if (!parts.length) continue;
+    try {
+      clippedCum[lv] = turf.union(turf.featureCollection(parts));
+    } catch {
+      clippedCum[lv] = parts[0];
+    }
+  }
+
   const stepped = [];
   for (let step = 0.1; step <= 3.001; step += 0.1) {
     const level = Math.round(step * 10) / 10;
     const bucket = Math.min(3, Math.ceil(level - 0.0001));
-    if (cum[bucket]) {
+    if (clippedCum[bucket]) {
       stepped.push(
-        turf.feature(cum[bucket].geometry, { level, kind: "flood", cumulative_m: bucket }),
+        turf.feature(clippedCum[bucket].geometry, {
+          level,
+          kind: "flood",
+          cumulative_m: bucket,
+        }),
       );
     }
   }
-  stepped.push(turf.feature({ type: "Polygon", coordinates: [[]] }, { level: -99, kind: "flood" }));
   fs.writeFileSync(
     path.join(data, "mompox-flood-smooth.geojson"),
     JSON.stringify({ type: "FeatureCollection", features: stepped }),
@@ -58,7 +88,6 @@ function main() {
 
   const unesco = JSON.parse(fs.readFileSync(unescoIn, "utf8")).features[0];
   const unescoPoly = turf.polygon(unesco.geometry.coordinates);
-  const buildings = JSON.parse(fs.readFileSync(buildingsIn, "utf8"));
   for (const f of buildings.features) {
     try {
       const c = turf.centroid(f);
@@ -70,19 +99,36 @@ function main() {
   }
   fs.writeFileSync(path.join(data, "mompox-buildings-tagged.geojson"), JSON.stringify(buildings));
 
-  const riverLine = turf.lineString([
-    [-74.4265, 9.2348],
-    [-74.4218, 9.2375],
-    [-74.4175, 9.2398],
-    [-74.4138, 9.2425],
-    [-74.4105, 9.246],
-  ]);
-  const river = turf.buffer(riverLine, 0.045, { units: "kilometers" });
-  river.properties = { kind: "river" };
+  // River channel comes from OSM raster tiles — do not buffer a centreline (creates the bogus km-wide band).
+  const rawAudit = raw.features.map((f, i) => ({
+    index: i,
+    level: f.properties?.level,
+    bbox: turf.bbox(f).map((x) => +x.toFixed(5)),
+  }));
+
+  for (const row of rawAudit) {
+    console.log(`flood raw level ${row.level} id:${row.index} bbox`, row.bbox);
+  }
+
   fs.writeFileSync(
-    path.join(data, "mompox-river.geojson"),
-    JSON.stringify({ type: "FeatureCollection", features: [river] }),
+    path.join(data, "mompox-flood-audit.json"),
+    JSON.stringify(
+      {
+        dropped: [
+          "mompox-river.geojson (centreline buffer strip)",
+          "flood level -99 empty ring (MapLibre fullscreen triangulation)",
+          "river reach buffer in clip mask (km-wide band along centreline)",
+        ],
+        clip_mask: "flood_affected building footprints inside illustrative level hull (strip polygons not drawn)",
+        flooded_building_count: floodedBuildings.length,
+        raw_flood_features: rawAudit,
+        smooth_step_features: stepped.length,
+      },
+      null,
+      2,
+    ),
   );
+
   console.log("wrote flood-smooth", stepped.length, "buildings", buildings.features.length);
 }
 

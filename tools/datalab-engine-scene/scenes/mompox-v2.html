@@ -36,26 +36,17 @@
         version: 8,
         sources: {
           osm: { type: "raster", tiles: [OSM], tileSize: 256 },
-          river: { type: "geojson", data: "/data/mompox-river.geojson" },
           flood: { type: "geojson", data: "/data/mompox-flood-smooth.geojson" },
           buildings: { type: "geojson", data: "/data/mompox-buildings-tagged.geojson" },
         },
         layers: [
           { id: "osm", type: "raster", source: "osm" },
-          { id: "river-fill", type: "fill", source: "river", paint: { "fill-color": "#4A90D9", "fill-opacity": 0.92 } },
           {
             id: "flood-water-fill",
             type: "fill",
             source: "flood",
-            filter: ["==", ["get", "level"], -99],
+            filter: ["==", ["literal", 1], 0],
             paint: { "fill-color": "#69B5FA", "fill-opacity": 0.75 },
-          },
-          {
-            id: "flood-shoreline",
-            type: "line",
-            source: "flood",
-            filter: ["==", ["get", "level"], -99],
-            paint: { "line-color": "#B2EEFA", "line-width": 1.5, "line-opacity": 0.95 },
           },
           {
             id: "buildings",
@@ -89,10 +80,8 @@
 
     function setFloodLevel(m) {
       const lv = nearestLevel(m);
-      const filter = lv > 0 ? ["==", ["get", "level"], lv] : ["==", ["get", "level"], -99];
-      for (const id of ["flood-water-fill", "flood-shoreline"]) {
-        if (map.getLayer(id)) map.setFilter(id, filter);
-      }
+      const filter = lv > 0 ? ["==", ["get", "level"], lv] : ["==", ["literal", 1], 0];
+      if (map.getLayer("flood-water-fill")) map.setFilter("flood-water-fill", filter);
       document.getElementById("hud").innerHTML =
         `+${(Number(m) || 0).toFixed(1)} m<small>Simulación ilustrativa / Illustrative simulation</small>`;
     }

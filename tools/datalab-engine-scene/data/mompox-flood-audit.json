@@ -1,0 +1,42 @@
+{
+  "dropped": [
+    "mompox-river.geojson (centreline buffer strip)",
+    "flood level -99 empty ring (MapLibre fullscreen triangulation)",
+    "river reach buffer in clip mask (km-wide band along centreline)"
+  ],
+  "clip_mask": "flood_affected building footprints inside illustrative level hull (strip polygons not drawn)",
+  "flooded_building_count": 260,
+  "raw_flood_features": [
+    {
+      "index": 0,
+      "level": 1,
+      "bbox": [
+        -74.4239,
+        9.23921,
+        -74.42178,
+        9.2422
+      ]
+    },
+    {
+      "index": 1,
+      "level": 2,
+      "bbox": [
+        -74.42449,
+        9.23871,
+        -74.42178,
+        9.2422
+      ]
+    },
+    {
+      "index": 2,
+      "level": 3,
+      "bbox": [
+        -74.42631,
+        9.23747,
+        -74.42178,
+        9.2422
+      ]
+    }
+  ],
+  "smooth_step_features": 30
+}

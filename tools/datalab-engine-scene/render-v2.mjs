@@ -169,7 +169,10 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   const prep = shot.prepare_script;
   if (prep) {
-    spawnSync("node", [path.join(__dirname, prep)], { stdio: "inherit" });
+    const prepRun = spawnSync("node", [path.join(__dirname, prep)], { stdio: "inherit" });
+    if (prepRun.status !== 0) {
+      throw new Error(`prepare failed: ${prep}`);
+    }
   }
 
   const cap = await captureFrames(shot, out);

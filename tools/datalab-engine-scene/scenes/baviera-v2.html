@@ -33,6 +33,9 @@
     const pitch = Number(p.get("pitch") || 58);
     const bearing0 = Number(p.get("bearing") || 20);
 
+    let buildingsFc = { type: "FeatureCollection", features: [] };
+    const buildingLayers = [];
+
     const map = new maplibregl.Map({
       container: "map",
       style: {
@@ -40,7 +43,6 @@
         sources: {
           osm: { type: "raster", tiles: [OSM], tileSize: 256 },
           plume: { type: "geojson", data: "/data/baviera-plume-points.geojson" },
-          buildings: { type: "geojson", data: "/data/baviera-buildings.geojson" },
           site: { type: "geojson", data: "/data/baviera-site.geojson" },
         },
         layers: [
@@ -65,17 +67,7 @@
               ],
             },
           },
-          {
-            id: "buildings",
-            type: "fill-extrusion",
-            source: "buildings",
-            filter: ["!=", ["get", "baviera"], true],
-            paint: {
-              "fill-extrusion-color": ["case", ["<", ["get", "height_m"], 18], "#69B5FA", "#0C498A"],
-              "fill-extrusion-height": ["get", "height_m"],
-              "fill-extrusion-opacity": 0.94,
-            },
-          },
+          ...buildingLayers,
           {
             id: "baviera-fill",
             type: "fill",
@@ -134,12 +126,56 @@
       },
     };
 
+    function markReady() {
+      if (window.__datalabEngine.ready) return;
+      updatePlume();
+      window.__datalabEngine.ready = true;
+      window.dispatchEvent(new Event("datalab-engine-ready"));
+    }
+
+    /** Only OSM footprints from prepare audit — never synthetic fallbacks. */
+    async function mountBuildings() {
+      let audit = { source: "none", count: 0 };
+      try {
+        const ar = await fetch("/data/baviera-buildings-audit.json");
+        audit = await ar.json();
+      } catch {
+        /* no audit */
+      }
+      if (audit.source !== "overpass" || !audit.count) return;
+
+      try {
+        const r = await fetch(`/data/baviera-buildings.geojson?v=${audit.count}`);
+        buildingsFc = await r.json();
+      } catch {
+        return;
+      }
+      if (!buildingsFc.features?.length) return;
+      map.addSource("buildings", { type: "geojson", data: buildingsFc });
+      map.addLayer(
+        {
+          id: "buildings",
+          type: "fill-extrusion",
+          source: "buildings",
+          filter: ["!=", ["get", "baviera"], true],
+          paint: {
+            "fill-extrusion-color": ["case", ["<", ["get", "height_m"], 18], "#EDE6D6", "#CFD8DC"],
+            "fill-extrusion-height": ["get", "height_m"],
+            "fill-extrusion-opacity": 0.92,
+          },
+        },
+        "baviera-fill",
+      );
+    }
+
     map.on("load", () => {
       map.setTerrain(null);
-      map.once("idle", () => {
-        updatePlume();
-        window.__datalabEngine.ready = true;
-        window.dispatchEvent(new Event("datalab-engine-ready"));
+      const idleTimer = setTimeout(markReady, 8000);
+      mountBuildings().finally(() => {
+        map.once("idle", () => {
+          clearTimeout(idleTimer);
+          markReady();
+        });
       });
     });
   </script>
