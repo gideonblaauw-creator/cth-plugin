@@ -132,7 +132,7 @@
 }
 
 .reveal .fp-year-toggle .fp-stat {
-  min-height: 380px;
+  min-height: 300px;
   transition: opacity 0.2s;
 }
 .reveal .fp-year-hidden {
@@ -163,4 +163,72 @@ body.print-pdf .fp-ix-toggle button {
 }
 html.export .fp-ix-slider input {
   pointer-events: none;
+}
+
+/* Expandable board context (≥24px body) */
+.reveal .fp-context-detail {
+  margin-top: 16px;
+  border: 2px solid var(--cth-cyan);
+  border-radius: 14px;
+  padding: 4px 20px 12px;
+  background: #f8fcff;
+}
+.reveal .fp-context-detail summary {
+  cursor: pointer;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--cth-navy);
+  padding: 12px 0;
+  list-style: none;
+}
+.reveal .fp-context-detail summary::-webkit-details-marker {
+  display: none;
+}
+.reveal .fp-context-detail[open] summary {
+  border-bottom: 1px solid var(--cth-cyan);
+  margin-bottom: 12px;
+}
+.reveal .fp-bullets--compact li {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+/* Living Lab money-shot videos (no autoplay; poster for PDF) */
+.reveal .fp-showcase .fp-video-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48px 8px;
+}
+.reveal .fp-video-wrap video,
+.reveal .fp-showcase__video {
+  width: auto;
+  max-width: min(1180px, 100%);
+  max-height: min(680px, 58vh);
+  border-radius: 16px;
+  border: 3px solid var(--cth-cyan);
+  background: #000;
+}
+.reveal .fp-video-cap {
+  font-size: 24px;
+  color: var(--cth-forest);
+  text-align: center;
+  margin-top: 14px !important;
+  max-width: 1180px;
+}
+.reveal .fp-video-poster-print {
+  display: none;
+}
+body.print-pdf .fp-video-wrap video {
+  display: none !important;
+}
+body.print-pdf .fp-video-poster-print {
+  display: block !important;
+  max-width: 1180px;
+  width: 100%;
+  border-radius: 16px;
+  border: 3px solid var(--cth-cyan);
 }

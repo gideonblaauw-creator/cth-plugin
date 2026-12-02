@@ -8,10 +8,12 @@ import { execSync } from "child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
-const REVIEW = path.join(DECK_ROOT, "review");
+const REVIEW = process.env.REVIEW_DIR
+  ? path.resolve(process.env.REVIEW_DIR)
+  : path.join(DECK_ROOT, "review");
 const DIST_DIR = path.join(DECK_ROOT, "dist");
 const DIST_HTML = path.join(DIST_DIR, "index.html");
-const SLIDES = 18;
+const SLIDES = 20;
 
 const require = createRequire(
   path.resolve(DECK_ROOT, "../../tools/reveal/package.json")
@@ -30,6 +32,9 @@ function contentType(filePath) {
   if (filePath.endsWith(".css")) return "text/css";
   if (filePath.endsWith(".js")) return "application/javascript";
   if (filePath.endsWith(".jpg")) return "image/jpeg";
+  if (filePath.endsWith(".webp")) return "image/webp";
+  if (filePath.endsWith(".mp4")) return "video/mp4";
+  if (filePath.endsWith(".webm")) return "video/webm";
   if (filePath.endsWith(".png")) return "image/png";
   if (filePath.endsWith(".woff2")) return "font/woff2";
   return "application/octet-stream";
@@ -83,7 +88,7 @@ try {
   const contactPath = path.join(REVIEW, "contact-sheet.png");
   if (fs.existsSync("/usr/bin/montage")) {
     execSync(
-      `montage ${slideFiles.map((f) => `"${f}"`).join(" ")} -tile 6x3 -geometry 320x180+2+2 -background white "${contactPath}"`,
+      `montage ${slideFiles.map((f) => `"${f}"`).join(" ")} -tile 5x4 -geometry 320x180+2+2 -background white "${contactPath}"`,
       { stdio: "inherit" }
     );
   }

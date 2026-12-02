@@ -32,6 +32,29 @@ All numbers trace to **Gideon via Orchestrator, 1 Dec 2026** — Strategy Brief 
 | Datalab USD 40K = 10 × USD 4K | Part 2 · For you to check |
 | Growth fee-model vs International draft (open check) | Part 1 & 2 · For you to check |
 
+## v2 additions (1 Dec 2026 Hands — board pack & balance deck)
+
+Archive paths on VPS:
+
+- `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/brief/CTH-Estrategia-2027-brief-v1.1.pdf`
+- `/opt/claude-files/Projects/Advisory-Board/06-pack-q4-2026/report/report-advisory-board-2026-en-v9.2.docx`
+- `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/deck/Estrategia-2027-y-balance-2026-deck-v1.3.pdf`
+
+| Value / claim | Source |
+|---------------|--------|
+| EO × Externado; Otrosí [PENDIENTE]; CLP Cohort 8 Externado; framework agreement 3 Jul 2024 | Report v9.2 §§3–4 |
+| P4G WRI G3470 close 31 Mar 2026; MubOn 115 points · 411,752 kWh · 14,000 users · 157 tCO₂e | Report v9.2 §2; balance deck v1.3 slide 4 (MubOn operating, not CTH revenue) |
+| BDO close-out audit [PENDIENTE] | Report v9.2 §2; balance deck v1.3 |
+| Datalab showcase Oct 2026: 93 profiles, 3 datasets | Report v9.2 §5; balance deck v1.3 slide 6 |
+| Datathon 24 Nov 2026; Luma attendance [PENDIENTE]; pilot agreement [PENDIENTE] | Report v9.2 §5 |
+| Nexus 478 map actors (Oct 2026 wave); reconciliation [PENDIENTE] | Report v9.2 §6; balance deck v1.3 slide 7 |
+| REIN cumulative: 5 countries · 3,000+ applications · 222 incubated · USD 23M+ raised | Balance deck v1.3 slide 7 (network cumulative, not 2026-only) |
+| Academy LMS 2026 · staff transitions · risk matrix [PENDIENTE] | Report v9.2 §§8, 10; balance deck v1.3 slide 8 |
+| Mompox video caption (flood +2 m orbit) | `decks/fluvia-mompox-2026-12` PR #199 |
+| Baviera air twin video caption (plume orbit) | `decks/constructora-bolivar-airtwin-2026-12` PR #198 |
+
+**CTH International 2027 strategy draft:** searched under `/opt/claude-files/Projects/` (filename patterns `*international*`, `*International*`, `*2027*`) — **not found**. Gates/rubric on Growth table still reference brief wording; fee-model check in Notes remains open.
+
 **Not invented**
 
 - No scores on equal-weight radar (structure only at 100,100,100,100).

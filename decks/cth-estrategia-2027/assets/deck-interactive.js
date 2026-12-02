@@ -270,6 +270,7 @@
     if (!wrap) return;
     var y2026 = $("#view-2026");
     var y2027 = $("#view-2027");
+    var yDetail = $("#context-2026-detail");
     var btns = wrap.querySelectorAll(".fp-ix-toggle button[data-year]");
     btns.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -280,6 +281,7 @@
         });
         if (y2026) y2026.classList.toggle("fp-year-hidden", yr !== "2026");
         if (y2027) y2027.classList.toggle("fp-year-hidden", yr !== "2027");
+        if (yDetail) yDetail.classList.toggle("fp-year-hidden", yr !== "2026");
       });
     });
   }
