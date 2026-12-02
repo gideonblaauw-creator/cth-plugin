@@ -134,4 +134,28 @@ Tester: `/tmp/ix-check.mjs` + supplemental Puppeteer eval (checker run 2026-12-0
 
 ---
 
+## Re-check (independent · 2026-12-02 UTC)
+
+**Role:** Independent re-checker (neither maker nor fixer)  
+**Fix commit verified:** `b0449f8` (`fix(deck): v3 CHECK items — Teclogi layout, Nexus map default, Datathon venue`)  
+**Regression run:** `tools/reveal/build.sh cth-estrategia-2027` exit 0 (23 slides) · `CHROME_PATH=/usr/bin/google-chrome-stable tools/reveal/lint.sh cth-estrategia-2027` **lint OK** · PDF **23** pages (`pypdf`) · headless Puppeteer interactive matrix **18/18 PASS**, **no console errors**.
+
+| Target | Result | Evidence |
+|--------|--------|----------|
+| Slide **10** Teclogi — credit vs `cth-source` | **PASS** | Bounding-box gap **52.1px** (`#slide-growth-teclogi`); copy includes explicit “no deal terms, fees, valuation or investor names”. |
+| Slide **14** Nexus — default + Home | **PASS** | Default `data-shot="map"` + `nexus-ecosystem-map.webp`; Home tab loads `nexus-home.webp` (crop CSS `object-position: center 42%`). |
+| Slide **6** Datathon | **PASS** | Default `datathon-capitolio.webp`; credit matches `image-credits.md` (Mavelus · Wikimedia · CC BY-SA 4.0); Venue ↔ Landing UI toggle swaps to `datathon-landing.webp`. |
+| `brief/V1.1-ATTESTATION.md` | **PASS** | States VPS SoT, lists non-claims (no VPS hash, no SSH confirmation); does not assert unverifiable byte identity. |
+| `REPORT.md` / CHECK slide index | **PASS** | Both use 1-based **6** Datathon, **10** Teclogi, **12** videos, **13** Mompox, **14** Nexus — matches 23 `<section>` slides and build print order. |
+| Living Lab videos (slide **12**) | **PASS** | SHA256 **match** `origin/deck/cth-estrategia-2027-v2` for all four media files; no `autoplay` attribute. |
+| People / credits | **PASS** | `image-credits.md` people rule; hero photos are landscapes, UI captures, or venue still without people. |
+
+**Review PNGs (1920×1080):** `review/v3-recheck/slide-06.png`, `slide-10.png`, `slide-14.png` (slide 14 capture shows ecosystem-map default).
+
+### Re-check verdict
+
+**PASS** — Fix commit `b0449f8` resolves the prior CONDITIONAL items (slide 10 overlap, slide 14 Nexus default/framing, slide 6 Capitolio venue + toggle, v1.1 attestation, slide index). Build/lint/PDF/interactives/videos regress clean. Brief v1.1 byte identity remains off-repo by design (`V1.1-ATTESTATION.md`); that limit is documented and is not a deck blocker.
+
+---
+
 *End of CHECK v3.*
