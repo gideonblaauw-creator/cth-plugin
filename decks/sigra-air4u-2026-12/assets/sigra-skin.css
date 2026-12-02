@@ -152,7 +152,7 @@
   border: 3px solid var(--cth-cyan);
   min-height: 420px;
   background-size: cover;
-  background-position: center;
+  background-position: 28% center;
 }
 
 /* Language toggle above Reveal UI */
@@ -665,24 +665,41 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
   font-size: 36px;
 }
 
-.fp-table-wrap--compact {
+.fp-table-duo--gri {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
   flex: 0 1 auto;
-  max-height: 380px;
-  overflow: hidden;
+  align-items: start;
+  width: 100%;
+}
+
+.fp-table-duo--gri .fp-table-wrap {
+  overflow: visible;
+  max-height: none;
+}
+
+.reveal .fp-data-table .fp-head {
+  margin-bottom: 18px;
+}
+
+.reveal .fp-data-table .fp-title {
+  font-size: 44px !important;
+  line-height: 1.12;
 }
 
 .reveal .fp-table--compact {
-  font-size: 17px;
-  line-height: 1.22;
+  font-size: 16px;
+  line-height: 1.18;
 }
 
 .reveal .fp-table--compact th {
-  padding: 8px 12px;
-  font-size: 16px;
+  padding: 6px 10px;
+  font-size: 15px;
 }
 
 .reveal .fp-table--compact td {
-  padding: 6px 12px;
+  padding: 5px 10px;
 }
 
 .reveal .fp-data-table > .cth-source {
