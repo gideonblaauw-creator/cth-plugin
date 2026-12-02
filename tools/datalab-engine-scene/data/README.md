@@ -1,6 +1,6 @@
 # Cached Mompox open data
 
-`mompox-buildings.geojson` and `mompox-flood-levels.geojson` are copied from the public production twin (`datalab.cleantechhub.net`, ODbL/OSM-derived). Regenerate only when the twin data changes; do not commit files larger than ~300 KB without review.
+`mompox-buildings.geojson` is copied from the public production twin (`datalab.cleantechhub.net`, ODbL/OSM-derived). **Flood levels** are regenerated locally via `node scripts/prepare-mompox-data.mjs` (AWS Terrarium DEM + river-connected fill); see `mompox-flood-audit.json`.
 
 ```bash
 curl -sS -o mompox-buildings.geojson \

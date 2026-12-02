@@ -42,11 +42,25 @@
         layers: [
           { id: "osm", type: "raster", source: "osm" },
           {
-            id: "flood-water-fill",
+            id: "flood-water-fill-low",
             type: "fill",
             source: "flood",
             filter: ["==", ["literal", 1], 0],
-            paint: { "fill-color": "#69B5FA", "fill-opacity": 0.75 },
+            paint: { "fill-color": "#69B5FA", "fill-opacity": 0 },
+          },
+          {
+            id: "flood-water-fill-high",
+            type: "fill",
+            source: "flood",
+            filter: ["==", ["literal", 1], 0],
+            paint: { "fill-color": "#69B5FA", "fill-opacity": 0 },
+          },
+          {
+            id: "flood-shoreline",
+            type: "line",
+            source: "flood",
+            filter: ["==", ["literal", 1], 0],
+            paint: { "line-color": "#B2EEFA", "line-width": 1.5, "line-opacity": 0.95 },
           },
           {
             id: "buildings",
@@ -72,18 +86,35 @@
       antialias: true,
     });
 
-    function nearestLevel(m) {
-      const lv = Math.round(Number(m) * 10) / 10;
-      if (lv <= 0) return -99;
-      return Math.min(3, lv);
-    }
+    const STEP = 0.25;
+    const HIDE = ["==", ["literal", 1], 0];
 
     function setFloodLevel(m) {
-      const lv = nearestLevel(m);
-      const filter = lv > 0 ? ["==", ["get", "level"], lv] : ["==", ["literal", 1], 0];
-      if (map.getLayer("flood-water-fill")) map.setFilter("flood-water-fill", filter);
+      m = Math.max(0, Math.min(3, Number(m) || 0));
+      const lo = Math.floor(m / STEP) * STEP;
+      const hi = Math.min(3, lo + STEP);
+      const t = m <= 0 ? 0 : lo === hi ? 1 : (m - lo) / STEP;
+      const active = m > 0.02;
+      const shoreLv = t > 0.45 ? hi : lo;
+
+      const loFilter = active && lo > 0 ? ["==", ["get", "level"], lo] : HIDE;
+      const hiFilter = active ? ["==", ["get", "level"], hi] : HIDE;
+      const loOp = active ? (lo > 0 ? 0.75 * (1 - t) : 0) : 0;
+      const hiOp = active ? 0.75 * (lo > 0 ? t : Math.min(1, m / STEP)) : 0;
+
+      if (map.getLayer("flood-water-fill-low")) {
+        map.setFilter("flood-water-fill-low", loFilter);
+        map.setPaintProperty("flood-water-fill-low", "fill-opacity", loOp);
+      }
+      if (map.getLayer("flood-water-fill-high")) {
+        map.setFilter("flood-water-fill-high", hiFilter);
+        map.setPaintProperty("flood-water-fill-high", "fill-opacity", hiOp);
+      }
+      if (map.getLayer("flood-shoreline")) {
+        map.setFilter("flood-shoreline", active ? ["==", ["get", "level"], shoreLv] : HIDE);
+      }
       document.getElementById("hud").innerHTML =
-        `+${(Number(m) || 0).toFixed(1)} m<small>Simulación ilustrativa / Illustrative simulation</small>`;
+        `+${m.toFixed(1)} m<small>Simulación ilustrativa / Illustrative simulation</small>`;
     }
 
     window.__datalabEngine = {

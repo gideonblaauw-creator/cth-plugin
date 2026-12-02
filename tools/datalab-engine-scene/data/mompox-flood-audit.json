@@ -1,42 +1,77 @@
 {
-  "dropped": [
-    "mompox-river.geojson (centreline buffer strip)",
-    "flood level -99 empty ring (MapLibre fullscreen triangulation)",
-    "river reach buffer in clip mask (km-wide band along centreline)"
+  "town_centre_in_level_3m": true,
+  "method": "terrarium-dem-flood-fill",
+  "terrarium_z": 15,
+  "bbox": [
+    -74.428,
+    9.236,
+    -74.418,
+    9.244
   ],
-  "clip_mask": "flood_affected building footprints inside illustrative level hull (strip polygons not drawn)",
-  "flooded_building_count": 260,
-  "raw_flood_features": [
+  "river_polys": 0,
+  "river_level_m": 14.6,
+  "vertical_scale": 2.75,
+  "areas": [
     {
-      "index": 0,
-      "level": 1,
-      "bbox": [
-        -74.4239,
-        9.23921,
-        -74.42178,
-        9.2422
-      ]
+      "level_m": 0,
+      "area_m2": 10708
     },
     {
-      "index": 1,
-      "level": 2,
-      "bbox": [
-        -74.42449,
-        9.23871,
-        -74.42178,
-        9.2422
-      ]
+      "level_m": 0.25,
+      "area_m2": 29210
     },
     {
-      "index": 2,
-      "level": 3,
-      "bbox": [
-        -74.42631,
-        9.23747,
-        -74.42178,
-        9.2422
-      ]
+      "level_m": 0.5,
+      "area_m2": 74713
+    },
+    {
+      "level_m": 0.75,
+      "area_m2": 196541
+    },
+    {
+      "level_m": 1,
+      "area_m2": 321416
+    },
+    {
+      "level_m": 1.25,
+      "area_m2": 630932
+    },
+    {
+      "level_m": 1.5,
+      "area_m2": 862534
+    },
+    {
+      "level_m": 1.75,
+      "area_m2": 1386607
+    },
+    {
+      "level_m": 2,
+      "area_m2": 1779292
+    },
+    {
+      "level_m": 2.25,
+      "area_m2": 2034164
+    },
+    {
+      "level_m": 2.5,
+      "area_m2": 2334672
+    },
+    {
+      "level_m": 2.75,
+      "area_m2": 2547419
+    },
+    {
+      "level_m": 3,
+      "area_m2": 2710688
     }
   ],
-  "smooth_step_features": 30
+  "monotonic_area": true,
+  "note": "Illustrative vertical scale ×2.75 (Terrarium ~4.7 m/px at z15).",
+  "dropped": [
+    "illustrative strip polygons (mompox-flood-levels from pilot)",
+    "building-footprint-only flood (run 3: invisible water)",
+    "mompox-river.geojson centreline buffer"
+  ],
+  "flood_step_m": 0.25,
+  "smooth_step_features": 130
 }
