@@ -107,12 +107,15 @@
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
-  <div class="fp-video-wrap">
-    <video class="fp-showcase__video" muted loop playsinline controls preload="metadata" poster="assets/mompox-flood-orbit-poster.jpg">
-      <source src="assets/mompox-flood-orbit.webm" type="video/webm" />
-      <source src="assets/mompox-flood-orbit.mp4" type="video/mp4" />
-    </video>
-    <img class="fp-video-poster-print" src="assets/mompox-flood-orbit-poster.jpg" alt="Fotograma inundación ilustrativa Mompox 0→3 m" />
+  <div class="fp-video-wrap fp-video-wrap--sim">
+    <div class="fp-video-frame">
+      <video class="fp-showcase__video fp-sim-video" muted loop playsinline preload="none" poster="assets/video/mompox-inundacion-v4-poster.jpg">
+        <source src="assets/video/mompox-inundacion-v4.webm" type="video/webm" />
+        <source src="assets/video/mompox-inundacion-v4-720p.mp4" type="video/mp4" />
+      </video>
+      <span class="fp-video-chip" data-i18n="sim.chip" aria-hidden="true">simulación ilustrativa</span>
+    </div>
+    <img class="fp-video-poster-print" src="assets/video/mompox-inundacion-v4-poster.jpg" alt="Fotograma inundación ilustrativa Mompox 0→3 m" />
     <p class="fp-video-cap" data-i18n="s4f.cap">Simulación ilustrativa · Modelo de elevación Terrarium (AWS Open Data) + OpenStreetMap · no es un pronóstico</p>
   </div>
   <footer class="fp-foot"><span data-i18n="footer.main">CleantechHUB Datalab · dic 2026</span></footer>
@@ -285,8 +288,11 @@
     if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
     if (isDecktape) document.body.classList.add("deck-static");
 
+    const reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     function syncShowcaseVideo() {
-      if (isPrinting || isDecktape) return;
+      if (isPrinting || isDecktape || reduceMotion) return;
       document.querySelectorAll("section.fp-showcase").forEach((slide) => {
         const video = slide.querySelector("video");
         if (!video) return;

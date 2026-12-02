@@ -4,6 +4,7 @@
     es: {
       "meta.title": "Fluvia × CleantechHUB — Mompox como banco de pruebas para medir el río",
       "footer.main": "CleantechHUB Datalab · dic 2026",
+      "sim.chip": "simulación ilustrativa",
       "cover.eyebrow": "Fluvia × CleantechHUB",
       "cover.title": "Mompox como banco de pruebas para medir el río",
       "cover.sub":
@@ -93,6 +94,7 @@
     en: {
       "meta.title": "Fluvia × CleantechHUB — Mompox as a testbed to measure the river",
       "footer.main": "CleantechHUB Datalab · Dec 2026",
+      "sim.chip": "illustrative simulation",
       "cover.eyebrow": "Fluvia × CleantechHUB",
       "cover.title": "Mompox as a testbed to measure the river",
       "cover.sub":
