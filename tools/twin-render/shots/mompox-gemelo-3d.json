@@ -1,0 +1,20 @@
+{
+  "name": "mompox-gemelo-3d-flood",
+  "polish": "mompox",
+  "url": "https://datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=0",
+  "viewport": { "width": 1280, "height": 800 },
+  "fps": 30,
+  "duration_s": 12,
+  "camera": { "pitch": 52 },
+  "map": "(() => window.__mompoxMap)()",
+  "preflight": { "flood_hud": true },
+  "output_basename": "gemelo-walkthrough",
+  "setup": [
+    { "type": "wait", "ms": 3500 },
+    {
+      "type": "js",
+      "expression": "(() => { const ctl = window.__mompoxMapCtl; ctl?.stopRotate?.(); if (window.__mompoxOrbitTimer) clearInterval(window.__mompoxOrbitTimer); ctl?.flyMagdalena?.(); })()"
+    },
+    { "type": "wait", "ms": 3500 }
+  ]
+}

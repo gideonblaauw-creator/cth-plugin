@@ -1,0 +1,23 @@
+{
+  "name": "constructora-bolivar-gemelo-aire",
+  "polish": "bolivar",
+  "url": "https://datalab.cleantechhub.net/app/#/lab/constructora-bolivar/gemelo-aire",
+  "viewport": { "width": 1280, "height": 800 },
+  "fps": 30,
+  "duration_s": 12,
+  "camera": { "pitch": 60 },
+  "capture_map": { "hook_maplibre": true },
+  "map": "(() => window.__cthTwinMap)()",
+  "preflight": { "smoke_canvas": true },
+  "output_basename": "gemelo-walkthrough",
+  "setup": [
+    { "type": "wait", "ms": 4500 },
+    { "type": "click", "selector": "#blab-gemelo-btn-fly", "waitMs": 1200 },
+    { "type": "click", "selector": "#blab-gemelo-btn-fly-close", "waitMs": 2500 },
+    {
+      "type": "js",
+      "expression": "(() => { const map = window.__cthTwinMap; if (!map) throw new Error('no __cthTwinMap'); const rotate = document.querySelector('#blab-gemelo-btn-rotate'); if (rotate) rotate.disabled = true; window.__bolivarGemelo?.disablePlume?.(); map.stop(); window.__twinBase = { bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() }; })()"
+    },
+    { "type": "wait", "ms": 2000 }
+  ]
+}
