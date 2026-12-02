@@ -43,6 +43,16 @@
 
 *(Slide count confirmed by build output below.)*
 
+### Slide index (checker / ticket alignment)
+
+| # | Gallery / media |
+|---|-----------------|
+| 12 | Living Lab dual videos |
+| 13 | Mompox Living Lab screenshot |
+| 14 | Nexus Home / Ecosystem map gallery |
+
+Slides **10–11** are Growth Services · Teclogi and Datalab copy (not the video pair).
+
 ## Screenshots (live URLs)
 
 | Asset | URL | Timestamp (UTC) | Auth |
@@ -57,8 +67,8 @@
 
 | File | Event | People? | Credit |
 |------|-------|---------|--------|
-| `datathon-landing.webp` | Datatón | No (UI) | Datalab landing capture |
-| `datathon-capitolio.webp` | Datatón venue alt | No | Wikimedia CC BY-SA 4.0 (archive pack; not on slide — listed in credits) |
+| `datathon-capitolio.webp` | Datatón venue (slide 6 default) | No | Mavelus · Wikimedia CC BY-SA 4.0 · `image-credits.md` |
+| `datathon-landing.webp` | Datatón | No (UI) | Datalab landing capture · toggle on slide 6 |
 | `clp26-earth-obs.webp` | CLP26 context | No | NASA/JSC ISS view · Public Domain |
 | `teclogi-warehouse.webp` | Growth / Teclogi | No | CTH Teclogi archive |
 
@@ -80,6 +90,7 @@
 - Copied v1.1 → v1.2 (did not overwrite v1.1).
 - Addendum sections: Nexus, Mompox, Datathon/CLP26, Growth/Teclogi (English).
 - PDF: LibreOffice headless export.
+- VPS v1.1 path and attestation limits: `brief/V1.1-ATTESTATION.md`.
 
 ## Build / lint / review
 

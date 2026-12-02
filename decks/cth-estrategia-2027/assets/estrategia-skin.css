@@ -194,6 +194,35 @@
   margin-top: 8px !important;
 }
 
+/* Slide 10 — keep photo credit above footer source line */
+.reveal #slide-growth-teclogi .fp-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.reveal #slide-growth-teclogi .fp-split-hero {
+  align-items: start;
+  gap: 24px;
+}
+.reveal #slide-growth-teclogi .fp-split-hero__photo {
+  overflow: hidden;
+  max-width: 100%;
+}
+.reveal #slide-growth-teclogi .fp-split-hero__photo img {
+  max-height: 300px;
+}
+.reveal #slide-growth-teclogi .fp-split-hero__photo .fp-photo-credit {
+  margin-top: 6px !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 2px;
+  line-height: 1.35;
+}
+.reveal #slide-growth-teclogi .cth-source {
+  margin-top: 14px !important;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
 body.deck-static .fp-ix-toggle button,
 body.print-pdf .fp-ix-toggle button {
   pointer-events: none;
@@ -367,6 +396,21 @@ body.print-pdf .fp-showcase--dual .fp-video-duo__cell .fp-video-poster-print {
 .reveal .fp-programs-proof .fp-shot-gallery__frame img {
   max-height: min(420px, 38vh);
   object-fit: cover;
+}
+
+/* Nexus gallery — ecosystem default; home crop reads below hero band */
+.reveal #slide-nexus-platform .fp-shot-gallery__frame {
+  max-height: min(480px, 44vh);
+}
+.reveal #slide-nexus-platform .fp-shot-gallery__frame img[data-shot="home"] {
+  object-fit: cover;
+  object-position: center 42%;
+  min-height: 280px;
+  max-height: min(440px, 40vh);
+}
+.reveal #slide-nexus-platform .fp-shot-gallery__frame img[data-shot="map"] {
+  object-fit: contain;
+  object-position: center center;
 }
 .reveal .fp-table-wrap--scroll {
   max-height: min(380px, 34vh);

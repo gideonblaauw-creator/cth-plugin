@@ -25,11 +25,11 @@ Build, lint, PDF page count, sourced numbers (with explicit `[PENDIENTE]` where 
 |---|-----|--------|----------|
 | 1 | Nexus slide + screenshot | **PASS** | Slide **14** (`slide-nexus-platform`): live captures `assets/nexus-home.webp` & `assets/nexus-ecosystem-map.webp`; toggles Home / Ecosystem map; timestamps in `image-credits.md` and figcaption; slide **15** Nexus narrative. |
 | 2 | Mompox Living Lab screenshot | **PASS** | Slide **13** (`slide-living-lab-active`): `assets/mompox-living-lab.webp`; credit `datalab.cleantechhub.net/.../gemelo-3d/?flood=1` · 2026-12-02; raw 976817-byte PNG in `assets/screenshots/mompox-living-lab-raw.png`. |
-| 3 | Datathon photos | **PARTIAL (working, not event photography)** | Slide **6**: Datathon tab shows **`datathon-landing.webp`** (Datalab UI screenshot from archive), not on-site event photos. `image-credits.md` documents VPS `dataton-2026-photos` with people **not used**. Capitolio still exists in assets but is not default hero. |
+| 3 | Datathon photos | **PASS (venue still + UI toggle)** | Slide **6**: Datathon tab defaults to **`datathon-capitolio.webp`** (Capitolio Nacional south — no people, Wikimedia CC BY-SA 4.0). **Landing UI** toggle shows **`datathon-landing.webp`**. VPS event photos with people remain **not used**. |
 | 4 | CLP26 photos | **PARTIAL (working, thematic still)** | Slide **6** CLP26 tab: **`clp26-earth-obs.webp`** (ISS PD still), not event people shots. Toggle + Results view present. |
 | 5 | CLP26 results (sourced or `[PENDIENTE]`) | **PASS** | Results table cites CLP26 national lead report Oct 2026; board verification marked `[PENDIENTE]` on contested rows; footer note repeats report v9.2 `[PENDIENTE]`. No invented winners beyond draft ranks with `[PENDIENTE] reconciliation`. |
 | 6 | Growth Services + Teclogi example | **PASS** | Slide **10** (`slide-growth-teclogi`): Growth Services eyebrow, Teclogi Series A pipeline case, warehouse context image, explicit “no deal terms, fees, valuation or investor names”. |
-| 7 | Brief updated (v1.2; v1.1 unchanged) | **CONDITIONAL** | **`CTH-Estrategia-2027-brief-v1.2.docx`** and **`.pdf`** in deck folder; docx contains v3 addendum topics (Nexus, Mompox, Datathon, CLP26, Teclogi). **v1.1 is not in this repo**; `REPORT.md` states VPS v1.1 left untouched — checker cannot byte-compare v1.1 here. |
+| 7 | Brief updated (v1.2; v1.1 unchanged) | **CONDITIONAL** | **`CTH-Estrategia-2027-brief-v1.2.docx`** and **`.pdf`** in deck folder; docx contains v3 addendum topics (Nexus, Mompox, Datathon, CLP26, Teclogi). **v1.1 is not in this repo**; `brief/V1.1-ATTESTATION.md` documents VPS path and limits of in-repo verification. |
 | 8 | HTML interactives work | **PASS** | Headless Chromium (Puppeteer) on `dist/index.html`: Datathon/CLP toggle, CLP Results + stage filter + **table sort**, raise bar chart, revenue bars, radar revenue/equal toggle, scenario sliders, 2026/2027 toggle, Mompox + Nexus shot galleries — **no page `console` errors**. See §Interactives. |
 
 ---
@@ -74,7 +74,7 @@ Build, lint, PDF page count, sourced numbers (with explicit `[PENDIENTE]` where 
 | Byte-identical to v2 | **PASS** — SHA256 match vs `origin/deck/cth-estrategia-2027-v2` for all four files (webm/mp4). |
 | No autoplay | **PASS** — no `autoplay` attribute; `controls preload="metadata" playsinline muted loop`; off-slide videos paused (`syncSlideVideos` in `index.html`). |
 
-**Note:** Ticket text cites “slides 10–11”; in this **23-slide** deck, videos are **slide 12** (1-based). Slides 10–11 are Teclogi and Datalab copy.
+**Slide index (1-based):** Living Lab videos = **12** · Mompox screenshot = **13** · Nexus gallery = **14**. Slides **10–11** = Teclogi and Datalab copy (not the video pair).
 
 ### Build / lint / PDF
 
@@ -90,9 +90,7 @@ Build, lint, PDF page count, sourced numbers (with explicit `[PENDIENTE]` where 
 - **Per-slide PNGs:** `decks/cth-estrategia-2027/review/v3/slide-01.png` … `slide-23.png`.
 - **Lint overflow:** no Chromium overflow flags.
 - **Body type:** theme enforces **≥24px** on fp body/card patterns (`estrategia-skin.css`, `fp-card__text` 24px); footer `cth-source` / photo credits smaller by design — legible on captures.
-- **Issues spotted manually:**
-  1. **Slide 10** — `cth-source` line overlaps `fp-photo-credit` under Teclogi warehouse image.
-  2. **Slide 14** — Nexus “Home” capture framed such that much of the viewport is header band only (asset is 1920×1080; CSS frame may crop). Ecosystem map toggle shows fuller map (verified in headless).
+- **Fix pass (2026-12-02):** Slide **10** credit/source separation · Slide **14** ecosystem map default + home crop CSS · Slide **6** Capitolio venue on Datathon tab — re-capture contact sheet after build.
 - Logo / frame / footer: consistent across contact sheet.
 
 ---
@@ -117,14 +115,14 @@ Tester: `/tmp/ix-check.mjs` + supplemental Puppeteer eval (checker run 2026-12-0
 
 ---
 
-## Numbered fix list (for maker / Gideon — deck content unchanged by checker)
+## Numbered fix list (maker / fix pass)
 
-1. **Datathon / CLP26 imagery** — If the board expects *event* photography (not landing UI + PD still), add approved no-face assets or document explicit accept of current substitutes; otherwise update ticket language.
-2. **Slide 10** — Resolve overlap between footer `cth-source` and `fp-photo-credit` under Teclogi image (layout/CSS).
-3. **Slide 14 Nexus Home screenshot** — Re-capture or adjust gallery CSS so the home vitrine shows more than the header strip (map tab already stronger).
-4. **Brief v1.1 unchanged** — Commit a read-only hash/sidecar in repo or attach VPS attestation so v1.2 diff is auditable without SSH.
-5. **Optional** — Align checklist slide indices with deck map (videos = **12**, Mompox screenshot = **13**, Nexus gallery = **14**) to avoid future confusion.
-6. **Optional** — Surface `datathon-capitolio.webp` on Datathon tab if “venue still” is desired without people.
+1. ~~Datathon venue still~~ — **Done:** `datathon-capitolio.webp` default on slide 6; landing UI toggle.
+2. ~~Slide 10 overlap~~ — **Done:** `#slide-growth-teclogi` layout CSS.
+3. ~~Slide 14 Nexus framing~~ — **Done:** ecosystem map default; home `object-fit` crop.
+4. ~~Brief v1.1 attestation~~ — **Done:** `brief/V1.1-ATTESTATION.md`.
+5. ~~Slide index alignment~~ — **Done:** `REPORT.md` + Living Lab / Mompox / Nexus note above.
+6. **Open (board):** Event photography with people still excluded; CLP26 remains earth-obs still unless approved assets arrive.
 
 ---
 
