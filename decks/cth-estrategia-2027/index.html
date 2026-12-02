@@ -238,45 +238,38 @@
     </figure>
   </div>
   <p class="cth-source">Part 2 · §5 Datalab — Brief v1.1; 2026 showcase — report v9.2 §5</p>
-  <aside class="notes">Living Lab pilots Bolívar and Mompox; next slides are deterministic twin walkthrough captures from partner decks.</aside>
+  <aside class="notes">Next slide: side-by-side Living Lab simulation clips (Mompox flood, Baviera plume).</aside>
   <footer class="fp-foot"><span class="fp-conf">Confidential</span><span>CleantechHUB · 2027 Strategy Brief</span></footer>
 </section>
 
-<section class="fp fp-showcase" data-cth-type="showcase" data-background-color="#FFFFFF">
+<section class="fp fp-showcase fp-showcase--dual" data-cth-type="showcase" data-background-color="#FFFFFF">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow">Living Lab · Mompox</p>
-      <h2 class="fp-title">Mompox flood twin — 360° orbit with +2 m scenario</h2>
+      <p class="fp-eyebrow">Datalab · Living Lab</p>
+      <h2 class="fp-title">Two Living Lab twins show what Datalab sells: a river flood in Mompox and a construction plume in Bogotá</h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
-  <div class="fp-video-wrap">
-    <video class="fp-showcase__video" controls preload="none" playsinline muted poster="assets/video/mompox-gemelo-walkthrough-poster.jpg">
-      <source src="assets/video/mompox-gemelo-walkthrough.webm" type="video/webm" />
-      <source src="assets/video/mompox-gemelo-walkthrough.mp4" type="video/mp4" />
-    </video>
-    <img class="fp-video-poster-print" src="assets/video/mompox-gemelo-walkthrough-poster.jpg" alt="Mompox 3D twin walkthrough frame" />
-    <p class="fp-video-cap">Deterministic capture (muted) · 360° Magdalena view · flood level 0→+2 m — from deck <em>fluvia-mompox-2026-12</em> (PR #199).</p>
+  <div class="fp-video-duo">
+    <figure class="fp-video-duo__cell">
+      <video class="fp-showcase__video" controls preload="metadata" playsinline muted loop poster="assets/mompox-flood-orbit-poster.jpg">
+        <source src="assets/mompox-flood-orbit.webm" type="video/webm" />
+        <source src="assets/mompox-flood-orbit.mp4" type="video/mp4" />
+      </video>
+      <img class="fp-video-poster-print" src="assets/mompox-flood-orbit-poster.jpg" alt="Mompox flood simulation frame" />
+      <figcaption class="fp-video-cap">Mompox · river rises 0 to 3&nbsp;m over the historic centre</figcaption>
+    </figure>
+    <figure class="fp-video-duo__cell">
+      <video class="fp-showcase__video" controls preload="metadata" playsinline muted loop poster="assets/baviera-plume-orbit-poster.jpg">
+        <source src="assets/baviera-plume-orbit.webm" type="video/webm" />
+        <source src="assets/baviera-plume-orbit.mp4" type="video/mp4" />
+      </video>
+      <img class="fp-video-poster-print" src="assets/baviera-plume-orbit-poster.jpg" alt="Baviera construction plume simulation frame" />
+      <figcaption class="fp-video-cap">Baviera Park, Bogotá · construction dust plume, 360° view</figcaption>
+    </figure>
   </div>
-  <footer class="fp-foot"><span class="fp-conf">Confidential</span><span>CleantechHUB · 2027 Strategy Brief</span></footer>
-</section>
-
-<section class="fp fp-showcase" data-cth-type="showcase" data-background-color="#FFFFFF">
-  <header class="fp-head">
-    <div class="fp-head__text">
-      <p class="fp-eyebrow">Living Lab · Constructora Bolívar</p>
-      <h2 class="fp-title">Baviera air twin — 360° orbit with active plume</h2>
-    </div>
-    <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
-  </header>
-  <div class="fp-video-wrap">
-    <video class="fp-showcase__video" controls preload="none" playsinline muted poster="assets/video/bolivar-gemelo-walkthrough-poster.jpg">
-      <source src="assets/video/bolivar-gemelo-walkthrough.webm" type="video/webm" />
-      <source src="assets/video/bolivar-gemelo-walkthrough.mp4" type="video/mp4" />
-    </video>
-    <img class="fp-video-poster-print" src="assets/video/bolivar-gemelo-walkthrough-poster.jpg" alt="Baviera air twin walkthrough frame" />
-    <p class="fp-video-cap">Deterministic capture (muted) · Datalab air twin · active plume · 360° orbit — from deck <em>constructora-bolivar-airtwin-2026-12</em> (PR #198).</p>
-  </div>
+  <p class="cth-source">Illustrative simulation · Terrarium elevation (AWS Open Data), Gaussian plume model, OpenStreetMap buildings · not a forecast or measurement</p>
+  <aside class="notes">Muted loops; user-controlled play. Clips from partner deck branches fluvia-mompox-2026-12 and constructora-bolivar-airtwin-2026-12.</aside>
   <footer class="fp-foot"><span class="fp-conf">Confidential</span><span>CleantechHUB · 2027 Strategy Brief</span></footer>
 </section>
 
@@ -525,6 +518,18 @@
     center: false
   });
   if (isDecktape) document.body.classList.add("deck-static");
+
+  function syncSlideVideos() {
+    const current = Reveal.getCurrentSlide();
+    document.querySelectorAll(".reveal .slides section video").forEach(function (video) {
+      const onSlide = current && current.contains(video);
+      if (!onSlide) {
+        video.pause();
+      }
+    });
+  }
+  Reveal.on("ready", syncSlideVideos);
+  Reveal.on("slidechanged", syncSlideVideos);
   </script>
 </body>
 </html>

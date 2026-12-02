@@ -13,8 +13,8 @@ Atmospheric / thematic only — **no people**. Heroes use text panels and fp-fra
 | `assets/baviera-fachada.webp` | Baviera Park façade render | constructorabolivar.com · Baviera Park (PR #198) |
 | `assets/baviera-map.webp` | Living Lab layers map | CTH archive · PR #198 |
 | `assets/datalab-data-first.webp` | Data showcase atmosphere | CTH archive · Advisory Board pack `04-deck/images` |
-| `assets/video/mompox-gemelo-walkthrough-poster.jpg` | Mompox twin video poster | `fluvia-mompox-2026-12` PR #199 |
-| `assets/video/bolivar-gemelo-walkthrough-poster.jpg` | Baviera air twin poster | `constructora-bolivar-airtwin-2026-12` PR #198 |
+| `assets/mompox-flood-orbit-poster.jpg` | Mompox flood orbit simulation poster | `cursor/fluvia-mompox-2026-12` |
+| `assets/baviera-plume-orbit-poster.jpg` | Baviera plume orbit simulation poster | `cursor/constructora-bolivar-airtwin-2026-12` |
 | `assets/cth-logo.png` / `cth-logo-white.png` | CleantechHUB wordmark | CleantechHUB brand assets |
 | `assets/blob-*.png`, `assets/plant-white.png` | Decorative rasters | FODESEP fp frame kit |
 
