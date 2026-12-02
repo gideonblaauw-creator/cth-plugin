@@ -2,7 +2,7 @@
 
 | ID | Claim / figure | Source | Notes |
 |---|---|---|---|
-| S1 | KPIs p.25–26, p.37, gap p.27 | `agv-living-lab.js`, meeting sandboxes | Informe AGV Open Market 2025 only. |
+| S1 | KPIs p.25–26, p.37 (informe); brecha tablero p.27 | Informe AGV Open Market 2025; lectura Datalab | Air4U solo como socio propuesto, no cita del informe. |
 | S2 | RMCAB + SISAIRE tiles | `meeting-agv-aire-abierto-sandbox-2026-11-27.js` | Screenshots overnight-checked. |
 | S3 | Living lab layers | `agv-living-lab.js` SECTIONS, OVERVIEW_KPIS, GAP_ROWS | |
 | S4 | CILOG sandbox S0–S4, Δ, dmin | `meeting-agv-air4u-sandbox-2026-11-27.js` | Example Δ 24,2→18,6. |
