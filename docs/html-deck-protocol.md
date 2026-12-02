@@ -18,7 +18,7 @@ Every HTML deck ships a **print-ready PDF** beside `index.html` and **two identi
 | Requirement | Detail |
 |---|---|
 | Footer control | Inside `<footer>` (or deck footer region): wrapper `.pdf-dl-footer` with `<a class="pdf-dl-btn" href="<basename>.pdf" download="<basename>.pdf">Download PDF</a>`. |
-| Fixed control | Same `href` / `download` on `<a class="pdf-dl-btn pdf-dl-fixed" … aria-label="Download PDF">Download PDF</a>` fixed bottom-left (`left: ~22px`, `bottom: ~22px`, `z-index` below modals, above content). PDF download button sits bottom-left; never bottom-right (reveal controls live there). |
+| Fixed control | Same `href` / `download` on `<a class="pdf-dl-btn pdf-dl-fixed" … aria-label="Download PDF">Download PDF</a>` fixed bottom-left (`left: ~22px`, `bottom: ~22px`, `z-index` below modals, above content). PDF download button sits bottom-left; never bottom-right (reveal controls live there). Slide counter never overlaps reveal controls. |
 | Print | `@media print { .pdf-dl-btn, .pdf-dl-fixed, .pdf-dl-footer { display: none !important; } }` — buttons never appear on printed output or in the exported PDF. |
 | PDF file | Same folder as `index.html`. Name `<slug-or-topic>.pdf` (stable basename; no query strings). Regenerate when HTML changes. |
 | PDF content | **A4 landscape**, `printBackground: true`. All `.reveal` (or equivalent) in final visible state. All `[data-count]` counters at final numeric values. No chrome that screen mode hides unless `?print` / `print-all` already exposes it for stage decks. |

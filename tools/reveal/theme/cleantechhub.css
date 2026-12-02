@@ -1102,3 +1102,21 @@
 .reveal .controls .navigate-down {
   color: #0c498a;
 }
+
+/* Slide counter sits left of the bottom-right nav cluster — never on top of prev/next (CTH Dec 2026) */
+.reveal .slide-number {
+  right: 132px;
+  bottom: 30px;
+  z-index: 1;
+}
+.reveal .controls {
+  z-index: 3;
+}
+@media (max-width: 480px) {
+  .reveal .slide-number {
+    right: 112px;
+    bottom: 32px;
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+}
