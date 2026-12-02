@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Baviera v2</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body, #map { width: 100%; height: 100%; }
+    .hud {
+      position: fixed; left: 14px; bottom: 14px; z-index: 3;
+      background: rgba(12, 73, 138, 0.88); color: #fff;
+      padding: 8px 14px; border-radius: 8px; font-size: 14px;
+      pointer-events: none; display: flex; gap: 10px; align-items: center;
+    }
+    .arrow {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center;
+      font-size: 18px; transform: rotate(var(--wind, -45deg));
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="hud" id="hud"><span class="arrow" id="windArrow">⬈</span><span><span id="windTxt">315°</span><br><small>Simulación ilustrativa / Illustrative simulation</small></span></div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const p = new URLSearchParams(location.search);
+    const lat = Number(p.get("lat") || 4.74935);
+    const lng = Number(p.get("lng") || -74.05215);
+    const zoom = Number(p.get("zoom") || 16.75);
+    const pitch = Number(p.get("pitch") || 58);
+    const bearing0 = Number(p.get("bearing") || 20);
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: {
+        version: 8,
+        sources: {
+          osm: { type: "raster", tiles: [OSM], tileSize: 256 },
+          plume: { type: "geojson", data: "/data/baviera-plume-points.geojson" },
+          buildings: { type: "geojson", data: "/data/baviera-buildings.geojson" },
+          site: { type: "geojson", data: "/data/baviera-site.geojson" },
+        },
+        layers: [
+          { id: "osm", type: "raster", source: "osm" },
+          {
+            id: "plume-heat",
+            type: "heatmap",
+            source: "plume",
+            paint: {
+              "heatmap-weight": ["get", "weight"],
+              "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 14, 0.6, 17, 1.1],
+              "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 14, 18, 17, 32],
+              "heatmap-opacity": 0.6,
+              "heatmap-color": [
+                "interpolate", ["linear"], ["heatmap-density"],
+                0, "rgba(255,243,176,0)",
+                0.15, "#FFF3B0",
+                0.35, "#F5A524",
+                0.55, "#E4572E",
+                0.8, "rgba(228,87,46,0.25)",
+                1, "rgba(228,87,46,0)",
+              ],
+            },
+          },
+          {
+            id: "buildings",
+            type: "fill-extrusion",
+            source: "buildings",
+            filter: ["!=", ["get", "baviera"], true],
+            paint: {
+              "fill-extrusion-color": ["case", ["<", ["get", "height_m"], 18], "#69B5FA", "#0C498A"],
+              "fill-extrusion-height": ["get", "height_m"],
+              "fill-extrusion-opacity": 0.94,
+            },
+          },
+          {
+            id: "baviera-fill",
+            type: "fill",
+            source: "site",
+            paint: { "fill-color": "#669348", "fill-opacity": 0.55 },
+          },
+          {
+            id: "baviera-extrusion",
+            type: "fill-extrusion",
+            source: "site",
+            paint: {
+              "fill-extrusion-color": "#669348",
+              "fill-extrusion-height": 6,
+              "fill-extrusion-opacity": 0.92,
+            },
+          },
+        ],
+      },
+      center: [lng, lat],
+      zoom,
+      pitch,
+      bearing: bearing0,
+      antialias: true,
+    });
+
+    let plumeIntensity = 1;
+    let windDeg = 315;
+
+    function updatePlume() {
+      if (!map.getLayer("plume-heat")) return;
+      map.setPaintProperty("plume-heat", "heatmap-intensity", [
+        "interpolate", ["linear"], ["zoom"], 14, 0.55 * plumeIntensity, 17, 1.05 * plumeIntensity,
+      ]);
+      document.getElementById("windTxt").textContent = `${Math.round(windDeg)}° · pluma`;
+      document.getElementById("windArrow").style.setProperty("--wind", `${windDeg - 45}deg`);
+    }
+
+    window.__datalabEngine = {
+      ready: false,
+      engine: "maplibre-baviera-v2",
+      setFrame({ bearing, pitch: pi, windDir, intensity, t }) {
+        map.stop();
+        map.jumpTo({ bearing: bearing ?? map.getBearing(), pitch: pi ?? pitch, zoom });
+        if (windDir != null) windDeg = windDir;
+        if (intensity != null) plumeIntensity = intensity;
+        else if (t != null) {
+          windDeg = 315 + 4 * Math.sin(t * Math.PI * 2);
+          plumeIntensity = 1 + 0.1 * Math.sin(t * Math.PI * 2 + 0.6);
+        }
+        updatePlume();
+        map.triggerRepaint();
+      },
+      async waitRender() {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        return { ok: true };
+      },
+    };
+
+    map.on("load", () => {
+      map.setTerrain(null);
+      map.once("idle", () => {
+        updatePlume();
+        window.__datalabEngine.ready = true;
+        window.dispatchEvent(new Event("datalab-engine-ready"));
+      });
+    });
+  </script>
+</body>
+</html>

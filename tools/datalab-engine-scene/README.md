@@ -20,10 +20,15 @@ Territory-driven **360° skyline orbit** clips for CleantechHUB Datalab (Strateg
 ```bash
 cd tools/datalab-engine-scene
 npm install
-npm run bench          # 10 frames × 3 engines → bench-out/bench-table.json
-node render.mjs        # 6 s Mompox proof (engine from bench pick)
-node render.mjs --engine maplibre --out ./out/proof
+npm run prepare:mompox
+npm run prepare:baviera
+node render-v2.mjs --shot shots/mompox-v2-30s.json
+node render-v2.mjs --shot shots/baviera-v2-30s.json
 ```
+
+v2 spec: **30 s · 1920×1080 · 900 frames** · one 360° orbit · master CRF **18** · web 720p **&lt;10 MB**.
+
+Legacy 6 s proof: `node render.mjs`.
 
 Requires `ffmpeg` on PATH. Outputs stay under `out/` (gitignored); copy artifacts to `/opt/cursor/artifacts` for Cloud Agent upload.
 

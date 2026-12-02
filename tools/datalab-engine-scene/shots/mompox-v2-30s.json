@@ -1,0 +1,11 @@
+{
+  "id": "mompox-v2-30s",
+  "scenario": "mompox",
+  "scene": "/scenes/mompox-v2.html",
+  "prepare_script": "scripts/prepare-mompox-data.mjs",
+  "viewport": { "width": 1920, "height": 1080 },
+  "fps": 30,
+  "duration_s": 30,
+  "camera": { "lat": 9.2390, "lng": -74.4195, "zoom": 17.15, "pitch": 57, "bearing": 125 },
+  "flood": { "rise_s": 20, "max_m": 3 }
+}
