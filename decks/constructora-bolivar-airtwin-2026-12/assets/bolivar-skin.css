@@ -418,6 +418,17 @@ body.print-pdf.deck-bolivar-airtwin-2026-12 .fp-video-poster-print {
   margin: 0 !important;
 }
 
+.reveal .fp-key-facts--grid .fp-fact--inaction {
+  grid-column: 1 / -1;
+  border-color: #0c498a;
+  background: #f4faf8;
+}
+
+.fp-key-facts--grid .fp-fact--inaction .fp-fact__icon {
+  background: #0c498a;
+  color: #fff;
+}
+
 body.print-pdf.deck-bolivar-airtwin-2026-12 .reveal .slides section.fp {
   overflow: hidden !important;
   height: 810px !important;
