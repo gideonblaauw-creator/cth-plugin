@@ -34,6 +34,7 @@
       "s4f.title": "Así sube el río: inundación ilustrativa de 0 a 3 m sobre el centro histórico",
       "s4f.cap":
         "Simulación ilustrativa · Modelo de elevación Terrarium (AWS Open Data) + OpenStreetMap · no es un pronóstico",
+      "sim.chip": "simulación ilustrativa",
       "s5.eyebrow": "Sandbox agua",
       "s5.title": "Fluvia alimenta el gemelo con niveles medidos",
       "s5.s1h": "Medir",
@@ -122,6 +123,7 @@
       "s4f.title": "How the river rises: illustrative 0 to 3 m flood over the historic centre",
       "s4f.cap":
         "Illustrative simulation · Terrarium elevation model (AWS Open Data) + OpenStreetMap · not a forecast",
+      "sim.chip": "illustrative simulation",
       "s5.eyebrow": "Water sandbox",
       "s5.title": "Fluvia feeds the twin with measured levels",
       "s5.s1h": "Measure",
