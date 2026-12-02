@@ -24,6 +24,23 @@
   border: 2px solid #9dc384 !important;
 }
 
+/* PDF pill bottom-left — clear fp-foot band; Reveal nav stays bottom-right */
+body.deck-bolivar-airtwin-2026-12 .pdf-dl-fixed {
+  left: max(14px, env(safe-area-inset-left, 0px));
+  bottom: max(54px, calc(22px + env(safe-area-inset-bottom, 0px)));
+  max-width: min(200px, calc(100vw - 120px));
+}
+
+@media (max-width: 480px) {
+  body.deck-bolivar-airtwin-2026-12 .pdf-dl-fixed {
+    padding: 10px 14px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    bottom: max(48px, env(safe-area-inset-bottom, 0px));
+    max-width: min(168px, calc(100vw - 88px));
+  }
+}
+
 .reveal h1,
 .reveal h2,
 .reveal .fp-title,
