@@ -92,3 +92,4 @@ Cloud Hands **must not** claim a deck is public because metadata says `gated: fa
 - `tools/reveal/library/schema.json` — `deck.yaml` contract
 - `tools/reveal/theme/_quarto-revealjs.yml` — Quarto revealjs variant
 - `docs/html-deck-protocol.md` — PDF/download standard for **HTML** stage decks (separate from reveal toolkit)
+- PDF download button sits bottom-left; never bottom-right (reveal controls live there). Copy `decks/_templates/pdf-download.*` into reveal decks that ship a fixed pill.
