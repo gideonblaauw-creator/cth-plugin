@@ -30,6 +30,10 @@
       "s4.title": "Orbite el gemelo con inundación +2 m",
       "s4.cap":
         "Captura determinista (mudo, 11 s, 30 fps) · órbita 360° vista Magdalena · nivel 0→+2 m en el control de inundación",
+      "s4f.eyebrow": "Simulación",
+      "s4f.title": "Así sube el río: inundación ilustrativa de 0 a 3 m sobre el centro histórico",
+      "s4f.cap":
+        "Simulación ilustrativa · Modelo de elevación Terrarium (AWS Open Data) + OpenStreetMap · no es un pronóstico",
       "s5.eyebrow": "Sandbox agua",
       "s5.title": "Fluvia alimenta el gemelo con niveles medidos",
       "s5.s1h": "Medir",
@@ -114,6 +118,10 @@
       "s4.eyebrow": "Walkthrough",
       "s4.title": "Orbit the twin with +2 m flood",
       "s4.cap": "Deterministic capture (muted, 11 s, 30 fps) · 360° Magdalena view orbit · flood level 0→+2 m on the inundation control",
+      "s4f.eyebrow": "Simulation",
+      "s4f.title": "How the river rises: illustrative 0 to 3 m flood over the historic centre",
+      "s4f.cap":
+        "Illustrative simulation · Terrarium elevation model (AWS Open Data) + OpenStreetMap · not a forecast",
       "s5.eyebrow": "Water sandbox",
       "s5.title": "Fluvia feeds the twin with measured levels",
       "s5.s1h": "Measure",

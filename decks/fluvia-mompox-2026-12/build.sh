@@ -27,7 +27,7 @@ export_pdf() {
     if timeout 120s npx decktape reveal "$URL" "$out" \
       --size 1440x810 \
       --pause 2000 \
-      --slides 1-10 \
+      --slides 1-11 \
       --url-load-timeout 120000 \
       --chrome-arg=--no-sandbox \
       --chrome-arg=--disable-gpu; then

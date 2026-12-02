@@ -12,7 +12,7 @@ const DECK_ROOT = path.resolve(__dirname, "..");
 const SLUG = "fluvia-mompox-2026-12";
 const LANG = (process.argv[2] || "es").toLowerCase() === "en" ? "en" : "es";
 const PDF_ARG = process.argv[3];
-const TOTAL = 10;
+const TOTAL = 11;
 const require = createRequire(path.resolve(DECK_ROOT, "../../tools/reveal/package.json"));
 const puppeteer = require("puppeteer-core");
 const executablePath =
