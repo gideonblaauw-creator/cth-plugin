@@ -187,6 +187,10 @@ This amends the Token budget protocol (22 Oct 2026) and BUILDING model-lock text
 3. **Waiting.** Wait for completion wakes. Do not run polling loops or repeated status checks on running Hands or subagents.
 4. **Craft still goes to Hands.** Ticket file, research, code, and copy to Cursor Cloud Hands; do not grind locally.
 
+### Fleet proactiveness (draft — 2 Dec 2026)
+
+Weekday desk sweeps, ready-to-approve outputs, stale escalation, and the Orchestrator digest playbook live in **`skills/fleet-proactiveness/SKILL.md`**. Rollout waves and **NOT LIVE** routine prompts live in **`docs/fleet-proactiveness-rollout.md`**. Do not enable Grok routines from the harness rulebook alone — Gideon GO per wave.
+
 ## Token budget protocol (22 Oct 2026)
 
 **Locked:** Gideon **22 Oct 2026**
