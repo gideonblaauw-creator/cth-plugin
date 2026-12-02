@@ -1,81 +1,98 @@
-# Hands report — CleantechHUB · 2027 Strategy Brief v2 (cth-estrategia-2027)
+# Hands report — CleantechHUB · 2027 Strategy Brief v3 (cth-estrategia-2027)
 
-**Branch:** `deck/cth-estrategia-2027-v2`  
+**Branch:** `deck/cth-estrategia-2027-v3`  
+**Base:** `origin/deck/cth-estrategia-2027-v2` (HEAD 75faa8b at branch start)  
 **Lane:** `decks/cth-estrategia-2027/` only · **gated:** true · **no deploy** · **not merged**
 
-**Skills loaded:** `skills/reveal-deck-build/SKILL.md`, `skills/cth-html-deck-visual/SKILL.md`, `skills/cleantechhub-brand/SKILL.md`.  
-**`reveal-deck-hands`:** not present under `skills/` or `.cursor/` in this repo — followed `tools/reveal/library/schema.json` slide types (`showcase`, etc.) and existing fp frame in this deck.
+**Skills:** `skills/reveal-deck-build/SKILL.md`, `skills/cleantechhub-brand/SKILL.md`.
 
-**Sources used (VPS):**
+## v3 deliverables
 
-- Brief v1.1: `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/brief/CTH-Estrategia-2027-brief-v1.1.pdf`
-- Board report EN v9.2: `/opt/claude-files/Projects/Advisory-Board/06-pack-q4-2026/report/report-advisory-board-2026-en-v9.2.docx`
-- Balance / strategy deck ES v1.3: `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/deck/Estrategia-2027-y-balance-2026-deck-v1.3.pdf`
-- **CTH International 2027 draft:** searched `/opt/claude-files/Projects/` — **not found** (no invented content from it).
+| Item | Location |
+|------|----------|
+| Interactive deck | `decks/cth-estrategia-2027/index.html` (+ `assets/deck-interactive.js`, `estrategia-skin.css`) |
+| Brief v1.2 | `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/brief/CTH-Estrategia-2027-brief-v1.2.docx` (+ `.pdf`) |
+| Review bundle | `decks/cth-estrategia-2027/review/v3/` (after build) |
+| Archive copy | `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/interactive-v3/` (after build) |
 
-## Slide list (20 slides)
+## Slide list (v3 — 23 slides)
 
-| # | Type | Title / focus | v2 change |
+| # | Type | Title / focus | v3 change |
 |---|------|----------------|-----------|
-| 1 | cover | 2027 Strategy Brief | `chingaza.webp` hero + credit |
-| 2 | contents | Agenda | Living Lab proof + 2026 balance wording |
+| 1 | cover | 2027 Strategy Brief | — |
+| 2 | contents | Agenda | v3 Nexus/Mompox/Datathon/Teclogi |
 | 3 | statement | Mission | — |
-| 4 | ecosystem | Four pillars | Sub-lines per pillar; source line |
-| 5 | title-bullets | Programs | EO/CLP 2026 `<details>`; `cacao.webp` |
-| 6 | title-bullets | Growth | Split hero; gates bullet; MubOn P4G `<details>`; `cocora.webp` |
-| 7 | data-table | Growth gates | — |
-| 8 | chart-proof | Raise 6M → 20M | — |
-| 9 | title-bullets | Datalab | 2026 showcase `<details>`; Mompox photo |
-| 10 | showcase | **Mompox flood twin video** | **NEW** PR #199 assets |
-| 11 | showcase | **Baviera air twin video** | **NEW** PR #198 assets |
-| 12 | title-bullets | Nexus | REIN/Nexus 2026 `<details>`; data-first image |
-| 13 | team-grid | Team / AI fleet | HR/Academy `[PENDIENTE]` details |
-| 14 | chart-proof | Revenue bars | — |
-| 15 | chart-proof | Radar toggle | — |
-| 16 | chart-proof | Scenario sliders | Default baseline 340K unchanged |
-| 17 | stat-band | 2026 / 2027 toggle | 2026 stat 93 profiles; expandable balance panel |
-| 18 | data-table | Revenue map | — |
-| 19 | title-bullets | Notes | International draft missing note; raise story line |
-| 20 | closing | Thank you | — |
+| 4 | ecosystem | Four pillars | — |
+| 5 | title-bullets | Programs | — |
+| 6 | **media-proof** | **Datathon & CLP26** | **NEW** toggle + CLP table filter/sort |
+| 7 | title-bullets | Growth | — |
+| 8 | data-table | Growth gates | — |
+| 9 | chart-proof | Raise 6M → 20M | — |
+| 10 | **title-bullets** | **Growth Services · Teclogi** | **NEW** |
+| 11 | title-bullets | Datalab | — |
+| 12 | showcase | Dual Living Lab videos | unchanged |
+| 13 | **showcase** | **Mompox Living Lab screenshot** | **NEW** gallery |
+| 14 | **showcase** | **Nexus platform screenshots** | **NEW** gallery + stat band |
+| 15 | title-bullets | Nexus (text / REIN) | removed landscape hero |
+| 16 | team-grid | Team | — |
+| 17–19 | chart-proof | Revenue / radar / sliders | unchanged interactives |
+| 20 | stat-band | 2026/2027 toggle | — |
+| 21 | data-table | Revenue map | — |
+| 22 | title-bullets | Notes | — |
+| 23 | closing | Thank you | — |
 
-## Images (new / optimised)
+*(Slide count confirmed by build output below.)*
 
-See `image-credits.md`. Added webp heroes (≤~400 KB each at 1920w for legacy jpg sources): Mompox albarrada, datalab-data-first, baviera renders (PR decks). Slides reference `.webp`; originals kept under `assets/` for provenance.
+## Screenshots (live URLs)
 
-## Videos
+| Asset | URL | Timestamp (UTC) | Auth |
+|-------|-----|-----------------|------|
+| `nexus-home.webp` | https://nexus.cleantechhub.net/p/home | 2026-12-02T14:26Z | Public |
+| `nexus-ecosystem-map.webp` | https://nexus.cleantechhub.net/ecosystem/ | 2026-12-02T14:31Z | Public |
+| `mompox-living-lab.webp` | https://datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=1 | 2026-12-02T14:30Z | Public pilot (no login) |
 
-Copied from PR branches (`git fetch pull/199`, `pull/198`) into `assets/video/`:
+`nexus.cleantechhub.net/p/map` returned HTTP failure in headless Chromium — ecosystem map used instead. Raw PNGs: `assets/screenshots/`.
 
-| Asset | Source deck | MP4 size | WebM size |
-|-------|-------------|----------|-----------|
-| `mompox-gemelo-walkthrough.*` | `fluvia-mompox-2026-12` | 755 KB | 980 KB |
-| `bolivar-gemelo-walkthrough.*` | `constructora-bolivar-airtwin-2026-12` | 2.0 MB | 2.9 MB |
+## Photos (event / programme)
 
-All **&lt; 50 MB** — no transcode. Playback: `controls`, `preload="none"`, `muted`, `playsinline`, **no autoplay** (posters print in PDF).
+| File | Event | People? | Credit |
+|------|-------|---------|--------|
+| `datathon-landing.webp` | Datatón | No (UI) | Datalab landing capture |
+| `datathon-capitolio.webp` | Datatón venue alt | No | Wikimedia CC BY-SA 4.0 (archive pack; not on slide — listed in credits) |
+| `clp26-earth-obs.webp` | CLP26 context | No | NASA/JSC ISS view · Public Domain |
+| `teclogi-warehouse.webp` | Growth / Teclogi | No | CTH Teclogi archive |
+
+**Not used:** `/opt/claude-files/Projects/Datalab/dataton-2026-photos/**/*.jpg` — many contain identifiable people (per visual spot-check of filenames/dates); excluded per Gideon photo rule.
+
+## CLP26 results handling
+
+- Board report v9.2 §3: quantitative CLP metrics **[PENDIENTE]** — retained.
+- Oct 2026 national lead draft (`clp26-cth-report-pdf-en_2026-10-19.pdf`) supplies draft figures on slide 6 table, each tagged **[PENDIENTE]** for board reconciliation.
+- No invented winners beyond draft tracker citations.
+
+## Teclogi / Growth
+
+- Board-safe only: pipeline name, Series A preparation, success-fee Growth model (Brief v1.1 §4).
+- No fees, valuation, investor names, or contract values from internal Teclogi IR files.
+
+## Brief document
+
+- Copied v1.1 → v1.2 (did not overwrite v1.1).
+- Addendum sections: Nexus, Mompox, Datathon/CLP26, Growth/Teclogi (English).
+- PDF: LibreOffice headless export.
 
 ## Build / lint / review
 
-- `tools/reveal/build.sh cth-estrategia-2027` — exit 0 · **20 slides / 20 PDF pages**
+- `tools/reveal/build.sh cth-estrategia-2027` — exit 0 · **23 slides / 23 PDF pages**
 - `CHROME_PATH=/usr/bin/chromium tools/reveal/lint.sh cth-estrategia-2027` — exit 0
-- Review PNGs: `decks/cth-estrategia-2027/review/v2/slide-01.png` … `slide-20.png`, `contact-sheet.png` (PIL; `montage` not installed)
-- Archive copy: `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/interactive-v2/`
+- Review PNGs: `decks/cth-estrategia-2027/review/v3/slide-01.png` … `slide-23.png`, `contact-sheet.png`
+- Archive: `/opt/claude-files/Projects/Advisory-Board/07-deck-estrategia-2027/interactive-v3/`
 
-## Not found / open items
+## Not found / open
 
-- CTH International 2027 strategy draft file on VPS — fee-model check remains in Notes slide.
-- `[PENDIENTE]` items retained wherever sources mark them (BDO audit, CLP metrics, Luma attendance, EO Otrosí, Nexus reconciliation, Academy LMS, HR transitions, risk matrix).
+- `decks/cth-clp26/` — not on this checkout (no remote branch); used commercial CLP26 report + board v9.2 instead.
+- Nexus `/p/map` capture failed — ecosystem map substitute.
+- `gws` Drive search not required — VPS archive sufficient for photos.
+- CTH International 2027 draft still missing on VPS.
 
 **Checker:** do not treat this report as PASS.
-
-## Checker fix pass (2 Dec 2026 Hands — PR #210 conditional)
-
-| Fix | Action |
-|-----|--------|
-| Unsourced stats | Removed **9 cities**, **105 country-prefix** breakdown, and **38 org / 6 confirmations** from slide copy (not in `SOURCES.md`; no corroborating row in repo). Retained sourced neighbours (MubOn 115/411,752/14,000/157; Nexus **478**; Datalab **3** datasets). |
-| Nexus hero | Replaced `datalab-data-first.webp` (unsourced chart percentages) with `magdalena.webp` + credit from `image-credits.md`. |
-| Split-hero layout (slides 5, 6, 9, 12) | Shorter hero crop (`max-height: 440px`); `overflow: visible` on figure so credits print; tighter head/bullet/details spacing in `estrategia-skin.css`. |
-| Ecosystem subtitles | Explicit `.fp-ecosystem .fp-pillar-card .fp-card__text { font-size: 24px; }`; card min-height 440px. |
-
-### Legacy assets (advisory)
-
-Unreferenced by `index.html` / build output (kept on disk): `cacao.jpg`, `magdalena.jpg`, `chingaza.jpg`, `baviera-fachada.png`, `cocora.jpg` (webp variants used on slides where applicable). `datalab-data-first.webp` no longer on slides but retained under `assets/` for provenance.

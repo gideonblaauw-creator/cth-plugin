@@ -13,7 +13,7 @@ const REVIEW = process.env.REVIEW_DIR
   : path.join(DECK_ROOT, "review");
 const DIST_DIR = path.join(DECK_ROOT, "dist");
 const DIST_HTML = path.join(DIST_DIR, "index.html");
-const SLIDES = 19;
+const SLIDES = 23;
 
 const require = createRequire(
   path.resolve(DECK_ROOT, "../../tools/reveal/package.json")

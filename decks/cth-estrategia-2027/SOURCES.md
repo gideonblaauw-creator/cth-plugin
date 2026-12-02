@@ -55,6 +55,19 @@ Archive paths on VPS:
 
 **CTH International 2027 strategy draft:** searched under `/opt/claude-files/Projects/` (filename patterns `*international*`, `*International*`, `*2027*`) — **not found**. Gates/rubric on Growth table still reference brief wording; fee-model check in Notes remains open.
 
+## v3 additions (2 Dec 2026 Hands)
+
+| Value / claim | Source |
+|---------------|--------|
+| Nexus live URLs & screenshot timestamps | Headless Chromium captures · `assets/screenshots/capture-log.txt` |
+| Nexus 478 · 1k startups · Suriname USD 100K on platform slide | Brief v1.1 §6; report v9.2 §6 |
+| Mompox Living Lab public pilot URL | `tools/twin-render/shots/mompox-gemelo-3d.json`; cth-datalab deploy |
+| CLP national final 20 Aug 2026 Externado; 29 pitch run sheet; 32 enrolment rows; draft ranks | CLP26 national lead report EN 19 Oct 2026 (`CTH-Commercial-Packs/commercial-decks/clp26-cth-report-pdf-en_2026-10-19.pdf`) · board quantitative verify **[PENDIENTE]** report v9.2 §3 |
+| CLP regional final 4 Sep hosted by CTH; Terra IO regional path | Same CLP26 report [S9] · **[PENDIENTE]** board |
+| YakuSmart global finalist; order vs Requecho **[PENDIENTE]** | CLP26 report [S10] |
+| Teclogi Series A pipeline name; Growth fee model | Brief v1.1 §4 · no IR/dataroom terms |
+| Datathon 24 Nov 2026; Luma **[PENDIENTE]** | Report v9.2 §5 |
+
 **Not invented**
 
 - No scores on equal-weight radar (structure only at 100,100,100,100).

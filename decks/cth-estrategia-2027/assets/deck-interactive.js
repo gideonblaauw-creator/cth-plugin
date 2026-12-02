@@ -265,6 +265,138 @@
     render();
   }
 
+  function initShotGalleries() {
+    document.querySelectorAll("[data-gallery]").forEach(function (section) {
+      var img = section.querySelector(".fp-shot-gallery__img");
+      var cap = section.querySelector(".fp-shot-gallery__cap");
+      if (!img) return;
+      section.querySelectorAll("[data-gallery-shot]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (isStatic) return;
+          var shot = btn.dataset.galleryShot;
+          section.querySelectorAll("[data-gallery-shot]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          var src = img.getAttribute("data-src-" + shot);
+          if (src) img.src = src;
+          img.dataset.shot = shot;
+          if (cap) {
+            var c = img.getAttribute("data-cap-" + shot);
+            if (c) cap.textContent = c;
+          }
+        });
+      });
+    });
+  }
+
+  function initProgramsEvents() {
+    var slide = document.getElementById("slide-programs-events");
+    if (!slide) return;
+    var photo = document.getElementById("prog-event-photo");
+    var credit = document.getElementById("prog-event-credit");
+    var facts = document.getElementById("prog-event-facts");
+    var clpToggle = document.getElementById("clp26-view-toggle");
+    var clpPanel = document.getElementById("clp26-results-panel");
+    var DATA = {
+      datathon: {
+        src: "assets/datathon-landing.webp",
+        alt: "Datatón landing page on Datalab",
+        credit: "Datatón landing · Datalab archive · Nov 2026",
+        html:
+          '<li><strong>EO × Externado Datathon</strong> — launch <strong>24 Nov 2026</strong>; Luma attendance <strong>[PENDIENTE]</strong> (report v9.2 §4–5).</li>' +
+          '<li>Venue still: Capitolio Nacional south entrance (no people) · Wikimedia CC BY-SA 4.0 — alternate in archive.</li>',
+      },
+      clp26: {
+        src: "assets/clp26-earth-obs.webp",
+        alt: "Earth observation — CLP26 programme context",
+        credit: "ISS Colombia view · NASA/JSC · Wikimedia Public Domain · CLP26 LinkedIn pack",
+        html:
+          '<li><strong>ClimateLaunchpad Cohort 8</strong> — Externado co-hosted Colombia national final <strong>20 Aug 2026</strong>.</li>' +
+          '<li>Switch to <strong>Results</strong> for staged metrics — board verification <strong>[PENDIENTE]</strong> where noted.</li>',
+      },
+    };
+    slide.querySelectorAll("[data-prog-event]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (isStatic) return;
+        var key = btn.dataset.progEvent;
+        slide.querySelectorAll("[data-prog-event]").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        var d = DATA[key];
+        if (!d || !photo) return;
+        photo.src = d.src;
+        photo.alt = d.alt;
+        if (credit) credit.textContent = d.credit;
+        if (facts) facts.innerHTML = d.html;
+        if (clpToggle) clpToggle.classList.toggle("fp-year-hidden", key !== "clp26");
+        if (clpPanel && key !== "clp26") clpPanel.classList.add("fp-year-hidden");
+      });
+    });
+    if (clpToggle) {
+      clpToggle.querySelectorAll("[data-clp-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (isStatic) return;
+          var view = btn.dataset.clpView;
+          clpToggle.querySelectorAll("[data-clp-view]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          if (clpPanel) clpPanel.classList.toggle("fp-year-hidden", view !== "results");
+          if (photo && photo.closest(".fp-shot-gallery__frame"))
+            photo.closest(".fp-shot-gallery__frame").classList.toggle("fp-year-hidden", view === "results");
+          if (facts) facts.classList.toggle("fp-year-hidden", view === "results");
+        });
+      });
+    }
+    initClpTable();
+  }
+
+  function initClpTable() {
+    var table = document.getElementById("clp-results-table");
+    var filter = document.getElementById("clp-stage-filter");
+    if (!table) return;
+    function applyFilter(stage) {
+      table.querySelectorAll("tbody tr").forEach(function (row) {
+        var rs = row.dataset.stage;
+        row.style.display = stage === "all" || rs === stage ? "" : "none";
+      });
+    }
+    if (filter) {
+      filter.querySelectorAll("[data-clp-stage]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (isStatic) return;
+          filter.querySelectorAll("[data-clp-stage]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          applyFilter(btn.dataset.clpStage);
+        });
+      });
+    }
+    var sortKey = "stage";
+    var sortDir = 1;
+    table.querySelectorAll(".fp-th-sort").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (isStatic) return;
+        var key = btn.dataset.sort;
+        if (sortKey === key) sortDir *= -1;
+        else {
+          sortKey = key;
+          sortDir = 1;
+        }
+        var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+        var idx = sortKey === "stage" ? 0 : 1;
+        rows.sort(function (a, b) {
+          var ta = a.cells[idx].textContent.trim();
+          var tb = b.cells[idx].textContent.trim();
+          return ta.localeCompare(tb) * sortDir;
+        });
+        var body = table.querySelector("tbody");
+        rows.forEach(function (r) {
+          body.appendChild(r);
+        });
+      });
+    });
+  }
+
   function initYearToggle() {
     var wrap = $("#year-toggle");
     if (!wrap) return;
@@ -292,6 +424,8 @@
     initRadar();
     initScenarioSlider();
     initYearToggle();
+    initShotGalleries();
+    initProgramsEvents();
   }
 
   if (document.readyState === "loading") {
