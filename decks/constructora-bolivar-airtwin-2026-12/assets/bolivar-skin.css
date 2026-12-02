@@ -178,7 +178,7 @@
 }
 
 .reveal .slides section.fp.fp-showcase {
-  padding-bottom: 108px;
+  padding-bottom: 124px;
 }
 
 .fp-showcase .fp-video-wrap {
@@ -198,7 +198,7 @@
 .fp-showcase__video {
   width: auto;
   max-width: min(1180px, 100%);
-  max-height: min(442px, calc((810px - 300px) * 0.92));
+  max-height: min(400px, calc((810px - 300px) * 0.85));
   height: auto;
   object-fit: contain;
   border-radius: 16px;
@@ -219,6 +219,7 @@
   padding-right: 200px;
   box-sizing: border-box;
   flex-shrink: 0;
+  margin-bottom: 20px;
 }
 
 /* Chips */
