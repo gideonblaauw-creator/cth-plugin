@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Datalab engine — CesiumJS</title>
+  <link href="https://unpkg.com/cesium@1.123.1/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <style>
+    html, body, #cesium { width: 100%; height: 100%; margin: 0; }
+    .caption {
+      position: fixed; left: 12px; bottom: 12px; z-index: 10;
+      background: rgba(12, 73, 138, 0.82); color: #fff;
+      padding: 6px 12px; border-radius: 6px; font-size: 13px;
+    }
+    .cesium-viewer-bottom { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="cesium"></div>
+  <div class="caption">Simulación ilustrativa / Illustrative simulation</div>
+  <script>
+    window.CESIUM_BASE_URL = "https://unpkg.com/cesium@1.123.1/Build/Cesium/";
+  </script>
+  <script src="https://unpkg.com/cesium@1.123.1/Build/Cesium/Cesium.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const lat = Number(params.get("lat") || 9.241486);
+    const lng = Number(params.get("lng") || -74.425155);
+    const BUILDING = Cesium.Color.fromCssColorString("#EDE6D6");
+    const WATER = Cesium.Color.fromCssColorString("#69B5FA").withAlpha(0.7);
+
+    const viewer = new Cesium.Viewer("cesium", {
+      animation: false,
+      timeline: false,
+      baseLayerPicker: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+      navigationHelpButton: false,
+      fullscreenButton: false,
+      infoBox: false,
+      selectionIndicator: false,
+      terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+      baseLayer: new Cesium.ImageryLayer(
+        new Cesium.UrlTemplateImageryProvider({
+          url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          credit: "© OpenStreetMap",
+        }),
+      ),
+      contextOptions: { requestWebgl2: true },
+      useDefaultRenderLoop: false,
+    });
+    viewer.scene.globe.depthTestAgainstTerrain = false;
+
+    let floodEntities = [];
+
+    async function loadScene() {
+      const [bRes, fRes] = await Promise.all([
+        fetch("/data/mompox-buildings.geojson"),
+        fetch("/data/mompox-flood-levels.geojson"),
+      ]);
+      const buildings = await bRes.json();
+      const flood = await fRes.json();
+
+      const bSrc = await Cesium.GeoJsonDataSource.load(buildings, {
+        clampToGround: false,
+      });
+      for (const e of bSrc.entities.values) {
+        if (e.polygon) {
+          const h = Number(e.properties?.height_m?.getValue?.() ?? e.properties?.height_m ?? 8);
+          e.polygon.extrudedHeight = h;
+          e.polygon.material = BUILDING;
+          e.polygon.outline = false;
+        }
+      }
+      viewer.dataSources.add(bSrc);
+
+      const fSrc = await Cesium.GeoJsonDataSource.load(flood, { clampToGround: true });
+      for (const e of fSrc.entities.values) {
+        e.show = false;
+        if (e.polygon) {
+          e.polygon.material = WATER;
+          e.polygon.outline = false;
+        }
+      }
+      floodEntities = fSrc.entities.values;
+      viewer.dataSources.add(fSrc);
+    }
+
+    function setFloodLevel(m) {
+      const lv = Math.round(Number(m) * 10) / 10;
+      for (const e of floodEntities) {
+        if (!e.properties?.level) continue;
+        const level = Number(e.properties.level.getValue?.() ?? e.properties.level);
+        e.show = lv > 0 && Math.abs(level - lv) < 0.05;
+      }
+    }
+
+    window.__datalabEngine = {
+      ready: false,
+      engine: "cesium",
+      setFrame({ bearing, pitch, zoom, floodM }) {
+        setFloodLevel(floodM ?? 0);
+        const dist = 520;
+        const br = Cesium.Math.toRadians(bearing ?? 118);
+        const p = Cesium.Math.toRadians(pitch ?? 58);
+        viewer.camera.setView({
+          destination: Cesium.Cartesian3.fromDegrees(lng, lat, dist),
+          orientation: {
+            heading: br,
+            pitch: -p,
+            roll: 0,
+          },
+        });
+        viewer.render();
+      },
+      async waitRender() {
+        viewer.render();
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        return { ok: true };
+      },
+    };
+
+  (async () => {
+      await loadScene();
+      window.__datalabEngine.setFrame({ bearing: 118, pitch: 58, floodM: 0 });
+      window.__datalabEngine.ready = true;
+      window.dispatchEvent(new Event("datalab-engine-ready"));
+    })();
+  </script>
+</body>
+</html>

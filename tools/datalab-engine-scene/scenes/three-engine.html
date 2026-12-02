@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Datalab engine — three.js</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #8cb4c9; }
+  </style>
+</head>
+<body>
+  <div class="caption" style="position:fixed;left:12px;bottom:12px;z-index:2;background:rgba(12,73,138,.82);color:#fff;padding:6px 12px;border-radius:6px;font-size:13px;">
+    Simulación ilustrativa / Illustrative simulation
+  </div>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+
+    const params = new URLSearchParams(location.search);
+    const lat = Number(params.get("lat") || 9.241486);
+    const lng = Number(params.get("lng") || -74.425155);
+    const BUILDING = 0xede6d6;
+    const WATER = 0x69b5fa;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(1);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xb8d4e8);
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 1, 8000);
+
+    function mercatorX(lon) {
+      return (lon + 180) / 360;
+    }
+    function mercatorY(lat) {
+      const rad = (lat * Math.PI) / 180;
+      return (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2;
+    }
+    const originX = mercatorX(lng);
+    const originY = mercatorY(lat);
+    const scale = 80000;
+
+    function toLocal(lon, lat) {
+      return new THREE.Vector2((mercatorX(lon) - originX) * scale, -(mercatorY(lat) - originY) * scale);
+    }
+
+    const amb = new THREE.AmbientLight(0xffffff, 0.65);
+    const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+    sun.position.set(120, 200, 80);
+    scene.add(amb, sun);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(scale * 0.08, scale * 0.08),
+      new THREE.MeshLambertMaterial({ color: 0xd4cfc4 }),
+    );
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    const water = new THREE.Mesh(
+      new THREE.PlaneGeometry(scale * 0.07, scale * 0.07),
+      new THREE.MeshLambertMaterial({ color: WATER, transparent: true, opacity: 0.7 }),
+    );
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = -0.5;
+    scene.add(water);
+
+    const buildingGroup = new THREE.Group();
+    scene.add(buildingGroup);
+
+    let floodM = 0;
+    let camOrbit = 118;
+
+    async function loadBuildings() {
+      const r = await fetch("/data/mompox-buildings.geojson");
+      const gj = await r.json();
+      const mat = new THREE.MeshLambertMaterial({ color: BUILDING });
+      for (const f of gj.features || []) {
+        if (f.geometry?.type !== "Polygon" && f.geometry?.type !== "MultiPolygon") continue;
+        const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+        const h = Number(f.properties?.height_m || 8);
+        for (const ring of polys) {
+          const outer = ring[0];
+          if (!outer || outer.length < 4) continue;
+          const shape = new THREE.Shape();
+          outer.forEach((pt, i) => {
+            const p = toLocal(pt[0], pt[1]);
+            if (i === 0) shape.moveTo(p.x, p.y);
+            else shape.lineTo(p.x, p.y);
+          });
+          const geom = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
+          geom.rotateX(-Math.PI / 2);
+          geom.translate(0, h, 0);
+          const mesh = new THREE.Mesh(geom, mat);
+          buildingGroup.add(mesh);
+        }
+      }
+    }
+
+    function layoutCamera() {
+      const dist = scale * 0.028;
+      const rad = (camOrbit * Math.PI) / 180;
+      camera.position.set(Math.sin(rad) * dist, dist * 0.55, Math.cos(rad) * dist);
+      camera.lookAt(0, 12, 0);
+    }
+
+    window.__datalabEngine = {
+      ready: false,
+      engine: "three",
+      setFrame({ bearing, floodM: fm }) {
+        if (bearing != null) camOrbit = bearing;
+        if (fm != null) floodM = fm;
+        water.position.y = floodM * 1.2;
+        layoutCamera();
+        renderer.render(scene, camera);
+      },
+      async waitRender() {
+        layoutCamera();
+        renderer.render(scene, camera);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        return { ok: true };
+      },
+    };
+
+    (async () => {
+      await loadBuildings();
+      layoutCamera();
+      renderer.render(scene, camera);
+      window.__datalabEngine.ready = true;
+      window.dispatchEvent(new Event("datalab-engine-ready"));
+    })();
+  </script>
+</body>
+</html>

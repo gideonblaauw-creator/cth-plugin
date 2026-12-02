@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Datalab engine — MapLibre</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body, #map { width: 100%; height: 100%; }
+    body { font-family: Inter, system-ui, sans-serif; background: #1a2a35; }
+    .caption {
+      position: fixed; left: 12px; bottom: 12px; z-index: 2;
+      background: rgba(12, 73, 138, 0.82); color: #fff;
+      padding: 6px 12px; border-radius: 6px; font-size: 13px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="caption" id="cap">Simulación ilustrativa / Illustrative simulation</div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const params = new URLSearchParams(location.search);
+    const lat = Number(params.get("lat") || 9.241486);
+    const lng = Number(params.get("lng") || -74.425155);
+    const BUILDING = "#EDE6D6";
+    const WATER = "#69B5FA";
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: {
+        version: 8,
+        sources: {
+          osm: { type: "raster", tiles: [OSM], tileSize: 256, attribution: "© OSM" },
+          buildings: { type: "geojson", data: "/data/mompox-buildings.geojson" },
+          flood: { type: "geojson", data: "/data/mompox-flood-levels.geojson" },
+        },
+        layers: [
+          { id: "osm", type: "raster", source: "osm" },
+          {
+            id: "flood-water-fill",
+            type: "fill",
+            source: "flood",
+            filter: ["==", ["get", "level"], -99],
+            paint: { "fill-color": WATER, "fill-opacity": 0.7 },
+          },
+          {
+            id: "buildings",
+            type: "fill-extrusion",
+            source: "buildings",
+            paint: {
+              "fill-extrusion-color": BUILDING,
+              "fill-extrusion-height": ["get", "height_m"],
+              "fill-extrusion-base": 0,
+              "fill-extrusion-opacity": 0.95,
+            },
+          },
+        ],
+      },
+      center: [lng, lat],
+      zoom: Number(params.get("zoom") || 16.2),
+      pitch: Number(params.get("pitch") || 58),
+      bearing: Number(params.get("bearing") || 118),
+      antialias: true,
+    });
+
+    function setFloodLevel(m) {
+      const lv = Math.round(Number(m) * 10) / 10;
+      const filter = lv > 0 ? ["==", ["get", "level"], lv] : ["==", ["get", "level"], -99];
+      if (map.getLayer("flood-water-fill")) map.setFilter("flood-water-fill", filter);
+    }
+
+    window.__datalabEngine = {
+      ready: false,
+      engine: "maplibre",
+      setFrame({ bearing, pitch, zoom, floodM }) {
+        map.stop();
+        map.jumpTo({
+          bearing: bearing ?? map.getBearing(),
+          pitch: pitch ?? map.getPitch(),
+          zoom: zoom ?? map.getZoom(),
+        });
+        if (floodM != null) setFloodLevel(floodM);
+        map.triggerRepaint();
+      },
+      async waitRender() {
+        const start = performance.now();
+        const moving = () => (typeof map.isMoving === "function" ? map.isMoving() : false);
+        const loaded = () => (typeof map.loaded === "function" ? map.loaded() : true);
+        while (performance.now() - start < 8000) {
+          if (loaded() && !moving()) {
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            return { ok: true };
+          }
+          await new Promise((r) => {
+            map.once("idle", r);
+            setTimeout(r, 80);
+          });
+        }
+        return { ok: true, timedOut: true };
+      },
+    };
+
+    map.on("load", () => {
+      map.setTerrain(null);
+      map.on("idle", () => {
+        window.__datalabEngine.ready = true;
+        window.dispatchEvent(new Event("datalab-engine-ready"));
+      });
+    });
+  </script>
+</body>
+</html>

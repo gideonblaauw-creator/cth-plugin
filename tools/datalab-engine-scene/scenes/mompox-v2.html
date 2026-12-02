@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mompox v2</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body, #map { width: 100%; height: 100%; }
+    body { font-family: Inter, system-ui, sans-serif; }
+    .hud {
+      position: fixed; left: 14px; bottom: 14px; z-index: 3;
+      background: rgba(12, 73, 138, 0.88); color: #fff;
+      padding: 8px 14px; border-radius: 8px; font-size: 15px; font-weight: 500;
+      pointer-events: none; line-height: 1.35;
+    }
+    .hud small { opacity: 0.92; font-weight: 400; font-size: 12px; display: block; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="hud" id="hud">+0.0 m<small>Simulación ilustrativa / Illustrative simulation</small></div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const p = new URLSearchParams(location.search);
+    const lat = Number(p.get("lat") || 9.2390);
+    const lng = Number(p.get("lng") || -74.4195);
+    const zoom = Number(p.get("zoom") || 17.15);
+    const pitch = Number(p.get("pitch") || 57);
+    const bearing0 = Number(p.get("bearing") || 125);
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: {
+        version: 8,
+        sources: {
+          osm: { type: "raster", tiles: [OSM], tileSize: 256 },
+          flood: { type: "geojson", data: "/data/mompox-flood-smooth.geojson" },
+          buildings: { type: "geojson", data: "/data/mompox-buildings-tagged.geojson" },
+        },
+        layers: [
+          { id: "osm", type: "raster", source: "osm" },
+          {
+            id: "flood-water-fill-low",
+            type: "fill",
+            source: "flood",
+            filter: ["==", ["literal", 1], 0],
+            paint: { "fill-color": "#69B5FA", "fill-opacity": 0 },
+          },
+          {
+            id: "flood-water-fill-high",
+            type: "fill",
+            source: "flood",
+            filter: ["==", ["literal", 1], 0],
+            paint: { "fill-color": "#69B5FA", "fill-opacity": 0 },
+          },
+          {
+            id: "flood-shoreline",
+            type: "line",
+            source: "flood",
+            filter: ["==", ["literal", 1], 0],
+            paint: { "line-color": "#B2EEFA", "line-width": 1.5, "line-opacity": 0.95 },
+          },
+          {
+            id: "buildings",
+            type: "fill-extrusion",
+            source: "buildings",
+            paint: {
+              "fill-extrusion-color": [
+                "case",
+                ["==", ["get", "heritage"], true], "#E8DCC2",
+                ["==", ["get", "flood_affected"], true], "#F7F2E7",
+                "#EDE6D6",
+              ],
+              "fill-extrusion-height": ["get", "height_m"],
+              "fill-extrusion-opacity": 0.97,
+            },
+          },
+        ],
+      },
+      center: [lng, lat],
+      zoom,
+      pitch,
+      bearing: bearing0,
+      antialias: true,
+    });
+
+    const STEP = 0.25;
+    const HIDE = ["==", ["literal", 1], 0];
+
+    function setFloodLevel(m) {
+      m = Math.max(0, Math.min(3, Number(m) || 0));
+      const lo = Math.floor(m / STEP) * STEP;
+      const hi = Math.min(3, lo + STEP);
+      const t = m <= 0 ? 0 : lo === hi ? 1 : (m - lo) / STEP;
+      const active = m > 0.02;
+      const shoreLv = t > 0.45 ? hi : lo;
+
+      const loFilter = active && lo > 0 ? ["==", ["get", "level"], lo] : HIDE;
+      const hiFilter = active ? ["==", ["get", "level"], hi] : HIDE;
+      const loOp = active ? (lo > 0 ? 0.75 * (1 - t) : 0) : 0;
+      const hiOp = active ? 0.75 * (lo > 0 ? t : Math.min(1, m / STEP)) : 0;
+
+      if (map.getLayer("flood-water-fill-low")) {
+        map.setFilter("flood-water-fill-low", loFilter);
+        map.setPaintProperty("flood-water-fill-low", "fill-opacity", loOp);
+      }
+      if (map.getLayer("flood-water-fill-high")) {
+        map.setFilter("flood-water-fill-high", hiFilter);
+        map.setPaintProperty("flood-water-fill-high", "fill-opacity", hiOp);
+      }
+      if (map.getLayer("flood-shoreline")) {
+        map.setFilter("flood-shoreline", active ? ["==", ["get", "level"], shoreLv] : HIDE);
+      }
+      document.getElementById("hud").innerHTML =
+        `+${m.toFixed(1)} m<small>Simulación ilustrativa / Illustrative simulation</small>`;
+    }
+
+    window.__datalabEngine = {
+      ready: false,
+      engine: "maplibre-mompox-v2",
+      setFrame({ bearing, pitch: pi, zoom: z, floodM }) {
+        map.stop();
+        map.jumpTo({
+          bearing: bearing ?? map.getBearing(),
+          pitch: pi ?? pitch,
+          zoom: z ?? zoom,
+        });
+        if (floodM != null) setFloodLevel(floodM);
+        map.triggerRepaint();
+      },
+      async waitRender() {
+        const start = performance.now();
+        while (performance.now() - start < 6000) {
+          if (map.loaded() && !map.isMoving()) {
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            return { ok: true };
+          }
+          await new Promise((r) => { map.once("idle", r); setTimeout(r, 60); });
+        }
+        return { ok: true, timedOut: true };
+      },
+    };
+
+    map.on("load", () => {
+      map.setTerrain(null);
+      map.once("idle", () => {
+        window.__datalabEngine.ready = true;
+        window.dispatchEvent(new Event("datalab-engine-ready"));
+      });
+    });
+  </script>
+</body>
+</html>
