@@ -26,6 +26,11 @@
       const file = l === "en" ? `${slug}-en.pdf` : `${slug}.pdf`;
       dl.href = file;
       dl.setAttribute("download", file);
+      const aria =
+        l === "en"
+          ? dl.getAttribute("data-aria-en") || "Download PDF"
+          : dl.getAttribute("data-aria-es") || "Descargar PDF";
+      dl.setAttribute("aria-label", aria);
     }
   }
 

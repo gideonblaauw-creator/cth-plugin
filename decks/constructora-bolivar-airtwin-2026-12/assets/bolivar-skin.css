@@ -356,6 +356,77 @@ body.print-pdf.deck-bolivar-airtwin-2026-12 .fp-video-poster-print {
   align-self: flex-start;
 }
 
+/* Keep attribution lines above the absolute footer (no overlap at 1440×810 / scaled view) */
+.reveal .slides section.fp > .fp-cover__photo-source,
+.reveal .slides section.fp > .cth-source {
+  flex-shrink: 0;
+  margin-bottom: 38px !important;
+  max-width: calc(100% - 180px);
+}
+
+.reveal .slides section.fp.fp-title-bullets {
+  padding-bottom: 88px;
+}
+
+.reveal .fp-title-bullets .fp-head {
+  margin-bottom: 18px;
+}
+
+.reveal .fp-title-bullets .fp-hero-split {
+  margin-top: 10px;
+  min-height: 0;
+  flex: 0 1 auto;
+  max-height: 452px;
+}
+
+.reveal .fp-title-bullets .fp-hero-split,
+.reveal .fp-title-bullets .fp-hero-split__photo {
+  min-height: 432px;
+}
+
+.reveal .fp-title-bullets .fp-hero-split__text {
+  padding: 22px 30px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.reveal .fp-title-bullets .fp-bullets {
+  gap: 11px;
+}
+
+.reveal .fp-title-bullets .fp-bullets li {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.reveal .fp-title-bullets .fp-hero-split__text .cth-source {
+  margin-top: 10px !important;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.reveal .fp-title-bullets > .fp-cover__photo-source {
+  margin-top: 10px !important;
+}
+
+.reveal .slides section.fp.fp-key-facts {
+  padding-bottom: 88px;
+}
+
+.reveal .fp-key-facts--grid .fp-key-facts__layout {
+  max-height: calc(810px - 200px);
+}
+
+.reveal .slides section.fp.fp-process {
+  padding-bottom: 88px;
+}
+
+.reveal .fp-process > .cth-source {
+  margin-top: 8px !important;
+  margin-bottom: 38px !important;
+  font-size: 15px;
+}
+
 .fp-hero-split__photo.fp-photo-hero::before,
 .fp-cover__art.fp-photo-hero::before,
 .fp-key-facts__hero.fp-photo-hero::before {
