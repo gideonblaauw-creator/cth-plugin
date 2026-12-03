@@ -739,13 +739,50 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   max-width: 100% !important;
   margin-bottom: 8px !important;
+  min-height: 0;
+}
+
+.fp-maturity-strip .fp-table--maturity {
+  flex: 1 1 auto;
+  display: table;
+  width: 100%;
+  font-size: 26px;
+  line-height: 1.38;
+  table-layout: fixed;
+}
+
+.reveal .fp-maturity-levels .fp-table--maturity th {
+  padding: 20px 24px;
+  font-size: 24px;
+}
+
+.reveal .fp-maturity-levels .fp-table--maturity td {
+  padding: 32px 24px;
+  font-size: 26px;
+  line-height: 1.42;
+  vertical-align: middle;
+}
+
+.reveal .fp-maturity-levels .fp-table--maturity td:first-child {
+  width: 96px;
+  font-size: 30px;
+  text-align: center;
+}
+
+.reveal .fp-maturity-levels .fp-table--maturity tbody tr.fp-maturity-row--current td {
+  background: #d8f3dc !important;
+  box-shadow: inset 5px 0 0 #2d6a4f;
+}
+
+.reveal .fp-maturity-levels .fp-table--maturity tbody tr.fp-maturity-row--current td:first-child {
+  color: #1b4332;
 }
 
 .reveal .fp-maturity-levels .fp-head {
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .reveal .fp-maturity-levels > .cth-source {
