@@ -62,7 +62,7 @@ Every CTH letter, agreement, MOU or other formal document starts from the offici
 ## Protocol changes
 Every change to this protocol ships as a PR to main in cth-plugin (HITL merge by Gideon).
 
-**Fleet habits (Gideon GO 3 Dec 2026):** follow [`PROTOCOLS.md` §7 Fleet habits](PROTOCOLS.md#7-fleet-habits-gideon-go-3-dec-2026) for correction, repeat-ask, routine logs, and related desk habits.
+**Fleet habits (Gideon GO 3 Dec 2026):** follow [`PROTOCOLS.md` §7 Fleet habits](../../PROTOCOLS.md#7-fleet-habits-gideon-go-3-dec-2026) for correction, repeat-ask, routine logs, and related desk habits.
 
 ## Workbench / connector exception (narrow)
 Channel I/O (Gmail, Calendar, LinkedIn, Instagram, Facebook, Ads, WhatsApp/Babo, Monday stamps) **only when Hands cannot** (no CLI/connector/API for that step). Never use the exception to run crawl, research, or file-pack grind locally.
