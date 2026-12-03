@@ -292,38 +292,42 @@
   function initProgramsEvents() {
     var slide = document.getElementById("slide-programs-events");
     if (!slide) return;
-    var photo = document.getElementById("prog-event-photo");
+    var bgDatathon = document.getElementById("prog-bg-datathon");
+    var bgClp = document.getElementById("prog-bg-clp26");
     var credit = document.getElementById("prog-event-credit");
     var facts = document.getElementById("prog-event-facts");
     var clpToggle = document.getElementById("clp26-view-toggle");
     var datathonToggle = document.getElementById("datathon-view-toggle");
     var clpPanel = document.getElementById("clp26-results-panel");
     var DATATHON_VIEWS = {
+      event: {
+        src: "assets/datathon-event-stage.webp",
+        credit: "Datatón pitch session · CTH archive · Universidad Externado · 24 Nov 2026",
+      },
       venue: {
         src: "assets/datathon-capitolio.webp",
-        alt: "Capitolio Nacional south entrance — Datatón venue context",
         credit: "Capitolio Nacional south (venue still) · Mavelus · Wikimedia Commons · CC BY-SA 4.0",
       },
       landing: {
         src: "assets/datathon-landing.webp",
-        alt: "Datatón landing page on Datalab",
         credit: "Datatón landing · Datalab archive · Nov 2026",
       },
     };
     var CLP26 = {
-      src: "assets/clp26-earth-obs.webp",
-      alt: "Earth observation — CLP26 programme context",
-      credit: "ISS Colombia view · NASA/JSC · Wikimedia Public Domain · CLP26 LinkedIn pack",
+      credit: "ISS Colombia view · NASA/JSC · Wikimedia Public Domain · CLP26 LinkedIn pack (no 2026 event photo on archive)",
       html:
         '<li><strong>ClimateLaunchpad Cohort 8</strong> — Externado co-hosted Colombia national final <strong>20 Aug 2026</strong>.</li>' +
         '<li>Switch to <strong>Results</strong> for staged metrics — board verification <strong>[PENDIENTE]</strong> where noted.</li>',
     };
+    function setEventBg(layerDatathon, layerClp) {
+      if (bgDatathon) bgDatathon.classList.toggle("is-visible", layerDatathon);
+      if (bgClp) bgClp.classList.toggle("is-visible", layerClp);
+    }
     function applyDatathonView(view) {
-      var d = DATATHON_VIEWS[view] || DATATHON_VIEWS.venue;
-      if (!photo) return;
-      photo.src = d.src;
-      photo.alt = d.alt;
+      var d = DATATHON_VIEWS[view] || DATATHON_VIEWS.event;
+      if (bgDatathon && d.src) bgDatathon.style.backgroundImage = "url('" + d.src + "')";
       if (credit) credit.textContent = d.credit;
+      setEventBg(true, false);
       if (datathonToggle) {
         datathonToggle.querySelectorAll("[data-datathon-view]").forEach(function (b) {
           b.classList.toggle("is-active", b.dataset.datathonView === view);
@@ -338,17 +342,18 @@
           b.classList.toggle("is-active", b === btn);
         });
         if (key === "datathon") {
-          applyDatathonView("venue");
+          var activeView = "event";
+          if (datathonToggle) {
+            var activeBtn = datathonToggle.querySelector("[data-datathon-view].is-active");
+            if (activeBtn) activeView = activeBtn.dataset.datathonView;
+          }
+          applyDatathonView(activeView);
           if (datathonToggle) datathonToggle.classList.remove("fp-year-hidden");
           if (clpToggle) clpToggle.classList.add("fp-year-hidden");
           if (clpPanel) clpPanel.classList.add("fp-year-hidden");
-          if (photo && photo.closest(".fp-shot-gallery__frame"))
-            photo.closest(".fp-shot-gallery__frame").classList.remove("fp-year-hidden");
           if (facts) facts.classList.remove("fp-year-hidden");
         } else if (key === "clp26") {
-          if (!photo) return;
-          photo.src = CLP26.src;
-          photo.alt = CLP26.alt;
+          setEventBg(false, true);
           if (credit) credit.textContent = CLP26.credit;
           if (facts) facts.innerHTML = CLP26.html;
           if (datathonToggle) datathonToggle.classList.add("fp-year-hidden");
@@ -373,12 +378,11 @@
             b.classList.toggle("is-active", b === btn);
           });
           if (clpPanel) clpPanel.classList.toggle("fp-year-hidden", view !== "results");
-          if (photo && photo.closest(".fp-shot-gallery__frame"))
-            photo.closest(".fp-shot-gallery__frame").classList.toggle("fp-year-hidden", view === "results");
           if (facts) facts.classList.toggle("fp-year-hidden", view === "results");
         });
       });
     }
+    applyDatathonView("event");
     initClpTable();
   }
 

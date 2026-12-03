@@ -126,13 +126,18 @@
   <footer class="fp-foot"><span class="fp-conf">Confidential</span><span>CleantechHUB · 2027 Strategy Brief</span></footer>
 </section>
 
-<section class="fp fp-media-proof" data-cth-type="media-proof" data-background-color="#FFFFFF" id="slide-programs-events">
+<section class="fp fp-media-proof fp-programs-events--bleed" data-cth-type="media-proof" data-background-color="#0C498A" id="slide-programs-events">
+  <div class="fp-event-bg" aria-hidden="true">
+    <div id="prog-bg-datathon" class="fp-event-bg__layer is-visible" style="background-image: url('assets/datathon-event-stage.webp')"></div>
+    <div id="prog-bg-clp26" class="fp-event-bg__layer" style="background-image: url('assets/clp26-earth-obs.webp')"></div>
+    <div class="fp-event-bg__scrim"></div>
+  </div>
   <header class="fp-head">
     <div class="fp-head__text">
       <p class="fp-eyebrow">Programs · 2026 delivery</p>
       <h2 class="fp-title">Datathon launch and ClimateLaunchpad Cohort 8 — photos and sourced results</h2>
     </div>
-    <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
+    <img class="fp-head__logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
   </header>
   <div class="fp-body fp-programs-proof">
     <div class="fp-ix-controls">
@@ -145,19 +150,15 @@
         <button type="button" data-clp-view="results">Results</button>
       </div>
       <div class="fp-ix-toggle" id="datathon-view-toggle" role="group" aria-label="Datathon imagery">
-        <button type="button" class="is-active" data-datathon-view="venue">Venue</button>
+        <button type="button" data-datathon-view="venue">Venue</button>
         <button type="button" data-datathon-view="landing">Landing UI</button>
       </div>
     </div>
   <div class="fp-programs-proof__main">
-    <figure class="fp-shot-gallery__frame">
-      <img id="prog-event-photo" src="assets/datathon-capitolio.webp" alt="Capitolio Nacional south entrance — Datatón venue context" width="1200" height="627" loading="lazy" />
-      <figcaption class="fp-photo-credit" id="prog-event-credit">Capitolio Nacional south (venue still) · Mavelus · Wikimedia Commons · CC BY-SA 4.0</figcaption>
-    </figure>
     <div class="fp-programs-proof__aside">
       <ul class="fp-bullets" id="prog-event-facts">
         <li><strong>EO × Externado Datathon</strong> — launch event scheduled <strong>24 Nov 2026</strong>; Luma attendance <strong>[PENDIENTE]</strong> (report v9.2 §4–5).</li>
-        <li><strong>Venue still:</strong> Capitolio Nacional south entrance — no people in frame (Wikimedia CC BY-SA 4.0). Switch to <strong>Landing UI</strong> for Datalab archive capture.</li>
+        <li><strong>Event photo:</strong> pitch session at Universidad Externado (Nov 2026 CTH archive). Use <strong>Venue</strong> or <strong>Landing UI</strong> to swap the slide background still.</li>
       </ul>
       <div id="clp26-results-panel" class="fp-year-hidden">
         <div class="fp-ix-controls" style="margin:12px 0 8px">
@@ -192,8 +193,11 @@
     </div>
   </div>
   </div>
-  <p class="cth-source">Datathon — report v9.2 §§4–5 · CLP26 — report v9.2 §3; CLP26 national lead report EN 19 Oct 2026</p>
-  <footer class="fp-foot"><span class="fp-conf">Confidential</span><span>CleantechHUB · 2027 Strategy Brief</span></footer>
+  <div class="fp-programs-events__footstack" aria-label="Slide credits and footer">
+    <p class="fp-event-photo-credit" id="prog-event-credit">Datatón pitch session · CTH archive · Universidad Externado · 24 Nov 2026</p>
+    <p class="cth-source">Datathon — report v9.2 §§4–5 · CLP26 — report v9.2 §3; CLP26 national lead report EN 19 Oct 2026</p>
+    <footer class="fp-foot fp-foot--dark"><span class="fp-conf">Confidential</span><span>CleantechHUB · 2027 Strategy Brief</span></footer>
+  </div>
 </section>
 
 <section class="fp fp-title-bullets" data-cth-type="title-bullets" data-background-color="#FFFFFF">
