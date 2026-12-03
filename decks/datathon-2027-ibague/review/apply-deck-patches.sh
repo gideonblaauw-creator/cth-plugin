@@ -3,14 +3,16 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IDX="$ROOT/index.html"
+FRAG="$ROOT/review/fragments/datathon-2026-examples.html"
 
 if ! grep -q 'datathon-skin.css' "$IDX"; then
   sed -i 's|id="theme" />|id="theme" />\n  <link rel="stylesheet" href="assets/datathon-skin.css" />|' "$IDX"
 fi
 
-python3 - "$IDX" <<'PY'
-import re, pathlib
-p = pathlib.Path(__import__("sys").argv[1])
+python3 - "$IDX" "$FRAG" <<'PY'
+import re, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+frag = pathlib.Path(sys.argv[2])
 html = p.read_text()
 
 icons = [
@@ -56,6 +58,20 @@ html = re.sub(
     html,
     count=1,
 )
+
+if 'data-cth-type="datathon-examples"' not in html and frag.is_file():
+    snippet = frag.read_text()
+    def inject_examples(m):
+        return m.group(1) + snippet + "\n\n      " + m.group(2)
+
+    html, n = re.subn(
+        r'(</section>\s*\n\s*)(<section class="cth-slide cth-slide--process")',
+        inject_examples,
+        html,
+        count=1,
+    )
+    if n == 0:
+        raise SystemExit("inject datathon-examples slide: anchor not found")
 
 p.write_text(html)
 PY

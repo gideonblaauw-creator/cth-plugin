@@ -18,6 +18,13 @@
 
 Los conjuntos de datos públicos para Tolima/Ibagué se acuerdan en la llamada inicial; no se prometen datasets sin validar.
 
+## Clips · Ejemplos Datatón 2026
+
+| Clip | Fuente |
+| --- | --- |
+| KUO · MVP clasificador (mp4 en lámina) | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
+| Air4U · simulación pluma (no en deck) | Datalab desk, simulación ilustrativa dic 2026 — omitido: marcas confidenciales en el archivo fuente |
+
 ## Fotografía
 
 Ver `review/image-credits.md`.
