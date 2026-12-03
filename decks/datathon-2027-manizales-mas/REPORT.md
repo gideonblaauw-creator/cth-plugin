@@ -25,8 +25,8 @@
 ## Build
 
 ```text
-tools/reveal/outline.sh --force deck.yaml
-node apply-skin.mjs
+tools/reveal/outline.sh --force decks/datathon-2027-manizales-mas/deck.yaml
+decks/datathon-2027-manizales-mas/review/apply-deck-patches.sh
 tools/reveal/build.sh datathon-2027-manizales-mas
 CHROME_PATH=google-chrome-stable tools/reveal/lint.sh datathon-2027-manizales-mas  → lint OK
 ```

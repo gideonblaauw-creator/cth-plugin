@@ -19,18 +19,14 @@ Solo hechos citados en el deck. Cifras no listadas aquí: **a definir en la llam
 | Claim | Fuente |
 | --- | --- |
 | Datalab powered by CleantechHUB; áreas Programs, Growth, Datalab, Nexus | User ticket / desk brief |
-| ESO AuRA (CleantechHUB) | https://es.linkedin.com/posts/fundacion-bolivar-davivienda_el-impacto-no-ocurre-por-casualidad-se-construye-activity-7435810003745263616-1ePU |
-| AuRA programa | https://www.fundacionbolivardavivienda.org/programas/emprende-pais/aura/ |
 | Gideon Blaauw contacto | gideon.blaauw@cleantechhub.net · https://www.cleantechhub.net/ |
 | CTA 30 min | https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA |
 
-## Manizales Más (público)
+## Manizales Más (público; no AuRA en lámina 8)
 
 | Claim | Fuente |
 | --- | --- |
 | Marcela Escobar, directora | https://manizalesmas.com.co/la-revolucion-del-impacto-empresarios-de-caldas-podran-recibir-pagos-por-resultados/ |
-| AuRA, 58 postulaciones / 23 validadas | Misma noticia |
-| Ecosistema (componentes) | https://www.linkedin.com/company/manizalesmas/ |
 | emprendimiento@manizalesmas.com.co | https://manizalesmas.com.co/ |
 
 ## Datos territoriales Caldas (retos ilustrativos)
