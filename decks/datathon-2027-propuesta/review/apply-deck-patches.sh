@@ -109,23 +109,25 @@ insert = """  <aside class="notes">SPEAKER: No inventar rankings ni puntajes.</a
   <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
   <div class="cth-slide__body cth-video-duo">
     <figure class="cth-video-duo__cell">
-      <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
-        <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
-      </video>
+      <div class="cth-example-media">
+        <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
+          <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
+        </video>
+      </div>
       <figcaption class="cth-example-cap">KUO · MVP del clasificador (equipo ganador)</figcaption>
       <p class="cth-example-sub">MVP · clasificador inteligente de residuos</p>
     </figure>
     <figure class="cth-video-duo__cell cth-example-partner">
-      <div class="cth-example-placeholder" aria-hidden="true">
-        <img class="cth-example-placeholder__icon" src="assets/icons/ambiental.svg" alt="" />
-        <p class="cth-example-placeholder__label">Simulación ilustrativa</p>
-        <p class="cth-example-placeholder__meta">Modelo gaussiano · viento RMCAB</p>
-      </div>
-      <figcaption class="cth-example-cap">Air4U · simulación ilustrativa (modelo gaussiano, viento RMCAB)</figcaption>
+      <a class="cth-example-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">
+        <div class="cth-example-media">
+          <img class="cth-example-map-shot" src="assets/img/air4u-mapa.jpg" alt="" />
+        </div>
+      </a>
+      <figcaption class="cth-example-cap">Air4U · mapa interactivo de calidad del aire (demo pública)</figcaption>
       <p class="cth-example-sub">Socio de innovación Datalab</p>
     </figure>
   </div>
-  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: el clip ilustrativo del partner no va en esta propuesta genérica (marcas en el render).</aside>
+  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: abrir la demo pública del mapa en nueva pestaña.</aside>
 </section>
       <section class="cth-slide cth-slide--process"
 """
@@ -135,6 +137,45 @@ if needle not in html:
 p.write_text(html.replace(needle, insert, 1))
 PY
 fi
+
+# Keep examples slide Air4U tile / media layout in sync when slide already exists.
+python3 - "$IDX" <<'PY'
+import pathlib, re, sys
+p = pathlib.Path(sys.argv[1])
+html = p.read_text()
+marker = 'data-cth-type="examples-2026"'
+if marker not in html:
+    sys.exit(0)
+body = """  <div class="cth-slide__body cth-video-duo">
+    <figure class="cth-video-duo__cell">
+      <div class="cth-example-media">
+        <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
+          <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <figcaption class="cth-example-cap">KUO · MVP del clasificador (equipo ganador)</figcaption>
+      <p class="cth-example-sub">MVP · clasificador inteligente de residuos</p>
+    </figure>
+    <figure class="cth-video-duo__cell cth-example-partner">
+      <a class="cth-example-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">
+        <div class="cth-example-media">
+          <img class="cth-example-map-shot" src="assets/img/air4u-mapa.jpg" alt="" />
+        </div>
+      </a>
+      <figcaption class="cth-example-cap">Air4U · mapa interactivo de calidad del aire (demo pública)</figcaption>
+      <p class="cth-example-sub">Socio de innovación Datalab</p>
+    </figure>
+  </div>
+  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: abrir la demo pública del mapa en nueva pestaña.</aside>"""
+html = re.sub(
+    r'<div class="cth-slide__body cth-video-duo">.*?</aside>',
+    body,
+    html,
+    count=1,
+    flags=re.DOTALL,
+)
+p.write_text(html)
+PY
 
 chmod +x "$ROOT/review/apply-deck-patches.sh"
 echo "Patched $IDX"

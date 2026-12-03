@@ -145,28 +145,71 @@
 .reveal .cth-slide--examples-2026 .cth-video-duo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 2rem;
-  max-width: 1680px;
-  margin: 0.5rem auto 0;
-  align-items: start;
+  gap: 2rem 2.25rem;
+  width: 88%;
+  max-width: 1720px;
+  margin: 0.35rem auto 0;
+  align-items: stretch;
 }
 
 .reveal .cth-video-duo__cell {
   margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   text-align: center;
+  height: 100%;
 }
 
-.reveal .cth-example-video {
+.reveal .cth-example-media {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  max-width: 520px;
+  min-height: 480px;
   max-height: 520px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
   border-radius: 10px;
   border: 2px solid #b2eefa;
-  background: #0c498a;
+  background: #f7fcfb;
+  overflow: hidden;
+}
+
+.reveal .cth-example-video,
+.reveal .cth-example-map-shot {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  max-height: 520px;
   object-fit: contain;
+  border-radius: 8px;
+  background: #0c498a;
+}
+
+.reveal .cth-example-map-shot {
+  background: #e8eef3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.reveal .cth-example-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.reveal .cth-example-link:hover,
+.reveal .cth-example-link:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(12, 73, 138, 0.18);
+}
+
+.reveal .cth-example-link:focus-visible {
+  outline: 3px solid #9dc384;
+  outline-offset: 4px;
 }
 
 .reveal .cth-example-cap {
@@ -183,40 +226,6 @@
   line-height: 1.3;
   color: #002855;
   max-width: 34rem;
-}
-
-.reveal .cth-example-placeholder {
-  width: 100%;
-  max-width: 520px;
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border-radius: 10px;
-  border: 2px dashed #9dc384;
-  background: linear-gradient(160deg, #f7fcfb 0%, #e8f4fa 100%);
-  padding: 1.5rem;
-  box-sizing: border-box;
-}
-
-.reveal .cth-example-placeholder__icon {
-  width: 88px;
-  height: 88px;
-}
-
-.reveal .cth-example-placeholder__label {
-  margin: 0;
-  font-size: 28px !important;
-  font-weight: 600;
-  color: #0c498a;
-}
-
-.reveal .cth-example-placeholder__meta {
-  margin: 0;
-  font-size: 24px !important;
-  color: #669348;
 }
 
 .reveal .cth-slide--process .cth-stage-row {

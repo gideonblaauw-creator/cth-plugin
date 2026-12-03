@@ -7,6 +7,7 @@
 | `assets/vitrina-showcase-composite.webp` | Vitrina showcase (slide 4) | Composite: live capture header (`vitrina-dataton-2026-capture.png`) + `datathon-landing.webp` schedule |
 | `assets/video/kuo-mvp.mp4` | Ejemplos Datatón 2026 (slide 6) | KUO pitch export · ver `SOURCES.md` |
 | `assets/video/kuo-mvp-poster.jpg` | Poster KUO (slide 6) | ffmpeg frame ~1 s del clip KUO |
+| `assets/img/air4u-mapa.jpg` | Air4U map tile (slide 6) | Playwright capture · map layer only · demo pública decks.cleantechhub.net/air4u-living-lab-map (3 dic 2026) |
 | `assets/vitrina-dataton-2026-capture.png` | Source for composite header | Headless capture · datalab.cleantechhub.net · 3 Dec 2026 |
 | `assets/datathon-landing.webp` | Source for composite body | Datalab archive UI · `decks/cth-estrategia-2027` |
 | `assets/datathon-capitolio.webp` | Reserva (no usada en outline actual) | Wikimedia CC BY-SA 4.0 · sin personas |
