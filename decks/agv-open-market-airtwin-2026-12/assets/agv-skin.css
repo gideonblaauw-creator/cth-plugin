@@ -900,7 +900,7 @@ body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-video-cap--cilog {
 .fp-proof-slide {
   display: flex;
   flex-direction: column;
-  padding-bottom: 58px !important;
+  padding-bottom: 62px !important;
   overflow: hidden;
 }
 
@@ -917,21 +917,19 @@ body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-video-cap--cilog {
 .fp-proof-trio--agv {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: minmax(0, 1fr);
   gap: 24px;
-  margin: 0 16px 12px;
-  align-items: stretch;
+  margin: 0 16px;
+  align-items: start;
   align-content: center;
-  align-self: stretch;
-  flex: 1 1 0;
+  justify-items: stretch;
+  flex: 1 1 auto;
   min-height: 0;
 }
 
 .fp-proof-trio--agv figure {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  height: 100%;
+  align-items: center;
   margin: 0;
   min-height: 0;
   overflow: hidden;
@@ -943,8 +941,9 @@ body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-video-cap--cilog {
 }
 
 .reveal .slides section.fp.fp-proof-slide .fp-proof-trio--agv .fp-proof-crop {
-  flex: 1 1 auto;
   width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
   min-height: 0;
   max-width: none !important;
   max-height: none !important;
@@ -959,7 +958,6 @@ body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-video-cap--cilog {
 }
 
 .fp-proof-trio--agv .cth-source {
-  flex: 0 0 auto;
   font-size: 15px !important;
   margin: 10px 0 0 !important;
   padding: 0;
