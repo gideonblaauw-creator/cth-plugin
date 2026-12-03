@@ -77,25 +77,37 @@ html = re.sub(
     count=1,
 )
 
-examples = """
+map_demo = "https://decks.cleantechhub.net/air4u-living-lab-map/"
+examples = f"""
       <section class="cth-slide cth-slide--datathon-examples" data-cth-type="datathon-examples">
   <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
   <div class="cth-slide__body cth-datathon-examples">
     <div class="cth-datathon-examples__grid">
       <figure class="cth-video-tile">
-        <video class="cth-video-tile__media" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="KUO MVP clasificador de residuos"></video>
+        <video class="cth-video-tile__media" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Demo MVP clasificador de residuos equipo KUO"></video>
         <figcaption class="cth-video-tile__caption"><strong>KUO</strong> · MVP del clasificador (equipo ganador)<br><span class="cth-video-tile__sub">MVP · clasificador inteligente de residuos</span></figcaption>
+      </figure>
+      <figure class="cth-video-tile">
+        <video class="cth-video-tile__media" src="assets/video/air4u-pluma.mp4" poster="assets/video/air4u-pluma-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Simulación ilustrativa de pluma de calidad del aire Air4U"></video>
+        <figcaption class="cth-video-tile__caption"><strong>Air4U</strong> · simulación de pluma de calidad del aire (ilustrativa)<br><a class="cth-map-demo-link" href="{map_demo}" target="_blank" rel="noopener noreferrer">Ver demo interactiva del mapa →</a></figcaption>
       </figure>
     </div>
   </div>
-  <aside class="notes">Demo KUO ganador Edición 1. Vídeo en bucle sin audio. Segunda demo Air4U no incluida: marcas de cliente en el archivo fuente.</aside>
+  <aside class="notes">Dos demos del Datatón 2026. Clic en el vídeo alterna play/pausa. Pluma Air4U: vídeo editado; restos de rótulos móviles en algunos fotogramas.</aside>
 </section>
+      <script src="assets/examples-video.js"></script>
 """.strip(
     "\n"
 )
 
 proc_open = '<section class="cth-slide cth-slide--process" data-cth-type="process">'
-if "cth-slide--datathon-examples" not in html and proc_open in html:
+pat_examples = re.compile(
+    r'\s*<section class="cth-slide cth-slide--datathon-examples"[\s\S]*?</section>\s*(?:<script src="assets/examples-video\.js"></script>\s*)?',
+    re.MULTILINE,
+)
+if pat_examples.search(html):
+    html = pat_examples.sub("\n      " + examples + "\n", html, count=1)
+elif proc_open in html:
     html = html.replace(proc_open, examples + "\n      " + proc_open, 1)
 
 p.write_text(html)

@@ -14,7 +14,7 @@
 | 3 | key-facts | Edición 1 verificada |
 | 4 | showcase | Vitrina Datalab |
 | 5 | case-cards | Ganadores |
-| 6 | datathon-examples | Ejemplos Datatón 2026 (vídeo KUO) |
+| 6 | datathon-examples | Ejemplos Datatón 2026 (KUO + Air4U vídeo) |
 | 7 | process | Formato |
 | 8 | focus-areas | Retos Caldas |
 | 9 | ecosystem | Co-convocatoria |
