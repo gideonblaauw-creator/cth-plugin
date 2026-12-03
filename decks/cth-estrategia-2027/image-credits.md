@@ -1,6 +1,6 @@
 # Image credits — cth-estrategia-2027 (v3.1)
 
-Slide 6 (Datathon · CLP26) uses **full-bleed event backgrounds** under a CTH navy scrim (~78% opacity). Other slides: atmospheric heroes without people unless noted below.
+Slide 6 (Datathon · CLP26) uses **full-bleed event backgrounds** under a CTH navy scrim (~86–90% opacity) with light blur on the photo layer so projected-slide text in event shots does not compete with foreground copy. Other slides: atmospheric heroes without people unless noted below.
 
 | File | Subject | Credit |
 |------|---------|--------|

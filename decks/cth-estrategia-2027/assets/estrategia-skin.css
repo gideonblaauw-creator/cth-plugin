@@ -388,21 +388,26 @@ body.print-pdf .fp-showcase--dual .fp-video-duo__cell .fp-video-poster-print {
 .reveal #slide-programs-events.fp-programs-events--bleed {
   position: relative;
   overflow: hidden;
+  max-height: 100%;
 }
 .reveal #slide-programs-events .fp-event-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 .reveal #slide-programs-events .fp-event-bg__layer {
   position: absolute;
-  inset: 0;
+  inset: -2%;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 0.45s ease;
+  filter: blur(4px) saturate(0.9);
+  transform: scale(1.03);
+  transform-origin: center center;
 }
 .reveal #slide-programs-events .fp-event-bg__layer.is-visible {
   opacity: 1;
@@ -410,15 +415,40 @@ body.print-pdf .fp-showcase--dual .fp-video-duo__cell .fp-video-poster-print {
 .reveal #slide-programs-events .fp-event-bg__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(12, 73, 138, 0.78);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 73, 138, 0.92) 0%,
+    rgba(12, 73, 138, 0.88) 42%,
+    rgba(12, 73, 138, 0.9) 100%
+  );
 }
 .reveal #slide-programs-events .fp-head,
 .reveal #slide-programs-events .fp-body,
-.reveal #slide-programs-events .fp-event-photo-credit,
-.reveal #slide-programs-events .cth-source,
-.reveal #slide-programs-events .fp-foot {
+.reveal #slide-programs-events .fp-programs-events__footstack {
   position: relative;
   z-index: 2;
+}
+.reveal #slide-programs-events .fp-body {
+  max-height: min(780px, 68vh);
+  overflow: hidden;
+}
+.reveal #slide-programs-events .fp-programs-events__footstack {
+  position: absolute;
+  left: 96px;
+  right: 220px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+}
+.reveal #slide-programs-events .fp-programs-events__footstack .fp-foot {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  padding: 0;
 }
 .reveal #slide-programs-events .fp-head .fp-eyebrow,
 .reveal #slide-programs-events .fp-head .fp-title,
@@ -437,12 +467,14 @@ body.print-pdf .fp-showcase--dual .fp-video-duo__cell .fp-video-poster-print {
   font-size: 14px;
   line-height: 1.35;
   color: var(--cth-cyan);
-  margin: 8px 96px 0 !important;
-  max-width: 62%;
+  margin: 0 !important;
+  max-width: 100%;
 }
-.reveal #slide-programs-events .cth-source {
+.reveal #slide-programs-events .fp-programs-events__footstack .cth-source {
   color: #d8f3dc;
-  margin-bottom: 4px !important;
+  margin: 0 !important;
+  font-size: 15px;
+  line-height: 1.35;
 }
 .reveal .fp-programs-proof__main {
   display: grid;
