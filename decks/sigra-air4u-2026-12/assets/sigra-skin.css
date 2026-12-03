@@ -732,7 +732,7 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
 .reveal .slides section.fp.fp-maturity-levels {
   display: flex;
   flex-direction: column;
-  padding-bottom: 88px;
+  padding-bottom: 76px;
 }
 
 .fp-maturity-strip {
@@ -741,34 +741,40 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
   flex-direction: column;
   justify-content: flex-start;
   max-width: 100% !important;
-  margin-bottom: 8px !important;
+  margin-bottom: 4px !important;
   min-height: 0;
+  align-self: stretch;
 }
 
 .fp-maturity-strip .fp-table--maturity {
-  flex: 1 1 auto;
-  display: table;
   width: 100%;
-  font-size: 26px;
-  line-height: 1.38;
+  font-size: 27px;
+  line-height: 1.4;
   table-layout: fixed;
 }
 
+.reveal .fp-maturity-levels .fp-table-wrap--maturity {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
 .reveal .fp-maturity-levels .fp-table--maturity th {
-  padding: 20px 24px;
-  font-size: 24px;
+  padding: 18px 26px;
+  font-size: 26px;
 }
 
 .reveal .fp-maturity-levels .fp-table--maturity td {
-  padding: 32px 24px;
-  font-size: 26px;
-  line-height: 1.42;
+  padding: 34px 26px;
+  font-size: 27px;
+  line-height: 1.44;
   vertical-align: middle;
 }
 
 .reveal .fp-maturity-levels .fp-table--maturity td:first-child {
   width: 96px;
-  font-size: 30px;
+  font-size: 28px;
   text-align: center;
 }
 
@@ -782,12 +788,14 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
 }
 
 .reveal .fp-maturity-levels .fp-head {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .reveal .fp-maturity-levels > .cth-source {
-  margin-top: 12px !important;
-  margin-bottom: 42px !important;
+  margin-top: 10px !important;
+  margin-bottom: 38px !important;
+  flex-shrink: 0;
 }
 
 .reveal .slides section.fp.fp-quienes {
