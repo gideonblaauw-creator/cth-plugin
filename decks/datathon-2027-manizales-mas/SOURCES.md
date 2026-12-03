@@ -44,7 +44,7 @@ Ver `review/image-credits.md`.
 | Clip | Fuente |
 | --- | --- |
 | KUO · MVP clasificador | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
-| Air4U · simulación ilustrativa (modelo gaussiano, viento RMCAB) | Datalab desk dic 2026; demo del mapa decks.cleantechhub.net/air4u-living-lab-map |
+| Air4U · demo pública del mapa en vivo (decks.cleantechhub.net/air4u-living-lab-map) | Datalab desk dic 2026 |
 
 ## Look
 

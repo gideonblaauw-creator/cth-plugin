@@ -87,22 +87,24 @@ examples = f"""
         <video class="cth-video-tile__media" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Demo MVP clasificador de residuos equipo KUO"></video>
         <figcaption class="cth-video-tile__caption"><strong>KUO</strong> · MVP del clasificador (equipo ganador)<br><span class="cth-video-tile__sub">MVP · clasificador inteligente de residuos</span></figcaption>
       </figure>
-      <figure class="cth-video-tile">
-        <video class="cth-video-tile__media" src="assets/video/air4u-pluma.mp4" poster="assets/video/air4u-pluma-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Simulación ilustrativa de pluma de calidad del aire Air4U"></video>
-        <figcaption class="cth-video-tile__caption"><strong>Air4U</strong> · simulación de pluma de calidad del aire (ilustrativa)<br><a class="cth-map-demo-link" href="{map_demo}" target="_blank" rel="noopener noreferrer">Ver demo interactiva del mapa →</a></figcaption>
+      <figure class="cth-video-tile cth-map-embed-tile">
+        <div class="cth-map-embed cth-video-tile__media" data-prevent-swipe tabindex="0" aria-label="Mapa interactivo de calidad del aire Air4U">
+          <iframe class="cth-map-embed__frame" data-src="{map_demo}" loading="lazy" title="Air4U · mapa interactivo de calidad del aire" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <figcaption class="cth-video-tile__caption"><strong>Air4U</strong> · mapa interactivo de calidad del aire (demo en vivo)<br><a class="cth-map-demo-link" href="{map_demo}" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa →</a></figcaption>
       </figure>
     </div>
   </div>
-  <aside class="notes">Dos demos del Datatón 2026. Clic en el vídeo alterna play/pausa. Pluma Air4U: vídeo editado; restos de rótulos móviles en algunos fotogramas.</aside>
+  <aside class="notes">Dos demos del Datatón 2026. KUO: clic en el vídeo alterna play/pausa. Air4U: mapa en vivo embebido; pan, zoom y clic dentro del recuadro.</aside>
 </section>
-      <script src="assets/examples-video.js"></script>
+      <script src="assets/examples-slide6.js"></script>
 """.strip(
     "\n"
 )
 
 proc_open = '<section class="cth-slide cth-slide--process" data-cth-type="process">'
 pat_examples = re.compile(
-    r'\s*<section class="cth-slide cth-slide--datathon-examples"[\s\S]*?</section>\s*(?:<script src="assets/examples-video\.js"></script>\s*)?',
+    r'\s*<section class="cth-slide cth-slide--datathon-examples"[\s\S]*?</section>\s*(?:<script src="assets/examples-slide6\.js"></script>\s*)?',
     re.MULTILINE,
 )
 if pat_examples.search(html):

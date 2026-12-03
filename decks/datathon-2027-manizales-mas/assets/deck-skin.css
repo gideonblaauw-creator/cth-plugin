@@ -209,19 +209,40 @@
   margin: 0;
 }
 
-.reveal .cth-video-tile__media {
+.reveal .cth-datathon-examples__grid .cth-video-tile__media {
   display: block;
   width: 100%;
   flex: 1 1 auto;
   min-height: 400px;
   max-height: 480px;
-  max-width: 480px;
+  max-width: 100%;
   margin: 0 auto;
-  object-fit: contain;
   background: #002855;
   border: 2px solid #b2eefa;
   border-radius: 12px;
+}
+
+.reveal .cth-datathon-examples__grid video.cth-video-tile__media {
+  object-fit: contain;
   cursor: pointer;
+}
+
+.reveal .cth-map-embed.cth-video-tile__media {
+  padding: 0;
+  overflow: hidden;
+  cursor: default;
+  position: relative;
+}
+
+.reveal .cth-map-embed__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  max-height: 480px;
+  border: 0;
+  border-radius: 10px;
+  background: #e3e8ee;
 }
 
 .reveal a.cth-map-demo-link {
