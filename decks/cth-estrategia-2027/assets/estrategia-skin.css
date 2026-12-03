@@ -1,4 +1,4 @@
-/* 2027 Strategy Brief — interactive layer on FODESEP fp frame (Open Sans only; no photo scrim) */
+/* 2027 Strategy Brief — interactive layer on FODESEP fp frame (Open Sans only) */
 :root {
   --cth-navy: #0c498a;
   --cth-deep: #002855;
@@ -385,17 +385,72 @@ body.print-pdf .fp-showcase--dual .fp-video-duo__cell .fp-video-poster-print {
   font-size: 17px;
   text-align: left;
 }
+.reveal #slide-programs-events.fp-programs-events--bleed {
+  position: relative;
+  overflow: hidden;
+}
+.reveal #slide-programs-events .fp-event-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.reveal #slide-programs-events .fp-event-bg__layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.reveal #slide-programs-events .fp-event-bg__layer.is-visible {
+  opacity: 1;
+}
+.reveal #slide-programs-events .fp-event-bg__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 73, 138, 0.78);
+}
+.reveal #slide-programs-events .fp-head,
+.reveal #slide-programs-events .fp-body,
+.reveal #slide-programs-events .fp-event-photo-credit,
+.reveal #slide-programs-events .cth-source,
+.reveal #slide-programs-events .fp-foot {
+  position: relative;
+  z-index: 2;
+}
+.reveal #slide-programs-events .fp-head .fp-eyebrow,
+.reveal #slide-programs-events .fp-head .fp-title,
+.reveal #slide-programs-events .fp-bullets,
+.reveal #slide-programs-events .fp-bullets strong,
+.reveal #slide-programs-events .fp-card__title,
+.reveal #slide-programs-events .fp-note {
+  color: #fff;
+}
+.reveal #slide-programs-events .fp-table-wrap {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 12px;
+  border: 2px solid var(--cth-cyan);
+}
+.reveal #slide-programs-events .fp-event-photo-credit {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--cth-cyan);
+  margin: 8px 96px 0 !important;
+  max-width: 62%;
+}
+.reveal #slide-programs-events .cth-source {
+  color: #d8f3dc;
+  margin-bottom: 4px !important;
+}
 .reveal .fp-programs-proof__main {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 28px;
+  grid-template-columns: 1fr;
+  gap: 20px;
   align-items: start;
   flex: 1;
   min-height: 0;
-}
-.reveal .fp-programs-proof .fp-shot-gallery__frame img {
-  max-height: min(420px, 38vh);
-  object-fit: cover;
 }
 
 /* Nexus gallery — ecosystem default; home crop reads below hero band */

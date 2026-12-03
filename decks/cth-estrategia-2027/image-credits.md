@@ -1,6 +1,6 @@
-# Image credits — cth-estrategia-2027 (v3)
+# Image credits — cth-estrategia-2027 (v3.1)
 
-Atmospheric / thematic only — **no people**. Heroes use text panels and fp-frame cards (no dark scrim over photos).
+Slide 6 (Datathon · CLP26) uses **full-bleed event backgrounds** under a CTH navy scrim (~78% opacity). Other slides: atmospheric heroes without people unless noted below.
 
 | File | Subject | Credit |
 |------|---------|--------|
@@ -22,10 +22,12 @@ Atmospheric / thematic only — **no people**. Heroes use text panels and fp-fra
 | `assets/nexus-ecosystem-map.webp` | Nexus ecosystem map screenshot | Live capture `nexus.cleantechhub.net/ecosystem/` · 2026-12-02T14:31Z UTC |
 | `assets/mompox-living-lab.webp` | Mompox gemelo 3D (flood=1) screenshot | Live capture `datalab.cleantechhub.net/pilot/mompox/gemelo-3d/?flood=1` · 2026-12-02T14:30Z UTC |
 | `assets/datathon-landing.webp` | Datatón landing UI | Datalab archive `cleanup-2026-11-26/shots/07-landing-dataton.png` |
-| `assets/datathon-capitolio.webp` | Capitolio Nacional south (venue still) | Mavelus · Wikimedia Commons · CC BY-SA 4.0 · dataton-li pack post-06 |
-| `assets/clp26-earth-obs.webp` | Earth observation / programme context | Earth Science and Remote Sensing Unit, JSC · Wikimedia Public Domain · post-01 |
+| `assets/datathon-event-stage.webp` | Datatón pitch / stage (slide 6 default Datathon background) | CTH archive · source `/opt/claude-files/Projects/Datalab/dataton-2026-photos/originals/dataton-2026-18.jpg` · 24 Nov 2026 · licence: CTH archive |
+| `assets/datathon-capitolio.webp` | Capitolio Nacional south (Venue toggle background) | Mavelus · Wikimedia Commons · CC BY-SA 4.0 · dataton-li pack post-06 |
+| `assets/datathon-landing.webp` | Datatón landing UI (Landing toggle background) | Datalab archive · Nov 2026 |
+| `assets/clp26-earth-obs.webp` | Programme context (slide 6 CLP26 background — no 2026 event photo found) | Earth Science and Remote Sensing Unit, JSC · Wikimedia Public Domain · post-01 |
 | `assets/teclogi-warehouse.webp` | Logistics warehouse (sector context) | CTH archive · `/opt/claude-files/Projects/Teclogi/assets/teclogi-warehouse-trucks-hero.jpg` |
 
-**People check (v3):** no identifiable people on slide heroes. `dataton-2026-photos/originals/*.jpg` on VPS includes event photos with people — **not used** on slides.
+**People check (v3.1 slide 6):** Datathon background shows a presenter on stage (identifiable). CLP26 background is earth-obs stock (no people). Other slide heroes remain people-free.
 
 Legacy `.jpg` / `.png` sources retained in `assets/` for provenance; slides reference optimised `.webp` where listed above.
