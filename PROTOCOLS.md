@@ -135,7 +135,7 @@ Caps in **`FLEET_REGISTRY.yaml`** supplement harness tickets. **`enforcement_def
 
 **Active schedule:** Monday **07:00** `America/Bogota`, launched by **Control Tower · Infra** as a read-only Hands job. Full steps: [`docs/fleet/activation/weekly-audit-runbook.md`](docs/fleet/activation/weekly-audit-runbook.md).
 
-**Usage brake (spec only, Gideon GO 3 Dec 2026):** Wednesday **09:00** `America/Bogota` meter check at **≥ 80%** utilization proposes low-usage mode with GO widgets; no auto-pause. ESSENTIAL routines, paused-list logging, and restore-on-GO are defined in [`docs/specs/usage-brake-routine.md`](docs/specs/usage-brake-routine.md). The n8n/agent routine is **not** created until a separate implementation GO.
+**Usage brake (spec only, Gideon GO 3 Dec 2026):** Wednesday **09:00** `America/Bogota` meter check at **≥ 80%** utilization proposes low-usage mode with GO widgets; no auto-pause. Grok Bot routine on the **shared bot computer**; state SoT is **`/workspace/usage-brake/`** (`essential.yaml`, `paused.jsonl`, `README.md` run note) — created on first run after build GO; optional Hands mirror to VPS record-only only. Full rules: [`docs/specs/usage-brake-routine.md`](docs/specs/usage-brake-routine.md). The routine is **not** created until a separate implementation GO.
 
 1. Ingest the latest usage export from the bot store (no raw CSV in Grok context).
 2. Run `scripts/weekly_token_audit.py` **without** `--enforce` and **without** `ENFORCE_APPROVED`.

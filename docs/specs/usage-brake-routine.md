@@ -30,14 +30,22 @@ Treat those claims as operational risk drivers for low-usage mode (short threads
 | Rationale | Mid-week check after Monday audit (`07:00`) and weekday desk sweeps (`~07:30`); leaves time to brake before weekend carry-over. Gideon may retime on GO. |
 | Mode | Read meter + compare threshold; **silent** if below threshold |
 
-**Not in scope for this spec:** n8n trigger wiring, agent launches, or profile edits.
+**Runtime (proposed):** Grok Bot **routine** on the **shared bot computer**. That environment **cannot write VPS paths** (`/opt/claude-files/…`). All durable state for this routine lives under **`/workspace/usage-brake/`** on the bot computer.
+
+**Persistence:** `/workspace` survives box refreshes **except** folders named `dist`, `build`, `out`, `coverage`, `target`, or dot-caches (e.g. `.cache`). Do **not** put usage-brake state under those names.
+
+**First run (after build GO):** On the first live run after implementation GO, the routine **creates** `essential.yaml`, `paused.jsonl`, and `README.md` if missing (seed ESSENTIAL from §5 starter YAML).
+
+**VPS mirror (optional):** A separate **Cloud Hands** step may copy `essential.yaml` and `paused.jsonl` to the VPS Archive **for record only** (e.g. `/opt/claude-files/state/usage-brake-mirror/`). The routine **never** reads or writes VPS copies; only bot-computer files are SoT.
+
+**Not in scope for this spec:** n8n trigger wiring, agent launches, profile edits, or VPS mirror automation without a separate GO.
 
 ---
 
 ## 3. Meter read (≥ 80% only)
 
 1. Read the **weekly Grok Bot usage meter** (billing-period utilization as a percentage of cap). Exact UI or API is **not** defined in `cth-plugin`; see [`docs/proposals/grok-bot-usage-meter-read.md`](../proposals/grok-bot-usage-meter-read.md) for text to graft into the Grok Bot skill when that skill exists on GitHub/VPS.
-2. If utilization **&lt; 80%**: **end the run with no message** (no Slack, no widget, no log line beyond optional routine run log per PROTOCOLS §7.8).
+2. If utilization **&lt; 80%**: **end the run with no message** (no Slack, no widget, no log line beyond optional append to `/workspace/usage-brake/README.md` per PROTOCOLS §7.8).
 3. If utilization **≥ 80%**: continue to §4.
 
 ---
@@ -74,7 +82,7 @@ Widget copy (minimum):
 
 Gideon must **confirm or edit** this starter list before the routine goes live. Until then, treat it as **PLACEHOLDER**.
 
-**Canonical path (proposed, VPS Archive):** `/opt/claude-files/state/usage-brake-essential.yaml`
+**Canonical path (bot computer SoT):** `/workspace/usage-brake/essential.yaml`
 
 ```yaml
 # PLACEHOLDER — Gideon confirm before live routine (GO 3 Dec 2026 spec)
@@ -103,13 +111,13 @@ routines:
     reason: "Must read meter to exit brake"
 ```
 
-Add rows only via PR to `cth-plugin` or HITL-approved edit on VPS after Gideon confirms the file.
+Add rows via PR to `cth-plugin` (spec starter) or HITL-approved edit to `/workspace/usage-brake/essential.yaml` on the bot computer after Gideon confirms the file.
 
 ---
 
 ## 6. Paused-list log
 
-**Path (proposed):** `/opt/claude-files/state/usage-brake-paused.jsonl` (append-only JSON Lines).
+**Path (bot computer SoT):** `/workspace/usage-brake/paused.jsonl` (append-only JSON Lines).
 
 Each line when a routine is paused on GO:
 
@@ -124,7 +132,7 @@ Each line when a routine is paused on GO:
 }
 ```
 
-On **restore** (§7), append a companion line or use a separate `usage-brake-restored.jsonl` with the same identifiers plus `restored_at` and `approved_by`.
+On **restore** (§7), append a companion line to the same file with `"event": "restored"`, plus `restored_at` and `approved_by` (pause lines use `"event": "paused"` or omit `event` defaulting to paused).
 
 Do not store secrets, tokens, or full chat exports in this file.
 
@@ -141,7 +149,7 @@ Do not store secrets, tokens, or full chat exports in this file.
 
 ## 8. Routine run log
 
-Per [`PROTOCOLS.md`](../../PROTOCOLS.md) §7.8, append one line per run to a persistent routine log (proposed): `/opt/claude-files/logs/usage-brake-routine.log` — date, meter %, action (`silent` | `proposed-brake` | `proposed-restore` | `paused-n` | `restored-n`), failures.
+Per [`PROTOCOLS.md`](../../PROTOCOLS.md) §7.8, append one line per run to **`/workspace/usage-brake/README.md`** (optional run log; may include a short header explaining the folder). Each line: date, meter %, action (`silent` | `proposed-brake` | `proposed-restore` | `paused-n` | `restored-n`), failures. The platform keeps only the last 20 run lines in routine logs where that cap applies; mirror to VPS via optional Hands if a longer archive is needed.
 
 ---
 
@@ -151,8 +159,8 @@ Per [`PROTOCOLS.md`](../../PROTOCOLS.md) §7.8, append one line per run to a per
 | :--- | :--- | :--- |
 | 1 | Cloud Hands | This spec PR (**draft**; spec only). |
 | 2 | Gideon | GO on spec → merge. |
-| 3 | Infrastructure | GO to **create** n8n/agent routine from §10 prompt. |
-| 4 | Gideon | Confirm `usage-brake-essential.yaml` (flip `confirmed_by_gideon`). |
+| 3 | Infrastructure | **Build GO** — create Grok Bot routine on shared bot computer from §10 prompt (not n8n on VPS for state). |
+| 4 | Gideon | Confirm `/workspace/usage-brake/essential.yaml` (flip `confirmed_by_gideon`; file created on first run if missing). |
 | 5 | Control Tower | Enable Wednesday schedule; HITL on first live post to `#cth-ops-approvals`. |
 
 No Hands job in this spec may merge profiles, edit `FLEET_REGISTRY.yaml` enforcement flags, or wire auto-pause.
@@ -164,27 +172,33 @@ No Hands job in this spec may merge profiles, edit `FLEET_REGISTRY.yaml` enforce
 Copy below is the proposed agent instruction block when Infrastructure wires the routine (after implementation GO):
 
 ```text
-You are Control Tower · Infra running the USAGE BRAKE weekly check (spec: docs/specs/usage-brake-routine.md).
+You are Control Tower · Infra running the USAGE BRAKE weekly check (spec: docs/specs/usage-brake-routine.md). You run on the shared Grok Bot computer — do not read or write VPS paths for usage-brake state.
 
-SCHEDULE CONTEXT: Wednesday 09:00 America/Bogota (confirm live cron with Infrastructure).
+STATE (bot computer SoT): /workspace/usage-brake/
+  - essential.yaml — ESSENTIAL routines (never paused)
+  - paused.jsonl — append-only pause/restore log
+  - README.md — optional per-run log lines
+Create the folder and seed files on first run after build GO if missing. /workspace persists across box refreshes except dist, build, out, coverage, target, and dot-caches.
+
+SCHEDULE CONTEXT: Wednesday 09:00 America/Bogota (confirm live schedule with Infrastructure).
 
 1. Read the Grok Bot weekly usage meter (billing-period % of cap) using the approved method in the Grok Bot skill proposal (docs/proposals/grok-bot-usage-meter-read.md). Do not paste API keys or billing screens into group chat.
 
-2. If utilization < 80%: exit silently. Optional: one line to usage-brake-routine.log with action=silent.
+2. If utilization < 80%: exit silently. Optional: one line in /workspace/usage-brake/README.md with action=silent.
 
 3. If utilization >= 80%:
-   a. Load /opt/claude-files/state/usage-brake-essential.yaml. Never pause ESSENTIAL rows.
-   b. Build the list of pausable non-essential routines (names, ids, owner bots) from the fleet routine registry / n8n — read-only.
-   c. Send Gideon one SendToUser GO/NO GO widget: enter low-usage mode and pause the listed routines. Include meter %, period end if known, count to pause, ESSENTIAL path.
+   a. Load /workspace/usage-brake/essential.yaml. Never pause ESSENTIAL rows.
+   b. Build the list of pausable non-essential routines (names, ids, owner bots) from the fleet routine registry — read-only.
+   c. Send Gideon one SendToUser GO/NO GO widget: enter low-usage mode and pause the listed routines. Include meter %, period end if known, count to pause, path /workspace/usage-brake/essential.yaml.
    d. Do NOT pause anything until Gideon taps GO. NO GO or ~30m expiry: no pauses.
-   e. On GO: pause each routine; append JSONL lines to /opt/claude-files/state/usage-brake-paused.jsonl (name, id, owner_bot, time, meter_pct).
+   e. On GO: pause each routine; append JSONL lines to /workspace/usage-brake/paused.jsonl (event paused, name, id, owner_bot, time, meter_pct).
    f. Enforce low-usage messaging rules fleet-wide only after GO: no non-@mention group replies; results-only bot messages; no progress notes.
 
-4. When meter < 80% after a brake period or on reset: propose restore with a GO widget listing pauses not yet restored. Restore only on GO; log restores.
+4. When meter < 80% after a brake period or on reset: propose restore with a GO widget listing pauses not yet restored. Restore only on GO; append restore lines to paused.jsonl.
 
 5. HITL approvals for posting to Slack #cth-ops-approvals: draft only until Gideon GO on the post (fleet-proactiveness rule).
 
-6. No auto-pause, no billing changes, no credential handling. Token lock: do not spawn Cloud Hands except a pre-approved read-only audit ticket if meter read requires it (Gideon GO).
+6. No auto-pause, no billing changes, no credential handling. Optional: ticket Cloud Hands to mirror essential.yaml and paused.jsonl to VPS Archive record-only — routine must not depend on that mirror.
 
 Remember (relayed vartekx / GrokBot Token Usage): agent-to-agent messages count; replies re-read full history — prefer short threads while in low-usage mode.
 ```
