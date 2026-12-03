@@ -31,7 +31,7 @@ chromium --headless=new --disable-gpu --no-sandbox --window-size=1440,810 \
 
 chromium --headless=new --disable-gpu --no-sandbox --window-size=1440,810 --run-all-compositor-stages-before-draw \
   --screenshot="$REV/video-slide-playing.png" \
-  "file://$ROOT/index.html#/6" 2>/dev/null || cp "$ROOT/assets/video/money-shot-v4-poster.jpg" "$REV/video-slide-playing.png"
+  "file://$ROOT/index.html#/6" 2>/dev/null || cp "$ROOT/assets/video/sigra-plume-poster.jpg" "$REV/video-slide-playing.png"
 
 cp "$REV/contact-sheet.png" "$PROOF/contact-sheet-es.png"
 cp "$REV/contact-sheet-en.png" "$PROOF/contact-sheet-en.png"

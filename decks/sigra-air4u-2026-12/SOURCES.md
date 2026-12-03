@@ -7,7 +7,7 @@
 | S3 | Living Lab three layers | `lab-sigra.json` → `layers` | Community / end user / innovation wording. |
 | S4 | Air4U card facts | `cth-nexus/onepagers/data/air4u.json` | Logo air4u.co; TRL/ODS por confirmar. |
 | S5 | Datalab screenshots | Live UI 2 dic 2026 | `assets/datalab-*.png` |
-| S6 | Simulation video | `money-shot-v4-*` in project video/ | Illustrative; poster in PDF export. |
+| S6 | Simulation video | `money-shot-v6` → `sigra-plume-orbit.*` (v6 placeholder) | Illustrative; poster in PDF export. |
 | S7 | Report gaps (air, assurance p.31, tCO₂e) | `eval.md` top_gaps + figure scopes p.62 | Verbatim gap lines. |
 
 ## Aprobación

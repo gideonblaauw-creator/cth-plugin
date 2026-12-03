@@ -38,7 +38,7 @@
         <span class="t-en">Puente Aranda Living Lab · Cra. 46 #13-56 (approximate location) · Air4U pilot + Datalab twin.</span>
       </p>
     </div>
-    <figure class="fp-cover__art fp-photo-hero fp-photo-hero--unblocked" style="background-image:url('assets/video/money-shot-v4-poster-cover.jpg')" aria-label="SIGRA Living Lab illustrative simulation (cropped, no on-image labels)"></figure>
+    <figure class="fp-cover__art fp-photo-hero fp-photo-hero--unblocked" style="background-image:url('assets/video/sigra-plume-poster-cover.jpg')" aria-label="SIGRA Living Lab illustrative simulation (cropped, no on-image labels)"></figure>
   </div>
   <p class="fp-cover__photo-source">
     <span class="t-es">Fuente: simulación ilustrativa Datalab</span>
@@ -188,28 +188,31 @@
 <section class="fp fp-showcase" data-cth-type="showcase" data-background-color="#FFFFFF" data-video-slide="1">
   <header class="fp-head">
     <div class="fp-head__text">
-      <p class="fp-eyebrow"><span class="t-es">Gemelo ilustrativo</span><span class="t-en">Illustrative twin</span></p>
+      <p class="fp-eyebrow"><span class="t-es">En pantalla · escenario</span><span class="t-en">On screen · scenario</span></p>
       <h2 class="fp-title" style="font-size:44px">
         <span class="t-es">La simulación muestra cómo el gemelo podría verse alrededor de la planta</span>
         <span class="t-en">The simulation shows how the twin could look around the plant</span>
-        <span class="fp-chip--example t-es">simulación ilustrativa</span>
-        <span class="fp-chip--example t-en">illustrative simulation</span>
       </h2>
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
   <div class="fp-video-wrap">
-    <video class="fp-showcase__video" muted loop playsinline preload="none" poster="assets/video/money-shot-v4-poster.jpg">
-      <source src="assets/video/money-shot-v4.webm" type="video/webm" />
-      <source src="assets/video/money-shot-v4-720p.mp4" type="video/mp4" />
+    <video class="fp-showcase__video" muted loop playsinline controls preload="metadata" poster="assets/video/sigra-plume-poster.jpg">
+      <source src="assets/video/sigra-plume-orbit.webm" type="video/webm" />
+      <source src="assets/video/sigra-plume-orbit.mp4" type="video/mp4" />
     </video>
-    <img class="fp-video-poster-print" src="assets/video/money-shot-v4-poster.jpg" alt="Simulation poster frame" />
-    <img class="fp-video-poster-screen" src="assets/video/money-shot-v4-poster.jpg" alt="Simulation poster for reduced motion" />
+    <img class="fp-video-poster-print" src="assets/video/sigra-plume-poster.jpg" alt="Simulation poster frame" />
+    <img class="fp-video-poster-screen" src="assets/video/sigra-plume-poster.jpg" alt="Simulation poster for reduced motion" />
     <p class="fp-video-cap">
-      <span class="t-es">Captura ilustrativa · no es medición ni pronóstico regulatorio</span>
-      <span class="t-en">Illustrative capture · not a measurement or regulatory forecast</span>
+      <span class="t-es">Simulación ilustrativa · modelo gaussiano · viento estación RMCAB · no es medición ni pronóstico</span>
+      <span class="t-en">Illustrative simulation · Gaussian model · RMCAB station wind · not a measurement or forecast</span>
+    </p>
+    <p class="fp-video-cap" style="margin-top:6px;font-size:17px;opacity:0.92">
+      <span class="t-es">Ubicación aproximada (Cra 46 #13-56, Puente Aranda)</span>
+      <span class="t-en">Approximate location (Cra 46 #13-56, Puente Aranda)</span>
     </p>
   </div>
+  <p class="cth-source"><span class="t-es">Fuente: simulación gaussiana Datalab · edificaciones OpenStreetMap · viento RMCAB</span><span class="t-en">Source: Datalab Gaussian simulation · OpenStreetMap buildings · RMCAB wind</span></p>
   <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
@@ -331,22 +334,20 @@
     if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
     if (isDecktape) document.body.classList.add("deck-static");
 
-    function syncShowcaseVideo() {
-      if (isPrinting || isDecktape || reducedMotion) return;
-      document.querySelectorAll("section.fp-showcase").forEach((slide) => {
-        const video = slide.querySelector("video");
-        if (!video) return;
-        if (slide.classList.contains("present")) {
-          const p = video.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
-        } else {
-          video.pause();
-          video.currentTime = 0;
-        }
-      });
+    function syncDeckVideos() {
+      if (isPrinting || isDecktape) return;
+      document.querySelectorAll("video").forEach((v) => v.pause());
+      if (reducedMotion) return;
+      const slide = document.querySelector(".reveal .slides section.present");
+      if (!slide) return;
+      const video = slide.querySelector("video");
+      if (video) {
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
     }
-    Reveal.on("ready", syncShowcaseVideo);
-    Reveal.on("slidechanged", syncShowcaseVideo);
+    Reveal.on("ready", syncDeckVideos);
+    Reveal.on("slidechanged", syncDeckVideos);
   </script>
 </body>
 </html>
