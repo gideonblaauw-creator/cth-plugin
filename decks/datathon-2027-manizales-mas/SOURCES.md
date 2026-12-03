@@ -39,6 +39,12 @@ Solo hechos citados en el deck. Cifras no listadas aquí: **a definir en la llam
 
 Ver `review/image-credits.md`.
 
+## Vídeo (slide Ejemplos del Datatón 2026)
+
+| Clip | Fuente |
+| --- | --- |
+| KUO · MVP clasificador | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
+
 ## Look
 
 Paleta y tipografía alineadas a https://decks.cleantechhub.net/cth-clp26/ · `assets/deck-skin.css`.

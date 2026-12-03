@@ -77,6 +77,27 @@ html = re.sub(
     count=1,
 )
 
+examples = """
+      <section class="cth-slide cth-slide--datathon-examples" data-cth-type="datathon-examples">
+  <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
+  <div class="cth-slide__body cth-datathon-examples">
+    <div class="cth-datathon-examples__grid">
+      <figure class="cth-video-tile">
+        <video class="cth-video-tile__media" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="KUO MVP clasificador de residuos"></video>
+        <figcaption class="cth-video-tile__caption"><strong>KUO</strong> · MVP del clasificador (equipo ganador)<br><span class="cth-video-tile__sub">MVP · clasificador inteligente de residuos</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes">Demo KUO ganador Edición 1. Vídeo en bucle sin audio. Segunda demo Air4U no incluida: marcas de cliente en el archivo fuente.</aside>
+</section>
+""".strip(
+    "\n"
+)
+
+proc_open = '<section class="cth-slide cth-slide--process" data-cth-type="process">'
+if "cth-slide--datathon-examples" not in html and proc_open in html:
+    html = html.replace(proc_open, examples + "\n      " + proc_open, 1)
+
 p.write_text(html)
 PY
 

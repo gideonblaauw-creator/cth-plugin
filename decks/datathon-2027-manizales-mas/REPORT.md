@@ -5,7 +5,7 @@
 **Audience:** Marcela Escobar · Manizales Más  
 **gated:** `true`
 
-## Slide list (12)
+## Slide list (13)
 
 | # | type | Title (short) |
 | --- | --- | --- |
@@ -14,13 +14,14 @@
 | 3 | key-facts | Edición 1 verificada |
 | 4 | showcase | Vitrina Datalab |
 | 5 | case-cards | Ganadores |
-| 6 | process | Formato |
-| 7 | focus-areas | Retos Caldas |
-| 8 | ecosystem | Co-convocatoria |
-| 9 | offer | Sin precio |
-| 10 | timeline | Q1 2027 |
-| 11 | contact | Marcela + Gideon + CTA 30 min |
-| 12 | closing | Cierre + calendar URL |
+| 6 | datathon-examples | Ejemplos Datatón 2026 (vídeo KUO) |
+| 7 | process | Formato |
+| 8 | focus-areas | Retos Caldas |
+| 9 | ecosystem | Co-convocatoria |
+| 10 | offer | Sin precio |
+| 11 | timeline | Q1 2027 |
+| 12 | contact | Marcela + Gideon + CTA 30 min |
+| 13 | closing | Cierre + calendar URL |
 
 ## Build
 

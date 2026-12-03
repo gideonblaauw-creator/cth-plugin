@@ -190,3 +190,40 @@
   background: #0c498a;
   color: #fff;
 }
+
+.reveal .cth-datathon-examples__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.reveal .cth-datathon-examples__grid:has(.cth-video-tile:only-child) {
+  grid-template-columns: 1fr;
+  max-width: 560px;
+}
+
+.reveal .cth-video-tile__media {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  background: #002855;
+  border: 2px solid #b2eefa;
+  border-radius: 12px;
+}
+
+.reveal .cth-video-tile__caption,
+.reveal .cth-video-tile__sub {
+  font-size: 24px !important;
+  line-height: 1.35;
+  color: #002855;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.reveal .cth-video-tile__caption strong {
+  color: #0c498a;
+}
