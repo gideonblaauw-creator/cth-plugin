@@ -3,7 +3,7 @@
 **Role:** Separate checker (did not author maker `REPORT.md`).  
 **Branch:** `deck/cth-estrategia-2027-v3.1`  
 **Maker head in:** `32ace1fce245b07427c8e8d61f428980f33f36a7`  
-**Checker head out:** `6352ee85cafa2d69f33ce687cc7f10aa68c84f16`  
+**Checker head out:** branch tip at review publish — run `git rev-parse HEAD` on `deck/cth-estrategia-2027-v3.1` (code fixes in `6352ee85cafa2d69f33ce687cc7f10aa68c84f16`)  
 
 Evidence PNGs: `review/v3.1-check/`. Metrics: `metrics-pre-fix.json`, `metrics-final.json` (post-fix).
 
@@ -87,4 +87,4 @@ No 2026 CLP event photo in repo (maker note confirmed). CLP26 tab uses `clp26-ea
 
 ---
 
-**Final head SHA:** `6352ee85cafa2d69f33ce687cc7f10aa68c84f16`
+**Final head SHA:** `88fc895ab25cceeeba68e1db1017bea8afa404d5`
