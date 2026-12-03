@@ -260,30 +260,32 @@
   overflow: hidden;
 }
 
-.reveal .cth-deck-video {
-  width: min(100%, 480px);
-  height: min(100%, 480px);
+.reveal .cth-slide--datathon-examples .cth-deck-video {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
   max-height: 480px;
   object-fit: contain;
   border: 0;
   border-radius: 0;
   background: #fff;
+  cursor: pointer;
 }
 
-.reveal .cth-map-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 480px;
-  line-height: 0;
+.reveal .cth-video-map-link {
+  font-size: 24px !important;
+  margin: 0.35rem 0 0;
+  line-height: 1.35;
 }
 
-.reveal .cth-map-poster {
-  width: 100%;
-  height: 100%;
-  min-height: 480px;
-  object-fit: cover;
-  object-position: center 42%;
+.reveal .cth-video-map-link a {
+  color: #0c498a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reveal .cth-video-map-link a:hover {
+  text-decoration: underline;
 }
 
 .reveal .cth-video-caption {
