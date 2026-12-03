@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" data-deck-lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tryout · illustrative air plume overlay</title>
+  <meta name="cth-deck-gated" content="true" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="reveal.js/dist/reveal.css" />
+  <link rel="stylesheet" href="theme/cleantechhub.css" id="theme" />
+  <link rel="stylesheet" href="assets/deck.css" />
+  <link rel="stylesheet" href="assets/plume-skin.css" />
+  <link rel="stylesheet" href="assets/plume-fx.css" />
+  <link rel="stylesheet" href="assets/deck-lang.css" />
+  <link rel="stylesheet" href="assets/pdf-download.css" />
+  <script src="assets/deck-lang.js"></script>
+  <script>window.ga = window.ga || function () {};</script>
+</head>
+<body class="deck-plume-fx-tryout-2026-12">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="reveal">
+    <div class="slides">
+
+<section class="fp fp-cover" data-cth-type="cover" data-background-color="#FFFFFF">
+  <div class="fp-cover__top">
+    <img class="fp-cover__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
+  </div>
+  <div class="fp-cover__main" style="grid-template-columns: 1fr">
+    <div class="fp-cover__text">
+      <p class="fp-eyebrow fp-eyebrow--lg"><span class="t-es">Datalab sandbox</span><span class="t-en">Datalab sandbox</span></p>
+      <h1 class="fp-cover__title">
+        <span class="t-es">Tryout · pluma de aire ilustrativa</span>
+        <span class="t-en">Tryout · illustrative air plume</span>
+      </h1>
+      <p class="fp-cover__sub">
+        <span class="t-es">Capa animada WebGL sobre vista aérea estática — prueba de concepto para diapositivas de gemelo aire.</span>
+        <span class="t-en">Animated WebGL layer on a static aerial still — proof of concept for air-twin slides.</span>
+      </p>
+    </div>
+  </div>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
+</section>
+
+<section class="fp fp-showcase fp-plume-sandbox" data-cth-type="showcase" data-plume-sandbox="1" data-background-color="#FFFFFF">
+  <header class="fp-head">
+    <div class="fp-head__text">
+      <p class="fp-eyebrow"><span class="t-es">Sandbox</span><span class="t-en">Sandbox</span></p>
+      <h2 class="fp-title" style="font-size:42px">
+        <span class="t-es">Pluma ascendente ilustrativa sobre mapa estático</span>
+        <span class="t-en">Illustrative rising plume on a static map</span>
+      </h2>
+    </div>
+    <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
+  </header>
+  <div class="fp-plume-stage" id="plume-stage">
+    <div class="fp-plume-stage__map" role="img" aria-hidden="true"></div>
+    <div class="fp-plume-stage__fluid-wrap" aria-hidden="true">
+      <canvas id="plume-fluid-canvas"></canvas>
+    </div>
+    <img class="fp-plume-stage__print-still" src="assets/plume-print-still.png" alt="" />
+  </div>
+  <p class="cth-source fp-plume-disclaimer">
+    <span class="t-es">Simulación ilustrativa · no es medición ni pronóstico</span>
+    <span class="t-en">Illustrative simulation · not a measurement or forecast</span>
+  </p>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
+</section>
+
+    </div>
+  </div>
+  <a class="pdf-dl-btn pdf-dl-fixed" href="plume-fx-tryout-2026-12.pdf" download="plume-fx-tryout-2026-12.pdf" data-aria-es="Descargar PDF" data-aria-en="Download PDF" aria-label="Descargar PDF">
+    <span class="t-es">Descargar PDF</span>
+    <span class="t-en">Download PDF</span>
+  </a>
+  <script src="reveal.js/dist/reveal.js"></script>
+  <script src="assets/vendor/webgl-fluid-simulation/fluid-simulation-deck.js"></script>
+  <script src="assets/plume-deck.js"></script>
+  <script>
+    const isPrinting = /print-pdf/.test(window.location.search);
+    const isDecktape = /decktape=1/.test(window.location.search);
+    Reveal.initialize({
+      hash: true,
+      slideNumber: "c/t",
+      width: 1440,
+      height: 810,
+      margin: 0,
+      transition: "fade",
+      pdfSeparateFragments: false,
+      controls: true,
+      progress: true,
+      center: false
+    });
+    if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
+    if (isDecktape) document.body.classList.add("deck-static");
+  </script>
+</body>
+</html>
