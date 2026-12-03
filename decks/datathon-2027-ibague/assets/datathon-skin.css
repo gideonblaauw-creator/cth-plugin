@@ -76,7 +76,7 @@
 .reveal .cth-fact__icon {
   width: 2.5rem !important;
   height: 2.5rem !important;
-  font-size: 22px !important;
+  font-size: 24px !important;
   background: #0c498a;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .reveal .cth-stage-box__text {
-  font-size: 22px !important;
+  font-size: 24px !important;
   line-height: 1.3;
   text-align: left;
 }
@@ -150,8 +150,10 @@
 }
 
 .reveal .cth-timeline__date {
-  font-size: 20px !important;
+  font-size: 26px !important;
+  font-weight: 700;
   line-height: 1.25;
+  color: #0c498a;
 }
 
 .reveal .cth-slide--focus-areas .cth-grid--3 {
@@ -214,8 +216,16 @@
   font-size: 26px;
 }
 
+.reveal p.cth-deck-url,
+.reveal .cth-deck-url {
+  font-size: 24px !important;
+  line-height: 1.35;
+  margin-top: 0.35rem;
+  word-break: break-word;
+}
+
 .reveal a.cth-link-chip {
-  font-size: 22px;
+  font-size: 24px;
   padding: 0.4rem 0.85rem;
   margin-right: 0.5rem;
   background: #b2eefa;

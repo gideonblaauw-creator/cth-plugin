@@ -34,13 +34,15 @@ for name, src in icons:
 
 html = re.sub(r'\s*<div class="cth-ph-img">Example</div>\n', "\n", html)
 html = re.sub(r'\s*<div class="cth-ph-logo">Example</div>\n', "\n", html)
-html = html.replace('<span class="cth-badge-example">Example</span>', "")
-html = re.sub(r'\s*<p class="cth-eyebrow">Example</p>\n', "\n", html)
+html = re.sub(r'\s*<span class="cth-badge-example">Example</span>', "", html)
 html = re.sub(
-    r'\s*<div class="cth-qr">Example QR</div>\s*<p style="font-size:0\.6em;">[^<]*</p>\n',
-    "\n",
+    r'<p style="font-size:0\.6em[^"]*">([^<]+)</p>',
+    r'<p class="cth-deck-url">\1</p>',
     html,
 )
+html = re.sub(r'\s*<p class="cth-timeline__label"></p>\n', "", html)
+html = re.sub(r'\s*<p class="cth-eyebrow">Example</p>\n', "\n", html)
+html = re.sub(r'\s*<div class="cth-qr">Example QR</div>\s*', "\n", html)
 
 chips = []
 for kind, url in [

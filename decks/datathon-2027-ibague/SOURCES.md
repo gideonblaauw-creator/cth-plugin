@@ -1,26 +1,25 @@
-# SOURCES — datathon-2027-ibague
+# Fuentes — datathon-2027-ibague
 
-**Retrieved:** 3 Dec 2026  
-**Approval:** Awaiting Gideon's approval before send to Richy Ortiz.
+**Consulta:** 3 dic 2026
 
-## Edición 1 (claims on slides)
+## Edición 1 (afirmaciones en láminas)
 
-| Claim | Source |
+| Afirmación | Fuente |
 | --- | --- |
-| Title, date 24 nov 2026, 08:00–17:00, hosts, 14 teams, jury, winners, Living Lab | Desk follow-up verified facts (3 Dec 2026); aligned with `origin/cursor/datathon-desk-brief-0cd4:desks/datathon/DESK-BRIEF.md` |
-| Luma 111 inscritos | Same; registration https://luma.com/7rhj57ax |
-| Showcase URL | https://datalab.cleantechhub.net/app/dataton-2026/index.html |
-| Calendar CTA 30 min | https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA |
-| Contact | Gideon Blaauw · gideon.blaauw@cleantechhub.net · www.cleantechhub.net |
+| Título, fecha 24 nov 2026, 08:00–17:00, anfitriones, 14 equipos, jurado, ganadores, Living Lab | Hechos verificados desk follow-up (3 dic 2026); alineado con `origin/cursor/datathon-desk-brief-0cd4:desks/datathon/DESK-BRIEF.md` |
+| Luma 111 inscritos | Igual; registro https://luma.com/7rhj57ax |
+| Vitrina (showcase) | https://datalab.cleantechhub.net/app/dataton-2026/index.html |
+| CTA agenda 30 min | https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA |
+| Contacto | Gideon Blaauw · gideon.blaauw@cleantechhub.net · www.cleantechhub.net |
 
-## Tolima territory (lenses only; no numeric claims on slides)
+## Territorio Tolima (lentes; sin cifras en láminas)
 
-Public datasets for Tolima/Ibagué may be agreed in T0; prior deck iteration cited TerriData, CORTOLIMA, UPRA — removed from this proposal pass per brief focus on product format.
+Los conjuntos de datos públicos para Tolima/Ibagué se acuerdan en la llamada inicial; no se prometen datasets sin validar.
 
-## Photography
+## Fotografía
 
-See `review/image-credits.md`.
+Ver `review/image-credits.md`.
 
-## Partner name (editable copy)
+## Nombre del aliado (texto editable)
 
-Edit the string `Aliado en Ibagué` in `deck.yaml` (offer note and ecosystem node). No partner line on the cover.
+Editar la cadena `Aliado en Ibagué` en `deck.yaml` (nota de la oferta y nodo del ecosistema). La portada no lleva línea de aliado.
