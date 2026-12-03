@@ -1,0 +1,77 @@
+/* cth-clp26-inspired skin · datathon-2027-ibague only (Open Sans via theme/cleantechhub.css) */
+
+:root {
+  --ib-blue: #0c498a;
+  --ib-navy: #002855;
+  --ib-sky: #b2eefa;
+  --ib-sage-l: #9dc384;
+  --ib-sage: #669348;
+  --ib-accent: #69b5fa;
+  --ib-text: #002855;
+  --ib-muted: #2a4a6e;
+}
+
+.reveal {
+  font-family: "Open Sans", Inter, system-ui, sans-serif;
+  font-size: 26px;
+  color: var(--ib-text);
+}
+
+.reveal .slides section {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal .cth-title {
+  font-family: "Open Sans", Inter, sans-serif;
+  color: var(--ib-navy);
+  font-weight: 700;
+}
+
+.reveal .cth-subtitle,
+.reveal .cth-card__text,
+.reveal .cth-bullets li,
+.reveal .cth-panel p {
+  font-size: 24px;
+}
+
+.reveal .cth-wordmark {
+  color: var(--ib-blue);
+}
+
+.reveal .cth-badge-example {
+  display: none !important;
+}
+
+.reveal .cth-slide {
+  background: linear-gradient(135deg, #ffffff 0%, var(--ib-sky) 120%);
+}
+
+.reveal .cth-slide--cover {
+  background: var(--ib-navy);
+  color: #fff;
+}
+
+.reveal .cth-slide--cover .cth-title,
+.reveal .cth-slide--cover .cth-subtitle,
+.reveal .cth-slide--cover .cth-cover__meta,
+.reveal .cth-slide--cover .cth-wordmark {
+  color: #fff;
+}
+
+.reveal .cth-slide--cover .cth-wordmark strong {
+  color: var(--ib-sky);
+}
+
+.reveal .cth-panel,
+.reveal .cth-stat-tile,
+.reveal .cth-ph-img {
+  border-color: var(--ib-accent);
+}
+
+.reveal .cth-stat-tile__value,
+.reveal .cth-card__title {
+  color: var(--ib-blue);
+}

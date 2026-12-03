@@ -1,15 +1,21 @@
 # CHECK — datathon-2027-ibague
 
 **Branch:** `cursor/datathon-2027-ibague`  
-**Date:** 3 Dec 2026
+**Brief:** Desk follow-up 3 Dec 2026 (attachment restated in turn)
 
-| Check | Result |
+| Slide | Type |
 | --- | --- |
-| `tools/reveal/outline.sh --force decks/datathon-2027-ibague/deck.yaml` | PASS · 17 slides |
-| `tools/reveal/lint.sh datathon-2027-ibague` | PASS |
-| PDF pages vs slides | 17 / 17 |
-| Tolima/Ibagué facts | SOURCES.md URLs only |
-| `meta.partner_local` | Default `Aliado en Ibagué`; rendered on cover |
-| HITL | Deck labeled Awaiting Gideon approval; `gated: true` in deck-meta.json |
+| 1 | cover |
+| 2 | statement |
+| 3 | key-facts |
+| 4 | showcase |
+| 5 | case-cards |
+| 6 | process |
+| 7 | timeline |
+| 8 | focus-areas |
+| 9 | offer |
+| 10 | ecosystem |
+| 11 | contact |
+| 12 | closing |
 
-**Note:** Attached ticket file `datathon-desk/deck-brief-q1-2027.md` was not present in workspace; built from user turn + Datathon desk brief branch content + public sources.
+**Look:** `assets/ibague-skin.css` (cth-clp26 palette), Open Sans/Inter, heroes without people, `review/image-credits.md`, `gated: true`.

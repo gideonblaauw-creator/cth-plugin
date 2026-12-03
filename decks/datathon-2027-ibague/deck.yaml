@@ -1,174 +1,124 @@
-# Datatón territorial Ibagué / Tolima — propuesta Q1 2027
-# Cambiar aliado local: meta.partner_local (default abajo)
+# Destinatario: Richy Ortiz · Ibagué. Cambiar aliado: meta.partner_local
 meta:
   slug: datathon-2027-ibague
   lang: es
-  title: "Datatón territorial · Ibagué y Tolima"
+  title: "Propuesta · Datatón territorial Ibagué y Tolima"
   client: "Ibagué / Tolima"
   partner_local: "Aliado en Ibagué"
-  date: "Propuesta Q1 2027"
+  date: "Q1 2027"
 
 slides:
   - type: cover
-    title: "Datatón territorial · Ibagué y Tolima"
-    subtitle: "Datalab powered by CleantechHUB · datos abiertos, equipos y decisiones en un día"
-    client: "Ibagué / Tolima"
-    date: "Propuesta Q1 2027"
-    image: "assets/combeima-canon.jpg"
-    notes: "SPEAKER: Gideon. Audiencia: Richy Ortiz (aliado aún no confirmado). No citar organización del aliado hasta GO."
+    title: "Propuesta · Datatón territorial Ibagué y Tolima"
+    subtitle: "Datalab powered by CleantechHUB · retos con datos reales del territorio"
+    client: "Para Richy Ortiz · Ibagué / Tolima"
+    date: "Q1 2027 · fechas a definir en la llamada"
+    image: "assets/hero-represa-prado.jpg"
+    notes: "SPEAKER: Gideon. Organización aliada aún no confirmada; solo cambiar meta.partner_local en portada."
 
   - type: statement
-    text: "Un Datatón en Tolima convoca equipos para leer datos públicos del territorio y convertir hallazgos en narrativas y productos que apoyen restauración, agua, agro y ciudad."
-    attribution: "Metodología CTH Datatón (referencia edición Bogotá, nov 2026) · sin cifras de asistencia prometidas para Ibagué"
+    text: "Replicamos el formato probado en Bogotá en un Datatón territorial en Ibagué y Tolima: preparación, datos abiertos del territorio, mentoría, pitch con jurado y ruta al Living Lab del Datalab."
+    attribution: "Referencia Edición 1 · 24 nov 2026 · Universidad Externado de Colombia"
     notes: "SPEAKER: Gideon."
 
-  - type: contents
+  - type: key-facts
+    title: "Edición 1 validó el formato (Bogotá, 24 nov 2026)"
     items:
-      - Territorio Ibagué y Tolima
-      - Cuatro lentes de datos territoriales
-      - Método Datatón y Datalab
-      - Fuentes abiertas listas para el reto
-      - Colaboración propuesta y siguientes pasos
+      - { icon: "📅", label: "Ventana", text: "08:00–17:00 · Datatón · Lanzamiento del Observatorio de la Tierra" }
+      - { icon: "🏛", label: "Anfitriones", text: "CleantechHUB + CEE Universidad Externado de Colombia" }
+      - { icon: "🎟", label: "Inscritos Luma", text: "111 inscritos (no confundir con aforo en sala)" }
+      - { icon: "👥", label: "Equipos", text: "14 equipos núcleo planificados" }
+      - { icon: "⚖", label: "Jurado", text: "Enrique Medina · Alejandro Díaz · Gideon Blaauw" }
+      - { icon: "🏆", label: "Ganadores (sin orden)", text: "Nush Food · Ecuánime · KUO → Living Lab Datalab con mentoría CTH" }
+    notes: "SPEAKER: Gideon. Fuente: desk brief verificado 3 dic 2026."
+
+  - type: showcase
+    title: "La vitrina pública del Datatón ya está en línea"
+    text: "Showcase Datalab de la edición 2026: resultados, narrativa y ruta de equipos sin inventar cifras nuevas para Tolima."
+    images: ["assets/datathon-landing.webp"]
+    link: "https://datalab.cleantechhub.net/app/dataton-2026/index.html"
     notes: "SPEAKER: Gideon."
 
-  - type: section-title
-    number: "01"
-    title: "Territorio"
-    subtitle: "Hechos públicos que anclan el reto"
-
-  - type: map
-    title: "Ibagué concentra población; Tolima concentra agro y cuencas"
-    region: colombia
-    pins:
-      - { name: Ibagué, note: "Capital de Tolima (DANE 73001)" }
-      - { name: Cuencas Coello y Totare, note: "Abastecimiento hídrico regional (CORTOLIMA)" }
-      - { name: Corredor cafetero y panelero, note: "EVA UPRA 2024" }
-    stats:
-      - value: "544.132"
-        label: "Habitantes Ibagué (2024)"
-        source: "TerriData DNP · Ficha 73001"
-      - value: "1.439 km²"
-        label: "Superficie municipal"
-        source: "TerriData DNP · Ficha 73001"
-      - value: "361.928 ha"
-        label: "Área cultivada Tolima (2024)"
-        source: "UPRA EVA Tolima 2024"
-    notes: "SPEAKER: Gideon. Solo cifras con fuente en SOURCES.md."
-
-  - type: stat-band
-    title: "Tolima es departamento agroambiental; los datos ya están en catálogos públicos"
-    stats:
-      - value: "105.892 ha"
-        label: "Área café Tolima 2024"
-        source: "UPRA EVA Tolima 2024"
-      - value: "46.290 t"
-        label: "Panela Tolima 2024"
-        source: "Fedepanela / SIPA 2024"
-      - value: "Open data"
-        label: "Cartografía POMCA y microcuencas"
-        source: "CORTOLIMA ArcGIS Open Data"
-    notes: "SPEAKER: Gideon."
-
-  - type: section-title
-    number: "02"
-    title: "Lentes territoriales"
-    subtitle: "Restauración · agua · agro · ciudad"
-
-  - type: focus-areas
-    title: "Cuatro preguntas guían los equipos y los datasets"
-    areas:
-      - { name: "Restauración", image: "" }
-      - { name: "Agua y cuencas", image: "" }
-      - { name: "Agro y cadena", image: "" }
-      - { name: "Ciudad y árbol urbano", image: "" }
-    notes: "SPEAKER: Gideon. Ejemplos de restauración: proyecto Coello-Totare (CORTOLIMA); ciudad: censo arbolado Ibagué (datos.gov.co)."
-
-  - type: title-bullets
-    title: "Cada lente se apoya en fuentes verificables, no en datos inventados"
-    eyebrow: "Datos territoriales"
-    bullets:
-      - "Restauración: proyectos de conectividad y restauración en cuencas Coello y Totare (CORTOLIMA, historia pública 2012–2015)."
-      - "Agua: planes de ordenación (POMCA) publicados por CORTOLIMA (ríos Coello, Totare, Combeima y microcuencas)."
-      - "Agro: Evaluaciones Agropecuarias Municipales UPRA y tableros SIPA (café, caña panelera, arroz)."
-      - "Ciudad: censo de arbolado urbano por comuna y PSA de bosques y fuentes hídricas (Alcaldía de Ibagué, 2026)."
-    notes: "SPEAKER: Gideon."
-
-  - type: section-title
-    number: "03"
-    title: "Método Datatón"
-    subtitle: "Datalab powered by CleantechHUB"
+  - type: case-cards
+    title: "Los mejores equipos entran al Living Lab del Datalab"
+    cards:
+      - { name: Nush Food, text: "Ganador edición 1 · ruta Living Lab y mentoría CleantechHUB (sin orden de premiación).", logo: "" }
+      - { name: Ecuánime, text: "Ganador edición 1 · ruta Living Lab y mentoría CleantechHUB.", logo: "" }
+      - { name: KUO, text: "Ganador edición 1 · ruta Living Lab y mentoría CleantechHUB.", logo: "" }
+    notes: "SPEAKER: Gideon. No usar logos no oficiales de startups."
 
   - type: process
-    title: "Un día intensivo: pregunta territorial, equipos, IA asistida y pitch"
+    title: "Formato del Datatón (mismo andamiaje, territorio Tolima)"
     steps:
       - label: Preparación
-        text: "Acuerdo de pregunta territorial, catálogo de datasets abiertos, ética de uso y registro (modelo Luma / institución aliada por definir)."
-      - label: Inmersión
-        text: "Cuestionarios en español, prompts de IA y tableros: mapa de calor, madurez de idea y dashboard de equipo (sin prometer cifras de equipos hasta aliado confirme)."
-      - label: Laboratorio
-        text: "Trabajo con datasets de restauración, agua, agro y ciudad; mentoría técnica y de sector."
-      - label: Pitch
-        text: "Presentaciones cortas con Business Model Canvas el mismo día; jurado mixto académico-territorial por acordar."
-      - label: Salida
-        text: "Vitrina Datalab y ruta a Living Lab para equipos seleccionados (sin montos ni premios inventados)."
-    notes: "SPEAKER: Gideon. Referencia: edición 24 nov 2026 Bogotá (Externado)."
-
-  - type: programme-trio
-    title: "Datalab entrega motor, no solo relato"
-    programmes:
-      - name: "Vitrina pública"
-        text: "Publicación gobernada de resultados y aprendizajes territoriales."
-      - name: "Living Lab"
-        text: "Pilotos posteriores con datos y aliados territoriales."
-      - name: "Datatón"
-        text: "Arranque concentrado en Ibagué / Tolima con datos abiertos."
+        text: "Pregunta territorial, catálogo de datos abiertos y convocatoria con el aliado (detalle a definir en la llamada)."
+      - label: Retos
+        text: "Equipos trabajan con datos reales del territorio en cuatro lentes: restauración, agua, agro y ciudad."
+      - label: Mentoría
+        text: "Acompañamiento técnico y de sector durante la jornada."
+      - label: Pitch y jurado
+        text: "Presentaciones finales con jurado mixto (composición a definir en la llamada)."
+      - label: Living Lab
+        text: "Mejores equipos siguen en el Living Lab del Datalab con mentoría CleantechHUB."
     notes: "SPEAKER: Gideon."
-
-  - type: data-table
-    title: "Fuentes abiertas sugeridas para el primer Datatón Tolima"
-    columns: [Fuente, Titular, Uso en el reto]
-    rows:
-      - [TerriData, DNP, Demografía y superficie Ibagué (73001)]
-      - [CORTOLIMA Open Data, CORTOLIMA, Cartografía POMCA, microcuencas, monitoreo]
-      - [UPRA EVA Tolima, UPRA, Áreas y producción agropecuaria 2024]
-      - [SIPA / Fedepanela, Fondo Fomento Panelero, Caña panelera y panela Tolima 2024]
-      - [datos.gov.co, Alcaldía de Ibagué, Censo arbolado urbano por comuna]
-      - [ibague.gov.co, Alcaldía de Ibagué, PSA bosques y fuentes hídricas (comunicados 2026)]
-    source: "URLs en SOURCES.md · revisión 3 dic 2026"
-    notes: "SPEAKER: Gideon."
-
-  - type: partner-cards
-    title: "CleantechHUB opera el motor; el aliado territorial ancla la pregunta"
-    partners:
-      - name: "CleantechHUB Foundation"
-        logo: ""
-        text: "Custodia del contrato, metodología Datatón, Datalab, mentores y vitrina. Sin inventar cifras de inversión en esta propuesta."
-      - name: "Aliado local"
-        logo: ""
-        text: "Nombre en meta.partner_local de este deck.yaml. Convocatoria, sede, vinculación institucional y datasets propios del aliado."
-    notes: "SPEAKER: Gideon. Tras confirmar aliado: solo cambiar meta.partner_local (portada) y alinear convenio."
 
   - type: timeline
-    title: "Ruta propuesta Q1 2027 (fechas por acordar)"
+    title: "Hoja de ruta propuesta Q1 2027"
     items:
-      - { date: T0, label: "Alineación", text: "Validar pregunta territorial con aliado y CTH (Richy Ortiz + Gideon)." }
-      - { date: T1, label: "Diseño", text: "Catálogo de datos, convocatoria y logística." }
-      - { date: T2, label: "Datatón", text: "Jornada en Ibagué / Tolima." }
-      - { date: T3, label: "Vitrina", text: "Publicación Datalab y definición de pilotos." }
-    notes: "SPEAKER: Gideon. HITL antes de envío externo."
+      - { date: T0, label: "Llamada de alineación", text: "Richy Ortiz + Gideon · 30 min (enlace en lámina de contacto)." }
+      - { date: T1, label: "Diseño territorial", text: "A definir en la llamada." }
+      - { date: T2, label: "Convocatoria", text: "A definir en la llamada." }
+      - { date: T3, label: "Datatón Ibagué / Tolima", text: "A definir en la llamada." }
+      - { date: T4, label: "Vitrina y Living Lab", text: "A definir en la llamada." }
+    notes: "SPEAKER: Gideon."
+
+  - type: focus-areas
+    title: "Datos territoriales Tolima · cuatro lentes del reto"
+    areas:
+      - { name: "Restauración", image: "" }
+      - { name: "Agua", image: "" }
+      - { name: "Agro", image: "" }
+      - { name: "Ciudad", image: "" }
+    notes: "SPEAKER: Gideon. Fuentes públicas concretas se acuerdan en T0; no prometer datasets sin validar."
+
+  - type: offer
+    title: "Paquete Datatón territorial CleantechHUB"
+    price: "A definir en la llamada"
+    currency: "—"
+    includes:
+      - "Diseño metodológico y operación Datalab powered by CleantechHUB"
+      - "Mentoría CTH y jurado (composición acordada con aliado)"
+      - "Vitrina digital y ruta Living Lab para equipos seleccionados"
+      - "Sin precio en esta propuesta; investment note separado tras alineación"
+    note: "Organización aliada: meta.partner_local en este archivo (default «Aliado en Ibagué»)."
+    image: "assets/hero-paramo-murillo.jpg"
+    notes: "SPEAKER: Gideon."
+
+  - type: ecosystem
+    title: "CleantechHUB conecta el Datatón con el resto de la fundación"
+    centre: "Datalab · Datatón"
+    nodes:
+      - { label: "Programs", text: "Programas y convocatorias CTH" }
+      - { label: "Growth", text: "Pipeline de innovación y aliados" }
+      - { label: "Datalab", text: "Motor de datos, vitrina y Living Lab" }
+      - { label: "Nexus", text: "Portafolio de startups (sin mezclar marcas cliente)" }
+      - { label: "Aliado territorial", text: "Nombre en meta.partner_local · convocatoria y anclaje local" }
+    notes: "SPEAKER: Gideon."
 
   - type: contact
-    title: "Siguiente paso"
+    title: "Siguiente paso · llamada de 30 min"
     people:
       - name: Gideon Blaauw
-        role: CleantechHUB · Datatón / Datalab
+        role: CleantechHUB Foundation · Datatón / Datalab
         email: gideon.blaauw@cleantechhub.net
     links:
-      - kind: Agenda prospectos
+      - kind: Agendar 30 min
         url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA"
-    notes: "SPEAKER: Gideon. Audiencia: Richy Ortiz."
+      - kind: cleantechhub.net
+        url: "https://www.cleantechhub.net"
+    notes: "SPEAKER: Gideon · destinatario Richy Ortiz."
 
   - type: closing
-    text: "Propuesta territorial con datos públicos de Tolima. Awaiting Gideon's approval antes de envío a aliado. Confirmar aliado en meta.partner_local."
-    url: "https://cleantechhub.net"
-    notes: "SPEAKER: Gideon."
+    text: "Propuesta territorial Q1 2027 para Ibagué y Tolima. Awaiting Gideon's approval antes de envío externo."
+    url: "https://www.cleantechhub.net"
+    notes: "SPEAKER: Gideon. HITL antes de WhatsApp o correo a Richy."
