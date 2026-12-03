@@ -15,6 +15,7 @@ This document is the fleet-wide guardrail set for all **94 bots** (Orchestrator,
 | Desk / Workbench → Hands ticketing | [`skills/desks-workbenches-hands-tickets/SKILL.md`](skills/desks-workbenches-hands-tickets/SKILL.md) |
 | Secrets SoT pointer | [`skills/infisical/SKILL.md`](skills/infisical/SKILL.md) |
 | Weekly audit (report-only) | [`docs/fleet/activation/weekly-audit-runbook.md`](docs/fleet/activation/weekly-audit-runbook.md) |
+| Usage brake (spec; routine not live) | [`docs/specs/usage-brake-routine.md`](docs/specs/usage-brake-routine.md) |
 | Activation rollback | [`docs/fleet/activation/ROLLBACK.md`](docs/fleet/activation/ROLLBACK.md) |
 
 ---
@@ -133,6 +134,8 @@ Caps in **`FLEET_REGISTRY.yaml`** supplement harness tickets. **`enforcement_def
 ## 4. Weekly governance loop (report-only)
 
 **Active schedule:** Monday **07:00** `America/Bogota`, launched by **Control Tower · Infra** as a read-only Hands job. Full steps: [`docs/fleet/activation/weekly-audit-runbook.md`](docs/fleet/activation/weekly-audit-runbook.md).
+
+**Usage brake (spec only, Gideon GO 3 Dec 2026):** Wednesday **09:00** `America/Bogota` meter check at **≥ 80%** utilization proposes low-usage mode with GO widgets; no auto-pause. ESSENTIAL routines, paused-list logging, and restore-on-GO are defined in [`docs/specs/usage-brake-routine.md`](docs/specs/usage-brake-routine.md). The n8n/agent routine is **not** created until a separate implementation GO.
 
 1. Ingest the latest usage export from the bot store (no raw CSV in Grok context).
 2. Run `scripts/weekly_token_audit.py` **without** `--enforce` and **without** `ENFORCE_APPROVED`.
