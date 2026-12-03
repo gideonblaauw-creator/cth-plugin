@@ -139,24 +139,43 @@ html = re.sub(
 p.write_text(html)
 PY
 
-# Click-to-play on example videos (idempotent).
-if ! grep -q 'cth-slide--examples-2026 .cth-example-video' "$IDX"; then
+# Examples slide: KUO click-to-play + lazy Air4U iframe (idempotent).
+if ! grep -q 'loadAir4uEmbed' "$IDX"; then
   python3 - "$IDX" <<'PY'
-import pathlib, sys
+import pathlib, re, sys
 p = pathlib.Path(sys.argv[1])
 html = p.read_text()
-hook = "Reveal.initialize({"
-snippet = """document.querySelectorAll(\".cth-slide--examples-2026 .cth-example-video\").forEach((video) => {
+script = """  <script>
+    const AIR4U_MAP_URL = \"https://decks.cleantechhub.net/air4u-living-lab-map/\";
+    document.querySelectorAll(\".cth-slide--examples-2026 .cth-example-video\").forEach((video) => {
       video.addEventListener(\"click\", () => {
         if (video.paused) video.play();
         else video.pause();
       });
     });
-    """
-if hook not in html:
-    raise SystemExit("Reveal.initialize hook missing")
-if snippet.strip() not in html:
-    html = html.replace(hook, snippet + hook, 1)
+    const air4uWrap = document.querySelector(\".cth-example-embed-wrap\");
+    if (air4uWrap) {
+      air4uWrap.addEventListener(\"wheel\", (e) => e.stopPropagation(), { passive: true });
+    }
+    function loadAir4uEmbed() {
+      const slide = Reveal.getCurrentSlide();
+      if (!slide || !slide.classList.contains(\"cth-slide--examples-2026\")) return;
+      const iframe = slide.querySelector(\".cth-example-iframe\");
+      if (iframe && !iframe.getAttribute(\"src\")) iframe.setAttribute(\"src\", AIR4U_MAP_URL);
+    }
+    Reveal.initialize({ hash: true, slideNumber: true, width: 1920, height: 1080, margin: 0.04 });
+    Reveal.on(\"ready\", loadAir4uEmbed);
+    Reveal.on(\"slidechanged\", loadAir4uEmbed);
+  </script>"""
+if '<script src="reveal.js/dist/reveal.js"></script>' not in html:
+    raise SystemExit("reveal.js script tag missing")
+html = re.sub(
+    r'<script src="reveal\.js/dist/reveal\.js"></script>\s*<script>.*?</script>',
+    '<script src="reveal.js/dist/reveal.js"></script>\n' + script,
+    html,
+    count=1,
+    flags=re.DOTALL,
+)
 p.write_text(html)
 PY
 fi

@@ -13,7 +13,7 @@ Propuesta genérica Q1 2027. Cifras solo cuando aparecen abajo; lo demás es **a
 | CTA agenda 30 min | Google Calendar link en desk brief |
 | Cuatro áreas CTH (Programs, Growth, Datalab, Nexus) | Follow-up ticket 3 dic 2026 |
 | Clip KUO · MVP clasificador (diapositiva «Ejemplos del Datatón 2026») | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
-| Air4U · simulación / mapa (diapositiva «Ejemplos del Datatón 2026») | Air4U · simulación ilustrativa (modelo gaussiano, viento RMCAB), Datalab desk dic 2026; demo del mapa decks.cleantechhub.net/air4u-living-lab-map |
+| Air4U · mapa en vivo (diapositiva «Ejemplos del Datatón 2026») | Air4U · demo pública del mapa en vivo (decks.cleantechhub.net/air4u-living-lab-map) |
 
 **Diapositivas:** 13 (slide 6 «Ejemplos del Datatón 2026» es parche `review/apply-deck-patches.sh`, no `deck.yaml`).
 
