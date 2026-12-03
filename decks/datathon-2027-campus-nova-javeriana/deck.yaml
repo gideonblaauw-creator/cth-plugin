@@ -12,7 +12,7 @@ slides:
     subtitle: "Mismo método probado en la edición 1 (Externado · nov 2026). Datalab powered by CleantechHUB."
     client: "Para Dianita y el equipo Campus Nova · co-organización universidad + CTH"
     date: "Fechas y sede: a definir en la llamada"
-    image: "assets/datathon-capitolio.webp"
+    image: "assets/chingaza.jpg"
     notes: "Look alineado a cth-clp26. Sin marcas no oficiales."
 
   - type: statement
@@ -37,12 +37,13 @@ slides:
         text: "Showcase público: https://datalab.cleantechhub.net/app/dataton-2026/index.html"
     notes: "Cifras según DESK-BRIEF; no inventar asistencia."
 
-  - type: media-proof
+  - type: showcase
     title: "Showcase edición 1 — vitrina Datalab"
-    image: "assets/datathon-landing.webp"
-    outlet: "Datalab · dataton-2026"
-    url: "https://datalab.cleantechhub.net/app/dataton-2026/index.html"
-    notes: "Captura UI sin personas."
+    text: "La edición de lanzamiento (24 nov 2026) queda documentada en la vitrina del Datalab. Q1 2027 reutiliza el método con Campus Nova y la comunidad Javeriana."
+    images:
+      - "assets/datathon-landing.webp"
+    link: "https://datalab.cleantechhub.net/app/dataton-2026/index.html"
+    notes: "Captura UI sin personas; vitrina con object-fit contain."
 
   - type: case-cards
     title: "Ganadores edición 1 (sin orden de mérito)"
