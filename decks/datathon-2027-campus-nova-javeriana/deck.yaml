@@ -1,117 +1,142 @@
-# Datatón Q1 2027 — Campus Nova × Javeriana (outline for tools/reveal/outline.sh)
+# Datatón Q1 2027 — Campus Nova × Javeriana (tools/reveal)
 meta:
   slug: datathon-2027-campus-nova-javeriana
   lang: es
   title: "Datatón Q1 2027 — Campus Nova y comunidad Javeriana"
   client: "Campus Nova · Pontificia Universidad Javeriana"
-  date: "2027-Q1"
+  date: "Primer trimestre 2027"
 
 slides:
   - type: cover
-    title: "Datatón Q1 2027 — datos, innovación y emprendimiento javeriano"
-    subtitle: "Propuesta de co-organización universidad + motor Datalab CleantechHUB, con la comunidad Campus Nova."
-    client: "Campus Nova · Pontificia Universidad Javeriana × CleantechHUB"
-    date: "Primer trimestre 2027 · sede y fechas: PENDIENTE"
-    image: "assets/datathon-event-stage.webp"
-    notes: "SPEAKER: Dianita (Campus Nova) + CTH. Audiencia: innovación/emprendimiento Campus Nova."
+    title: "Datatón Q1 2027 con Campus Nova y la comunidad Javeriana"
+    subtitle: "Mismo método probado en la edición 1 (Externado · nov 2026). Datalab powered by CleantechHUB."
+    client: "Para Dianita y el equipo Campus Nova · co-organización universidad + CTH"
+    date: "Fechas y sede: a definir en la llamada"
+    image: "assets/datathon-capitolio.webp"
+    notes: "Look alineado a cth-clp26. Sin marcas no oficiales."
 
   - type: statement
-    text: "Un reto empresarial real se convierte en aprendizaje accionable para equipos que construyen capacidades de datos — el camino hacia negocios climáticos nativos en IA."
-    attribution: "Estructura narrativa Datatón CleantechHUB (edición Javeriana nov 2026) — sin cifras de cohorte en esta versión"
-    notes: "No copiar métricas del deck javeriana-2026-11."
+    text: "Un Datatón universitario une estudiantes, emprendimiento e innovación con retos de datos reales del territorio — y los mejores equipos entran al Living Lab del Datalab con mentoría CleantechHUB."
+    attribution: "Formato replicable CTH · edición 1 Observatorio de la Tierra, 24 nov 2026"
+    notes: "Puente Campus Nova (Cali CI+E) + comunidad Javeriana."
 
-  - type: title-bullets
-    title: "Por qué co-organizar en Q1 2027"
-    eyebrow: "Oportunidad"
-    bullets:
-      - "La edición 1 del Datatón con casa académica (Externado, nov 2026) mostró el modelo: la universidad pone estudiantes, sede y ética de datos; CleantechHUB opera el motor Datalab."
-      - "Campus Nova articula innovación abierta, incubación y ecosistema emprendedor javeriano (Seccional Cali); la comunidad Javeriana aporta talento y recorrido emprendedor en Bogotá y nacional."
-      - "El Datatón une ambas comunidades alrededor de flujos de datos, conjuntos de datos y tableros accionables — no una aceleradora paralela."
-      - "Q1 2027 deja tiempo para confirmar reto empresarial, cohorte y sede sin heredar cifras de la conversación de noviembre 2026."
-    notes: "Campus Nova claims sourced in SOURCES.md."
+  - type: key-facts
+    title: "Edición 1 verificada · prueba del modelo"
+    items:
+      - icon: "①"
+        label: "Datatón · Lanzamiento del Observatorio de la Tierra"
+        text: "24 nov 2026, 08:00–17:00 (America/Bogotá). Universidad Externado de Colombia, Bogotá. CleantechHUB + Centro de Emprendimiento (CEE) Externado."
+      - icon: "②"
+        label: "111 inscritos en Luma"
+        text: "Etiqueta «going» en https://luma.com/7rhj57ax — inscritos, no asistencia en sala."
+      - icon: "③"
+        label: "14 equipos núcleo"
+        text: "Equipos núcleo de Externado en la jornada."
+      - icon: "④"
+        label: "Vitrina Datalab"
+        text: "Showcase público: https://datalab.cleantechhub.net/app/dataton-2026/index.html"
+    notes: "Cifras según DESK-BRIEF; no inventar asistencia."
 
-  - type: partner-cards
-    title: "Tres bandas en co-host — como la edición universitaria 1, con Campus Nova en el puente emprendedor"
-    partners:
-      - logo: "logos/javeriana.svg"
-        name: "Pontificia Universidad Javeriana"
-        text: "Casa académica anfitriona: estudiantes, mentores, instalaciones, revisión ética y de calidad del dato. El Centro Javeriano de Emprendimiento (Bogotá) conecta el ecosistema javeriano de innovación."
-      - logo: "logos/campus-nova.svg"
-        name: "Campus Nova (CI+E · Javeriana Cali)"
-        text: "Centro Javeriano de Innovación y Emprendimiento: incubación, co-creación y experimentación; plataformas como Campus Nova, Cali Design Factory y ruta de transferencia tecnológica (ver fuentes públicas)."
-      - logo: "logos/cleantechhub.svg"
-        name: "CleantechHUB Foundation"
-        text: "Motor Datalab: plataforma de datos, LMS/metodología, sandbox y acompañamiento en data flow, dataset y data dashboard — mismo rol custodio que en Externado × CTH."
-    notes: "Logos Javeriana/Campus Nova: tipográficos pendientes HITL marca oficial."
+  - type: media-proof
+    title: "Showcase edición 1 — vitrina Datalab"
+    image: "assets/datathon-landing.webp"
+    outlet: "Datalab · dataton-2026"
+    url: "https://datalab.cleantechhub.net/app/dataton-2026/index.html"
+    notes: "Captura UI sin personas."
+
+  - type: case-cards
+    title: "Ganadores edición 1 (sin orden de mérito)"
+    cards:
+      - name: "Nush Food"
+        text: "Camino a Living Lab Datalab 2027 con mentoría CleantechHUB."
+      - name: "Ecuánime"
+        text: "Camino a Living Lab Datalab 2027 con mentoría CleantechHUB."
+      - name: "KUO"
+        text: "Camino a Living Lab Datalab 2027 con mentoría CleantechHUB."
+    notes: "Jurado planificado: Enrique Medina, Alejandro Díaz, Gideon Blaauw."
 
   - type: process
-    title: "Modelo co-host (referencia Externado ed. 1) aplicado a Javeriana + Campus Nova"
+    title: "Formato replicable para Campus Nova × Javeriana"
     steps:
-      - label: "Acuerdo"
-        text: "Definir reto empresarial, reglas de datos, cohorte (startups y/o estudiantes emprendedores) y reparto de roles entre sede Javeriana, Campus Nova y CTH. PENDIENTE alcance numérico."
-      - label: "Pre (virtual)"
-        text: "Formación Datalab: del problema al pipeline reproducible. Duración y calendario: PENDIENTE (referencia ed. Javeriana 2026: momento pre virtual — sin copiar horas)."
-      - label: "Evento presencial"
-        text: "Jornada intensiva en sede universitaria: equipos, mentores y tableros. Sede Q1 2027: PENDIENTE."
-      - label: "Post y cierre"
-        text: "Entregables por equipo (BMC, dataset, dashboard) y presentación de cierre. Fechas exactas: PENDIENTE."
-
-  - type: programme-trio
-    title: "Estructura Datalab — tres capas de aprendizaje"
-    programmes:
-      - name: "Data flow"
-        text: "Del reto empresarial a pipelines reproducibles y trazables."
-      - name: "Dataset"
-        text: "Conjuntos listos para modelos, decisiones e inversión responsable."
-      - name: "Data dashboard"
-        text: "Visualización para el reto, mentores y ecosistema Campus Nova / Javeriana."
-    notes: "Alineado a deck javeriana-2026-11 (sin cifras sandbox)."
-
-  - type: title-bullets
-    title: "Sandbox de datos CleantechHUB (verticales abiertas)"
-    eyebrow: "Plataforma"
-    bullets:
-      - "Open Energy, Water, Air y Waste — entornos de experimentación con datos climáticos (detalle de capacidades: PENDIENTE validación técnica Q1)."
-      - "Los equipos trabajan sobre la estructura Datalab, no sobre silos paralelos."
-      - "Campus Nova puede enlazar emprendimientos en incubación que encajen en el reto — sin listar empresas en esta versión."
-    notes: "No inventar OD/PD counts from 2026 deck."
-
-  - type: title-bullets
-    title: "Roles en la convocatoria"
-    eyebrow: "Quién hace qué"
-    bullets:
-      - "Javeriana: instalaciones, mentores académicos, ética de uso de datos, vinculación con programas emprendedores (JTE, EnsambleU, etc.)."
-      - "Campus Nova: puente con comunidad de innovación y emprendimiento, co-creación y redes (nacional e internacional según CI+E público)."
-      - "CleantechHUB: plataforma, metodología, facilitación Datalab y custodia del motor del Datatón."
-      - "Reto empresarial y patrocinador: PENDIENTE confirmación."
-    notes: "Mentor count PENDIENTE."
+      - label: "Preparación"
+        text: "Alineación universidad + Campus Nova + CTH: reto, cohorte, reglas de datos y calendario (a definir en la llamada)."
+      - label: "Retos con datos reales"
+        text: "Equipos trabajan datos del territorio con metodología Datalab: flujo, conjunto y tablero."
+      - label: "Mentoría y pitch"
+        text: "Acompañamiento en jornada intensiva; pitches ante jurado (composición a definir en la llamada)."
+      - label: "Living Lab"
+        text: "Los mejores equipos entran al Living Lab del Datalab con mentoría CleantechHUB — igual que la promesa de la edición 1."
 
   - type: timeline
-    title: "Hacia Q1 2027"
+    title: "Propuesta Q1 2027"
     items:
-      - date: "Dic 2026"
-        label: "Alineación"
-        text: "Alinear con Dianita (Campus Nova) alcance, sede y reto."
-      - date: "Ene 2027"
-        label: "Convocatoria"
-        text: "Confirmar cohorte, mentores y calendario pre / evento / post."
+      - date: "Dic 2026 – Ene 2027"
+        label: "Diseño"
+        text: "Llamada con Campus Nova (Dianita) y Javeriana: sede, reto empresarial y convocatoria."
       - date: "Q1 2027"
         label: "Datatón"
-        text: "Ejecutar Datatón co-host universidad + CTH + comunidad Campus Nova."
-    notes: "Fechas finas PENDIENTE."
+        text: "Jornada co-host universidad + CleantechHUB + comunidad Campus Nova."
+      - date: "Post-evento"
+        label: "Living Lab"
+        text: "Onboarding de equipos destacados al Living Lab Datalab (fechas a definir en la llamada)."
+    notes: "Sin fechas finas hasta acuerdo bilateral."
+
+  - type: focus-areas
+    title: "Datalab powered by CleantechHUB — cuatro áreas CTH"
+    areas:
+      - name: "Programs"
+        image: "assets/icons/vitrina.svg"
+      - name: "Growth"
+        image: "assets/icons/producto.svg"
+      - name: "Datalab"
+        image: "assets/icons/dataton.svg"
+      - name: "Nexus"
+        image: "assets/icons/living-lab.svg"
+    notes: "Áreas institucionales CTH; Datatón vive en Datalab."
+
+  - type: offer
+    title: "Co-organización Datatón Q1 2027"
+    price: "A definir en la llamada"
+    currency: "—"
+    includes:
+      - "Metodología Datalab, plataforma y sandbox CTH"
+      - "Facilitación, jurado CTH y pathway Living Lab para equipos destacados"
+      - "Vitrina showcase como edición 1 (sin precio publicado en este deck)"
+      - "Roles universidad Javeriana (sede, estudiantes, ética) y Campus Nova (comunidad innovación/emprendimiento) — texto, sin logotipos no oficiales"
+    note: "Sin precio ni cotización en este documento."
+    image: "assets/cocora.jpg"
+    notes: "Para Dianita / Campus Nova."
+
+  - type: ecosystem
+    title: "Quién se sienta en la mesa (nombres en texto)"
+    centre: "Datatón Q1 2027"
+    nodes:
+      - label: "Pontificia Universidad Javeriana"
+        text: "Anfitriona académica: estudiantes, mentores, instalaciones y ética de datos."
+      - label: "Campus Nova (CI+E)"
+        text: "Comunidad de innovación y emprendimiento javeriana — puente con incubación y ecosistema (fuentes públicas en SOURCES.md)."
+      - label: "CleantechHUB"
+        text: "Motor Datalab: preparación, retos, mentoría, pitch, jurado y Living Lab."
+      - label: "Reto empresarial"
+        text: "Patrocinador y dataset territorial: a definir en la llamada."
+    notes: "Modelo análogo a Externado + CEE en ed. 1."
 
   - type: contact
-    title: "Próximos pasos"
+    title: "Agendar conversación"
     people:
+      - name: "Gideon Blaauw"
+        role: "CleantechHUB Foundation"
+        email: "gideon.blaauw@cleantechhub.net"
       - name: "Dianita"
-        role: "Campus Nova · Pontificia Universidad Javeriana"
-      - name: "CleantechHUB"
-        role: "Motor Datalab y operación del Datatón"
+        role: "Campus Nova · Pontificia Universidad Javeriana (destinataria)"
     links:
-      - kind: "Agendar con CleantechHUB"
-        url: "https://calendar.app.google/kzEv6jKdT4RxVeVu6"
-    notes: "No imprimir apellido de Dianita. Email Campus Nova: PENDIENTE."
+      - kind: "Llamada 30 min"
+        url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA"
+      - kind: "www.cleantechhub.net"
+        url: "https://www.cleantechhub.net"
+    notes: "No apellido de Dianita."
 
   - type: closing
-    text: "Propuesta en revisión — Awaiting Gideon's approval. Sin cifras de cohorte hasta acuerdo escrito. Publicación en decks.cleantechhub.net requiere GO de Gideon e Infra Caddy."
-    notes: "gated:true en deck-meta."
+    text: "Siguiente paso: llamada de 30 minutos para cerrar sede, fechas Q1, reto y cohorte Campus Nova × Javeriana. Documento gated; publicación en decks.cleantechhub.net solo con GO de Gideon e Infra Caddy."
+    url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA"
+    notes: "Sin wording DRAFT."
