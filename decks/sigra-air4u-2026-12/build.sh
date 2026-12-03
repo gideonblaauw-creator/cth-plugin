@@ -27,7 +27,7 @@ build_lang() {
     timeout 180s npx decktape reveal "$URL" "$PDF" \
       --size 1440x810 \
       --pause 1500 \
-      --slides 1-12 \
+      --slides 1-13 \
       --url-load-timeout 120000 \
       --chrome-arg=--no-sandbox \
       --chrome-arg=--disable-gpu

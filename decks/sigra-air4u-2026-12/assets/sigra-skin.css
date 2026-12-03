@@ -687,14 +687,105 @@ body.deck-sigra-air4u-2026-12 .reveal .slides > section.fp.present {
 
 .fp-nx-card {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: 28px;
   align-items: start;
 }
 
 .fp-nx-card__logo {
-  width: 180px;
+  width: 168px;
   height: auto;
+}
+
+.fp-air4u-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cth-navy);
+  border-radius: 14px;
+  padding: 10px 18px;
+  margin-top: 14px;
+  align-self: flex-start;
+}
+
+.fp-air4u-logo-chip img {
+  height: 36px;
+  width: auto;
+  max-width: 168px;
+  object-fit: contain;
+}
+
+.fp-air4u-logo-chip--nx {
+  margin-top: 0;
+  padding: 20px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+}
+
+.fp-air4u-logo-chip--nx .fp-nx-card__logo {
+  width: 100%;
+  max-width: 168px;
+  height: auto;
+}
+
+.reveal .slides section.fp.fp-maturity-levels {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 88px;
+}
+
+.fp-maturity-strip {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 100% !important;
+  margin-bottom: 8px !important;
+}
+
+.reveal .fp-maturity-levels .fp-head {
+  margin-bottom: 22px;
+}
+
+.reveal .fp-maturity-levels > .cth-source {
+  margin-top: 12px !important;
+  margin-bottom: 42px !important;
+}
+
+.reveal .slides section.fp.fp-quienes {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 88px;
+}
+
+.reveal .fp-quienes .fp-head {
+  margin-bottom: 22px;
+}
+
+.reveal .fp-quienes .fp-innov-grid {
+  flex: 1 1 auto;
+  align-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.reveal .fp-quienes .fp-innov-grid .fp-card {
+  padding: 32px 36px !important;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal .fp-quienes .fp-card__title {
+  font-size: 28px !important;
+  margin-bottom: 14px !important;
+}
+
+.reveal .fp-quienes .fp-card__text {
+  font-size: 21px !important;
+  line-height: 1.42 !important;
 }
 
 .fp-nx-ribbon {
