@@ -93,5 +93,48 @@ html = re.sub(
 p.write_text(html)
 PY
 
+# Examples slide (after case-cards) — patched only; not in outline schema yet.
+if ! grep -q 'cth-slide--examples-2026' "$IDX"; then
+  python3 - "$IDX" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+needle = (
+    '  <aside class="notes">SPEAKER: No inventar rankings ni puntajes.</aside>\n'
+    "</section>\n"
+    '      <section class="cth-slide cth-slide--process"'
+)
+insert = """  <aside class="notes">SPEAKER: No inventar rankings ni puntajes.</aside>
+</section>
+      <section class="cth-slide cth-slide--examples-2026" data-cth-type="examples-2026">
+  <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
+  <div class="cth-slide__body cth-video-duo">
+    <figure class="cth-video-duo__cell">
+      <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
+        <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
+      </video>
+      <figcaption class="cth-example-cap">KUO · MVP del clasificador (equipo ganador)</figcaption>
+      <p class="cth-example-sub">MVP · clasificador inteligente de residuos</p>
+    </figure>
+    <figure class="cth-video-duo__cell cth-example-partner">
+      <div class="cth-example-placeholder" aria-hidden="true">
+        <img class="cth-example-placeholder__icon" src="assets/icons/ambiental.svg" alt="" />
+        <p class="cth-example-placeholder__label">Simulación ilustrativa</p>
+        <p class="cth-example-placeholder__meta">Modelo gaussiano · viento RMCAB</p>
+      </div>
+      <figcaption class="cth-example-cap">Air4U · simulación ilustrativa (modelo gaussiano, viento RMCAB)</figcaption>
+      <p class="cth-example-sub">Socio de innovación Datalab</p>
+    </figure>
+  </div>
+  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: el clip ilustrativo del partner no va en esta propuesta genérica (marcas en el render).</aside>
+</section>
+      <section class="cth-slide cth-slide--process"
+"""
+html = p.read_text()
+if needle not in html:
+    raise SystemExit("examples-2026 anchor not found in index.html")
+p.write_text(html.replace(needle, insert, 1))
+PY
+fi
+
 chmod +x "$ROOT/review/apply-deck-patches.sh"
 echo "Patched $IDX"
