@@ -117,7 +117,7 @@
     <div class="cth-slide__body cth-video-duo">
     <figure class="cth-video-duo__cell">
       <div class="cth-example-media">
-        <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
+        <video class="cth-example-video" controls muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
           <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
         </video>
       </div>
@@ -125,16 +125,16 @@
       <p class="cth-example-sub">MVP · clasificador inteligente de residuos</p>
     </figure>
     <figure class="cth-video-duo__cell cth-example-partner">
-      <a class="cth-example-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">
-        <div class="cth-example-media">
-          <img class="cth-example-map-shot" src="assets/img/air4u-mapa.jpg" alt="" />
-        </div>
-      </a>
-      <figcaption class="cth-example-cap">Air4U · mapa interactivo de calidad del aire (demo pública)</figcaption>
-      <p class="cth-example-sub">Socio de innovación Datalab</p>
+      <div class="cth-example-media">
+        <video class="cth-example-video" controls muted loop playsinline preload="metadata" poster="assets/video/air4u-pluma-poster.jpg">
+          <source src="assets/video/air4u-pluma.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <figcaption class="cth-example-cap">Air4U · simulación de pluma de calidad del aire (ilustrativa)</figcaption>
+      <p class="cth-example-map-cta"><a class="cth-example-map-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">Ver demo interactiva del mapa →</a></p>
     </figure>
   </div>
-  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: abrir la demo pública del mapa en nueva pestaña.</aside>
+  <aside class="notes">SPEAKER: KUO ganador edición 1. Air4U: vídeo ilustrativo en local; enlace al mapa interactivo bajo el clip.</aside>
 </section>
       <section class="cth-slide cth-slide--process"
  data-cth-type="process">
@@ -274,6 +274,7 @@
   <p class="cth-cta-link"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA">Reservar llamada de 30 minutos</a></p>
   <p class="cth-cta-link"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA">Reservar llamada de 30 minutos</a></p>
   <p class="cth-cta-link"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA">Reservar llamada de 30 minutos</a></p>
+  <p class="cth-cta-link"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA">Reservar llamada de 30 minutos</a></p>
   <p class="cth-closing__text">Agende 30 minutos para definir territorio, fechas Q1 2027 y contrapartidas. Propuesta sujeta a aprobación de Gideon Blaauw antes de envío externo.</p>
   
   
@@ -299,6 +300,12 @@
   </div>
   <script src="reveal.js/dist/reveal.js"></script>
   <script>
+    document.querySelectorAll(".cth-slide--examples-2026 .cth-example-video").forEach((video) => {
+      video.addEventListener("click", () => {
+        if (video.paused) video.play();
+        else video.pause();
+      });
+    });
     Reveal.initialize({ hash: true, slideNumber: true, width: 1920, height: 1080, margin: 0.04 });
   </script>
 </body>

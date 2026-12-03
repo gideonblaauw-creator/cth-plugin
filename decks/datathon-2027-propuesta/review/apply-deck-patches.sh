@@ -94,43 +94,26 @@ p.write_text(html)
 PY
 
 # Examples slide (after case-cards) — patched only; not in outline schema yet.
+FRAG_FILE="$ROOT/review/examples-slide-fragment.html"
 if ! grep -q 'cth-slide--examples-2026' "$IDX"; then
-  python3 - "$IDX" <<'PY'
+  python3 - "$IDX" "$FRAG_FILE" <<'PY'
 import pathlib, sys
 p = pathlib.Path(sys.argv[1])
+frag = pathlib.Path(sys.argv[2]).read_text()
 needle = (
     '  <aside class="notes">SPEAKER: No inventar rankings ni puntajes.</aside>\n'
     "</section>\n"
     '      <section class="cth-slide cth-slide--process"'
 )
-insert = """  <aside class="notes">SPEAKER: No inventar rankings ni puntajes.</aside>
-</section>
-      <section class="cth-slide cth-slide--examples-2026" data-cth-type="examples-2026">
-  <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
-  <div class="cth-slide__body cth-video-duo">
-    <figure class="cth-video-duo__cell">
-      <div class="cth-example-media">
-        <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
-          <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <figcaption class="cth-example-cap">KUO · MVP del clasificador (equipo ganador)</figcaption>
-      <p class="cth-example-sub">MVP · clasificador inteligente de residuos</p>
-    </figure>
-    <figure class="cth-video-duo__cell cth-example-partner">
-      <a class="cth-example-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">
-        <div class="cth-example-media">
-          <img class="cth-example-map-shot" src="assets/img/air4u-mapa.jpg" alt="" />
-        </div>
-      </a>
-      <figcaption class="cth-example-cap">Air4U · mapa interactivo de calidad del aire (demo pública)</figcaption>
-      <p class="cth-example-sub">Socio de innovación Datalab</p>
-    </figure>
-  </div>
-  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: abrir la demo pública del mapa en nueva pestaña.</aside>
-</section>
-      <section class="cth-slide cth-slide--process"
-"""
+insert = (
+    "  <aside class=\"notes\">SPEAKER: No inventar rankings ni puntajes.</aside>\n"
+    "</section>\n"
+    '      <section class="cth-slide cth-slide--examples-2026" data-cth-type="examples-2026">\n'
+    '  <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>\n'
+    f"{frag}\n"
+    "</section>\n"
+    '      <section class="cth-slide cth-slide--process"'
+)
 html = p.read_text()
 if needle not in html:
     raise SystemExit("examples-2026 anchor not found in index.html")
@@ -138,44 +121,45 @@ p.write_text(html.replace(needle, insert, 1))
 PY
 fi
 
-# Keep examples slide Air4U tile / media layout in sync when slide already exists.
-python3 - "$IDX" <<'PY'
+# Keep examples slide body in sync when slide already exists.
+python3 - "$IDX" "$FRAG_FILE" <<'PY'
 import pathlib, re, sys
 p = pathlib.Path(sys.argv[1])
-html = p.read_text()
-marker = 'data-cth-type="examples-2026"'
-if marker not in html:
+frag = pathlib.Path(sys.argv[2]).read_text().rstrip()
+if 'data-cth-type="examples-2026"' not in p.read_text():
     sys.exit(0)
-body = """  <div class="cth-slide__body cth-video-duo">
-    <figure class="cth-video-duo__cell">
-      <div class="cth-example-media">
-        <video class="cth-example-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kuo-mvp-poster.jpg">
-          <source src="assets/video/kuo-mvp.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <figcaption class="cth-example-cap">KUO · MVP del clasificador (equipo ganador)</figcaption>
-      <p class="cth-example-sub">MVP · clasificador inteligente de residuos</p>
-    </figure>
-    <figure class="cth-video-duo__cell cth-example-partner">
-      <a class="cth-example-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">
-        <div class="cth-example-media">
-          <img class="cth-example-map-shot" src="assets/img/air4u-mapa.jpg" alt="" />
-        </div>
-      </a>
-      <figcaption class="cth-example-cap">Air4U · mapa interactivo de calidad del aire (demo pública)</figcaption>
-      <p class="cth-example-sub">Socio de innovación Datalab</p>
-    </figure>
-  </div>
-  <aside class="notes">SPEAKER: KUO es ganador edición 1. Air4U: abrir la demo pública del mapa en nueva pestaña.</aside>"""
+html = p.read_text()
 html = re.sub(
     r'<div class="cth-slide__body cth-video-duo">.*?</aside>',
-    body,
+    frag,
     html,
     count=1,
     flags=re.DOTALL,
 )
 p.write_text(html)
 PY
+
+# Click-to-play on example videos (idempotent).
+if ! grep -q 'cth-slide--examples-2026 .cth-example-video' "$IDX"; then
+  python3 - "$IDX" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+html = p.read_text()
+hook = "Reveal.initialize({"
+snippet = """document.querySelectorAll(\".cth-slide--examples-2026 .cth-example-video\").forEach((video) => {
+      video.addEventListener(\"click\", () => {
+        if (video.paused) video.play();
+        else video.pause();
+      });
+    });
+    """
+if hook not in html:
+    raise SystemExit("Reveal.initialize hook missing")
+if snippet.strip() not in html:
+    html = html.replace(hook, snippet + hook, 1)
+p.write_text(html)
+PY
+fi
 
 chmod +x "$ROOT/review/apply-deck-patches.sh"
 echo "Patched $IDX"

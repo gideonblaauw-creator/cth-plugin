@@ -146,7 +146,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 2.25rem;
-  width: 88%;
+  width: 90%;
   max-width: 1720px;
   margin: 0.35rem auto 0;
   align-items: stretch;
@@ -177,8 +177,7 @@
   overflow: hidden;
 }
 
-.reveal .cth-example-video,
-.reveal .cth-example-map-shot {
+.reveal .cth-example-video {
   width: 100%;
   height: 100%;
   min-height: 480px;
@@ -186,30 +185,25 @@
   object-fit: contain;
   border-radius: 8px;
   background: #0c498a;
+  cursor: pointer;
 }
 
-.reveal .cth-example-map-shot {
-  background: #e8eef3;
-  object-fit: cover;
-  object-position: center;
+.reveal .cth-example-map-cta {
+  margin: 0.35rem 0 0;
 }
 
-.reveal .cth-example-link {
-  display: block;
+.reveal .cth-example-map-link {
+  font-size: 24px !important;
+  font-weight: 600;
+  color: #669348;
   text-decoration: none;
-  color: inherit;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  border-bottom: 2px solid #9dc384;
 }
 
-.reveal .cth-example-link:hover,
-.reveal .cth-example-link:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(12, 73, 138, 0.18);
-}
-
-.reveal .cth-example-link:focus-visible {
-  outline: 3px solid #9dc384;
-  outline-offset: 4px;
+.reveal .cth-example-map-link:hover,
+.reveal .cth-example-map-link:focus-visible {
+  color: #0c498a;
+  border-bottom-color: #0c498a;
 }
 
 .reveal .cth-example-cap {
