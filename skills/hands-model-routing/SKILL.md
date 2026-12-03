@@ -37,3 +37,11 @@ One Hands = one artifact + one acceptance check, with exclusive write targets. R
 Target state (Gideon, 7 Nov 2026, ops channel lock **18 Nov 2026**): routines run as deterministic scripts or Hands. **Every run result** is written to the audited `run_log` through the n8n **`CTH-OPS · Core · log-run`** sub-workflow. **Alerts and approvals** go to the **CTH_OPS** Slack channel on the **existing CTH Slack workspace (Slack Free)** through **`CTH-OPS · Core · notify-ops`**. **Telegram** is on hold and is used only if Gideon reopens it. **n8n-li** is the system of record for schedules and execution logs.
 
 Infrastructure owns the migration. **Cutover gate:** run old Grok routines side by side with the Slack replacements until you log **three good runs**, then get **Gideon's OK** before you remove Telegram from any workflow. Do not disable an old routine before its replacement is verified.
+
+## Arena scoreboard
+
+High-stakes **arena** contests (competing Hands on grant drafts, client decks, one-pagers) append rows to [`data/arena-scoreboard.csv`](../../data/arena-scoreboard.csv). Protocol: [`skills/desks-workbenches-hands-tickets/references/arena-competing-hands.md`](../desks-workbenches-hands-tickets/references/arena-competing-hands.md). Judges use the cross-provider rubric in [PR #227](https://github.com/gideonblaauw-creator/cth-plugin/pull/227).
+
+- Review the scoreboard **monthly** when considering model defaults.
+- Require **at least 5 arena contests per `task_type`** before any default model change.
+- Default changes still need **Gideon's GO**; **`composer-2.5` with Fast OFF** stays the default until then.
