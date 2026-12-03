@@ -1,0 +1,375 @@
+/* Datathon propuesta Q1 2027 — CLP26 house style overrides */
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-700-normal.woff2") format("woff2");
+}
+
+.reveal {
+  font-family: "Open Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 30px;
+  color: #0c498a;
+}
+
+.reveal .cth-slide {
+  box-sizing: border-box;
+  padding: 1.25rem 2.5rem 2rem !important;
+}
+
+.reveal .cth-title {
+  font-size: 48px !important;
+  line-height: 1.15;
+  color: #0c498a;
+  max-width: 92%;
+}
+
+.reveal .cth-subtitle {
+  font-size: 30px !important;
+  color: #002855;
+}
+
+.reveal .cth-slide--cover {
+  background: #fff !important;
+}
+
+.reveal .cth-slide--statement .cth-quote-block {
+  max-width: 88%;
+  margin: 2rem auto 0;
+  padding: 1.5rem 2rem;
+  border-left: 6px solid #9dc384;
+  background: #f7fcfb;
+}
+
+.reveal .cth-quote-block__text {
+  font-size: 32px !important;
+  line-height: 1.35;
+  color: #002855;
+}
+
+.reveal .cth-quote-block__attr {
+  font-size: 24px !important;
+  margin-top: 1rem;
+  color: #669348;
+}
+
+.reveal .cth-fact__icon {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  font-size: 22px !important;
+  background: #0c498a;
+}
+
+.reveal .cth-fact__label {
+  font-size: 26px !important;
+}
+
+.reveal .cth-fact__text {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-slide--key-facts .cth-grid--3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reveal .cth-slide--showcase .cth-split {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  min-height: 0;
+}
+
+.reveal .cth-slide--showcase .cth-split > div:first-child p {
+  font-size: 26px !important;
+  line-height: 1.35;
+  margin: 0.25rem 0 !important;
+}
+
+.reveal .cth-slide--showcase .cth-showcase-imgs {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 0;
+  overflow: visible;
+}
+
+.reveal .cth-slide--showcase .cth-showcase-imgs img {
+  object-fit: contain !important;
+  object-position: top center !important;
+  min-height: 0 !important;
+  max-height: 700px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 2px solid #b2eefa;
+  border-radius: 8px;
+}
+
+.reveal .cth-slide--case-cards .cth-grid--2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reveal .cth-case-card {
+  padding: 1.25rem !important;
+}
+
+.reveal .cth-case-card .cth-card__title {
+  font-size: 28px !important;
+}
+
+.reveal .cth-case-card .cth-card__text {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-slide--examples-2026 .cth-video-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.25rem;
+  width: 90%;
+  max-width: 1728px;
+  margin: 0.35rem auto 0;
+  align-items: stretch;
+}
+
+.reveal .cth-video-duo__cell {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  height: 100%;
+}
+
+.reveal .cth-example-media {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 480px;
+  max-height: 520px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 2px solid #b2eefa;
+  background: #f7fcfb;
+  overflow: hidden;
+}
+
+.reveal .cth-example-video,
+.reveal .cth-example-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  max-height: 520px;
+  border-radius: 8px;
+  background: #0c498a;
+}
+
+.reveal .cth-example-video {
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.reveal .cth-example-embed-wrap {
+  padding: 0;
+  background: #e8eef3;
+  overflow: hidden;
+}
+
+.reveal .cth-example-iframe {
+  display: block;
+  border: 0;
+}
+
+.reveal .cth-example-map-cta {
+  margin: 0.35rem 0 0;
+}
+
+.reveal .cth-example-map-link {
+  font-size: 24px !important;
+  font-weight: 600;
+  color: #669348;
+  text-decoration: none;
+  border-bottom: 2px solid #9dc384;
+}
+
+.reveal .cth-example-map-link:hover,
+.reveal .cth-example-map-link:focus-visible {
+  color: #0c498a;
+  border-bottom-color: #0c498a;
+}
+
+.reveal .cth-example-cap {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 26px !important;
+  font-weight: 600;
+  color: #0c498a;
+  line-height: 1.25;
+}
+
+.reveal .cth-example-sub {
+  margin: 0;
+  font-size: 24px !important;
+  line-height: 1.3;
+  color: #002855;
+  max-width: 34rem;
+}
+
+.reveal .cth-slide--process .cth-stage-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.reveal .cth-stage-box__label {
+  font-size: 24px !important;
+}
+
+.reveal .cth-stage-box__text {
+  font-size: 24px !important;
+  line-height: 1.28;
+  text-align: left;
+}
+
+.reveal .cth-slide--process .cth-stage-box {
+  padding: 0.55rem 0.5rem !important;
+}
+
+.reveal .cth-slide--timeline .cth-timeline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.reveal .cth-timeline__label {
+  font-size: 26px !important;
+}
+
+.reveal .cth-timeline__text {
+  font-size: 24px !important;
+}
+
+.reveal .cth-timeline__date {
+  font-size: 24px !important;
+  line-height: 1.25;
+}
+
+.reveal .cth-slide--focus-areas .cth-grid--3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.reveal .cth-focus-tile__icon {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 0.5rem;
+}
+
+.reveal .cth-focus-tile__name {
+  text-align: center;
+  font-size: 28px !important;
+}
+
+.reveal .cth-offer .cth-bullets {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-offer__price {
+  font-size: 32px !important;
+  color: #669348;
+}
+
+.reveal .cth-eco__node {
+  font-size: 24px !important;
+}
+
+.reveal .cth-eco__node p,
+.reveal .cth-eco__node .cth-eco__desc {
+  font-size: 24px !important;
+  line-height: 1.3;
+  margin: 0.25rem 0 0 !important;
+}
+
+.reveal .cth-closing__text {
+  font-size: 30px !important;
+  max-width: 85%;
+  margin: 1.5rem auto;
+  line-height: 1.35;
+}
+
+.reveal .cth-cta-link {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.reveal .cth-cta-link a {
+  display: inline-block;
+  background: #0c498a;
+  color: #fff !important;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.reveal .cth-contact-grid .cth-panel {
+  font-size: 26px;
+}
+
+.reveal .cth-deck-url,
+.reveal .cth-deck-url a,
+.reveal .cth-deck-email,
+.reveal .cth-deck-email a {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-deck-url {
+  margin-top: 0.35rem !important;
+}
+
+.reveal .cth-deck-email {
+  margin: 0.25rem 0 0 !important;
+}
+
+.reveal a.cth-link-chip {
+  font-size: 24px !important;
+  padding: 0.4rem 0.85rem;
+  margin-right: 0.5rem;
+  background: #b2eefa;
+  color: #0c498a !important;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.reveal .slide-number {
+  background: #0c498a;
+  color: #fff;
+}
