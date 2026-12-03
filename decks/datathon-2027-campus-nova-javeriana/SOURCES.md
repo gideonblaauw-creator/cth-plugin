@@ -49,8 +49,7 @@ Canonical desk brief: `desks/datathon/DESK-BRIEF.md` on branch `cursor/datathon-
 | Clip | Source |
 | --- | --- |
 | KUO · MVP clasificador (`assets/video/kuo-mvp.mp4`) | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
-
-Air4U pluma: not included — source frames show restricted client naming; tile dropped per desk confidentiality rule.
+| Air4U · mapa demo (`assets/img/air4u-mapa.jpg`) | Air4U · demo pública del mapa (decks.cleantechhub.net/air4u-living-lab-map) |
 
 ## Imagery
 

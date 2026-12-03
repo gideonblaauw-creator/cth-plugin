@@ -84,14 +84,24 @@ html = re.sub(
 
 video_slide = """<section class="cth-slide cth-slide--datathon-examples" data-cth-type="datathon-examples">
   <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
-  <div class="cth-slide__body cth-video-row cth-video-row--one">
+  <div class="cth-slide__body cth-video-row">
     <figure class="cth-video-tile">
-      <video class="cth-deck-video" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" muted loop playsinline autoplay aria-label="KUO MVP del clasificador"></video>
+      <div class="cth-media-box">
+        <video class="cth-deck-video" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" muted loop playsinline autoplay aria-label="KUO MVP del clasificador"></video>
+      </div>
       <figcaption class="cth-video-caption">KUO · MVP del clasificador (equipo ganador)</figcaption>
       <p class="cth-video-sub">MVP · clasificador inteligente de residuos</p>
     </figure>
+    <figure class="cth-video-tile">
+      <div class="cth-media-box">
+        <a class="cth-map-link" href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer" aria-label="Abrir demo pública del mapa Air4U">
+          <img class="cth-map-poster" src="assets/img/air4u-mapa.jpg" alt="Mapa interactivo de calidad del aire Air4U" width="900" height="675">
+        </a>
+      </div>
+      <figcaption class="cth-video-caption">Air4U · mapa interactivo de calidad del aire (demo pública)</figcaption>
+    </figure>
   </div>
-  <aside class="notes">KUO: Drive KUO_Pitch_Dataton-2.pptx. Tile socio Air4U omitido: fotogramas del clip fuente muestran nombre de cliente; no recortable sin perder el ejemplo.</aside>
+  <aside class="notes">KUO: KUO_Pitch_Dataton-2.pptx. Air4U: enlace a demo pública del mapa en decks.cleantechhub.net (abre en pestaña nueva).</aside>
 </section>"""
 
 html = re.sub(
