@@ -49,7 +49,7 @@ Canonical desk brief: `desks/datathon/DESK-BRIEF.md` on branch `cursor/datathon-
 | Clip | Source |
 | --- | --- |
 | KUO · MVP clasificador (`assets/video/kuo-mvp.mp4`) | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
-| Air4U · pluma (`assets/video/air4u-pluma.mp4`) | Air4U · simulación ilustrativa (modelo gaussiano, viento RMCAB), Datalab desk dic 2026; demo del mapa decks.cleantechhub.net/air4u-living-lab-map |
+| Air4U · mapa en vivo (iframe slide 6) | Air4U · demo pública del mapa en vivo (decks.cleantechhub.net/air4u-living-lab-map) |
 
 ## Imagery
 

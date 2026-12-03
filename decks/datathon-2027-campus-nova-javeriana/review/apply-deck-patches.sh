@@ -82,7 +82,7 @@ html = re.sub(
     count=1,
 )
 
-video_slide = """<section class="cth-slide cth-slide--datathon-examples" data-cth-type="datathon-examples">
+video_slide = """<section class="cth-slide cth-slide--datathon-examples" data-cth-type="datathon-examples" data-prevent-swipe>
   <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
   <div class="cth-slide__body cth-video-row">
     <figure class="cth-video-tile">
@@ -94,13 +94,15 @@ video_slide = """<section class="cth-slide cth-slide--datathon-examples" data-ct
     </figure>
     <figure class="cth-video-tile">
       <div class="cth-media-box">
-        <video class="cth-deck-video" src="assets/video/air4u-pluma.mp4" poster="assets/video/air4u-pluma-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Air4U simulación de pluma de calidad del aire"></video>
+        <div class="cth-iframe-wrap" data-prevent-swipe>
+          <iframe class="cth-air4u-iframe" data-src="https://decks.cleantechhub.net/air4u-living-lab-map/" loading="lazy" title="Air4U · mapa interactivo de calidad del aire" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
       </div>
-      <figcaption class="cth-video-caption">Air4U · simulación de pluma de calidad del aire (ilustrativa)</figcaption>
-      <p class="cth-video-map-link"><a href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">Ver demo interactiva del mapa →</a></p>
+      <figcaption class="cth-video-caption">Air4U · mapa interactivo de calidad del aire (demo en vivo)</figcaption>
+      <p class="cth-video-map-link"><a href="https://decks.cleantechhub.net/air4u-living-lab-map/" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa →</a></p>
     </figure>
   </div>
-  <aside class="notes">KUO: KUO_Pitch_Dataton-2.pptx. Air4U: video local redactado; mapa interactivo en pestaña nueva (solo enlace).</aside>
+  <aside class="notes">KUO: KUO_Pitch_Dataton-2.pptx. Air4U: iframe demo en vivo; vista por defecto del mapa incluye capas de ejemplo y sitios ilustrativos en el propio demo.</aside>
 </section>"""
 
 html = re.sub(
@@ -117,7 +119,10 @@ html = re.sub(
     count=1,
 )
 
-toggle = """<script id="cth-deck-video-toggle">
+html = re.sub(r'<script id="cth-deck-video-toggle">[\s\S]*?</script>\s*', "", html)
+html = re.sub(r'<script id="cth-deck-examples-interact">[\s\S]*?</script>\s*', "", html)
+
+interact = """<script id="cth-deck-examples-interact">
 (function () {
   document.querySelectorAll(".cth-slide--datathon-examples .cth-deck-video").forEach(function (v) {
     v.addEventListener("click", function (e) {
@@ -127,10 +132,32 @@ toggle = """<script id="cth-deck-video-toggle">
       }
     });
   });
+  var wrapper = document.querySelector(".cth-iframe-wrap[data-prevent-swipe]");
+  var iframe = wrapper && wrapper.querySelector(".cth-air4u-iframe");
+  var mapLoaded = false;
+  function loadAir4uMap() {
+    if (!iframe || mapLoaded) return;
+    var src = iframe.getAttribute("data-src");
+    if (src) {
+      iframe.src = src;
+      mapLoaded = true;
+    }
+  }
+  if (wrapper) {
+    ["wheel", "touchmove", "mousedown", "pointerdown"].forEach(function (ev) {
+      wrapper.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: false });
+    });
+  }
+  function onExamplesSlide() {
+    var slide = Reveal.getCurrentSlide();
+    if (slide && slide.classList.contains("cth-slide--datathon-examples")) loadAir4uMap();
+  }
+  Reveal.on("ready", onExamplesSlide);
+  Reveal.on("slidechanged", onExamplesSlide);
 })();
 </script>"""
-if 'id="cth-deck-video-toggle"' not in html:
-    html = html.replace("</body>", toggle + "\n</body>", 1)
+if 'id="cth-deck-examples-interact"' not in html:
+    html = html.replace("</body>", interact + "\n</body>", 1)
 
 p.write_text(html)
 PY

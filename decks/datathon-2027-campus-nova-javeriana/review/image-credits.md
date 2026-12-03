@@ -9,8 +9,6 @@ Policy: hero and inline images **sin personas ni manos** (desk brief 2026-12-03)
 | `assets/cocora.jpg` | offer slide | Bernard Gagnon · Valle de Cocora · CC BY-SA · via `decks/observatorio-tierra-dataton/SOURCES.md` |
 | `assets/video/kuo-mvp.mp4` | Slide Ejemplos · KUO | KUO_Pitch_Dataton-2.pptx (Drive, Equipo 19 · Kuo) |
 | `assets/video/kuo-mvp-poster.jpg` | KUO video poster | ffmpeg frame ~1s from `kuo-mvp.mp4` |
-| `assets/video/air4u-pluma.mp4` | Slide Ejemplos · Air4U | Datalab desk; redacted crop/delogo from partner orbit render |
-| `assets/video/air4u-pluma-poster.jpg` | Air4U video poster | ffmpeg ~1s from `air4u-pluma.mp4` |
 | `assets/icons/*.svg` | focus-areas | CTH observatorio icon set (in-repo) |
 
 **Removed:** `assets/datathon-event-stage.webp` (people on stage).
