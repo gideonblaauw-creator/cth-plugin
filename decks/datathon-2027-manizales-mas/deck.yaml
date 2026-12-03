@@ -1,0 +1,176 @@
+# Datatón 2027 · Manizales × Manizales Más — co-host proposal (Q1 2027)
+meta:
+  slug: datathon-2027-manizales-mas
+  lang: es
+  title: "Datatón 2027 · Manizales y el Eje Cafetero"
+  client: "Manizales Más × CleantechHUB"
+  date: "Borrador Q1 2027 · fecha [PENDIENTE]"
+
+slides:
+  - type: cover
+    title: "Datatón 2027 · Manizales y el Eje Cafetero"
+    subtitle: "Propuesta de co-convocatoria con Manizales Más · retos con datos territoriales de Caldas"
+    client: "CleantechHUB × Manizales Más"
+    date: "Q1 2027 · Calendario [PENDIENTE]"
+    image: "assets/cocora.jpg"
+    notes: "SPEAKER: Gideon abre. Aclarar que es propuesta de trabajo, no convocatoria pública aún. Awaiting Gideon's approval."
+
+  - type: statement
+    text: "Un Datatón territorial convierte datos abiertos de Caldas en decisiones verificables: emprendimiento de impacto, resiliencia urbana y valor del Eje Cafetero."
+    attribution: "Apuesta compartida CleantechHUB Datalab + ecosistema Manizales Más"
+    notes: "SPEAKER: Marcela puede anclar la lectura local después de esta lámina."
+
+  - type: contents
+    items:
+      - "Por qué co-convocar"
+      - "Formato Datatón"
+      - "AuRA y las dos ESO"
+      - "Retos con datos de Caldas"
+      - "Roles y próximos pasos"
+    notes: "SPEAKER: Breve."
+
+  - type: title-bullets
+    title: "El Datatón es el motor del Datalab: equipos, datos gobernados y demos en un día"
+    eyebrow: "Formato probado"
+    bullets:
+      - "Datalab organizó un Datatón de referencia el 24 de noviembre de 2026 en Bogotá (Universidad Externado), con estudiantes, startups y datos ambientales."
+      - "Ese formato combina retos, workspaces por equipo, mentores y cierre con pitches; el detalle operativo vive en el playbook del Datalab, no en esta lámina."
+      - "En Manizales la apuesta es el mismo motor, con retos anclados en datos territoriales de Caldas y convocatoria co-brandeada con Manizales Más."
+    notes: "SPEAKER: No inventar cifras del evento Bogotá en voz alta salvo las que figuren en la lámina de prueba."
+
+  - type: stat-band
+    title: "Referencia · Datatón Bogotá (24 nov 2026)"
+    stats:
+      - value: "21"
+        label: "Workspaces de equipo"
+        source: "docs/gtm/2026-11-27-datalab-gtm-outline.md · línea 7"
+      - value: "8"
+        label: "Pitch packs completos"
+        source: "docs/gtm/2026-11-27-datalab-gtm-outline.md · línea 7"
+      - value: "[PENDIENTE]"
+        label: "Meta equipos Manizales 2027"
+        source: "Definir con Manizales Más · co-convocatoria"
+    notes: "SPEAKER: La meta Manizales aún no está cerrada."
+
+  - type: partner-cards
+    title: "Dos anfitriones: quien articula el territorio y quien opera el motor de datos"
+    partners:
+      - logo: "assets/logos/manizales-mas.png"
+        name: "Manizales Más"
+        text: "Alianza público-privada-académica para el ecosistema de emprendimiento de Manizales y Caldas. Programas de aceleración, mentoría, cultura emprendedora y articulación de actores del territorio."
+      - logo: "assets/logos/cleantechhub.svg"
+        name: "CleantechHUB Foundation"
+        text: "Fundación que opera el Datalab y convoca Datatones de innovación climática. Conecta datos, living labs y cohortes de impacto en Colombia y la región."
+    notes: "SPEAKER: Marcela valida el texto de Manizales Más."
+
+  - type: ecosystem
+    title: "AuRA conecta ESO que preparan empresas de impacto para capital con propósito"
+    centre: "AuRA · Fundación Bolívar Davivienda + BID Lab"
+    nodes:
+      - label: "Manizales Más"
+        text: "ESO territorial. Manizales Más reporta selección para AuRA entre 58 postulaciones nacionales (noticia propia, jun 2026)."
+      - label: "CleantechHUB"
+        text: "ESO de innovación climática. CleantechHUB figura entre las 20 ESO seleccionadas en el anuncio público de la Fundación Bolívar Davivienda (mar 2026)."
+      - label: "Empresas de impacto"
+        text: "Cohortes y retos del Datatón pueden alimentar el pipeline que AuRA fortalece (criterios de impacto, PPR, conexión con inversionistas)."
+      - label: "Datos territoriales"
+        text: "Retos anclados en fuentes abiertas de Caldas y Manizales (no sustituyen estadísticas oficiales)."
+    notes: "SPEAKER: No mezclar cifras del programa AuRA con metas del Datatón."
+
+  - type: section-title
+    number: "01"
+    title: "Territorio y datos"
+    subtitle: "Eje Cafetero · departamento de Caldas"
+    notes: "SPEAKER: Transición."
+
+  - type: title-bullets
+    title: "Manizales y Caldas aportan ecosistema emprendedor y capas de dato territorial"
+    eyebrow: "Por qué aquí"
+    bullets:
+      - "Manizales Más articula política pública, capital humano, mercado, cultura, financiamiento y entidades de soporte en el territorio (descripción pública LinkedIn / web)."
+      - "La Gobernación de Caldas publica información vía Caldata y el portal nacional datos.gov.co; la Alcaldía de Manizales opera un hub ArcGIS de datos abiertos."
+      - "El Datatón no publica cifras propias del territorio: cada reto debe citar el conjunto de datos y la licencia de uso."
+    notes: "SPEAKER: Invitar a Marcela a nombrar actores locales en la conversación, no en la lámina."
+
+  - type: key-facts
+    title: "Manizales Más · hechos públicos (para alinear narrativa)"
+    items:
+      - icon: "users"
+        label: "Modelo de alianza"
+        text: "Iniciativa con sectores público, privado y académico; Babson College como referente internacional en emprendimiento (LinkedIn Manizales Más)."
+      - icon: "award"
+        label: "AuRA"
+        text: "Seleccionada para el programa AuRA de la Fundación Bolívar Davivienda; noticia propia cita 58 postulaciones nacionales y 23 instituciones con sello de validación (jun 2026)."
+      - icon: "layers"
+        label: "Componentes del ecosistema"
+        text: "Política pública, capital humano, mercado, cultura, financiamiento y entidades de soporte (web manizalesmas.com.co / LinkedIn)."
+    notes: "SPEAKER: No citar métricas internas de empresas acompañadas salvo que Marcela las confirme por escrito."
+
+  - type: data-table
+    title: "Retos ilustrativos · datos territoriales de Caldas (borrador)"
+    columns:
+      - "Reto"
+      - "Pregunta"
+      - "Fuente abierta"
+    rows:
+      - - "Resiliencia urbana"
+        - "¿Dónde convergen amenaza por inundación y estructura ecológica en Manizales?"
+        - "Alcaldía de Manizales · hub ArcGIS (POT U-8, U-1)"
+      - - "Estabilidad de laderas"
+        - "¿Qué obras de tratamiento geotécnico (ATG) priorizan riesgo hoy?"
+        - "Dataset ATG · Alcaldía de Manizales (ArcGIS)"
+      - - "Demografía comunal"
+        - "¿Cómo proyectar población por comuna para servicios locales?"
+        - "datos.gov.co · proyecciones por comunas de Manizales"
+      - - "Gestión departamental"
+        - "¿Qué series de Caldata apoyan seguimiento a políticas públicas?"
+        - "caldata.caldas.gov.co · Gobernación de Caldas"
+    source: "URLs en SOURCES.md · retos finales [PENDIENTE] validación Manizales Más + Corpocaldas si aplica"
+    note: "Lista indicativa para co-diseño; no es convocatoria ni compromiso de autoridades."
+    notes: "SPEAKER: Marco legal de datos y ética con universidades locales."
+
+  - type: programme-trio
+    title: "Co-convocatoria: quién hace qué"
+    programmes:
+      - name: "Manizales Más"
+        text: "Anfitrión territorial: convocatoria a empresas y talento del ecosistema, sede, aliados institucionales, mentoría de negocio y enlace con política pública local."
+      - name: "CleantechHUB"
+        text: "Operación del Datatón: retos, gobernanza de datos, workspaces Datalab, mentores técnicos, jurados y playbook de cierre."
+      - name: "Aliados de datos"
+        text: "Gobernación, Alcaldía, universidades y Corpocaldas según disponibilidad [PENDIENTE MOU]. Solo conjuntos publicados y con licencia clara."
+    notes: "SPEAKER: Ajustar nombres de aliados cuando exista carta de intención."
+
+  - type: process
+    title: "Ruta de trabajo hacia Q1 2027"
+    steps:
+      - label: "Co-diseño"
+        text: "Taller conjunto (virtual o Manizales): retos, perfiles de equipo, calendario académico y reglas de datos. Responsable: Marcela Escobar + CTH Datalab."
+      - label: "Convocatoria"
+        text: "Landing co-brandeada, criterios de elegibilidad y mentores. Fecha de apertura [PENDIENTE]."
+      - label: "Evento"
+        text: "Datatón presencial en Manizales [PENDIENTE fechas Q1 2027]: kick-off, sprint de datos, demos y pitches."
+      - label: "Seguimiento"
+        text: "Entregables hacia living lab o pilotos Datalab; conexión opcional con criterios de impacto AuRA para empresas participantes."
+    notes: "SPEAKER: Cerrar fechas en siguiente reunión con Marcela."
+
+  - type: contact
+    title: "Próximo paso"
+    people:
+      - name: "Marcela Escobar"
+        role: "Directora · Manizales Más"
+        email: "emprendimiento@manizalesmas.com.co"
+      - name: "Gideon Blaauw"
+        role: "CleantechHUB Foundation · Datalab"
+        email: "[PENDIENTE en ticket]"
+    links:
+      - kind: "Manizales Más"
+        url: "https://manizalesmas.com.co/"
+      - kind: "CleantechHUB"
+        url: "https://cleantechhub.net/"
+      - kind: "AuRA"
+        url: "https://www.fundacionbolivardavivienda.org/programas/emprende-pais/aura/"
+    notes: "SPEAKER: Acordar reunión de co-diseño. Borrador · Awaiting Gideon's approval."
+
+  - type: closing
+    text: "Un Datatón en Manizales con Manizales Más une el motor de datos del Datalab con 14 años de convicción territorial en el emprendimiento. Los retos y las fechas se cierran con ustedes; esta presentación es punto de partida, no convocatoria pública."
+    notes: "SPEAKER: Cierre corto. Ajustar «14 años» si Marcela prefiere la cifra de la web (13 años en inicio 2026)."
