@@ -84,6 +84,12 @@ html = html.replace(
     '<p class="cth-deck-email"><a href="mailto:gideon.blaauw@cleantechhub.net">gideon.blaauw@cleantechhub.net</a></p>',
 )
 
+html = re.sub(
+    r'<p style="margin:0\.25rem 0 0;font-size:0\.9em;">',
+    '<p class="cth-eco__desc">',
+    html,
+)
+
 p.write_text(html)
 PY
 
