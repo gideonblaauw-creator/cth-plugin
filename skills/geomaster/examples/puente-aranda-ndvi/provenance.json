@@ -1,0 +1,39 @@
+{
+  "stac_catalog": "https://earth-search.aws.element84.com/v1",
+  "stac_collection": "sentinel-2-l2a",
+  "stac_item_id": "S2B_18NWL_20260810_0_L2A",
+  "acquisition_datetime": "2026-08-10T15:31:43.841000Z",
+  "eo_cloud_cover_percent": 1.312796,
+  "bbox_wgs84": {
+    "west": -74.135,
+    "south": 4.6,
+    "east": -74.095,
+    "north": 4.64
+  },
+  "bands": {
+    "red": "red",
+    "nir": "nir"
+  },
+  "crs": "EPSG:32618",
+  "window_transform": [
+    10.0,
+    0.0,
+    595943.1110440113,
+    0.0,
+    -10.0,
+    512934.7922779158
+  ],
+  "window_size_pixels": [
+    444,
+    442
+  ],
+  "reflectance_scale": 0.0001,
+  "script": "generate_ndvi.py",
+  "package_versions": {
+    "pystac-client": "0.9.1",
+    "rasterio": "1.5.2",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.2"
+  },
+  "data_attribution": "Contains modified Copernicus Sentinel-2 data 2026, via Earth Search (Element84)"
+}
