@@ -72,6 +72,8 @@ WorkOrder fields (minimum): **Outcome**, **Target paths**, **Constraints**, **Ve
 
 No agent approves its own production code, legal redlines, financial filings, infrastructure fixes, or client-facing deliverables without a separate checker. Route outputs through **Control Tower Infra** or the owning Desk checker. Hands never merges, activates n8n, sends, or deploys without HITL ([`skills/harness/SKILL.md`](skills/harness/SKILL.md), [`skills/harness/references/harness-engineering.md`](skills/harness/references/harness-engineering.md)).
 
+**High-stakes draft arena (optional):** For grant drafts, client decks, and one-pagers only, desks may run **competing Hands** (2–3 isolated contestants + blind judge) per [`skills/desks-workbenches-hands-tickets/references/arena-competing-hands.md`](skills/desks-workbenches-hands-tickets/references/arena-competing-hands.md); judge rubric via [PR #227](https://github.com/gideonblaauw-creator/cth-plugin/pull/227). Does not replace checkers for code, deploys, or merges.
+
 ### 2.3 Zero browser CUA and zero group-chat engineering
 
 Do not open browser UIs (`grok-bot-cua`) when `gh`, `curl`, Python, n8n, or MCP connectors can do the job. Do not coordinate engineering inside multi-bot group chats.
