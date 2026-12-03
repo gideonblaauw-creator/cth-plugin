@@ -2,7 +2,7 @@
 
 **Product:** Datalab powered by CleantechHUB — Datathon line  
 **Desk public id:** `91f6b52b`  
-**Brief version:** 2026-12-03  
+**Brief version:** 2026-12-03 (checker pass 2)  
 **Language:** English (ASD-STE100 style)
 
 ---
@@ -24,11 +24,13 @@ The desk keeps the Datathon method, partner positioning, and hand-offs to Datala
 - Q1 2027 pipeline tracking and partner discovery (with Orchestrator GO on named targets). [`datalab-desk-record-2026-12-03.md`; Orchestrator desk hand-off, 3 Dec 2026]
 - Monday **CTH Proposals** board group **Datathon** (board id `18442591481`, created 3 Dec 2026). [Orchestrator desk hand-off, 3 Dec 2026]
 - WhatsApp partner outreach for Datathon prospects via the WhatsApp Workbench (`d280b734`), Spanish, human-in-the-loop (HITL) on every send. [Orchestrator desk hand-off, 3 Dec 2026]
+- **Teams deck** open items handed from Air4U desk **3 Dec 2026**: merge/deploy **PR #167**, “Confidencial” footer, team pack ES zip integrity, team pack **hoja-4b** data. [`air4u-desk-record-2026-12-03.md`; Air4U→Datathon hand-off, 3 Dec 2026 (checker)]
+- **Post-event Datathon closure** (thank-yous, certificate comms, informe completion, YouTube finalist pitches, Lychee album, Externado retro, winner announcement) — **joint** with Datalab desk; protocol/informe repo work (**PR #180**) stays with Datalab for merge until Datathon desk drives content GO. [`datalab-desk-record-2026-12-03.md`; checker review, 3 Dec 2026]
 
 ### This desk does not own
 
-- **Datalab desk** (`76808b5e`): Air4U / SIGRA / AGV product lines, post-event showcase (`dataton-2026` vitrina), 2027 winners onboarding, protocol/informe merge (**PR #180**). [`datalab-desk-record-2026-12-03.md`]
-- **Air4U desk** (`f5610aed`): Air4U brandbook, teams worked-example deck lifecycle (**PR #167**), Air4U-specific Drive packs and demo gates. [`air4u-desk-record-2026-12-03.md`]
+- **Datalab desk** (`76808b5e`): Air4U / SIGRA / AGV product lines; post-event showcase (`dataton-2026` vitrina); **2027 winners onboarding** (Nush Food, Ecuánime, KUO pathway). [`datalab-desk-record-2026-12-03.md`]
+- **Air4U desk** (`f5610aed`): Air4U **brandbook** only; **Air4U-specific demo gates** (gated lab routes, partner-token demos). [`air4u-desk-record-2026-12-03.md`; checker review, 3 Dec 2026]
 - **Orchestrator** (`5dc64ea4`): GO/NO-GO per widget, send/post/pay/merge/deploy decisions. [Orchestrator desk hand-off, 3 Dec 2026]
 - CEE Externado operations, Luma administration, and in-room logistics. [`README.md`; `datalab-desk-record-2026-12-03.md`]
 
@@ -69,9 +71,9 @@ The desk keeps the Datathon method, partner positioning, and hand-offs to Datala
 - Croma partner Cristian Correa (`cris@usecroma.com`) confirmed 17 Nov (datasets, prize, mentoring). [`datalab-desk-record-2026-12-03.md`]
 - Outreach: 78 personal emails by 17 Nov; LinkedIn cohorts 18–20 Nov. [`datalab-desk-record-2026-12-03.md`]
 
-### Post-event (27 Nov open list on Datalab desk)
+### Post-event (27 Nov open list — Datathon + Datalab joint)
 
-Thank-yous, digital certificates, complete informe, YouTube for six finalist pitches, Lychee album, retro with Externado, announce winners, approve **PR #180**. [`datalab-desk-record-2026-12-03.md`]
+Thank-yous, digital certificates, complete informe, YouTube for six finalist pitches, Lychee album, retro with Externado, announce winners, approve **PR #180**. **Owners:** Datathon desk (comms + edition learnings); Datalab desk (vitrina, **PR #180** merge, 2027 winners onboarding). [`datalab-desk-record-2026-12-03.md`; checker review, 3 Dec 2026]
 
 ---
 
@@ -115,6 +117,7 @@ Thank-yous, digital certificates, complete informe, YouTube for six finalist pit
 | Croma partner | Cristian Correa | `cris@usecroma.com` | [`datalab-desk-record-2026-12-03.md`] |
 | Pipeline lead (ATOX) | **UNKNOWN** | Email only (WhatsApp 16 Nov 2026) | [`datalab-desk-record-2026-12-03.md`] |
 | Pipeline lead (Campus Nova Javeriana) | “Dianita” | **UNKNOWN** | [`datalab-desk-record-2026-12-03.md`] |
+| Pipeline lead (RAP Pacífico) | Viviana Obando | `gerencia@rap-pacifico.gov.co` | [Gmail *Re: Gracias por el panel del Datatón · para Viviana Obando*, 27 Nov 2026] |
 
 ---
 
@@ -127,8 +130,12 @@ Thank-yous, digital certificates, complete informe, YouTube for six finalist pit
 | Lead: ATOX | 16 Nov 07:23 — interest in **2027** “climathons in LATAM”; email channel | [`datalab-desk-record-2026-12-03.md`] |
 | Lead: Campus Nova Javeriana | 26 Nov 21:34 — contact “Dianita” | [`datalab-desk-record-2026-12-03.md`] |
 | Lead: Croma | Participated 24 Nov 2026 event | [`datalab-desk-record-2026-12-03.md`] |
+| Lead: RAP Pacífico | Viviana Obando — email **27 Nov 2026**: *“Interesada en que nos podamos articular para hacer un piloto en el Pacífico”* | [Gmail *Re: Gracias por el panel del Datatón · para Viviana Obando*, 27 Nov 2026] |
+| Lead: Air4U | Miguel Rozo (`miguel@air4u.co`) — email **3 Dec 2026**: Datalab is *“eje fundamental de la estrategia de negocios de Air4U para el 2027”* | [Gmail *Re: Gracias por el Data Sandbox en el Datatón*, 3 Dec 2026] |
 | Concept (unscoped) | Datathon focused on **digital twins** for companies (water, air, energy) — Gideon note **27 Nov 2026** | [Orchestrator desk hand-off, 3 Dec 2026]; related pointer `gtm-outline-proof` in [`sources.csv`] |
-| 2027 winners pathway | Nush Food, Ecuánime, KUO → Datalab 2027 onboarding owned by Datalab desk | [`datalab-desk-record-2026-12-03.md`] |
+| Edition 2 lessons (ops) | **27 Nov 2026** email Gideon → Angie: Luma lists, jury process, photography, streaming | [Gmail *Datatón 2026: cierre de la semana y base para las próximas ediciones*, 27 Nov 2026] |
+| Edition 2 template (Monday) | Duplicate board **Protocolo Datatón CTH** id `18441510550` per future Datathon | [Gmail *Datatón 2026: cierre de la semana y base para las próximas ediciones*, 27 Nov 2026]; [`datalab-desk-record-2026-12-03.md`] |
+| 2027 winners pathway | Nush Food, Ecuánime, KUO → **Datalab desk** 2027 onboarding (not Datathon desk) | [`datalab-desk-record-2026-12-03.md`] |
 
 ---
 
@@ -140,18 +147,19 @@ Thank-yous, digital certificates, complete informe, YouTube for six finalist pit
 | **In-room attendance** / Luma check-in export | Datalab desk | NO |
 | Map **6** vitrina pitch videos to team names | Datalab desk | NO |
 | Confirm **venue** (Bloque I piso 2 vs Edificio H) with Externado | Datathon desk | NO |
-| Merge/deploy **PR #167** (teams deck) + deploy GO | Air4U desk | YES |
-| Merge/deploy **PR #180** (informe / protocol / thank-yous) | Datalab desk | YES |
-| Teams deck **“Confidencial”** footer | Air4U desk | YES |
-| Team pack ES Drive id readability / zip integrity | Air4U desk | UNKNOWN |
-| Team pack **hoja-4b** data gaps (WHO 5 µg/m³ only; pilot times; IDEAM data) | Air4U desk | YES |
-| Thank-yous, digital certs, full informe, YouTube finals, Lychee, Externado retro, winner announcement | Datalab desk | Partial YES (comms) |
+| Merge/deploy **PR #167** (teams deck) + deploy GO | Datathon desk | YES |
+| Merge/deploy **PR #180** (informe / protocol / thank-yous) | Datalab desk (merge); Datathon desk (content GO) | YES |
+| Teams deck **“Confidencial”** footer | Datathon desk | YES |
+| Team pack ES Drive id readability / zip integrity | Datathon desk | UNKNOWN |
+| Team pack **hoja-4b** data gaps (WHO 5 µg/m³ only; pilot times; IDEAM data) | Datathon desk | YES |
+| Thank-yous, digital certs, full informe, YouTube finals, Lychee, Externado retro, winner announcement | Datathon + Datalab desks (joint) | Partial YES (comms) |
 | **Q1 2027: name 3 target organizations** | Datathon + Gideon | YES |
 | WhatsApp **R1** test, PR #76, explainer voice, Sebastián CO2 data, `air4u_track` repo access | Air4U desk | Mixed |
 | Reconcile **sources.csv row count** vs README “33 entries” | Datathon desk | NO |
-| Untranscribed WhatsApp voice notes (10 Nov, 23 Nov) and doc 26 Nov 17:28 | Datathon desk | NO |
 
-Sources for rows: [`README.md`; `datalab-desk-record-2026-12-03.md`; `air4u-desk-record-2026-12-03.md`; Orchestrator desk hand-off, 3 Dec 2026]
+Sources for rows: [`README.md`; `datalab-desk-record-2026-12-03.md`; `air4u-desk-record-2026-12-03.md`; Orchestrator desk hand-off, 3 Dec 2026; Gmail threads cited in Pipeline; checker review, 3 Dec 2026]
+
+**Closed (checker 3 Dec 2026):** WhatsApp voice notes — 23 Nov transcribed (no organisations named); 10 Nov expired (HTTP 410); 26 Nov document unrecoverable. [`datalab-desk-record-2026-12-03.md`; checker review, 3 Dec 2026]
 
 ---
 
@@ -181,6 +189,8 @@ Read budget for this brief (5 files only):
 | `/opt/claude-files/Projects/Datathon/datalab-desk-record-2026-12-03.md` | Datalab desk + WhatsApp pipeline leads |
 | `/opt/claude-files/Projects/Datathon/air4u-desk-record-2026-12-03.md` | Teams deck, packs, Air4U contacts |
 | Orchestrator desk hand-off (3 Dec 2026) | Desk ids, Monday Proposals board, rules, Q1 “3 orgs” question |
+| Gmail (checker pass 2) | *Re: Gracias por el panel del Datatón · para Viviana Obando* (27 Nov 2026); *Re: Gracias por el Data Sandbox en el Datatón* (3 Dec 2026); *Datatón 2026: cierre de la semana y base para las próximas ediciones* (27 Nov 2026) |
+| Checker review (3 Dec 2026) | Air4U→Datathon teams-deck hand-off; voice-note closure |
 
 **Desk ids (reference):** Datathon `91f6b52b`; Orchestrator `5dc64ea4`; Datalab `76808b5e`; Air4U `f5610aed`. [Orchestrator desk hand-off, 3 Dec 2026]
 
@@ -188,4 +198,4 @@ Read budget for this brief (5 files only):
 
 ---
 
-*Compiled 3 Dec 2026. No decks sent, no Monday/Notion writes in this pass.*
+*Compiled 3 Dec 2026; checker pass 2 same day. No decks sent, no Monday/Notion writes in this pass.*
