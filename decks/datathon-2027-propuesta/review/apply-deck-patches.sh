@@ -71,6 +71,19 @@ html = re.sub(
     count=1,
 )
 
+# Remove toolkit "Example" placeholders from HTML (not CSS hide).
+html = re.sub(r"\s*<span class=\"cth-badge-example\">Example</span>", "", html)
+html = re.sub(r"\s*<p class=\"cth-eyebrow\">Example</p>\n", "\n", html)
+
+html = html.replace(
+    '<p style="font-size:0.6em;margin-top:0.35rem;">https://datalab.cleantechhub.net/app/dataton-2026/index.html</p>',
+    '<p class="cth-deck-url"><a href="https://datalab.cleantechhub.net/app/dataton-2026/index.html">datalab.cleantechhub.net/app/dataton-2026/</a></p>',
+)
+html = html.replace(
+    '<p style="font-size:0.6em;margin:0.25rem 0 0;">gideon.blaauw@cleantechhub.net</p>',
+    '<p class="cth-deck-email"><a href="mailto:gideon.blaauw@cleantechhub.net">gideon.blaauw@cleantechhub.net</a></p>',
+)
+
 p.write_text(html)
 PY
 

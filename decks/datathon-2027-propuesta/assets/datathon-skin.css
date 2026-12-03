@@ -27,11 +27,6 @@
   color: #0c498a;
 }
 
-.reveal .cth-badge-example,
-.reveal .cth-slide--key-facts .cth-eyebrow {
-  display: none !important;
-}
-
 .reveal .cth-slide {
   box-sizing: border-box;
   padding: 1.25rem 2.5rem 2rem !important;
@@ -245,8 +240,24 @@
   font-size: 26px;
 }
 
+.reveal .cth-deck-url,
+.reveal .cth-deck-url a,
+.reveal .cth-deck-email,
+.reveal .cth-deck-email a {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-deck-url {
+  margin-top: 0.35rem !important;
+}
+
+.reveal .cth-deck-email {
+  margin: 0.25rem 0 0 !important;
+}
+
 .reveal a.cth-link-chip {
-  font-size: 22px;
+  font-size: 24px !important;
   padding: 0.4rem 0.85rem;
   margin-right: 0.5rem;
   background: #b2eefa;
