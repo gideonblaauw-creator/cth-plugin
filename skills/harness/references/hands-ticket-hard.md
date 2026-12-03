@@ -107,7 +107,7 @@ Canonical protocol: `docs/html-deck-protocol.md`.
 
 ### Download PDF (HARD, Gideon 4 Nov 2026)
 
-Every HTML deck ships a print-ready PDF in the same folder as `index.html` and two **Download PDF** controls (footer + fixed bottom-right), hidden in `@media print`. PDF is A4 landscape with backgrounds on; all reveal states visible; counters at final values. Templates: `decks/_templates/pdf-download.*`, `decks/_templates/export-deck-pdf.py`.
+Every HTML deck ships a print-ready PDF in the same folder as `index.html` and two **Download PDF** controls (footer + fixed bottom-left; never bottom-right — reveal controls live there), hidden in `@media print`. PDF is A4 landscape with backgrounds on; all reveal states visible; counters at final values. Templates: `decks/_templates/pdf-download.*`, `decks/_templates/export-deck-pdf.py`.
 
 Get HITL before you deploy a deck.
 Get HITL before you send a deck.

@@ -25,7 +25,7 @@ Every HTML deck this skill covers must ship:
 1. **Print-ready PDF** in the same folder as `index.html` (A4 landscape, backgrounds on, all `.reveal` visible, `[data-count]` at final values).
 2. **Two Download PDF controls** — same `href` and `download` attribute:
    - Footer: `.pdf-dl-footer` → `.pdf-dl-btn`
-   - Fixed bottom-right: `.pdf-dl-btn.pdf-dl-fixed`
+   - Fixed bottom-left: `.pdf-dl-btn.pdf-dl-fixed` (PDF download button sits bottom-left; never bottom-right — reveal controls live there.)
 3. **Print CSS** hides both controls: `@media print { .pdf-dl-btn, .pdf-dl-fixed, .pdf-dl-footer { display: none !important; } }`
 
 Copy from `decks/_templates/pdf-download.css` and `decks/_templates/pdf-download.html`. Generate PDF with `decks/_templates/export-deck-pdf.py` (copy into the deck folder). Do not embed confidential REIN content in the public repo.

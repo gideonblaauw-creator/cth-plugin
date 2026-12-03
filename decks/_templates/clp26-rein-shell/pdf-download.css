@@ -42,9 +42,10 @@ footer .pdf-dl-footer {
 
 .pdf-dl-fixed {
   position: fixed;
-  right: 22px;
+  left: 22px;
+  right: auto;
   bottom: 22px;
-  z-index: 90;
+  z-index: 40;
 }
 
 footer .pdf-dl-btn {
