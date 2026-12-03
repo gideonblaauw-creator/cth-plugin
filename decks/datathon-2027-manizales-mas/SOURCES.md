@@ -7,12 +7,11 @@ Solo hechos citados en el deck. Cifras no listadas aquí: **a definir en la llam
 | Claim | Fuente |
 | --- | --- |
 | Título, fecha, horario, sede, convocantes | Desk brief · `desks/datathon/DESK-BRIEF.md` (branch `cursor/datathon-desk-brief-0cd4`) |
-| 111 inscritos Luma | https://luma.com/7rhj57ax (etiqueta: inscritos, no asistencia) |
-| 14 equipos núcleo | Desk brief |
-| Ganadores Nush Food, Ecuánime, KUO (sin orden) | Desk brief |
+| Más de 100 personas registradas en Luma | https://luma.com/7rhj57ax |
+| 14 equipos núcleo del Externado | Datalab desk record 3 dic 2026 |
+| Ganadores Nush Food, Ecuánime, KUO (sin orden) → programa CTH Datalab 2027 | Datalab desk record 3 dic 2026 |
 | Jurado Enrique Medina, Alejandro Díaz, Gideon Blaauw | Desk brief |
 | Vitrina | https://datalab.cleantechhub.net/app/dataton-2026/index.html |
-| Living Lab pathway mejores equipos | Desk brief |
 
 ## CleantechHUB
 

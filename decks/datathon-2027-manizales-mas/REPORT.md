@@ -10,7 +10,7 @@
 | # | type | Title (short) |
 | --- | --- | --- |
 | 1 | cover | Datatón 2027 · Manizales |
-| 2 | statement | Valor Datatón + Living Lab |
+| 2 | statement | Valor Datatón + CTH Datalab 2027 |
 | 3 | key-facts | Edición 1 verificada |
 | 4 | showcase | Vitrina Datalab |
 | 5 | case-cards | Ganadores |
