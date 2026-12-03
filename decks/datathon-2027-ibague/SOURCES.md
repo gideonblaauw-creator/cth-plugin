@@ -6,8 +6,10 @@
 
 | Afirmación | Fuente |
 | --- | --- |
-| Título, fecha 24 nov 2026, 08:00–17:00, anfitriones, 14 equipos, jurado, ganadores, Living Lab | Hechos verificados desk follow-up (3 dic 2026); alineado con `origin/cursor/datathon-desk-brief-0cd4:desks/datathon/DESK-BRIEF.md` |
-| Luma 111 inscritos | Igual; registro https://luma.com/7rhj57ax |
+| Título, fecha 24 nov 2026, 08:00–17:00, anfitriones, jurado, ganadores | Hechos verificados desk follow-up (3 dic 2026); alineado con `origin/cursor/datathon-desk-brief-0cd4:desks/datathon/DESK-BRIEF.md` |
+| Más de 100 personas registradas en Luma | Registro https://luma.com/7rhj57ax |
+| 14 equipos núcleo del Externado | Datalab desk record 3 dic 2026 |
+| Nush Food, Ecuánime y KUO pasan al programa CTH Datalab 2027 | Datalab desk record 3 dic 2026 |
 | Vitrina (showcase) | https://datalab.cleantechhub.net/app/dataton-2026/index.html |
 | CTA agenda 30 min | https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA |
 | Contacto | Gideon Blaauw · gideon.blaauw@cleantechhub.net · www.cleantechhub.net |

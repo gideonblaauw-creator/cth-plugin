@@ -15,7 +15,7 @@ html = p.read_text()
 
 icons = [
     ("Restauración", "assets/icons/ambiental.svg"),
-    ("Agua", "assets/icons/living-lab.svg"),
+    ("Agua", "assets/icons/ciudadana.svg"),
     ("Agro", "assets/icons/rural.svg"),
     ("Ciudad", "assets/icons/urbana.svg"),
 ]
