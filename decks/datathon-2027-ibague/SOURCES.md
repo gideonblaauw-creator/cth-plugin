@@ -21,6 +21,6 @@ Public datasets for Tolima/Ibagué may be agreed in T0; prior deck iteration cit
 
 See `review/image-credits.md`.
 
-## Partner field
+## Partner name (editable copy)
 
-Edit `meta.partner_local` in `deck.yaml` (default `Aliado en Ibagué`); shown on cover as `Con …`.
+Edit the string `Aliado en Ibagué` in `deck.yaml` (offer note and ecosystem node). No partner line on the cover.

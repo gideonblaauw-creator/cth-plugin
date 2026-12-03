@@ -163,10 +163,7 @@ function main() {
   }
 
   const env = nunjucks.configure({ autoescape: true, throwOnUndefined: false });
-  const partnerLocal = outline.meta.partner_local || "";
-  const sections = outline.slides.map((s) =>
-    renderSlide({ ...s, partner_local: partnerLocal }, env)
-  );
+  const sections = outline.slides.map((s) => renderSlide(s, env));
   const html = deckHtml(outline.meta, sections, outline.meta.lang);
   const deckRoot = writeDeck(outline.meta, html, { allowOverwrite: force });
   console.log(`Wrote ${deckRoot}/index.html (${outline.slides.length} slides)`);

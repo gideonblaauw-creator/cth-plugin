@@ -1,10 +1,9 @@
-# Destinatario: Richy Ortiz · Ibagué. Cambiar aliado: meta.partner_local
+# Destinatario: Richy Ortiz · Ibagué. Aliado editable: «Aliado en Ibagué» en láminas 9–10.
 meta:
   slug: datathon-2027-ibague
   lang: es
   title: "Propuesta · Datatón territorial Ibagué y Tolima"
   client: "Ibagué / Tolima"
-  partner_local: "Aliado en Ibagué"
   date: "Q1 2027"
 
 slides:
@@ -14,7 +13,7 @@ slides:
     client: "Para Richy Ortiz · Ibagué / Tolima"
     date: "Q1 2027 · fechas a definir en la llamada"
     image: "assets/hero-represa-prado.jpg"
-    notes: "SPEAKER: Gideon. Organización aliada aún no confirmada; solo cambiar meta.partner_local en portada."
+    notes: "SPEAKER: Gideon. Sin línea de aliado en portada."
 
   - type: statement
     text: "Replicamos el formato probado en Bogotá en un Datatón territorial en Ibagué y Tolima: preparación, datos abiertos del territorio, mentoría, pitch con jurado y ruta al Living Lab del Datalab."
@@ -75,11 +74,11 @@ slides:
   - type: focus-areas
     title: "Datos territoriales Tolima · cuatro lentes del reto"
     areas:
-      - { name: "Restauración", image: "" }
-      - { name: "Agua", image: "" }
-      - { name: "Agro", image: "" }
-      - { name: "Ciudad", image: "" }
-    notes: "SPEAKER: Gideon. Fuentes públicas concretas se acuerdan en T0; no prometer datasets sin validar."
+      - { name: "Restauración", image: "assets/icons/ambiental.svg" }
+      - { name: "Agua", image: "assets/icons/ciudadana.svg" }
+      - { name: "Agro", image: "assets/icons/rural.svg" }
+      - { name: "Ciudad", image: "assets/icons/urbana.svg" }
+    notes: "SPEAKER: Gideon."
 
   - type: offer
     title: "Paquete Datatón territorial CleantechHUB"
@@ -90,7 +89,7 @@ slides:
       - "Mentoría CTH y jurado (composición acordada con aliado)"
       - "Vitrina digital y ruta Living Lab para equipos seleccionados"
       - "Sin precio en esta propuesta; investment note separado tras alineación"
-    note: "Organización aliada: meta.partner_local en este archivo (default «Aliado en Ibagué»)."
+    note: "Organización aliada prevista: Aliado en Ibagué (nombre por confirmar en la llamada)."
     image: "assets/hero-paramo-murillo.jpg"
     notes: "SPEAKER: Gideon."
 
@@ -102,7 +101,7 @@ slides:
       - { label: "Growth", text: "Pipeline de innovación y aliados" }
       - { label: "Datalab", text: "Motor de datos, vitrina y Living Lab" }
       - { label: "Nexus", text: "Portafolio de startups (sin mezclar marcas cliente)" }
-      - { label: "Aliado territorial", text: "Nombre en meta.partner_local · convocatoria y anclaje local" }
+      - { label: "Aliado en Ibagué", text: "Convocatoria y anclaje local (organización por confirmar)" }
     notes: "SPEAKER: Gideon."
 
   - type: contact
@@ -112,13 +111,11 @@ slides:
         role: CleantechHUB Foundation · Datatón / Datalab
         email: gideon.blaauw@cleantechhub.net
     links:
-      - kind: Agendar 30 min
-        url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA"
-      - kind: cleantechhub.net
-        url: "https://www.cleantechhub.net"
+      - { kind: Agendar 30 min, url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA" }
+      - { kind: cleantechhub.net, url: "https://www.cleantechhub.net" }
     notes: "SPEAKER: Gideon · destinatario Richy Ortiz."
 
   - type: closing
-    text: "Propuesta territorial Q1 2027 para Ibagué y Tolima. Awaiting Gideon's approval antes de envío externo."
+    text: "Gracias · coordinemos la llamada de 30 min para fechar aliado, fechas y alcance territorial."
     url: "https://www.cleantechhub.net"
-    notes: "SPEAKER: Gideon. HITL antes de WhatsApp o correo a Richy."
+    notes: "SPEAKER: Gideon."
