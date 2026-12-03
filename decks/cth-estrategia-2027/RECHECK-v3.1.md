@@ -86,4 +86,4 @@ Photo credit, `cth-source`, and CONFIDENTIAL footer are stacked in `fp-programs-
 
 **Note on `CHECK-v3.1.md`:** Prior checker report overall **PASS** but did not flag slide-6 logo contrast; fresh browser review at `c6af6bc` confirmed **FAIL** on item 4 until white logo swap.
 
-**Final head SHA:** `dd673a610bc4e4abb1f75ae97fa37e2855310c51`
+**Final head SHA:** `376d39414675f1535184d27ea0f7c88c5577a9ca`
