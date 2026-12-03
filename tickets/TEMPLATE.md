@@ -8,6 +8,8 @@ When opening Hands from a Cursor Project, name the Project and workspace lane so
 
 Shape `done-when` as a verifiable outcome (SMART when automation pilots apply). **Token budget protocol (22 Oct 2026):** a separate read-only checker is mandatory only for a merge, a deploy, a live change, a key, a credential, or a client-facing deliverable. A low-risk content or file job checks its own result and attaches proof (a hash, an HTTP status code, or test output). n8n-li verifiers on live pilots supplement evidence. They do not replace Gideon merge. Full rules: `skills/harness/SKILL.md` § Token budget protocol.
 
+**Research and grant packs:** After the maker job, ticket a **cross-provider judge** (maker = `composer-2.5`; judge = different provider). Use `job-type: cross-provider-judge` and the rubric in `skills/desks-workbenches-hands-tickets/references/cross-provider-judge-checker-ticket.md`. Max 2 judge loops; then `FAILED-JUDGE` with gap list—not silent drop.
+
 ---
 
 ```
