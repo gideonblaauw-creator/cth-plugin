@@ -33,6 +33,7 @@ export PATH="$HOME/.local/bin:$PATH"
 python3 scripts/generate_narration.py
 
 # 3) Build HF composition
+cp output/narration.wav hyperframes-project/assets/
 python3 scripts/build_hyperframes_index.py
 cd hyperframes-project && npm install
 
