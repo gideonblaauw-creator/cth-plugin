@@ -35,9 +35,23 @@ for name, src in icons:
 html = re.sub(r'\s*<div class="cth-ph-img">Example</div>\n', "\n", html)
 html = re.sub(r'<span class="cth-badge-example">Example</span>\s*', "", html)
 html = re.sub(r'<p class="cth-eyebrow">Example</p>\s*', "", html)
-
+html = html.replace(
+    'style="font-size:0.6em;margin-top:0.35rem;"',
+    'class="cth-deck-url"',
+)
+html = html.replace(
+    'style="font-size:0.6em;margin:0.25rem 0 0;"',
+    'class="cth-deck-email"',
+)
 html = re.sub(
-    r'<div class="cth-qr">Example QR</div>\s*<p style="font-size:0\.6em;">[^<]+</p>',
+    r'<p style="font-size:0\.6em;">([^<]+)</p>',
+  lambda m: f'<p class="cth-deck-url">{m.group(1)}</p>',
+    html,
+)
+
+html = re.sub(r'<div class="cth-qr">Example QR</div>\s*', "", html)
+html = re.sub(
+    r'<div class="cth-qr">Example QR</div>\s*<p class="cth-deck-url">[^<]+</p>',
     "",
     html,
     count=1,
