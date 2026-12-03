@@ -1,0 +1,7 @@
+/* Bilingual deck — visibility toggled by html[data-deck-lang] */
+html[data-deck-lang="es"] .t-en {
+  display: none !important;
+}
+html[data-deck-lang="en"] .t-es {
+  display: none !important;
+}
