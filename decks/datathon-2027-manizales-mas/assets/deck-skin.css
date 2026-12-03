@@ -1,0 +1,268 @@
+/* Datatón 2027 Manizales — CLP26 / Datalab (from datathon-2027-propuesta skin) */
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-700-normal.woff2") format("woff2");
+}
+
+.reveal {
+  font-family: "Open Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 30px;
+  color: #0c498a;
+}
+
+/* Ejemplos del toolkit: se eliminan en apply-deck-patches.sh, no ocultar */
+
+.reveal .cth-slide {
+  box-sizing: border-box;
+  padding: 1.25rem 2.5rem 2rem !important;
+}
+
+.reveal .cth-title {
+  font-size: 48px !important;
+  line-height: 1.15;
+  color: #0c498a;
+  max-width: 92%;
+}
+
+.reveal .cth-subtitle {
+  font-size: 30px !important;
+  color: #002855;
+}
+
+.reveal .cth-slide--cover {
+  background: #fff !important;
+}
+
+.reveal .cth-cover img {
+  object-fit: cover;
+  width: 100%;
+  max-height: 520px;
+  border: 2px solid #b2eefa;
+  border-radius: 12px;
+}
+
+.reveal .cth-slide--statement .cth-quote-block {
+  max-width: 88%;
+  margin: 2rem auto 0;
+  padding: 1.5rem 2rem;
+  border-left: 6px solid #9dc384;
+  background: #f7fcfb;
+}
+
+.reveal .cth-quote-block__text {
+  font-size: 32px !important;
+  line-height: 1.35;
+  color: #002855;
+}
+
+.reveal .cth-fact__text,
+.reveal .cth-card__text,
+.reveal .cth-bullets li,
+.reveal .cth-stage-box__text {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-slide--ecosystem .cth-eco__node p {
+  font-size: 24px !important;
+  line-height: 1.28;
+}
+
+.reveal .cth-showcase-imgs img {
+  object-fit: contain !important;
+  max-height: 520px;
+  width: 100%;
+  background: #fff;
+  border: 2px solid #b2eefa;
+  border-radius: 8px;
+}
+
+.reveal .cth-offer img {
+  object-fit: cover !important;
+  max-height: 520px;
+  width: 100%;
+  background: #fff;
+  border: 2px solid #b2eefa;
+  border-radius: 8px;
+}
+
+.reveal .cth-stage-box__label,
+.reveal .cth-timeline__date,
+.reveal .cth-timeline__label,
+.reveal .cth-fact__label,
+.reveal .cth-person__role,
+.reveal p[style*="font-size:0.6em"],
+.reveal p[style*="font-size:24px"] {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-contact-grid .cth-panel,
+.reveal .cth-person__name {
+  font-size: 26px !important;
+}
+
+.reveal .cth-slide--case-cards .cth-case-card .cth-ph-img {
+  display: none !important;
+}
+
+.reveal .cth-slide--case-cards .cth-grid--2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reveal .cth-slide--focus-areas .cth-grid--3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.reveal .cth-focus-tile__icon {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 0.5rem;
+}
+
+.reveal .cth-focus-tile__name {
+  text-align: center;
+  font-size: 28px !important;
+}
+
+.reveal .cth-offer__price {
+  font-size: 32px !important;
+  color: #669348;
+}
+
+.reveal .cth-closing__text {
+  font-size: 30px !important;
+  max-width: 85%;
+  margin: 1.5rem auto;
+  line-height: 1.35;
+}
+
+.reveal .cth-cta-link {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.reveal .cth-cta-link a {
+  display: inline-block;
+  background: #0c498a;
+  color: #fff !important;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.reveal a.cth-link-chip {
+  font-size: 24px !important;
+  padding: 0.4rem 0.85rem;
+  margin-right: 0.5rem;
+  background: #b2eefa;
+  color: #0c498a !important;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.reveal .slide-number {
+  background: #0c498a;
+  color: #fff;
+}
+
+.reveal .cth-datathon-examples__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+  align-items: stretch;
+  width: 90%;
+  max-width: 1728px;
+  margin: 0 auto;
+}
+
+.reveal .cth-video-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 480px;
+  margin: 0;
+}
+
+.reveal .cth-datathon-examples__grid .cth-video-tile__media {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 400px;
+  max-height: 480px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #002855;
+  border: 2px solid #b2eefa;
+  border-radius: 12px;
+}
+
+.reveal .cth-datathon-examples__grid video.cth-video-tile__media {
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.reveal .cth-map-embed.cth-video-tile__media {
+  padding: 0;
+  overflow: hidden;
+  cursor: default;
+  position: relative;
+}
+
+.reveal .cth-map-embed__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  max-height: 480px;
+  border: 0;
+  border-radius: 10px;
+  background: #e3e8ee;
+}
+
+.reveal a.cth-map-demo-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 24px !important;
+  font-weight: 600;
+  color: #0c498a !important;
+  text-decoration: underline;
+}
+
+.reveal .cth-video-tile__caption,
+.reveal .cth-video-tile__sub {
+  font-size: 24px !important;
+  line-height: 1.35;
+  color: #002855;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.reveal .cth-video-tile__caption strong {
+  color: #0c498a;
+}
