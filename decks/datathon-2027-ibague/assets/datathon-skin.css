@@ -243,16 +243,39 @@
   min-height: 480px;
 }
 
-.reveal .cth-video-tile__media {
+.reveal .cth-video-tile__media,
+.reveal .cth-iframe-wrap {
   width: 100%;
   max-width: 480px;
   max-height: 480px;
+  min-height: 480px;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
   border-radius: 12px;
   background: #002855;
   display: block;
+  overflow: hidden;
+}
+
+.reveal .cth-video-tile__media {
+  object-fit: cover;
   cursor: pointer;
+}
+
+.reveal .cth-iframe-wrap {
+  position: relative;
+}
+
+.reveal .cth-iframe-wrap iframe {
+  position: absolute;
+  left: -300px;
+  top: -68px;
+  width: 1280px;
+  height: 720px;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  transform: scale(0.42);
+  transform-origin: 0 0;
 }
 
 .reveal .cth-video-tile__cap {
