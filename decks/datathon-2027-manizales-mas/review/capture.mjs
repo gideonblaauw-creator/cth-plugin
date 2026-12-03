@@ -55,7 +55,7 @@ function startServer() {
   });
 }
 
-const PICK = [3, 7, 8];
+const PICK = [3, 10];
 
 async function main() {
   fs.mkdirSync(REVIEW, { recursive: true });

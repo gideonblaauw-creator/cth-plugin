@@ -27,7 +27,6 @@ Solo hechos citados en el deck. Cifras no listadas aquí: **a definir en la llam
 | Claim | Fuente |
 | --- | --- |
 | Marcela Escobar, directora | https://manizalesmas.com.co/la-revolucion-del-impacto-empresarios-de-caldas-podran-recibir-pagos-por-resultados/ |
-| emprendimiento@manizalesmas.com.co | https://manizalesmas.com.co/ |
 
 ## Datos territoriales Caldas (retos ilustrativos)
 

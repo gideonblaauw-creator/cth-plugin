@@ -61,6 +61,22 @@ html = html.replace(
     1,
 )
 
+html = html.replace("font-size:0.6em", "font-size:24px")
+
+cal_url = (
+    "https://calendar.google.com/calendar/appointments/schedules/"
+    "AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA"
+)
+chip = f'<a class="cth-link-chip" href="{cal_url}">Agendar 30 min</a>'
+html = html.replace('<span class="cth-link-chip">Agendar 30 min</span>', chip, 1)
+
+html = re.sub(
+    r'<img src="assets/vitrina-showcase-composite\.webp"[^>]*style="[^"]*object-fit:cover[^"]*"',
+    '<img src="assets/vitrina-showcase-composite.webp" alt="" class="cth-ph-img" style="min-height:3rem;object-fit:contain;"',
+    html,
+    count=1,
+)
+
 p.write_text(html)
 PY
 

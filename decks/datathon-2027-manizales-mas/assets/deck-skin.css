@@ -27,10 +27,7 @@
   color: #0c498a;
 }
 
-.reveal .cth-badge-example,
-.reveal .cth-slide--key-facts .cth-eyebrow {
-  display: none !important;
-}
+/* Ejemplos del toolkit: se eliminan en apply-deck-patches.sh, no ocultar */
 
 .reveal .cth-slide {
   box-sizing: border-box;
@@ -84,7 +81,15 @@
   line-height: 1.35;
 }
 
-.reveal .cth-showcase-imgs img,
+.reveal .cth-showcase-imgs img {
+  object-fit: contain !important;
+  max-height: 520px;
+  width: 100%;
+  background: #fff;
+  border: 2px solid #b2eefa;
+  border-radius: 8px;
+}
+
 .reveal .cth-offer img {
   object-fit: cover !important;
   max-height: 520px;
@@ -92,6 +97,22 @@
   background: #fff;
   border: 2px solid #b2eefa;
   border-radius: 8px;
+}
+
+.reveal .cth-stage-box__label,
+.reveal .cth-timeline__date,
+.reveal .cth-timeline__label,
+.reveal .cth-fact__label,
+.reveal .cth-person__role,
+.reveal p[style*="font-size:0.6em"],
+.reveal p[style*="font-size:24px"] {
+  font-size: 24px !important;
+  line-height: 1.35;
+}
+
+.reveal .cth-contact-grid .cth-panel,
+.reveal .cth-person__name {
+  font-size: 26px !important;
 }
 
 .reveal .cth-slide--case-cards .cth-case-card .cth-ph-img {
@@ -151,7 +172,7 @@
 }
 
 .reveal a.cth-link-chip {
-  font-size: 22px;
+  font-size: 24px !important;
   padding: 0.4rem 0.85rem;
   margin-right: 0.5rem;
   background: #b2eefa;
