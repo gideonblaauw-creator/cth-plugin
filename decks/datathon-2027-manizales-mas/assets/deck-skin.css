@@ -75,10 +75,14 @@
 .reveal .cth-fact__text,
 .reveal .cth-card__text,
 .reveal .cth-bullets li,
-.reveal .cth-eco__node,
 .reveal .cth-stage-box__text {
   font-size: 24px !important;
   line-height: 1.35;
+}
+
+.reveal .cth-slide--ecosystem .cth-eco__node p {
+  font-size: 24px !important;
+  line-height: 1.28;
 }
 
 .reveal .cth-showcase-imgs img {
