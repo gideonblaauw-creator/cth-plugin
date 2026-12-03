@@ -34,6 +34,11 @@ for name, src in icons:
         html = html.replace(block, repl, 1)
 html = re.sub(r'\s*<div class="cth-ph-img">Example</div>\n', "\n", html)
 
+html = html.replace(
+    'class="cth-ph-img" style="min-height:3rem;object-fit:cover;"',
+    'class="cth-ph-img cth-showcase-shot" style="object-fit:contain;object-position:top center;"',
+)
+
 html = re.sub(
     r'<div class="cth-qr">Example QR</div>\s*<p style="font-size:0\.6em;">[^<]+</p>',
     "",
