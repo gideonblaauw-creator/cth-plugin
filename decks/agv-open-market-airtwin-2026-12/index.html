@@ -22,19 +22,29 @@
   <div class="reveal">
     <div class="slides">
 
-<!-- Cover hero: swap to CILOG plume video poster (unblocked) when the render is ready. -->
-<section class="fp fp-cover fp-cover--navy fp--dark" data-cth-type="cover" data-background-color="#002855">
-  <p class="fp-eyebrow fp-eyebrow--light fp-eyebrow--lg">AGV Open Market × CTH Datalab</p>
-  <img class="fp-cover__logo fp-cover__logo--navy" src="assets/cth-logo-white.png" alt="CleantechHUB" />
-  <h1 class="fp-cover__title fp-cover__title--navy">
-    <span class="t-es">El informe muestra la flota; el aire en CILOG sigue sin línea base de perímetro</span>
-    <span class="t-en">The report shows the fleet; air at CILOG still lacks a perimeter baseline</span>
-  </h1>
-  <p class="fp-cover__sub fp-cover__sub--navy">
-    <span class="t-es">Living Lab AGV · ancla CILOG Bogotá · sandbox aire abierto con Air4U en Datalab.</span>
-    <span class="t-en">AGV Living Lab · CILOG Bogotá anchor · open-air Air4U sandbox in Datalab.</span>
+<section class="fp fp-cover fp-cover--hero" data-cth-type="cover" data-background-color="#FFFFFF">
+  <p class="fp-eyebrow fp-eyebrow--lg">AGV Open Market × CTH Datalab</p>
+  <div class="fp-cover__top" style="margin-bottom:8px">
+    <img class="fp-cover__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
+  </div>
+  <div class="fp-cover__main">
+    <div class="fp-cover__text">
+      <h1 class="fp-cover__title">
+        <span class="t-es">El informe muestra la flota; el aire en CILOG sigue sin línea base de perímetro</span>
+        <span class="t-en">The report shows the fleet; air at CILOG still lacks a perimeter baseline</span>
+      </h1>
+      <p class="fp-cover__sub">
+        <span class="t-es">Living Lab AGV · ancla CILOG Bogotá · sandbox aire abierto con Air4U en Datalab.</span>
+        <span class="t-en">AGV Living Lab · CILOG Bogotá anchor · open-air Air4U sandbox in Datalab.</span>
+      </p>
+    </div>
+    <figure class="fp-cover__art fp-photo-hero" style="background-image:url('assets/agv-cilog-plume-orbit-poster.jpg')" aria-label="CILOG plume simulation still"></figure>
+  </div>
+  <p class="fp-cover__photo-source">
+    <span class="t-es">Simulación ilustrativa · ubicación aproximada · por confirmar</span>
+    <span class="t-en">Illustrative simulation · approximate location · to be confirmed</span>
   </p>
-  <footer class="fp-foot fp-foot--dark"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
+  <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
 
 <section class="fp fp-data-table" data-cth-type="data-table" data-background-color="#FFFFFF">
@@ -153,6 +163,7 @@
 <section class="fp fp-showcase fp-cilog-video" data-cth-type="showcase" data-background-color="#FFFFFF" data-video-slide="cilog-plume">
   <header class="fp-head">
     <div class="fp-head__text">
+      <p class="fp-eyebrow"><span class="t-es">En pantalla · escenario</span><span class="t-en">On screen · scenario</span></p>
       <h2 class="fp-title" style="font-size:40px">
         <span class="t-es">La simulación muestra cómo podría verse la pluma alrededor de CILOG</span>
         <span class="t-en">The simulation shows how the plume could look around CILOG</span>
@@ -160,17 +171,22 @@
     </div>
     <img class="fp-head__logo" src="assets/cth-logo.png" alt="CleantechHUB" />
   </header>
-  <div class="fp-video-wrap fp-video-wrap--cilog fp-cilog-media">
-    <video class="fp-showcase__video fp-cilog-media__live" muted loop playsinline preload="none" poster="assets/cilog-twin-still.png">
-      <source src="assets/video/cilog-plume-v1.webm" type="video/webm" />
-      <source src="assets/video/cilog-plume-v1-720p.mp4" type="video/mp4" />
+  <div class="fp-video-wrap fp-video-wrap--sim fp-video-wrap--cilog fp-cilog-media">
+    <video class="fp-showcase__video fp-cilog-media__live" muted loop playsinline controls preload="metadata" poster="assets/agv-cilog-plume-orbit-poster.jpg">
+      <source src="assets/agv-cilog-plume-orbit.webm" type="video/webm" />
+      <source src="assets/agv-cilog-plume-orbit.mp4" type="video/mp4" />
     </video>
-    <img class="fp-video-poster-print fp-cilog-media__print" src="assets/cilog-twin-still.png" alt="" aria-hidden="true" />
-    <img class="fp-video-poster-screen fp-cilog-media__still" src="assets/cilog-twin-still.png" alt="" aria-hidden="true" />
+    <img class="fp-video-poster-print fp-cilog-media__print" src="assets/agv-cilog-plume-orbit-poster.jpg" alt="" aria-hidden="true" />
+    <img class="fp-video-poster-screen fp-cilog-media__still" src="assets/agv-cilog-plume-orbit-poster.jpg" alt="" aria-hidden="true" />
+    <span class="fp-video-chip" aria-hidden="true"><span class="t-es">simulación ilustrativa</span><span class="t-en">illustrative simulation</span></span>
   </div>
   <p class="fp-video-cap fp-video-cap--cilog">
-    <span class="t-es">Simulación ilustrativa · no es medición</span>
-    <span class="t-en">Illustrative simulation · not a measurement</span>
+    <span class="t-es">Simulación ilustrativa · modelo gaussiano · viento típico estación RMCAB Fontibón · no es medición ni pronóstico</span>
+    <span class="t-en">Illustrative simulation · Gaussian model · typical wind at RMCAB Fontibón station · not a measurement or forecast</span>
+  </p>
+  <p class="cth-source cth-source--above-foot">
+    <span class="t-es">Fuente: gemelo aire CILOG · ubicación aproximada · por confirmar</span>
+    <span class="t-en">Source: CILOG air twin · approximate location · to be confirmed</span>
   </p>
   <footer class="fp-foot"><span class="t-es">CleantechHUB Datalab · dic 2026</span><span class="t-en">CleantechHUB Datalab · Dec 2026</span></footer>
 </section>
@@ -323,19 +339,17 @@
     if (isPrinting || isDecktape) document.body.classList.add("print-pdf");
     if (isDecktape) document.body.classList.add("deck-static");
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function syncShowcaseVideo() {
-      if (isPrinting || isDecktape || reducedMotion) return;
-      document.querySelectorAll("section.fp-showcase").forEach((slide) => {
-        const video = slide.querySelector("video");
-        if (!video) return;
-        if (slide.classList.contains("present")) {
+      if (isPrinting || isDecktape) return;
+      document.querySelectorAll("video").forEach((video) => {
+        video.pause();
+        if (prefersReducedMotion) return;
+        const slide = video.closest("section");
+        if (slide && slide.classList.contains("present")) {
           const p = video.play();
           if (p && typeof p.catch === "function") p.catch(() => {});
-        } else {
-          video.pause();
-          video.currentTime = 0;
         }
       });
     }
