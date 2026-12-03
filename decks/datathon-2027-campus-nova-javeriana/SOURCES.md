@@ -2,16 +2,18 @@
 
 Canonical desk brief: `desks/datathon/DESK-BRIEF.md` on branch `cursor/datathon-desk-brief-0cd4`.
 
+**Datalab desk record 3 dic 2026** (`datalab-desk-record-2026-12-03.md`, vía DESK-BRIEF): cita autoritativa para **14 equipos núcleo del Externado** y ganadores **Nush Food**, **Ecuánime**, **KUO** → **programa CTH Datalab 2027**.
+
 ## Edición 1 (24 nov 2026)
 
 | Fact on slide | Source |
 | --- | --- |
 | Title *Datatón · Lanzamiento del Observatorio de la Tierra*; date; 08:00–17:00 America/Bogotá; hosts CTH + CEE Externado; Bogotá | DESK-BRIEF § History — 24 Nov 2026 Datatón |
-| **111** Luma inscritos («going», not attendance) | DESK-BRIEF; https://luma.com/7rhj57ax |
-| **14** equipos núcleo Externado | DESK-BRIEF § History |
-| Ganadores (sin orden) **Nush Food**, **Ecuánime**, **KUO** | DESK-BRIEF § History |
+| más de **100 personas registradas en Luma** (etiqueta «going»; no asistencia en sala) | DESK-BRIEF; https://luma.com/7rhj57ax |
+| **14 equipos núcleo del Externado** | Datalab desk record 3 dic 2026; DESK-BRIEF § History |
+| Ganadores (sin orden) **Nush Food**, **Ecuánime**, **KUO** → programa **CTH Datalab 2027** | Datalab desk record 3 dic 2026; DESK-BRIEF § History |
 | Jurado planificado: **Enrique Medina**, **Alejandro Díaz**, **Gideon Blaauw** | DESK-BRIEF § History |
-| Living Lab pathway + mentoría CleantechHUB | DESK-BRIEF § History; user brief |
+| Seguimiento **CTH Datalab** + mentoría CleantechHUB | Datalab desk record 3 dic 2026 |
 | Showcase URL | https://datalab.cleantechhub.net/app/dataton-2026/index.html (DESK-BRIEF § Assets) |
 
 ## Campus Nova (public only)
