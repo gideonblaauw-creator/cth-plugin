@@ -699,7 +699,9 @@ body.deck-agv-open-market-airtwin-2026-12 .reveal .slides > section.fp.present {
   padding-bottom: 72px !important;
 }
 
-.fp-cilog-video .fp-video-wrap--cilog {
+.fp-cilog-video .fp-showcase .fp-video-wrap--cilog.fp-cilog-media {
+  flex: 0 0 auto;
+  align-self: stretch;
   width: min(1180px, calc(100% - 32px));
   margin: 4px auto 8px;
   aspect-ratio: 16 / 9;
@@ -712,19 +714,20 @@ body.deck-agv-open-market-airtwin-2026-12 .reveal .slides > section.fp.present {
   position: relative;
 }
 
-.fp-cilog-media__live,
-.fp-cilog-media__print,
-.fp-cilog-media__still {
+/* Beat .fp-video-wrap video { width:auto; object-fit:contain } */
+.fp-cilog-video .fp-video-wrap--cilog.fp-cilog-media video.fp-cilog-media__live,
+.fp-cilog-video .fp-video-wrap--cilog.fp-cilog-media img.fp-cilog-media__print,
+.fp-cilog-video .fp-video-wrap--cilog.fp-cilog-media img.fp-cilog-media__still {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .fp-cilog-media__print,
@@ -741,16 +744,28 @@ body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-cilog-media__still {
   display: none !important;
 }
 
-body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-cilog-media__print {
+body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-cilog-video .fp-cilog-media__print {
   display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  border: none !important;
+  border-radius: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.deck-agv-open-market-airtwin-2026-12 .fp-cilog-media__live {
+  body.deck-agv-open-market-airtwin-2026-12 .fp-cilog-video .fp-cilog-media__live {
     display: none !important;
   }
-  body.deck-agv-open-market-airtwin-2026-12 .fp-cilog-media__still {
+  body.deck-agv-open-market-airtwin-2026-12 .fp-cilog-video .fp-cilog-media__still {
     display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
   }
 }
 
