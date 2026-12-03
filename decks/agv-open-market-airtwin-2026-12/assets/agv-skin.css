@@ -915,52 +915,52 @@ body.print-pdf.deck-agv-open-market-airtwin-2026-12 .fp-video-cap--cilog {
 
 .fp-proof-trio--agv {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
   margin: 0 16px 44px;
-  align-items: stretch;
+  align-items: start;
   flex: 1 1 auto;
   min-height: 0;
   max-height: calc(810px - 176px);
 }
 
 .fp-proof-trio--agv figure {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto auto;
-  gap: 0 12px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
   min-height: 0;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 16px;
   border: 3px solid var(--cth-cyan);
-  background: #f4f7fb;
-  padding: 0 0 6px;
+  background: #fff;
+  padding: 12px;
+  box-shadow: 0 8px 28px rgba(12, 73, 138, 0.14);
 }
 
 .reveal .slides section.fp.fp-proof-slide .fp-proof-trio--agv .fp-proof-crop {
-  grid-column: 1 / -1;
   width: 100%;
-  height: 182px;
-  min-height: 182px;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 0;
   max-width: none !important;
   max-height: none !important;
   margin: 0 !important;
   border: none;
   border-radius: 0;
   background-color: #eef3f8;
-  background-size: cover;
-  background-position: top center;
+  background-size: contain;
+  background-position: center;
   background-repeat: no-repeat;
   display: block;
 }
 
 .fp-proof-trio--agv .cth-source {
-  grid-column: 1 / -1;
-  font-size: 14px !important;
-  margin: 4px 12px 0 !important;
+  font-size: 15px !important;
+  margin: 10px 0 0 !important;
   padding: 0;
+  text-align: center;
+  width: 100%;
 }
 
 .fp-living-lab .fp-innov-grid--six {
