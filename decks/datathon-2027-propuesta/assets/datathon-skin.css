@@ -1,0 +1,91 @@
+/* Datathon propuesta Q1 2027 — CLP26 / cth-clp26 house style on reveal toolkit.
+   Palette: #0C498A #002855 #B2EEFA #9DC384 #669348 #69B5FA · Open Sans · body ≥ 24px */
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-700-normal.woff2") format("woff2");
+}
+
+.reveal {
+  font-family: "Open Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 28px;
+  color: #0c498a;
+}
+
+.reveal .cth-badge-example {
+  display: none !important;
+}
+
+.reveal .cth-title,
+.reveal .cth-subtitle,
+.reveal .cth-bullets li,
+.reveal .cth-panel,
+.reveal .cth-step__body,
+.reveal .cth-eco__text,
+.reveal .cth-card p,
+.reveal .cth-stat__label,
+.reveal .cth-contact-grid p {
+  font-size: max(24px, 1em);
+  color: #002855;
+}
+
+.reveal .cth-title {
+  color: #0c498a;
+}
+
+.reveal .cth-wordmark,
+.reveal .cth-cover__brand {
+  color: #0c498a;
+}
+
+.reveal .cth-eyebrow,
+.reveal .cth-stat__value {
+  color: #669348;
+}
+
+.reveal .cth-stat__value {
+  font-weight: 700;
+}
+
+.reveal .cth-panel,
+.reveal .cth-card,
+.reveal .cth-eco__node {
+  border-color: #b2eefa;
+  background: #fff;
+}
+
+.reveal .cth-slide--cover {
+  background: linear-gradient(135deg, #fff 0%, #b2eefa 100%);
+}
+
+.reveal .cth-source,
+.reveal .cth-footnote {
+  color: #69b5fa;
+  font-size: 22px;
+}
+
+.reveal a {
+  color: #0c498a;
+  text-underline-offset: 3px;
+}
+
+.reveal .slide-number {
+  background: #0c498a;
+  color: #fff;
+}
