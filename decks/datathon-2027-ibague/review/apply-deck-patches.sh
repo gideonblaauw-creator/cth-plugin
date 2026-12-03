@@ -9,6 +9,10 @@ if ! grep -q 'datathon-skin.css' "$IDX"; then
   sed -i 's|id="theme" />|id="theme" />\n  <link rel="stylesheet" href="assets/datathon-skin.css" />|' "$IDX"
 fi
 
+if ! grep -q 'datathon-examples-videos.js' "$IDX"; then
+  sed -i 's|</body>|<script src="assets/datathon-examples-videos.js"></script>\n</body>|' "$IDX"
+fi
+
 python3 - "$IDX" "$FRAG" <<'PY'
 import re, pathlib, sys
 p = pathlib.Path(sys.argv[1])
@@ -59,19 +63,27 @@ html = re.sub(
     count=1,
 )
 
-if 'data-cth-type="datathon-examples"' not in html and frag.is_file():
+if frag.is_file():
     snippet = frag.read_text()
-    def inject_examples(m):
-        return m.group(1) + snippet + "\n\n      " + m.group(2)
+    if 'data-cth-type="datathon-examples"' in html:
+        html = re.sub(
+            r'<section class="cth-slide cth-slide--datathon-examples"[\s\S]*?</section>\s*',
+            snippet + "\n",
+            html,
+            count=1,
+        )
+    else:
+        def inject_examples(m):
+            return m.group(1) + snippet + "\n\n      " + m.group(2)
 
-    html, n = re.subn(
-        r'(</section>\s*\n\s*)(<section class="cth-slide cth-slide--process")',
-        inject_examples,
-        html,
-        count=1,
-    )
-    if n == 0:
-        raise SystemExit("inject datathon-examples slide: anchor not found")
+        html, n = re.subn(
+            r'(</section>\s*\n\s*)(<section class="cth-slide cth-slide--process")',
+            inject_examples,
+            html,
+            count=1,
+        )
+        if n == 0:
+            raise SystemExit("inject datathon-examples slide: anchor not found")
 
 p.write_text(html)
 PY

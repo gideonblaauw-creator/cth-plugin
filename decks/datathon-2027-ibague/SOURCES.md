@@ -23,7 +23,7 @@ Los conjuntos de datos públicos para Tolima/Ibagué se acuerdan en la llamada i
 | Clip | Fuente |
 | --- | --- |
 | KUO · MVP clasificador (mp4 en lámina) | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
-| Air4U · simulación pluma (no en deck) | Datalab desk, simulación ilustrativa dic 2026 — omitido: marcas confidenciales en el archivo fuente |
+| Air4U · simulación ilustrativa (modelo gaussiano, viento RMCAB), Datalab desk dic 2026; demo del mapa decks.cleantechhub.net/air4u-living-lab-map | Datalab desk, simulación ilustrativa dic 2026; demo pública del mapa |
 
 ## Fotografía
 
