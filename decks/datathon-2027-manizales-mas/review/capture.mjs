@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
 const REVIEW = path.join(DECK_ROOT, "review");
 const DIST_HTML = path.join(DECK_ROOT, "dist", "index.html");
-const SLIDES = 15;
+const SLIDES = 12;
 
 const require = createRequire(
   path.resolve(DECK_ROOT, "../../tools/reveal/package.json")
@@ -55,7 +55,7 @@ function startServer() {
   });
 }
 
-const PICK = [0, 4, 6, 9, 11, 14];
+const PICK = [0, 2, 3, 8, 10, 11];
 
 async function main() {
   fs.mkdirSync(REVIEW, { recursive: true });

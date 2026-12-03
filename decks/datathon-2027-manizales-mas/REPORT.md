@@ -1,30 +1,40 @@
-# Hands report — Datatón 2027 · Manizales Más
+# Hands report — Datatón 2027 · Manizales Más (v2)
 
 **Branch:** `cursor/datathon-2027-manizales-mas-fa26`  
-**Slug:** `datathon-2027-manizales-mas`  
+**PR:** https://github.com/gideonblaauw-creator/cth-plugin/pull/220  
 **Audience:** Marcela Escobar · Manizales Más  
-**Lane:** `decks/datathon-2027-manizales-mas/` only · **gated:** `true` · **no deploy**
+**gated:** `true`
 
-## Deliverable
+## Slide list (12)
 
-Reveal deck (Spanish) proposing a Q1 2027 territorial Datatón in Manizales / Eje Cafetero, co-hosted with Manizales Más, with illustrative challenges using public Caldas data layers.
+| # | type | Title (short) |
+| --- | --- | --- |
+| 1 | cover | Datatón 2027 · Manizales |
+| 2 | statement | Valor Datatón + Living Lab |
+| 3 | key-facts | Edición 1 verificada |
+| 4 | showcase | Vitrina Datalab |
+| 5 | case-cards | Ganadores |
+| 6 | process | Formato |
+| 7 | focus-areas | Retos Caldas |
+| 8 | ecosystem | Co-convocatoria |
+| 9 | offer | Sin precio |
+| 10 | timeline | Q1 2027 |
+| 11 | contact | Marcela + Gideon + CTA 30 min |
+| 12 | closing | Cierre + calendar URL |
 
 ## Build
 
-| Step | Result |
-| --- | --- |
-| `tools/reveal/outline.sh --force deck.yaml` | 15 slides |
-| `tools/reveal/build.sh` (via outline) | PDF `datathon-2027-manizales-mas.pdf` |
-| `CHROME_PATH=google-chrome-stable tools/reveal/lint.sh` | **OK** |
+```text
+tools/reveal/outline.sh --force deck.yaml
+node apply-skin.mjs
+tools/reveal/build.sh datathon-2027-manizales-mas
+CHROME_PATH=google-chrome-stable tools/reveal/lint.sh datathon-2027-manizales-mas  → lint OK
+```
 
-## SOURCES
+## Brief
 
-All Manizales Más claims tied to public URLs in `SOURCES.md`. No unreleased AuRA or Manizales Más internal metrics.
+Desk brief loaded from `origin/cursor/datathon-desk-brief-0cd4:desks/datathon/DESK-BRIEF.md`. No copies outside `decks/datathon-2027-manizales-mas/`.
 
-## HITL
+## Look
 
-Copy marked **Awaiting Gideon's approval** in speaker notes. Public publish requires Gideon GO + Infra Caddy route.
-
-## Brief file
-
-Ticket referenced `/workspace/datathon-desk/deck-brief-q1-2027.md` — **not present** on this VM. Outline inferred from ticket header + `reveal-deck-build` + public research.
+CLP26 / Datalab palette via toolkit theme + `assets/deck-skin.css`. No unofficial partner logos. Hero CC images in `review/image-credits.md`.

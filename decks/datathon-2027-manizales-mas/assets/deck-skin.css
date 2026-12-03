@@ -1,0 +1,49 @@
+/* Datatón 2027 Manizales — house style (palette CLP26 / Datalab) */
+.reveal {
+  font-family: "Open Sans", "Inter", sans-serif;
+  font-size: 28px;
+  color: #0c498a;
+}
+.reveal .cth-badge-example,
+.reveal .cth-eyebrow:empty {
+  display: none !important;
+}
+.reveal .cth-slide--focus-areas .cth-ph-img {
+  display: none;
+}
+.reveal .cth-slide--focus-areas .cth-card__title {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #0c498a;
+  padding: 0.5em 0.25em;
+  border: 2px solid #b2eefa;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.reveal .cth-cover img {
+  object-fit: cover;
+  width: 100%;
+  max-height: 22rem;
+}
+.reveal .cth-title {
+  color: #0c498a;
+}
+.reveal .cth-panel,
+.reveal .cth-stat-tile {
+  border-color: #69b5fa;
+}
+.reveal .cth-offer__price {
+  color: #669348;
+  font-size: 1.15em;
+}
+.reveal p,
+.reveal li,
+.reveal .cth-card__text {
+  font-size: max(24px, 0.72em);
+  line-height: 1.35;
+}
+.reveal .cth-source,
+.reveal .cth-cover__meta,
+.reveal .cth-table-note {
+  font-size: max(20px, 0.55em);
+}

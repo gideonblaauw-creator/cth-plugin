@@ -1,40 +1,50 @@
 # SOURCES — Datatón 2027 · Manizales Más
 
-Borrador para co-convocatoria. Fechas y metas del evento **[PENDIENTE]** salvo donde se indica.
+Solo hechos citados en el deck. Cifras no listadas aquí: **a definir en la llamada**.
 
-## Manizales Más (hechos públicos)
-
-| Claim en el deck | Fuente |
-| --- | --- |
-| Alianza público-privado-académica; componentes del ecosistema (política, capital humano, mercado, cultura, financiamiento, soporte) | [LinkedIn — Manizales Más](https://www.linkedin.com/company/manizalesmas/) |
-| Babson College como acompañamiento en emprendimiento | [LinkedIn — Manizales Más](https://www.linkedin.com/company/manizalesmas/) |
-| Selección AuRA; 58 postulaciones nacionales; 23 con sello de validación; Marcela Escobar directora | [Manizales Más — noticia AuRA jun 2026](https://manizalesmas.com.co/la-revolucion-del-impacto-empresarios-de-caldas-podran-recibir-pagos-por-resultados/) |
-| Contacto `emprendimiento@manizalesmas.com.co` | [manizalesmas.com.co](https://manizalesmas.com.co/) |
-| Logo en deck | [manizalesmas.com.co/wp-content/uploads/2019/08/Logo-Manizales-mas-2023-2--440x99.png](https://manizalesmas.com.co/wp-content/uploads/2019/08/Logo-Manizales-mas-2023-2--440x99.png) |
-| «13 años» en portada web (dic 2026) vs «14 años» en noticia AuRA jun 2026 | [manizalesmas.com.co](https://manizalesmas.com.co/) · noticia AuRA arriba — cerrar con Manizales Más en co-diseño |
-
-No se incluyen métricas de empresas acompañadas desde perfiles personales sin confirmación escrita.
-
-## CleantechHUB y Datatón
+## Edición 1 (24 nov 2026)
 
 | Claim | Fuente |
 | --- | --- |
-| CleantechHUB entre 20 ESO seleccionadas en AuRA (anuncio público) | [Fundación Bolívar Davivienda — LinkedIn mar 2026](https://es.linkedin.com/posts/fundacion-bolivar-davivienda_el-impacto-no-ocurre-por-casualidad-se-construye-activity-7435810003745263616-1ePU) |
-| Descripción del programa AuRA y definición de ESO | [fundacionbolivardavivienda.org/programas/emprende-pais/aura/](https://www.fundacionbolivardavivienda.org/programas/emprende-pais/aura/) |
-| Referencia Datatón 24 nov 2026 Bogotá; 21 workspaces; 8 pitch packs | [docs/gtm/2026-11-27-datalab-gtm-outline.md](../../docs/gtm/2026-11-27-datalab-gtm-outline.md) (repo) |
+| Título, fecha, horario, sede, convocantes | Desk brief · `desks/datathon/DESK-BRIEF.md` (branch `cursor/datathon-desk-brief-0cd4`) |
+| 111 inscritos Luma | https://luma.com/7rhj57ax (etiqueta: inscritos, no asistencia) |
+| 14 equipos núcleo | Desk brief |
+| Ganadores Nush Food, Ecuánime, KUO (sin orden) | Desk brief |
+| Jurado Enrique Medina, Alejandro Díaz, Gideon Blaauw | Desk brief |
+| Vitrina | https://datalab.cleantechhub.net/app/dataton-2026/index.html |
+| Living Lab pathway mejores equipos | Desk brief |
+
+## CleantechHUB
+
+| Claim | Fuente |
+| --- | --- |
+| Datalab powered by CleantechHUB; áreas Programs, Growth, Datalab, Nexus | User ticket / desk brief |
+| ESO AuRA (CleantechHUB) | https://es.linkedin.com/posts/fundacion-bolivar-davivienda_el-impacto-no-ocurre-por-casualidad-se-construye-activity-7435810003745263616-1ePU |
+| AuRA programa | https://www.fundacionbolivardavivienda.org/programas/emprende-pais/aura/ |
+| Gideon Blaauw contacto | gideon.blaauw@cleantechhub.net · https://www.cleantechhub.net/ |
+| CTA 30 min | https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Zkts6WVj-ETWmyXszUkdBN8HCJ33uRIM5P0yGC8iTOEnt6-P8Jp5IkMoW2cu_4awViwBH1tvA |
+
+## Manizales Más (público)
+
+| Claim | Fuente |
+| --- | --- |
+| Marcela Escobar, directora | https://manizalesmas.com.co/la-revolucion-del-impacto-empresarios-de-caldas-podran-recibir-pagos-por-resultados/ |
+| AuRA, 58 postulaciones / 23 validadas | Misma noticia |
+| Ecosistema (componentes) | https://www.linkedin.com/company/manizalesmas/ |
+| emprendimiento@manizalesmas.com.co | https://manizalesmas.com.co/ |
 
 ## Datos territoriales Caldas (retos ilustrativos)
 
-| Conjunto / tema | URL |
+| Tema | URL |
 | --- | --- |
-| Hub datos abiertos Alcaldía de Manizales (ArcGIS) | [datos-abiertos-alcaldia-manizales-sigalcmzl.hub.arcgis.com](https://datos-abiertos-alcaldia-manizales-sigalcmzl.hub.arcgis.com/search?collection=dataset) |
-| Proyecciones población por comunas Manizales | [datos.gov.co/57up-zhwr](https://www.datos.gov.co/Estad-sticas-Nacionales/Proyecciones-de-poblaci-n-por-Comunas-de-Manizales/57up-zhwr) |
-| Indicadores demográficos Manizales | [datos.gov.co/6zwu-iumj](https://www.datos.gov.co/Estad-sticas-Nacionales/Indicadores-demogr-ficos-Manizales-1985-2035/6zwu-iumj) |
-| Portal estadístico Caldata | [caldata.caldas.gov.co](https://caldata.caldas.gov.co/) |
-| Plan de apertura de datos Gobernación de Caldas | [caldas.gov.co — MIPG PDF](https://caldas.gov.co/9-obligacion-de-reporte-de-informacion-especifica-por-parte-de-la-entidad/modelo-integrado-de-planeacion-y-gestion-mipg/3404-plan-de-apertura-de-datos-2021-2023-v2-pdf/download) |
+| Hub Alcaldía Manizales | https://datos-abiertos-alcaldia-manizales-sigalcmzl.hub.arcgis.com/search?collection=dataset |
+| Caldata | https://caldata.caldas.gov.co/ |
+| Comunas Manizales | https://www.datos.gov.co/Estad-sticas-Nacionales/Proyecciones-de-poblaci-n-por-Comunas-de-Manizales/57up-zhwr |
 
-## Imagen
+## Imágenes
 
-| Archivo | Atribución |
-| --- | --- |
-| `assets/cocora.jpg` | Bernard Gagnon — [Valle de Cocora, Wikimedia CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Valle_de_Cocora,_Colombia_04.jpg) (copia desde `decks/observatorio-tierra-dataton/`) |
+Ver `review/image-credits.md`.
+
+## Look
+
+Paleta y tipografía alineadas a https://decks.cleantechhub.net/cth-clp26/ · `assets/deck-skin.css`.
