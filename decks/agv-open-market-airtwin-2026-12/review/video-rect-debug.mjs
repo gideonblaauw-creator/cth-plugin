@@ -4,6 +4,7 @@ import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { createRequire } from "module";
+import { execSync } from "child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
@@ -25,22 +26,12 @@ function contentType(filePath) {
   return "text/html";
 }
 
-function rectLines(label, el) {
-  if (!el) return [`${label}: null`];
-  const r = el.getBoundingClientRect();
-  const cs = getComputedStyle(el);
-  return [
-    `${label} rect: x=${r.x.toFixed(1)} y=${r.y.toFixed(1)} w=${r.width.toFixed(1)} h=${r.height.toFixed(1)}`,
-    `${label} computed: width=${cs.width} height=${cs.height} position=${cs.position} object-fit=${cs.objectFit} transform=${cs.transform} max-width=${cs.maxWidth}`,
-    `${label} styleAttr: ${el.getAttribute("style") || "(none)"}`,
-  ];
-}
-
 async function measure(page) {
   return page.evaluate(() => {
     const wrap = document.querySelector(".fp-cilog-media");
     const video = document.querySelector("video.fp-cilog-media__live");
-    const section = document.querySelector("section.fp-cilog-video");
+    const footer = document.querySelector("section.fp-cilog-video .fp-foot");
+    const cap = document.querySelector(".fp-video-cap--cilog");
     const lines = [];
     const add = (label, el) => {
       if (!el) {
@@ -50,24 +41,32 @@ async function measure(page) {
       const r = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
       lines.push(
-        `${label} rect: x=${r.x.toFixed(1)} y=${r.y.toFixed(1)} w=${r.width.toFixed(1)} h=${r.height.toFixed(1)}`
+        `${label} rect: x=${r.x.toFixed(1)} y=${r.y.toFixed(1)} w=${r.width.toFixed(1)} h=${r.height.toFixed(1)} bottom=${(r.y + r.height).toFixed(1)}`
       );
       lines.push(
-        `${label} computed: width=${cs.width} height=${cs.height} position=${cs.position} object-fit=${cs.objectFit} transform=${cs.transform} max-width=${cs.maxWidth}`
+        `${label} computed: width=${cs.width} height=${cs.height} position=${cs.position} object-fit=${cs.objectFit} max-width=${cs.maxWidth} max-height=${cs.maxHeight}`
       );
-      lines.push(`${label} styleAttr: ${el.getAttribute("style") || "(none)"}`);
     };
-    add("section.fp-cilog-video", section);
+    add("section.fp-cilog-video", document.querySelector("section.fp-cilog-video"));
     add(".fp-cilog-media", wrap);
     add("video.fp-cilog-media__live", video);
-    add("img.fp-cilog-media__print", document.querySelector("img.fp-cilog-media__print"));
-    add("img.fp-cilog-media__still", document.querySelector("img.fp-cilog-media__still"));
+    add(".fp-video-cap--cilog", cap);
+    add("footer.fp-foot", footer);
     if (wrap && video) {
       const dw = Math.abs(wrap.getBoundingClientRect().width - video.getBoundingClientRect().width);
       lines.push(`wrap_vs_video_width_delta_px: ${dw.toFixed(2)}`);
     }
-    if (video) {
-      lines.push(`video.videoWidth x videoHeight: ${video.videoWidth} x ${video.videoHeight}`);
+    if (wrap && footer) {
+      const gap = footer.getBoundingClientRect().top - wrap.getBoundingClientRect().bottom;
+      lines.push(`footer_top_minus_wrap_bottom_px: ${gap.toFixed(2)}`);
+      lines.push(`accept_wrap_clearance: ${gap >= 8 ? "PASS" : "FAIL"} (need >= 8)`);
+    }
+    if (cap) {
+      const sr = document.querySelector("section.fp-cilog-video").getBoundingClientRect();
+      const cr = cap.getBoundingClientRect();
+      lines.push(
+        `caption_visible: ${cr.bottom <= sr.bottom + 1 && cr.top >= sr.top ? "PASS" : "FAIL"} (cap bottom=${(cr.y + cr.height).toFixed(1)} slide bottom=${sr.bottom.toFixed(1)})`
+      );
     }
     return lines.join("\n");
   });
@@ -92,45 +91,41 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-gpu", "--autoplay-policy=no-user-gesture-required"],
 });
 const page = await browser.newPage();
-await page.setViewport({ width: 1440, height: 810 });
-for (const lang of ["es", "en"]) {
-  await page.goto(`${base}index.html?lang=${lang}#/6`, { waitUntil: "networkidle0", timeout: 120000 });
-  await page.waitForFunction(() => Reveal.isReady() && Reveal.getIndices().h === 6);
-  await page.evaluate(async () => {
-    const v = document.querySelector("video");
-    if (!v) return;
-    v.muted = true;
-    v.currentTime = 4;
-    await new Promise((r) => {
-      v.addEventListener("seeked", r, { once: true });
-      setTimeout(r, 2500);
-    });
-    try {
-      await v.play();
-    } catch {
-      /* */
-    }
-  });
-  await new Promise((r) => setTimeout(r, 500));
-}
-const text = await measure(page);
-const head = (() => {
-  try {
-    return fs
-      .readFileSync(path.resolve(DECK_ROOT, "../../.git/HEAD"), "utf8")
-      .trim();
-  } catch {
-    return "";
-  }
-})();
 let sha = "unknown";
 try {
-  const { execSync } = await import("child_process");
   sha = execSync("git rev-parse HEAD", { cwd: path.resolve(DECK_ROOT, "../.."), encoding: "utf8" }).trim();
 } catch {
   /* */
 }
-const body = `commit=${sha}\nviewport=1440x810\nhash=#/6\n${text}\n`;
+const blocks = [`commit=${sha}`];
+for (const vp of [
+  { w: 1440, h: 810 },
+  { w: 1280, h: 720 },
+]) {
+  await page.setViewport({ width: vp.w, height: vp.h });
+  for (const lang of ["es", "en"]) {
+    await page.goto(`${base}index.html?lang=${lang}#/6`, { waitUntil: "networkidle0", timeout: 120000 });
+    await page.waitForFunction(() => Reveal.isReady() && Reveal.getIndices().h === 6);
+    await page.evaluate(async () => {
+      const v = document.querySelector("video");
+      if (!v) return;
+      v.muted = true;
+      v.currentTime = 4;
+      await new Promise((r) => {
+        v.addEventListener("seeked", r, { once: true });
+        setTimeout(r, 2500);
+      });
+      try {
+        await v.play();
+      } catch {
+        /* */
+      }
+    });
+    await new Promise((r) => setTimeout(r, 400));
+    blocks.push(`\n--- viewport=${vp.w}x${vp.h} lang=${lang} hash=#/6 ---\n${await measure(page)}`);
+  }
+}
+const body = blocks.join("\n") + "\n";
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, body);
 console.log(body);
