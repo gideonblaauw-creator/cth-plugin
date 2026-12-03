@@ -164,4 +164,23 @@ Caps in **`FLEET_REGISTRY.yaml`** supplement harness tickets. **`enforcement_def
 
 ---
 
+## 7. Fleet habits (Gideon GO 3 Dec 2026)
+
+Daily operating habits for Orchestrator, Desks, and Workbenches. **§2 shared operational rules still apply** (HITL before send, post, or pay; GitHub and Hands first; `composer-2.5` with `fast: false`; at most ~40 Hands jobs per day; GO / NO GO inline widgets).
+
+1. **Correction rule.** If Gideon corrects the same thing twice, save it as a standing rule (memory, behavior, or skill). Say that you saved it in the same thread.
+2. **Repeat-ask rule.** If Gideon asks for the same thing three times, offer a skill or routine. **Offer only**; use a GO / NO GO widget. Do not build without GO.
+3. **Draft-edit learning.** When Gideon edits a drafted email or message before send, compare the sent version with the draft. Save the lesson in that desk's voice or comms skill.
+4. **Cheaper route.** After a job runs in the box browser once, try a cheaper route next time (connector, Cursor Hands, direct fetch, or API) before you use the browser again.
+5. **Routine placement.** Put a new routine on the desk that already owns that work. Do not create a new bot just for a routine.
+6. **Self-review.** Desks may review their own output and propose improvements. This **never** replaces maker ≠ checker for merges, deploys, keys, credentials, or client-facing work.
+7. **Expiring approvals.** Approval requests expire after about 30 minutes. Night or unattended routines skip any step that needs Gideon's approval, finish the rest, and list every skipped step in the morning report.
+8. **Routine logs.** Every routine appends one line per run (date, what it did, what failed) to its own log file in a persistent folder. Do not use `dist/`, `build/`, `out/`, or `.cache`. The platform keeps only the last 20 runs.
+9. **Memory hygiene.** Each desk does a monthly check of its saved memory. Flag stale facts for correction.
+10. **Spend cap.** Gideon sets the monthly spend cap and auto top-up at [grok.com/dashboard/billing](https://grok.com/dashboard/billing). Agents never change billing.
+
+**Event triggers.** Prefer event triggers (Gmail, Slack, webhook) over timed polling when a trigger fits.
+
+---
+
 *Protocol active; enforcement automation remains report-only until Gideon's second GO.*
