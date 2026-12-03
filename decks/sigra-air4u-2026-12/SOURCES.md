@@ -9,6 +9,9 @@
 | S5 | Datalab screenshots | Live UI 2 dic 2026 | `assets/datalab-*.png` |
 | S6 | Simulation video | `sigra-v9-loop` → `sigra-plume-orbit.*` | Illustrative loop; poster in PDF export. |
 | S7 | Report gaps (air, assurance p.31, tCO₂e) | `eval.md` top_gaps + figure scopes p.62 | Verbatim gap lines. |
+| S8 | L1–L4 madurez informe (tabla diapositiva 3) | Datalab evaluación · **to confirm** con `eval.md` / `eval.json` | Rangos descriptivos neutros en deck; sin umbrales numéricos inventados. |
+| S9 | Copy Air4U (Quiénes somos + ficha Nexus) | Feedback socio Miguel Rozo · `air4u.json` | Texto socio 3 dic 2026; ozono controlado + nanofibras en título. |
+| S10 | SIGMA vs SIGRA en titular problema | Feedback socio | Solo titular diapositiva 2 usa «SIGMA»; resto del deck mantiene SIGRA. |
 
 ## Aprobación
 

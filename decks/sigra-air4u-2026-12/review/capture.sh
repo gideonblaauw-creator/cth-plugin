@@ -24,14 +24,14 @@ python3 "$REV/make_contact_sheet.py" es
 python3 "$REV/make_contact_sheet.py" en
 
 export CHROME_PATH="${CHROME_PATH:-/usr/bin/chromium}"
-"$ROOT/../../tools/reveal/node_modules/.bin/decktape" reveal "file://$ROOT/index.html#/6" "$REV/video-slide-poster.png" \
+"$ROOT/../../tools/reveal/node_modules/.bin/decktape" reveal "file://$ROOT/index.html#/7" "$REV/video-slide-poster.png" \
   --size 1440x810 --pause 500 --slides 1 --chrome-arg=--no-sandbox --chrome-arg=--disable-gpu 2>/dev/null || \
 chromium --headless=new --disable-gpu --no-sandbox --window-size=1440,810 \
-  --screenshot="$REV/video-slide-poster.png" "file://$ROOT/index.html#/6" 2>/dev/null || true
+  --screenshot="$REV/video-slide-poster.png" "file://$ROOT/index.html#/7" 2>/dev/null || true
 
 chromium --headless=new --disable-gpu --no-sandbox --window-size=1440,810 --run-all-compositor-stages-before-draw \
   --screenshot="$REV/video-slide-playing.png" \
-  "file://$ROOT/index.html#/6" 2>/dev/null || cp "$ROOT/assets/video/sigra-plume-poster.jpg" "$REV/video-slide-playing.png"
+  "file://$ROOT/index.html#/7" 2>/dev/null || cp "$ROOT/assets/video/sigra-plume-poster.jpg" "$REV/video-slide-playing.png"
 
 cp "$REV/contact-sheet.png" "$PROOF/contact-sheet-es.png"
 cp "$REV/contact-sheet-en.png" "$PROOF/contact-sheet-en.png"
