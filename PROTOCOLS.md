@@ -13,6 +13,7 @@ This document is the fleet-wide guardrail set for all **94 bots** (Orchestrator,
 | Harness terms, tickets, token gates, secrets | [`skills/harness/SKILL.md`](skills/harness/SKILL.md) |
 | Cloud Hands model launch | [`skills/hands-model-routing/SKILL.md`](skills/hands-model-routing/SKILL.md) |
 | Desk / Workbench → Hands ticketing | [`skills/desks-workbenches-hands-tickets/SKILL.md`](skills/desks-workbenches-hands-tickets/SKILL.md) |
+| AGENT-CHATTER CAP (inter-agent messaging) | §8 below; [`skills/desks-workbenches-hands-tickets/SKILL.md`](skills/desks-workbenches-hands-tickets/SKILL.md) |
 | Secrets SoT pointer | [`skills/infisical/SKILL.md`](skills/infisical/SKILL.md) |
 | Weekly audit (report-only) | [`docs/fleet/activation/weekly-audit-runbook.md`](docs/fleet/activation/weekly-audit-runbook.md) |
 | Activation rollback | [`docs/fleet/activation/ROLLBACK.md`](docs/fleet/activation/ROLLBACK.md) |
@@ -180,6 +181,23 @@ Daily operating habits for Orchestrator, Desks, and Workbenches. **§2 shared op
 10. **Spend cap.** Gideon sets the monthly spend cap and auto top-up at [grok.com/dashboard/billing](https://grok.com/dashboard/billing). Agents never change billing.
 
 **Event triggers.** Prefer event triggers (Gmail, Slack, webhook) over timed polling when a trigger fits.
+
+---
+
+## 8. AGENT-CHATTER CAP (Gideon GO 3 Dec 2026 13:52 COT)
+
+Caps **SendToAgent** and desk-to-desk chat so token spend stays on deliverables, not coordination noise. Desk detail: [`skills/desks-workbenches-hands-tickets/SKILL.md`](skills/desks-workbenches-hands-tickets/SKILL.md).
+
+**Why (as relayed from GrokBot Token Usage / a vartekx article):** every agent-to-agent message counts toward usage, and each reply re-reads the full chat history. Fewer messages means lower burn and less context replay.
+
+| Rule | Mandate |
+| :--- | :--- |
+| **Maker ↔ checker rounds** | At most **two** review rounds per job between maker and checker. Aligns with the cross-provider judge in open draft PR [#227](https://github.com/gideonblaauw-creator/cth-plugin/pull/227): after two loops, mark the pack **`FAILED-JUDGE`** and escalate to Gideon with gaps attached. |
+| **One handoff** | Send **one** message with the **finished** result (paths, PR URL, bc-id, acceptance evidence). No progress pings, status updates, or partial handoffs between agents. |
+| **Wake on Hands completion** | Replace the paused Orchestrator routine **`desk-15-min-chase`** with an event wake: the desk that launched Hands is revived when that Hands job completes. Do not poll running Hands on a timer. |
+| **Reply discipline** | A desk replies to another agent **only** when asked a question or when it has something **actionable** (blocker, HITL, deliverable). No acknowledgements, thanks, or “got it” messages. |
+
+§2.2 maker ≠ checker and harness checker-by-risk still apply. This section limits **how many times** agents talk, not whether checker runs.
 
 ---
 
