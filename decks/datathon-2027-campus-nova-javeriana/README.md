@@ -8,4 +8,10 @@ Built with `tools/reveal`.
 ../../tools/reveal/build.sh <slug>
 ```
 
-Output: `dist/` (static site) and `<slug>.pdf` in this folder.
+Output: `dist/` (static site) and `<slug>.pdf` in this folder (13 slides after `apply-deck-patches.sh`).
+
+```bash
+../../tools/reveal/outline.sh --force deck.yaml
+./review/apply-deck-patches.sh
+../../tools/reveal/build.sh datathon-2027-campus-nova-javeriana
+```

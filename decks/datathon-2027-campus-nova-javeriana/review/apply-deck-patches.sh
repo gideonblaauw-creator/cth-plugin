@@ -82,6 +82,25 @@ html = re.sub(
     count=1,
 )
 
+video_slide = """<section class="cth-slide cth-slide--datathon-examples" data-cth-type="datathon-examples">
+  <div class="cth-slide__head"><h2 class="cth-title">Ejemplos del Datatón 2026</h2></div>
+  <div class="cth-slide__body cth-video-row cth-video-row--one">
+    <figure class="cth-video-tile">
+      <video class="cth-deck-video" src="assets/video/kuo-mvp.mp4" poster="assets/video/kuo-mvp-poster.jpg" muted loop playsinline autoplay aria-label="KUO MVP del clasificador"></video>
+      <figcaption class="cth-video-caption">KUO · MVP del clasificador (equipo ganador)</figcaption>
+      <p class="cth-video-sub">MVP · clasificador inteligente de residuos</p>
+    </figure>
+  </div>
+  <aside class="notes">KUO: Drive KUO_Pitch_Dataton-2.pptx. Tile socio Air4U omitido: fotogramas del clip fuente muestran nombre de cliente; no recortable sin perder el ejemplo.</aside>
+</section>"""
+
+html = re.sub(
+    r'<section class="cth-slide cth-slide--section-title[\s\S]*?Ejemplos del Datatón 2026[\s\S]*?</section>',
+    video_slide,
+    html,
+    count=1,
+)
+
 p.write_text(html)
 PY
 

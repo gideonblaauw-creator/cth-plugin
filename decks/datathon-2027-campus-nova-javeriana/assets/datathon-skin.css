@@ -231,6 +231,44 @@
   color: #fff;
 }
 
+.reveal .cth-slide--datathon-examples .cth-video-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  max-width: 1320px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.reveal .cth-slide--datathon-examples .cth-video-row--one {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+}
+
+.reveal .cth-deck-video {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border: 2px solid #b2eefa;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.reveal .cth-video-caption {
+  font-size: 24px !important;
+  font-weight: 700;
+  color: #0c498a;
+  margin: 0.5rem 0 0;
+  line-height: 1.3;
+}
+
+.reveal .cth-video-sub {
+  font-size: 24px !important;
+  color: #002855;
+  margin: 0.2rem 0 0;
+  line-height: 1.35;
+}
+
 .reveal .cth-deck-url,
 .reveal .cth-slide--showcase p.cth-deck-url,
 .reveal .cth-slide--contact .cth-deck-email,

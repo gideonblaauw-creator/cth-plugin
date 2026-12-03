@@ -44,6 +44,14 @@ Canonical desk brief: `desks/datathon/DESK-BRIEF.md` on branch `cursor/datathon-
 | --- | --- |
 | House style clone target | https://decks.cleantechhub.net/cth-clp26/ (gated; palette per brief #0C498A #002855 #B2EEFA #9DC384 #669348 #69B5FA) |
 
+## Video clips (slide Ejemplos del Datatón 2026)
+
+| Clip | Source |
+| --- | --- |
+| KUO · MVP clasificador (`assets/video/kuo-mvp.mp4`) | KUO_Pitch_Dataton-2.pptx (Drive, carpeta Equipo 19 · Kuo) |
+
+Air4U pluma: not included — source frames show restricted client naming; tile dropped per desk confidentiality rule.
+
 ## Imagery
 
 See `review/image-credits.md`.
