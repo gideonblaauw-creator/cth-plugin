@@ -20,6 +20,7 @@ model: composer-2.5 (fast=true)
 files:
 read-budget:
 lane: github-pr | drive-folder
+night_lane: maker commits and pushes to own cursor/* branch (see skills/night-lanes/SKILL.md; no main, no PR, no merge)
 factory: yes
 ship_review: pr-agent
 prove_eng: pytest+smoke | before-after
