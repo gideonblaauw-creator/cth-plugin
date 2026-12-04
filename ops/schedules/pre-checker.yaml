@@ -18,8 +18,10 @@ schedule:
     at: "2026-12-04T09:00:00-05:00"
     note: "Dry run only—validate handoff paths and run-file shape; proposals not applied to Notion."
 
+  # Scheduler MUST skip cron fires before effective_from (no standing run on 2026-12-04 from cron).
   cron: "20 16 * * *"
-  cron_note: "16:20 America/Bogota daily after 16:00 close-out"
+  effective_from: "2026-12-05T16:20:00-05:00"
+  cron_note: "16:20 America/Bogota daily after 16:00 close-out; effective_from equals standing_start"
 
   depends_on:
     - name: orchestrator_1600_close_out
