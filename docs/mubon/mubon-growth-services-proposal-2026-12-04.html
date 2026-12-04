@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MubOn — Growth Services Proposal (DRAFT)</title>
+  <style>
+    :root {
+      --cth-primary: #2D6A4F;
+      --cth-dark: #1B4332;
+      --cth-accent: #95D5B2;
+      --cth-light: #D8F3DC;
+      --cth-white: #FFFFFF;
+      --cth-text: #333333;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--cth-text);
+      background: var(--cth-white);
+    }
+    .banner {
+      background: #7f1d1d;
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+    header {
+      background: linear-gradient(135deg, var(--cth-dark), var(--cth-primary));
+      color: var(--cth-white);
+      padding: 40px 48px 32px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 28px; }
+    header p { margin: 4px 0; opacity: 0.95; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 48px 64px; }
+  h2 {
+    color: var(--cth-dark);
+    font-size: 20px;
+    margin-top: 36px;
+    border-bottom: 2px solid var(--cth-accent);
+    padding-bottom: 6px;
+  }
+  h3 { color: var(--cth-primary); font-size: 17px; margin-top: 24px; }
+  .meta { background: var(--cth-light); padding: 16px 20px; border-radius: 8px; font-size: 14px; }
+  .pendiente { color: #92400e; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--cth-light); color: var(--cth-dark); }
+  ul { padding-left: 1.25rem; }
+  ol.phase { counter-reset: phase; list-style: none; padding-left: 0; }
+  ol.phase > li { counter-increment: phase; margin-bottom: 12px; padding-left: 2rem; position: relative; }
+  ol.phase > li::before {
+    content: counter(phase);
+    position: absolute; left: 0; top: 0;
+    background: var(--cth-primary); color: #fff;
+    width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    text-align: center; font-size: 13px; line-height: 1.5rem;
+  }
+  .sig-block { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .sig-line { border-top: 1px solid #333; margin-top: 48px; padding-top: 8px; font-size: 14px; }
+  footer {
+    background: var(--cth-dark);
+    color: var(--cth-accent);
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+  }
+  @media print {
+    .banner { break-after: avoid; }
+    h2 { break-after: avoid; }
+    section { break-inside: avoid; }
+    @page { margin: 18mm; }
+  }
+  </style>
+</head>
+<body>
+  <div class="banner">CONTENT LOCK DRAFT — Awaiting Gideon's approval · NOT A LIVE CLIENT DRAFT · HITL before send</div>
+  <header>
+    <p style="margin:0;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.85">Commercial consulting proposal · Growth Services</p>
+    <h1>MubOn SAS — Capital readiness and lender outreach</h1>
+    <p>Version 0.9 draft · Face date 4 December 2026 · Validity <span class="pendiente">[PENDIENTE — D1 days]</span></p>
+    <p>Provider: CLEANTECHHUB INTERNATIONAL S.L. · Product class: professional consulting (not corretaje, not grant administration)</p>
+  </header>
+
+  <main>
+    <section id="p1">
+      <h2>P1 — Parties and product</h2>
+      <div class="meta">
+        <p><strong>Consultant (provider)</strong><br />
+        CLEANTECHHUB INTERNATIONAL S.L. · Notifications: C.T.H. INTERNATIONAL S.L.<br />
+        NIF B19439389 · Calle Balmes, 76, P.1, PTA.2, Barcelona, 08007, España<br />
+        Registro Mercantil de Barcelona<br />
+        Signatory: Gideon Blaauw, Administrador Solidario · Passport NXKPL2796<br />
+        Email: gideon.blaauw@cleantechhub.net</p>
+        <p><strong>Client</strong><br />
+        Mubon SAS · Cali, Colombia<br />
+        NIT <span class="pendiente">[PENDIENTE — confirm against RUT: 901839827-4 vs 901349148-1]</span><br />
+        Authorized recipients: Nelson Padilla (nelson@mubon.co), Juan Sebastián Torres (jtorres@mubon.co)<br />
+        Signatory name / title <span class="pendiente">[PENDIENTE]</span></p>
+      </div>
+      <p><strong>Isolation.</strong> This proposal is issued by CLEANTECHHUB INTERNATIONAL S.L. only. It does not amend, replace, or interpret the WRI/P4G G3470 subagreement between Fundación Cleantech Hub and World Resources Institute, the BDO close-out audit pack, or any Teclogi <em>contrato de corretaje</em>. Fundación project coordination (including Jennifer González on P4G compliance) remains a separate workstream with its own HITL rules.</p>
+    </section>
+
+    <section id="p2">
+      <h2>P2 — Client mandate</h2>
+      <p>MubOn has scaled grant-backed EV charging operations in Colombia and is preparing a <strong>capital deployment phase</strong> (infrastructure CAPEX, host agreements, and lender-ready materials). CleantechHUB's mandate is to strengthen <strong>investor and lender readiness</strong>, reconcile public operating narrative with diligence data, and support structured outreach to shortlisted Colombian and strategic capital partners—without guaranteeing funding, ticket size, or valuation.</p>
+      <p>Public reference point (CleantechHUB data page): 115 charge points, 411,752 kWh delivered, 14,000 users, 157 tCO₂e in the stated P4G monitoring period. <span class="pendiente">[PENDIENTE: reconcile with internal Oct 2026 CAPEX pack figures before client send.]</span></p>
+    </section>
+
+    <section id="p3">
+      <h2>P3 — Approach</h2>
+      <p>CleantechHUB applies the Growth Services model agreed for 2026: focused mandates for Seed–Series A and infrastructure-scale raises, curated investor knowledge, and partner-led door-opening complemented by investment-manager-grade materials (deck, model hygiene, memo, data room index). Work is remote-first with workshops in Colombia as needed. Language: English for investor materials; Spanish supported for local lenders.</p>
+    </section>
+
+    <section id="p4">
+      <h2>P4 — Scope in</h2>
+      <ol>
+        <li><strong>Diligence fact sheet</strong> — one reconciled operating and capex narrative (sites, kW, kWh, contracts) from client exports and MubOn Cloud data.</li>
+        <li><strong>Investor / lender pack refresh</strong> — deck storyline, gap list, and investment memo skeleton aligned to CAPEX ask (structure and SPV options <span class="pendiente">[PENDIENTE until Axioma workshop outputs locked]</span>).</li>
+        <li><strong>Financial model review</strong> — sense-check assumptions, unit economics, and currency/FX presentation; no audit opinion.</li>
+        <li><strong>Target list &amp; sequencing</strong> — shortlist from CleantechHUB investor database plus Colombia public lenders (e.g. FDN CO-L1287 path) and brownfield strategic buyers identified in internal CAPEX drafts; warm introductions only after client GO per name.</li>
+        <li><strong>Meeting support</strong> — prep notes, follow-up actions, and quarterly growth briefing for MubOn leadership (up to <span class="pendiente">[PENDIENTE: number of sessions]</span> in term).</li>
+      </ol>
+    </section>
+
+    <section id="p5">
+      <h2>P5 — Scope out</h2>
+      <ul>
+        <li>Legal opinions, tax structuring, or SPV incorporation (client counsel).</li>
+        <li>Guaranteed capital raise, valuation, or lender approval.</li>
+        <li>BDO/P4G audit responses, grant reporting, or WRI/P4G correspondence.</li>
+        <li>Commission-only corretaje or success-fee schedules (separate product; see Teclogi instrument for structure—not copied here).</li>
+        <li>Third-party certification, environmental permits, or EPC execution.</li>
+        <li>Ongoing CRM/ops implementation unless added by written change control.</li>
+      </ul>
+    </section>
+
+    <section id="p6">
+      <h2>P6 — Phases</h2>
+      <ol class="phase">
+        <li><strong>Readiness (weeks 1–4)</strong> — data intake, fact sheet, pack gap analysis.</li>
+        <li><strong>Pack build (weeks 5–8)</strong> — deck, memo, model comments, data room index.</li>
+        <li><strong>Outreach wave 1 (weeks 9–16)</strong> — lender/eligibility track and strategic buyer appetite checks; introductions on HITL approval.</li>
+        <li><strong>Quarterly review</strong> — results, pipeline update, and next-wave plan with MubOn and CleantechHUB Growth leads.</li>
+      </ol>
+      <p><strong>T0 trigger:</strong> signed proposal, first tranche payment received, and completion of the five-block CAPEX data request (sites, 24-month ops, host contracts, capex quotes, structure) or agreed subset marked PENDIENTE with dates.</p>
+    </section>
+
+    <section id="p7">
+      <h2>P7 — Deliverables</h2>
+      <table>
+        <thead><tr><th>Artefact</th><th>Format</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td>Reconciled fact sheet</td><td>PDF + editable sheet</td><td>1</td></tr>
+          <tr><td>Pack gap memo</td><td>PDF</td><td>1</td></tr>
+          <tr><td>Investor/lender deck vNext</td><td>PPTX + PDF</td><td>2</td></tr>
+          <tr><td>Investment memo draft</td><td>DOC/PDF</td><td>2</td></tr>
+          <tr><td>Model review memo</td><td>PDF</td><td>2</td></tr>
+          <tr><td>Data room index</td><td>Sheet</td><td>2</td></tr>
+          <tr><td>Target list &amp; outreach log</td><td>Sheet</td><td>3</td></tr>
+          <tr><td>Quarterly growth briefing</td><td>Slides + notes</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="p8">
+      <h2>P8 — Acceptance</h2>
+      <p>Client accepts deliverables in writing (email from authorized signatory). Effect of silence <span class="pendiente">[PENDIENTE — D3 acceptance window]</span>. CleantechHUB may rework deliverables once for material factual corrections at no extra fee if the correction relates to client-provided data errors flagged within <span class="pendiente">[PENDIENTE]</span> days of delivery.</p>
+    </section>
+
+    <section id="p9">
+      <h2>P9 — Price</h2>
+      <p>Currency: USD. Fee type: fixed professional fee for scoped phases (not commission on capital raised).</p>
+      <table>
+        <thead><tr><th>Line</th><th>Amount (USD)</th></tr></thead>
+        <tbody>
+          <tr><td>Phase 1 — Readiness</td><td class="pendiente">[PENDIENTE]</td></tr>
+          <tr><td>Phase 2 — Pack build</td><td class="pendiente">[PENDIENTE]</td></tr>
+          <tr><td>Phase 3 — Outreach wave 1</td><td class="pendiente">[PENDIENTE]</td></tr>
+          <tr><td>Phase 4 — Quarterly review (included in Phase 3)</td><td>—</td></tr>
+          <tr><td><strong>Total</strong></td><td class="pendiente"><strong>[PENDIENTE]</strong></td></tr>
+        </tbody>
+      </table>
+      <p>Travel and on-site workshops in Colombia billed at cost with prior written approval. No REIN Hub dollar figures cited.</p>
+    </section>
+
+    <section id="p10">
+      <h2>P10 — Payment</h2>
+      <p>Invoices issued by CLEANTECHHUB INTERNATIONAL S.L. Payment split <span class="pendiente">[PENDIENTE — D2, e.g. 50% at T0, 50% at Phase 2 delivery]</span>. Due days <span class="pendiente">[PENDIENTE]</span>. Bank details on invoice. VAT/IVA treatment <span class="pendiente">[PENDIENTE — D19]</span>.</p>
+    </section>
+
+    <section id="p11">
+      <h2>P11 — Term</h2>
+      <p>Estimated duration: 16 weeks from T0, unless extended by written change control. No automatic renewal. No post-termination commission tail.</p>
+    </section>
+
+    <section id="p12">
+      <h2>P12 — Change control</h2>
+      <p>Out-of-scope requests require a written change request with revised fee and timeline before work starts. Work after the agreed term window requires a new proposal or annex (Molina Fase 3 pattern).</p>
+    </section>
+
+    <section id="p13">
+      <h2>P13 — Intellectual property</h2>
+      <p>Four buckets (wording <span class="pendiente">[PENDIENTE — D4 locked paragraph]</span>): (1) client input data — client owns; (2) deliverables produced for this mandate — client owns; (3) CleantechHUB pre-existing methods and templates — CleantechHUB retains, with license to client for use in this transaction; (4) third-party tools — remain with respective owners.</p>
+    </section>
+
+    <section id="p14">
+      <h2>P14 — Confidentiality</h2>
+      <p>Mutual confidentiality. No disclosure to third parties without written consent. Return/destruction of materials <span class="pendiente">[PENDIENTE period]</span>. Survival <span class="pendiente">[PENDIENTE — D5]</span>.</p>
+    </section>
+
+    <section id="p15">
+      <h2>P15 — Liability</h2>
+      <p>Services performed with professional care. CleantechHUB does not guarantee funding outcomes, lender decisions, or regulatory approvals. Liability cap <span class="pendiente">[PENDIENTE — D6; do not execute without lock]</span>.</p>
+    </section>
+
+    <section id="p16">
+      <h2>P16 — Data protection</h2>
+      <p>Personal data processed only as needed for the mandate. DPA annex <span class="pendiente">[PENDIENTE if required — D14]</span>.</p>
+    </section>
+
+    <section id="p17">
+      <h2>P17 — Client obligations</h2>
+      <ul>
+        <li>Provide timely, accurate data and access to Nelson / Juan Sebastián or named delegates.</li>
+        <li>Review deliverables and consolidate feedback within agreed windows.</li>
+        <li>Pay invoices per P10.</li>
+        <li>Maintain confidentiality of CleantechHUB methods and non-public investor lists.</li>
+      </ul>
+    </section>
+
+    <section id="p18">
+      <h2>P18 — Provider obligations and independence</h2>
+      <p>CleantechHUB performs scoped services as an independent professional services provider, not as employee or agent with authority to bind MubOn. Introductions are subject to client approval per counterparty.</p>
+    </section>
+
+    <section id="p19">
+      <h2>P19 — Team</h2>
+      <table>
+        <thead><tr><th>Role</th><th>Name</th></tr></thead>
+        <tbody>
+          <tr><td>Engagement lead / investment manager</td><td>Gideon Blaauw</td></tr>
+          <tr><td>Investor door-opener (Europe &amp; house funds)</td><td>Jop Blom <span class="pendiente">[PENDIENTE: confirm availability for this mandate]</span></td></tr>
+          <tr><td>Data, outreach execution</td><td class="pendiente">[PENDIENTE — Felipe Alvarez or named delegate]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="p20">
+      <h2>P20 — References</h2>
+      <p>CleantechHUB supports cleantech ventures across <strong>5 countries · 1,000+ ventures</strong> in portfolio and programme activity. MubOn public story: <a href="https://data.cleantechhub.net/projects/mubon/">data.cleantechhub.net/projects/mubon</a>.</p>
+    </section>
+
+    <section id="p21">
+      <h2>P21 — Tax and billing</h2>
+      <p>All consulting invoices from CLEANTECHHUB INTERNATIONAL S.L. Tax treatment <span class="pendiente">[PENDIENTE]</span>. Client responsible for any withholding per Colombian law <span class="pendiente">[PENDIENTE — D7 governing law not locked]</span>.</p>
+    </section>
+
+    <section id="p22">
+      <h2>P22 — Signatures</h2>
+      <p><strong>DO NOT EXECUTE ON DRAFT.</strong> Awaiting Gideon's approval before send or e-sign.</p>
+      <div class="sig-block">
+        <div>
+          <div class="sig-line">For Mubon SAS<br />Name · Title · Date</div>
+        </div>
+        <div>
+          <div class="sig-line">Gideon Blaauw<br />Administrador Solidario<br />CLEANTECHHUB INTERNATIONAL S.L.<br />gideon.blaauw@cleantechhub.net</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Inspira. Actúa. Transforma. · CleantechHUB Growth Services · Internal draft bc-fb73cc9f-8c73-506c-bbb9-8ff15d2c8787</footer>
+</body>
+</html>
