@@ -64,4 +64,6 @@ context:
 
 `read-budget` — file count or byte cap. Stop at the cap. Do not read a file larger than 200 KB into the job. Verify decks, PDFs, transcripts, and dumps by hash, size, and grep.
 
+`night_lane` — optional. Set on **night / nightly-lane maker** tickets only; maker pushes to own `cursor/*` per `skills/night-lanes/SKILL.md`. Omit on day-lane PR ships.
+
 **Hands-ticket HARD (24 Sep 2026):** Desks and Workbenches ticket craft to Cloud Hands — not local Grok executor grind. In `context:`, name **exclusive write paths** and acceptance; ready-ping must include **bc-id** + PR/URL when Hands finishes. Full lock: `skills/harness/references/hands-ticket-hard.md`.
