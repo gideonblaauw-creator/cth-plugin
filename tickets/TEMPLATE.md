@@ -20,6 +20,7 @@ model: composer-2.5 (fast=true)
 files:
 read-budget:
 lane: github-pr | drive-folder
+night_lane: maker commits and pushes to own cursor/* branch; done = pushed + ls-remote match + branch/sha reported (see skills/night-lanes/SKILL.md; no main, no PR, no merge)
 factory: yes
 ship_review: pr-agent
 prove_eng: pytest+smoke | before-after
@@ -62,5 +63,7 @@ context:
 `files` — exact files and paths the job may open. Do not leave this blank. Do not permit an open-ended crawl of the VPS or a whole repo.
 
 `read-budget` — file count or byte cap. Stop at the cap. Do not read a file larger than 200 KB into the job. Verify decks, PDFs, transcripts, and dumps by hash, size, and grep.
+
+`night_lane` — optional. Set on **night / nightly-lane maker** tickets only; maker pushes to own `cursor/*` per `skills/night-lanes/SKILL.md`. **Done** = pushed + `git ls-remote origin <branch>` matches local `git rev-parse HEAD` + final report names branch and HEAD sha; otherwise BLOCKED (unpushed). Omit on day-lane PR ships.
 
 **Hands-ticket HARD (24 Sep 2026):** Desks and Workbenches ticket craft to Cloud Hands — not local Grok executor grind. In `context:`, name **exclusive write paths** and acceptance; ready-ping must include **bc-id** + PR/URL when Hands finishes. Full lock: `skills/harness/references/hands-ticket-hard.md`.
