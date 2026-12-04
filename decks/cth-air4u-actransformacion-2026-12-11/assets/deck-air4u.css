@@ -91,6 +91,13 @@
   flex: none;
 }
 
+.reveal .cth-slide.deck-air4u.cth-slide--partner-cards .cth-slide__body,
+.reveal .cth-slide.deck-air4u.cth-slide--ecosystem .cth-slide__body,
+.reveal .cth-slide.deck-air4u.cth-slide--title-bullets .cth-slide__body {
+  height: 100%;
+  align-self: stretch;
+}
+
 
 .reveal .cth-slide.deck-air4u.cth-slide--ecosystem .cth-slide__body {
   display: flex;
@@ -191,8 +198,10 @@
   width: 100%;
   overflow: hidden;
   align-content: stretch;
+  align-items: stretch;
   grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
+  min-height: 100%;
+  height: 100%;
   gap: 1.25rem;
 }
 
@@ -205,13 +214,25 @@
 }
 
 .reveal .cth-slide.deck-air4u.cth-slide--partner-cards .cth-panel {
-  justify-content: center;
-  gap: 0.65rem;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  padding: 2.25rem 1.5rem 2.5rem;
+  box-sizing: border-box;
+  align-self: stretch;
+}
+
+.reveal .cth-slide.deck-air4u.cth-slide--partner-cards .cth-slide__body.cth-grid--3 .cth-panel {
+  overflow: hidden;
 }
 
 .reveal .cth-partner-logo {
-  height: 5.25rem;
-  margin-bottom: 0.35rem;
+  height: 9rem;
+  margin-bottom: 0.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,10 +245,15 @@
   object-fit: contain;
 }
 
+.reveal .cth-slide.deck-air4u.cth-slide--partner-cards .cth-wordmark-tile {
+  min-height: 9rem;
+  font-size: 1.55em;
+}
+
 .reveal .cth-wordmark-tile {
   width: 100%;
-  min-height: 5.25rem;
-  margin-bottom: 0.35rem;
+  min-height: 7.5rem;
+  margin-bottom: 0.15rem;
   flex-shrink: 0;
   border-radius: 10px;
   background: linear-gradient(135deg, #0c498a 0%, #69b5fa 100%);
@@ -236,10 +262,10 @@
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 1.15em;
+  font-size: 1.35em;
   letter-spacing: 0.02em;
   text-align: center;
-  padding: 0.75rem 1rem;
+  padding: 1rem 1.15rem;
   line-height: 1.2;
 }
 
@@ -253,10 +279,22 @@
   font-weight: 700;
 }
 
+.reveal .cth-slide.deck-air4u.cth-slide--partner-cards .cth-card__title {
+  font-size: 1.42em;
+  margin-bottom: 0.35rem;
+}
+
 .reveal .cth-slide.deck-air4u .cth-card__text {
   font-size: 0.98em;
   line-height: 1.45;
   flex: 1;
+}
+
+.reveal .cth-slide.deck-air4u.cth-slide--partner-cards .cth-card__text {
+  font-size: 1.15em;
+  line-height: 1.5;
+  max-width: 14.5em;
+  flex: 0 1 auto;
 }
 
 /* Key facts — three columns, tall tiles */
@@ -455,17 +493,21 @@
 .reveal .cth-slide.deck-air4u.cth-slide--ecosystem .cth-eco-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: stretch;
   flex: 1 1 0;
-  min-height: 0;
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+  padding: 0.25rem 0 0.5rem;
 }
 
 .reveal .cth-eco-ring {
   position: relative;
-  width: min(98%, 66rem);
+  width: 100%;
   flex: 1 1 0;
-  min-height: 31rem;
+  min-height: 34rem;
+  height: 100%;
   align-self: stretch;
   margin: 0 auto;
 }
@@ -475,31 +517,40 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 11.5rem;
-  height: 11.5rem;
-  font-size: 0.88em;
+  width: 16.5rem;
+  height: 16.5rem;
+  font-size: 1.18em;
   z-index: 2;
-  padding: 1.1rem;
+  padding: 1.35rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.35;
 }
 
 .reveal .cth-eco-ring .cth-eco__node {
   position: absolute;
-  width: 24%;
-  min-height: 8.5rem;
-  font-size: 0.95em;
-  padding: 1rem 0.85rem;
+  width: 36%;
+  min-height: 13rem;
+  font-size: 1.15em;
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .reveal .cth-eco-ring .cth-eco__node strong {
-  font-size: 1.05em;
+  font-size: 1.12em;
+  display: block;
 }
 
 .reveal .cth-eco-ring .cth-eco__node p {
-  font-size: 0.92em;
-  line-height: 1.35;
+  font-size: 1em;
+  line-height: 1.4;
 }
 
 .reveal .cth-eco-ring .cth-eco__node--top {
@@ -530,13 +581,13 @@
 .reveal .cth-slide.deck-air4u.cth-slide--title-bullets .cth-slide__body.cth-decision-grid {
   display: grid;
   align-content: stretch;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 .reveal .cth-slide.deck-air4u .cth-decision-grid {
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem 1.15rem;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
   width: 100%;
   min-height: 0;
   height: 100%;
@@ -544,55 +595,63 @@
 
 .reveal .cth-slide.deck-air4u .cth-decision-card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.85rem 1rem;
-  align-items: center;
-  padding: 1.15rem 1.2rem;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0.75rem 0.85rem;
+  align-items: start;
+  padding: 1.1rem 1.15rem;
   background: #ffffff;
   border: 2px solid #0c498a;
   border-radius: 10px;
   min-height: 0;
-}
-
-.reveal .cth-slide.deck-air4u .cth-decision-card:nth-child(5) {
-  grid-column: 1 / -1;
+  overflow: visible;
+  box-sizing: border-box;
 }
 
 .reveal .cth-slide.deck-air4u .cth-decision-grid .cth-decision-card:nth-child(1) {
+  grid-column: 1 / span 2;
   grid-row: 1;
 }
 .reveal .cth-slide.deck-air4u .cth-decision-grid .cth-decision-card:nth-child(2) {
+  grid-column: 3 / span 2;
   grid-row: 1;
 }
 .reveal .cth-slide.deck-air4u .cth-decision-grid .cth-decision-card:nth-child(3) {
-  grid-row: 2;
+  grid-column: 5 / span 2;
+  grid-row: 1;
 }
 .reveal .cth-slide.deck-air4u .cth-decision-grid .cth-decision-card:nth-child(4) {
+  grid-column: 1 / span 3;
   grid-row: 2;
 }
 .reveal .cth-slide.deck-air4u .cth-decision-grid .cth-decision-card:nth-child(5) {
-  grid-row: 3;
+  grid-column: 4 / span 3;
+  grid-row: 2;
 }
 
 .reveal .cth-slide.deck-air4u .cth-decision-card__num {
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: #0c498a;
   color: #ffffff;
   font-weight: 700;
-  font-size: 1.15em;
+  font-size: 1.05em;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .reveal .cth-slide.deck-air4u .cth-decision-card p {
   margin: 0;
-  font-size: 1.32em;
-  line-height: 1.38;
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 0.84em;
+  line-height: 1.42;
   color: #0c498a;
+  overflow: visible;
 }
 
 /* Closing */
