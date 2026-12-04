@@ -32,7 +32,7 @@ Follow **`skills/harness/SKILL.md`** § Fresh context per task: one task per fre
 
 ## Night lane makers (Gideon GO 4 Dec 2026)
 
-On **night** or **nightly-lane maker** tickets only (not day-lane PR ships): follow [`skills/night-lanes/SKILL.md`](skills/night-lanes/SKILL.md). Makers commit and push to their own `cursor/*` branch; never `main`, PR, merge, or force-push. Checkers are a separate agent, read-only on the pushed branch. Unpushed maker work is logged **unpushed** for close-out.
+On **night** or **nightly-lane maker** tickets only (not day-lane PR ships): follow [`skills/night-lanes/SKILL.md`](skills/night-lanes/SKILL.md). Makers commit and push to their own `cursor/*` branch; never `main`, PR, merge, or force-push. Checkers are a separate agent, read-only on the pushed branch. Unpushed maker work is logged **unpushed** for close-out. A maker is not done until push plus `ls-remote` matches local HEAD and the final report states branch and sha (see **Definition of done (night maker)** in that skill).
 
 ## Plan first (MANDATORY, Gideon 12 Oct 2026)
 Before any Hands launch the desk writes a plan and puts it in the ticket:
