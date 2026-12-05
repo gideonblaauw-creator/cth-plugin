@@ -6,24 +6,69 @@ Generated: 2026-12-05 (UTC). Account: `gideonblaauw-creator`.
 
 | Metric | Count |
 |--------|------:|
-| total open | 197 |
-| december | 39 |
-| november | 59 |
-| fold or review | 99 |
-| needs rebase | 1 |
-| close candidates | 96 |
-| first batch size | 30 |
-| batch1 waves | 10 |
-| batch1 prs | 39 |
-| batch2 waves | 8 |
-| batch2 prs | 59 |
+| total open | 286 |
+| december | 49 |
+| november | 75 |
+| fold or review | 162 |
+| needs rebase | 12 |
+| close candidates | 148 |
+| first batch size | 34 |
+| batch1 waves | 16 |
+| batch1 prs | 49 |
+| batch2 waves | 9 |
+| batch2 prs | 75 |
 | dependency edges | 2 |
-| overlap pairs | 113 |
+| overlap pairs | 151 |
 | fetch errors | 0 |
 
-Note: `gh search prs --owner gideonblaauw-creator` and GitHub issue search both returned **197** open PRs across **3** repos (`cth-plugin`, `cth-matters`, `cth-nexus`) at fetch time — not the 286 / 15-repo figure from the ticket (likely a wider scope or an earlier snapshot).
+Data: **286** open PRs across **15** repos — **197** from `gh pr view` (`cth-plugin`, `cth-matters`, `cth-nexus`) plus **89** from Orchestrator inventory JSON in `/cursor/stores/bot/pr-inventory/` (12 additional repos).
 
-Wave 1 GO'd leads: #241 → #242 → #243 → #245 (then other December PRs with no path overlap). #246 is wave 2 (depends on #243; shares `action-item-protocol` paths).
+Wave 1 GO'd leads (`cth-plugin`): #241 → #242 → #243 → #245 (then other December PRs with no path overlap within repo+base). #246 is wave 2 (depends on #243; shares `action-item-protocol` paths).
+
+## Groups by repo + base branch
+
+- `gideonblaauw-creator/air4u-brandbook` @ `main`: 1 open PRs
+- `gideonblaauw-creator/babo-wa` @ `main`: 1 open PRs
+- `gideonblaauw-creator/climate-commons-mcp` @ `main`: 1 open PRs
+- `gideonblaauw-creator/climate-commons-mcp` @ `rewrite/wave-1`: 5 open PRs
+- `gideonblaauw-creator/climate-commons-mcp` @ `rewrite/wave-2`: 1 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `air4u-sandbox-deck`: 4 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `air4u-sandbox-v3`: 2 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `cursor/air4u-closed-sandbox-3eee`: 1 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `cursor/curriculum-en-only-2c5f`: 1 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `cursor/datalab-2-0-map-first`: 1 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `earth-observatory-deck`: 1 open PRs
+- `gideonblaauw-creator/cth-datalab` @ `main`: 31 open PRs
+- `gideonblaauw-creator/cth-matters` @ `cursor/air4u-l3-custody-memo-2fd4`: 2 open PRs
+- `gideonblaauw-creator/cth-matters` @ `main`: 34 open PRs
+- `gideonblaauw-creator/cth-nexus` @ `cursor/ecosystem-story-mock-directions-2ef2`: 1 open PRs
+- `gideonblaauw-creator/cth-nexus` @ `cursor/location-audit-ef81`: 7 open PRs
+- `gideonblaauw-creator/cth-nexus` @ `main`: 19 open PRs
+- `gideonblaauw-creator/cth-nexus` @ `research/ecosystem-directions`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `babo-wa-poll-route`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/ai-apps-self-host-plan-0567`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/air4u-datathon-teams-deck-ec98`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/javeriana-2026-11`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/nexus-co2-wave1-e25c`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/nexus-co2-wave2-431b`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/nexus-co2-wave3-0799`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/nexus-co2-wave4-b2a8`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/nexus-co2-wave5-63ee`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/nexus-co2-wave6-81e4`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `cursor/reveal-library-fixup-a17b`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `feat/pre-checker-standing-agent`: 1 open PRs
+- `gideonblaauw-creator/cth-plugin` @ `main`: 121 open PRs
+- `gideonblaauw-creator/gideon-tracker` @ `main`: 1 open PRs
+- `gideonblaauw-creator/gina-travels` @ `main`: 1 open PRs
+- `gideonblaauw-creator/granola-reminder` @ `main`: 4 open PRs
+- `gideonblaauw-creator/mubon-workshop` @ `main`: 1 open PRs
+- `gideonblaauw-creator/runupholdings-matters` @ `main`: 7 open PRs
+- `gideonblaauw-creator/sustenttia-v2` @ `cursor/delete-benchmark-grey-track-d9f5`: 1 open PRs
+- `gideonblaauw-creator/sustenttia-v2` @ `cursor/round12-deepseek-writer-8ce2`: 1 open PRs
+- `gideonblaauw-creator/sustenttia-v2` @ `main`: 15 open PRs
+- `gideonblaauw-creator/teclogi-financial-model` @ `cursor/innovbo-model-eval-127d`: 1 open PRs
+- `gideonblaauw-creator/teclogi-financial-model` @ `main`: 2 open PRs
+- `gideonblaauw-creator/teclogi-monday` @ `main`: 5 open PRs
 
 ## Batch 1 — opened December 2026 (merge waves)
 
@@ -37,6 +82,10 @@ Gideon GO'd PRs (`cth-plugin` #241, #242, #243, #245, #246) are ordered first wh
 | `gideonblaauw-creator/cth-plugin` | 242 | Add CTH Meeting Protocol v1 skill | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/242) | 1 |
 | `gideonblaauw-creator/cth-plugin` | 243 | Action Item Protocol v2.4: Output type and review pack | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/243) | 2 |
 | `gideonblaauw-creator/cth-plugin` | 245 | Deck (draft): Datalab × Air4U × AC Transformación — 11 dic 2026 | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/245) | 28 |
+| `gideonblaauw-creator/climate-commons-mcp` | 1 | Wave 1: J01-J11 scaffold, core, MCP shell (ID-24) | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/1) | 39 |
+| `gideonblaauw-creator/cth-datalab` | 82 | A8-4: showcase.json copy-risk remediation (draft, do not merge) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/82) | 13 |
+| `gideonblaauw-creator/cth-datalab` | 83 | A8-3: remove demo cards from Datalab homepage (draft, do not merge) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/83) | 22 |
+| `gideonblaauw-creator/cth-datalab` | 87 | MANIFEST Bogotá pilot: draft stills (Puente Aranda) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/87) | 18 |
 | `gideonblaauw-creator/cth-nexus` | 127 | P3-22 Colombia mapping — checker report (FAIL) | [PR](https://github.com/gideonblaauw-creator/cth-nexus/pull/127) | 3 |
 | `gideonblaauw-creator/cth-nexus` | 128 | Redesign Air4U /s/air4u compact pilot profile | [PR](https://github.com/gideonblaauw-creator/cth-nexus/pull/128) | 4 |
 | `gideonblaauw-creator/cth-nexus` | 129 | Air4U compact profile — checker report (PR #128) | [PR](https://github.com/gideonblaauw-creator/cth-nexus/pull/129) | 5 |
@@ -70,6 +119,10 @@ Gideon GO'd PRs (`cth-plugin` #241, #242, #243, #245, #246) are ordered first wh
 - **gideonblaauw-creator/cth-plugin#242**: `skills/meeting-protocol/SKILL.md`
 - **gideonblaauw-creator/cth-plugin#243**: `.cursor/skills/action-item-protocol/SKILL.md`, `skills/action-item-protocol/SKILL.md`
 - **gideonblaauw-creator/cth-plugin#245**: `decks/cth-air4u-actransformacion-2026-12-11/.gitignore`, `decks/cth-air4u-actransformacion-2026-12-11/PLAN.md`, `decks/cth-air4u-actransformacion-2026-12-11/README.md`, `decks/cth-air4u-actransformacion-2026-12-11/SOURCES.md`, `decks/cth-air4u-actransformacion-2026-12-11/assets/chingaza.jpg`, `decks/cth-air4u-actransformacion-2026-12-11/assets/cocora.jpg`, `decks/cth-air4u-actransformacion-2026-12-11/assets/datalab-data-first.jpg`, `decks/cth-air4u-actransformacion-2026-12-11/assets/deck-air4u.css`, `decks/cth-air4u-actransformacion-2026-12-11/cth-air4u-actransformacion-2026-12-11.pdf`, `decks/cth-air4u-actransformacion-2026-12-11/deck-meta.json`, `decks/cth-air4u-actransformacion-2026-12-11/deck.yaml`, `decks/cth-air4u-actransformacion-2026-12-11/image-credits.md`, `decks/cth-air4u-actransformacion-2026-12-11/index.html`, `decks/cth-air4u-actransformacion-2026-12-11/logos/cleantechhub.svg`, `decks/cth-air4u-actransformacion-2026-12-11/logos/datalab-logo.svg`, `decks/cth-air4u-actransformacion-2026-12-11/review/capture.mjs`, `decks/cth-air4u-actransformacion-2026-12-11/review/hashes.txt`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-01.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-02.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-03.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-04.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-05.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-06.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-07.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-08.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-09.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-10.png`, `decks/cth-air4u-actransformacion-2026-12-11/review/slide-11.png`
+- **gideonblaauw-creator/climate-commons-mcp#1**: `.github/workflows/ci.yml`, `CONTRIBUTING.md`, `README.md`, `SPEC.md`, `docs/JOBS.md`, `docs/SPEC-v2.md`, `docs/ai-use-policy.md`, `eslint.config.js`, `package.json`, `packages/core/package.json`, `packages/core/src/envelope.ts`, `packages/core/src/http-server.ts`, `packages/core/src/index.ts`, `packages/core/src/ledger-hash.ts`, `packages/core/tsconfig.json`, `packages/core/vitest.config.ts`, `packages/mcp-server/package.json`, `packages/mcp-server/src/main.ts`, `packages/mcp-server/src/register-tools.ts`, `packages/mcp-server/tsconfig.json`, `packages/mcp-server/vitest.config.ts`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `prettier.config.js`, `reference/origo-mcp/README.md`, `reference/origo-mcp/index.ts`, `reference/origo-mcp/package.json`, `reference/origo-mcp/tsconfig.json`, `schemas/dcat-record-stub.json`, `schemas/provenance-envelope.json`, `scripts/validate-schemas.mjs`, `tests/contract/mcp-tools.snap.json`, `tests/contract/mcp-tools.test.ts`, `tests/fixtures/envelope/happy.json`, `tests/fixtures/envelope/incomplete.json`, `tests/unit/envelope.test.ts`, `tests/unit/http-server.test.ts`, `tests/unit/ledger-hash.test.ts`, `tsconfig.base.json`
+- **gideonblaauw-creator/cth-datalab#82**: `api/tests/test_gated_static.py`, `app/app/js/datalab-showcase-home.js`, `data/showcase-index-4.0.0.json`, `data/showcase-index-4.1.0.json`, `data/versions/showcase-index-4.0.0.json`, `data/versions/showcase-index-4.1.0.json`, `deploy/Caddyfile.example`, `deploy/DEPLOY.md`, `docs/copy-risk/A8-4-FINDINGS.md`, `docs/review/a8-4/vitrina-datalab-after.png`, `docs/review/a8-4/vitrina-datalab-before.png`, `docs/review/a8-4/vitrina-home-local.png`, `pipeline/showcase_versioning.py`
+- **gideonblaauw-creator/cth-datalab#83**: `app/app/css/phase0-public.css`, `app/app/js/map-first-home.js`, `app/app/js/phase0-public-shell.js`, `app/data-base/index.html`, `app/data-dashboard/index.html`, `app/data-flows/index.html`, `app/datathon-demo/index.html`, `app/living-lab/index.html`, `docs/review/a8-3/DEPLOY.md`, `docs/review/a8-3/INVENTORY.md`, `docs/review/a8-3/capture_before_live.py`, `docs/review/a8-3/capture_home.py`, `docs/review/a8-3/capture_review.py`, `docs/review/a8-3/home-after-1440x900.png`, `docs/review/a8-3/home-after-390x844.png`, `docs/review/a8-3/home-before-1440x900.png`, `docs/review/a8-3/home-before-390x844.png`, `docs/review/a8-3/living-lab-after-1440x900.png`, `docs/review/a8-3/living-lab-after-390x844.png`, `docs/review/a8-3/living-lab-before-1440x900.png`, `docs/review/a8-3/living-lab-before-390x844.png`, `docs/review/a8-3/verify_a83.py`
+- **gideonblaauw-creator/cth-datalab#87**: `pilots/manifest-bogota-2026-12/CHECKER.md`, `pilots/manifest-bogota-2026-12/REPORT.md`, `pilots/manifest-bogota-2026-12/build-log.md`, `pilots/manifest-bogota-2026-12/gpu-quote.md`, `pilots/manifest-bogota-2026-12/labels_visible_v3.json`, `pilots/manifest-bogota-2026-12/manifest.json`, `pilots/manifest-bogota-2026-12/render.sh`, `pilots/manifest-bogota-2026-12/sources.json`, `pilots/manifest-bogota-2026-12/stills/shot_film_00.40.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_02.50.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_03.60.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_04.50.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_06.50.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_08.20.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_09.00.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_10.80.jpg`, `pilots/manifest-bogota-2026-12/stills/shot_film_11.50.jpg`, `pilots/manifest-bogota-2026-12/stills/stills-sheet.jpg`
 - **gideonblaauw-creator/cth-nexus#127**: `docs/colombia-mapping/CHECKER_REPORT.md`, `docs/colombia-mapping/FINAL_RECHECK.md`, `docs/colombia-mapping/RECHECK_REPORT.md`
 - **gideonblaauw-creator/cth-nexus#128**: `onepagers/sites/air4u/assets/hero.jpg`, `onepagers/sites/air4u/assets/logo-air4u.png`, `onepagers/sites/air4u/assets/team/miguel.png`, `onepagers/sites/air4u/index.html`
 - **gideonblaauw-creator/cth-nexus#129**: `docs/air4u/CHECKER_REPORT.md`, `docs/air4u/checker-screenshots/desktop-1280x800-en.png`, `docs/air4u/checker-screenshots/desktop-1280x800-es.png`, `docs/air4u/checker-screenshots/mobile-390x844-en.png`, `docs/air4u/checker-screenshots/mobile-390x844-es.png`
@@ -114,45 +167,81 @@ Gideon GO'd PRs (`cth-plugin` #241, #242, #243, #245, #246) are ordered first wh
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 202 | Blender CPU pilot: Mompox twin explainer clip | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/202) | 14 |
+| `gideonblaauw-creator/climate-commons-mcp` | 2 | Wave 2 Lane C: Datalab adapter (J12–J13) | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/2) | 16 |
 
 ### Batch 1 — wave 4
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 212 | SIGRA × Air4U deck — slide 4 maturity table PDF fix | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/212) | 100 |
+| `gideonblaauw-creator/climate-commons-mcp` | 3 | Wave 2 Lane D: J14–J18 raster cache + EU connectors (CDS, JRC, EEA) | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/3) | 25 |
 
 ### Batch 1 — wave 5
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 213 | AGV Open Market × CTH Datalab deck (draft, public unlisted, no deploy) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/213) | 95 |
+| `gideonblaauw-creator/climate-commons-mcp` | 4 | Wave 2 Lane E: Worker IPC + GFW Hansen + deforestation_check (J19–J22) | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/4) | 25 |
 
 ### Batch 1 — wave 6
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 229 | docs: arena competing-Hands protocol (DO NOT MERGE until #227) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/229) | 5 |
+| `gideonblaauw-creator/climate-commons-mcp` | 5 | Wave 2 Lane F: CKAN + IDEAM adapters and J25 MCP tools (J23–J25) | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/5) | 31 |
 
 ### Batch 1 — wave 7
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 230 | docs: AGENT-CHATTER CAP protocol (Gideon GO 3 Dec 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/230) | 3 |
+| `gideonblaauw-creator/climate-commons-mcp` | 6 | Wave 2 integration: J12-J25 | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/6) | 85 |
 
 ### Batch 1 — wave 8
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 231 | docs: USAGE BRAKE routine spec (spec only, Gideon GO 3 Dec 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/231) | 3 |
+| `gideonblaauw-creator/climate-commons-mcp` | 7 | Wave 3 (lane G): J26–J29 ship — docs, README, health parity, CHANGELOG prep | [PR](https://github.com/gideonblaauw-creator/climate-commons-mcp/pull/7) | 16 |
 
 ### Batch 1 — wave 9
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 232 | docs: FRESH-CHAT HANDOFF protocol (Gideon GO 3 Dec 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/232) | 5 |
+| `gideonblaauw-creator/cth-plugin` | 202 | Blender CPU pilot: Mompox twin explainer clip | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/202) | 14 |
 
 ### Batch 1 — wave 10
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 212 | SIGRA × Air4U deck — slide 4 maturity table PDF fix | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/212) | 100 |
+
+### Batch 1 — wave 11
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 213 | AGV Open Market × CTH Datalab deck (draft, public unlisted, no deploy) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/213) | 95 |
+
+### Batch 1 — wave 12
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 229 | docs: arena competing-Hands protocol (DO NOT MERGE until #227) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/229) | 5 |
+
+### Batch 1 — wave 13
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 230 | docs: AGENT-CHATTER CAP protocol (Gideon GO 3 Dec 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/230) | 3 |
+
+### Batch 1 — wave 14
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 231 | docs: USAGE BRAKE routine spec (spec only, Gideon GO 3 Dec 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/231) | 3 |
+
+### Batch 1 — wave 15
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 232 | docs: FRESH-CHAT HANDOFF protocol (Gideon GO 3 Dec 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/232) | 5 |
+
+### Batch 1 — wave 16
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
@@ -164,6 +253,17 @@ Gideon GO'd PRs (`cth-plugin` #241, #242, #243, #245, #246) are ordered first wh
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
+| `gideonblaauw-creator/air4u-brandbook` | 1 | Air4U brand book DRAFT (BORRADOR · pendiente aprobación Air4U) | [PR](https://github.com/gideonblaauw-creator/air4u-brandbook/pull/1) | 92 |
+| `gideonblaauw-creator/cth-datalab` | 59 | Add FEATURE-MAP.md for the Datalab app (routes, gates, verify) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/59) | 1 |
+| `gideonblaauw-creator/cth-datalab` | 60 | Air4U Living Lab: data card + share-back pack (synthetic, no reload) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/60) | 5 |
+| `gideonblaauw-creator/cth-datalab` | 62 | fix(demo-nov24): drop loading panel in ensurePanel so unlock form binds | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/62) | 1 |
+| `gideonblaauw-creator/cth-datalab` | 66 | Runbook YouTube Live del 24 nov (Externado), GO de creación detenido | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/66) | 1 |
+| `gideonblaauw-creator/cth-datalab` | 67 | Draft Spanish communications for the 24 Nov event | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/67) | 1 |
+| `gideonblaauw-creator/cth-datalab` | 68 | Draft Spanish Datatón page for 24 Nov | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/68) | 8 |
+| `gideonblaauw-creator/cth-datalab` | 69 | Draft Datatón cards for 24 Nov | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/69) | 26 |
+| `gideonblaauw-creator/cth-datalab` | 70 | Draft English personal posts for 24 Nov (do not send) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/70) | 1 |
+| `gideonblaauw-creator/cth-datalab` | 76 | Air4U datathon view 5: Open Air Sandbox registration card | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/76) | 3 |
+| `gideonblaauw-creator/cth-datalab` | 81 | Mompox Living Lab — gemelo digital (piloto, staging) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/81) | 41 |
 | `gideonblaauw-creator/cth-matters` | 176 | AuRA: borrador propuesta Female Climate Founders (nov 2026) | [PR](https://github.com/gideonblaauw-creator/cth-matters/pull/176) | 2 |
 | `gideonblaauw-creator/cth-matters` | 177 | AuRA desk: pack evidencia Cubo Social (nov 2026) | [PR](https://github.com/gideonblaauw-creator/cth-matters/pull/177) | 7 |
 | `gideonblaauw-creator/cth-matters` | 178 | Org map v2: two harnesses (Blaauw + CTH) with BMC gaps | [PR](https://github.com/gideonblaauw-creator/cth-matters/pull/178) | 5 |
@@ -216,44 +316,54 @@ Gideon GO'd PRs (`cth-plugin` #241, #242, #243, #245, #246) are ordered first wh
 | `gideonblaauw-creator/cth-plugin` | 193 | Draft: NVIDIA VC Alliance application answers (CleantechHUB) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/193) | 1 |
 | `gideonblaauw-creator/cth-plugin` | 194 | Zidi MEG deck Fix-4 — full-bleed, flips, v4 review PDF (Gideon 27 Nov) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/194) | 100 |
 | `gideonblaauw-creator/cth-plugin` | 195 | Draft: EO RAP Pacífico reveal deck (30 nov 2026, gated) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/195) | 24 |
+| `gideonblaauw-creator/gina-travels` | 1 | Family passcode + read-only follow links | [PR](https://github.com/gideonblaauw-creator/gina-travels/pull/1) | 18 |
+| `gideonblaauw-creator/teclogi-financial-model` | 2 | Evaluate the Innovbo November 2026 model as a new scenario | [PR](https://github.com/gideonblaauw-creator/teclogi-financial-model/pull/2) | 9 |
+| `gideonblaauw-creator/teclogi-financial-model` | 3 | Price the EcoEnterprises term sheet against encoded GAWA | [PR](https://github.com/gideonblaauw-creator/teclogi-financial-model/pull/3) | 7 |
+| `gideonblaauw-creator/teclogi-monday` | 5 | Draft: Otrosí No. 1 integrado para revisión (30 Nov 2026) | [PR](https://github.com/gideonblaauw-creator/teclogi-monday/pull/5) | 6 |
 
 ### Batch 2 — wave 2
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 99 | harness: require Proof before READY on tickets (Gideon 2 Nov 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/99) | 7 |
+| `gideonblaauw-creator/cth-datalab` | 75 | Record deployed Datatón static files (app/dataton evidence) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/75) | 8 |
 
 ### Batch 2 — wave 3
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 101 | Deck brand guard CI for decks/** PRs | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/101) | 11 |
+| `gideonblaauw-creator/cth-plugin` | 99 | harness: require Proof before READY on tickets (Gideon 2 Nov 2026) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/99) | 7 |
 
 ### Batch 2 — wave 4
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 135 | Datathon / Earth Observatory social assets + expanded comms kit | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/135) | 100 |
+| `gideonblaauw-creator/cth-plugin` | 101 | Deck brand guard CI for decks/** PRs | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/101) | 11 |
 
 ### Batch 2 — wave 5
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 153 | fix(reveal): library real-deck mode unblocks FODESEP deck | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/153) | 39 |
+| `gideonblaauw-creator/cth-plugin` | 135 | Datathon / Earth Observatory social assets + expanded comms kit | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/135) | 100 |
 
 ### Batch 2 — wave 6
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 165 | babo-wa: group create, description, invite and meta routes | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/165) | 6 |
+| `gideonblaauw-creator/cth-plugin` | 153 | fix(reveal): library real-deck mode unblocks FODESEP deck | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/153) | 39 |
 
 ### Batch 2 — wave 7
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
-| `gideonblaauw-creator/cth-plugin` | 168 | SOP: Infra reorg to Control Tower + Engine Room, Autopilot, Vault, Toolbox; Hand | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/168) | 11 |
+| `gideonblaauw-creator/cth-plugin` | 165 | babo-wa: group create, description, invite and meta routes | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/165) | 6 |
 
 ### Batch 2 — wave 8
+
+| Repo | # | Title | Link | Files |
+|------|--:|-------|------|------:|
+| `gideonblaauw-creator/cth-plugin` | 168 | SOP: Infra reorg to Control Tower + Engine Room, Autopilot, Vault, Toolbox; Hand | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/168) | 11 |
+
+### Batch 2 — wave 9
 
 | Repo | # | Title | Link | Files |
 |------|--:|-------|------|------:|
@@ -264,11 +374,39 @@ Gideon GO'd PRs (`cth-plugin` #241, #242, #243, #245, #246) are ordered first wh
 | Repo | # | Title | mergeStateStatus | Link |
 |------|--:|-------|------------------|------|
 | `gideonblaauw-creator/cth-nexus` | 83 | Ecosystem: Nature Challenges label + challenge area selector | DIRTY | [PR](https://github.com/gideonblaauw-creator/cth-nexus/pull/83) |
+| `gideonblaauw-creator/sustenttia-v2` | 4 | feat: access / security / Word-first hold (PR #3) | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/4) |
+| `gideonblaauw-creator/sustenttia-v2` | 7 | test: PR #3 client-flow suite (no UI, no scoring change) | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/7) |
+| `gideonblaauw-creator/sustenttia-v2` | 13 | Document live Caddy product block; ensure-only merge; DNS ru | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/13) |
+| `gideonblaauw-creator/sustenttia-v2` | 22 | feat: Wompi keys sidebar on VPS admin panel | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/22) |
+| `gideonblaauw-creator/sustenttia-v2` | 28 | GoDaddy plan buttons → app checkout (JS fix + marketing prox | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/28) |
+| `gideonblaauw-creator/sustenttia-v2` | 42 | fix: reset VPS checkout when deploy diverges from main | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/42) |
+| `gideonblaauw-creator/sustenttia-v2` | 44 | Round 4 session-bench: Word + PDF publish for dashboard | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/44) |
+| `gideonblaauw-creator/sustenttia-v2` | 54 | R7–R12 comparative study: table, 120 samples, ranking (do no | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/54) |
+| `gideonblaauw-creator/sustenttia-v2` | 57 | fix: clean untracked VPS files before deploy sync | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/57) |
+| `gideonblaauw-creator/sustenttia-v2` | 70 | feat(desk): grok-4.6 depth-bench reports (esqueleto + Spanis | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/70) |
+| `gideonblaauw-creator/sustenttia-v2` | 88 | Ticket 3C: Live hybrid 4-co bench + public Vercel HITL pack  | DIRTY | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/88) |
 
 ## Conflict risk if merged out of order (same repo, overlapping files)
 
-Total overlapping pairs in same base group: 113. Non-conflicting pairs listed (max 80):
+Total overlapping pairs in same base group: 151. Non-conflicting pairs listed (max 80):
 
+- climate-commons-mcp#3 ↔ climate-commons-mcp#2 — shared: pnpm-lock.yaml, pnpm-workspace.yaml
+- climate-commons-mcp#4 ↔ climate-commons-mcp#3 — shared: packages/core/src/index.ts, pnpm-lock.yaml, pnpm-workspace.yaml
+- climate-commons-mcp#4 ↔ climate-commons-mcp#2 — shared: packages/mcp-server/package.json, packages/mcp-server/src/register-tools.ts, packages/mcp-server/vitest.config.ts, pnpm-lock.yaml, pnpm-workspace.yaml (+1 more)
+- climate-commons-mcp#5 ↔ climate-commons-mcp#4 — shared: packages/mcp-server/package.json, packages/mcp-server/src/register-tools.ts, packages/mcp-server/vitest.config.ts, pnpm-lock.yaml, pnpm-workspace.yaml (+1 more)
+- climate-commons-mcp#5 ↔ climate-commons-mcp#3 — shared: pnpm-lock.yaml, pnpm-workspace.yaml
+- climate-commons-mcp#5 ↔ climate-commons-mcp#2 — shared: packages/mcp-server/package.json, packages/mcp-server/src/register-tools.ts, packages/mcp-server/vitest.config.ts, pnpm-lock.yaml, pnpm-workspace.yaml (+1 more)
+- climate-commons-mcp#6 ↔ climate-commons-mcp#5 — shared: packages/adapters/ckan/package.json, packages/adapters/ckan/src/adapter.ts, packages/adapters/ckan/src/client.ts, packages/adapters/ckan/src/index.ts, packages/adapters/ckan/src/types.ts (+26 more)
+- climate-commons-mcp#6 ↔ climate-commons-mcp#4 — shared: deploy/systemd/ccmcp-worker.service.example, packages/adapters/gfw-hansen/package.json, packages/adapters/gfw-hansen/python/read_fixture_tile.py, packages/adapters/gfw-hansen/src/index.ts, packages/adapters/gfw-hansen/tsconfig.json (+20 more)
+- climate-commons-mcp#6 ↔ climate-commons-mcp#3 — shared: packages/adapters/copernicus-cds/package.json, packages/adapters/copernicus-cds/src/client.ts, packages/adapters/copernicus-cds/src/index.ts, packages/adapters/copernicus-cds/tests/client.test.ts, packages/adapters/copernicus-cds/tsconfig.json (+20 more)
+- climate-commons-mcp#6 ↔ climate-commons-mcp#2 — shared: packages/adapters/datalab/package.json, packages/adapters/datalab/src/client.ts, packages/adapters/datalab/src/index.ts, packages/adapters/datalab/tsconfig.json, packages/adapters/datalab/vitest.config.ts (+11 more)
+- cth-datalab#29 ↔ cth-datalab#26 — shared: .gitignore
+- cth-datalab#36 ↔ cth-datalab#30 — shared: docs/air4u-sandbox/control-flow-proposal.md, living-lab/air4u-sandbox/docs/stage-decomposition.md
+- cth-datalab#45 ↔ cth-datalab#44 — shared: decks/air4u-sandbox-proposal/index.html, decks/air4u-sandbox-proposal/v2/m3-slides.html
+- cth-datalab#47 ↔ cth-datalab#45 — shared: decks/air4u-sandbox-proposal/index.html, decks/air4u-sandbox-proposal/v2/PLAN-M2.md, decks/air4u-sandbox-proposal/v2/m1-slides.html, decks/air4u-sandbox-proposal/v2/m2-slides.html, decks/air4u-sandbox-proposal/v2/m2.css (+5 more)
+- cth-datalab#47 ↔ cth-datalab#44 — shared: decks/air4u-sandbox-proposal/index.html, decks/air4u-sandbox-proposal/v2/m3-slides.html, decks/air4u-sandbox-proposal/v2/m3.css
+- cth-datalab#75 ↔ cth-datalab#68 — shared: app/dataton/README.md, app/dataton/fonts/OFL.txt, app/dataton/fonts/OpenSans-Regular.ttf, app/dataton/fonts/OpenSans-SemiBold.ttf, app/dataton/fonts/TitilliumWeb-Bold.ttf (+3 more)
+- cth-datalab#76 ↔ cth-datalab#27 — shared: app/app/index.html
 - cth-matters#9 ↔ cth-matters#10 — shared: sustenttia-build-progress-20260914/GIDEON-DESK-NOTE.md, sustenttia-build-progress-20260914/index.html, sustenttia-build-progress-20260914/vercel.json
 - cth-nexus#58 ↔ cth-nexus#59 — shared: nexus-assets/nexus-latam-map.js, static/ecosystem/ecosystem.js
 - cth-nexus#58 ↔ cth-nexus#60 — shared: nexus-assets/nexus-latam-map.js, static/ecosystem/data/actors.json, static/ecosystem/data/relations.json, static/ecosystem/ecosystem.js
@@ -332,23 +470,6 @@ Total overlapping pairs in same base group: 113. Non-conflicting pairs listed (m
 - cth-plugin#60 ↔ cth-plugin#214 — shared: skills/harness/references/hands-ticket-hard.md
 - cth-plugin#61 ↔ cth-plugin#67 — shared: CHANGELOG.md, skills/harness/SKILL.md
 - cth-plugin#61 ↔ cth-plugin#99 — shared: skills/harness/SKILL.md, skills/harness/references/skill-toolkit.json
-- cth-plugin#61 ↔ cth-plugin#141 — shared: CHANGELOG.md
-- cth-plugin#61 ↔ cth-plugin#168 — shared: skills/harness/SKILL.md
-- cth-plugin#61 ↔ cth-plugin#170 — shared: CHANGELOG.md
-- cth-plugin#67 ↔ cth-plugin#99 — shared: skills/harness/SKILL.md, skills/harness/references/hands-ticket-hard.md, tickets/TEMPLATE.md
-- cth-plugin#67 ↔ cth-plugin#141 — shared: CHANGELOG.md, skills/infrastructure-comms/SKILL.md
-- cth-plugin#67 ↔ cth-plugin#168 — shared: skills/harness/SKILL.md, skills/harness/references/hands-ticket-hard.md, skills/infrastructure-comms/SKILL.md, tickets/TEMPLATE.md
-- cth-plugin#67 ↔ cth-plugin#170 — shared: CHANGELOG.md, skills/infrastructure-comms/SKILL.md
-- cth-plugin#67 ↔ cth-plugin#214 — shared: skills/harness/references/hands-ticket-hard.md
-- cth-plugin#67 ↔ cth-plugin#227 — shared: tickets/TEMPLATE.md
-- cth-plugin#67 ↔ cth-plugin#239 — shared: tickets/TEMPLATE.md
-- cth-plugin#70 ↔ cth-plugin#85 — shared: archive/rein-hubs/comms-package/fonts/Lora-OFL.txt, archive/rein-hubs/comms-package/fonts/Lora-Regular.ttf, archive/rein-hubs/comms-package/fonts/Poppins-Bold.ttf, archive/rein-hubs/comms-package/fonts/Poppins-OFL.txt, archive/rein-hubs/comms-package/two-pagers/assets/logos/rein-white-orange.png (+1 more)
-- cth-plugin#75 ↔ cth-plugin#76 — shared: archive/rein-hubs/ncuk-dataroom/PLAN.md
-- cth-plugin#81 ↔ cth-plugin#85 — shared: archive/rein-hubs/ncuk-dataroom/mockup/sidebar-mockup.html, archive/rein-hubs/ncuk-dataroom/mockup/sidebar-mockup.png
-- cth-plugin#99 ↔ cth-plugin#168 — shared: skills/harness/SKILL.md, skills/harness/references/hands-ticket-hard.md, tickets/TEMPLATE.md
-- cth-plugin#99 ↔ cth-plugin#214 — shared: skills/harness/references/hands-ticket-hard.md
-- cth-plugin#99 ↔ cth-plugin#227 — shared: tickets/TEMPLATE.md
-- cth-plugin#99 ↔ cth-plugin#239 — shared: tickets/TEMPLATE.md
 
 ## Dependency chains (from PR title/body + known edges)
 
@@ -365,10 +486,42 @@ Counts by repo:
 
 - `gideonblaauw-creator/cth-plugin`: 45
 - `gideonblaauw-creator/cth-matters`: 32
+- `gideonblaauw-creator/cth-datalab`: 27
 - `gideonblaauw-creator/cth-nexus`: 19
+- `gideonblaauw-creator/sustenttia-v2`: 17
+- `gideonblaauw-creator/teclogi-monday`: 4
+- `gideonblaauw-creator/runupholdings-matters`: 3
+- `gideonblaauw-creator/mubon-workshop`: 1
 
 | Repo | # | Updated | Title | Link |
 |------|--:|---------|-------|------|
+| `gideonblaauw-creator/cth-datalab` | 7 | 2026-10-13 | Draft: CLP Colombia gate scorecard (HITL, do not d | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/7) |
+| `gideonblaauw-creator/cth-datalab` | 26 | 2026-10-16 | Closed Air4U living-lab sandbox (synthetic data on | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/26) |
+| `gideonblaauw-creator/cth-datalab` | 27 | 2026-10-17 | Stage Datalab on self-hosted Appwrite without swit | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/27) |
+| `gideonblaauw-creator/cth-datalab` | 28 | 2026-10-18 | Add Air4U closed sandbox architecture diagram (v2) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/28) |
+| `gideonblaauw-creator/cth-datalab` | 29 | 2026-10-18 | Add an English-only datathon curriculum PDF | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/29) |
+| `gideonblaauw-creator/cth-datalab` | 30 | 2026-10-18 | docs(air4u): control-flow proposal and stage decom | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/30) |
+| `gideonblaauw-creator/cth-datalab` | 31 | 2026-10-18 | docs: remove client name from Datathon lesson | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/31) |
+| `gideonblaauw-creator/cth-datalab` | 32 | 2026-10-18 | Add Air4U closed sandbox interactive wire | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/32) |
+| `gideonblaauw-creator/cth-datalab` | 33 | 2026-10-18 | fix: remove client name (for PR #29) | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/33) |
+| `gideonblaauw-creator/cth-datalab` | 34 | 2026-10-18 | Draft concept note v2: Earth Observatory on Geels’ | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/34) |
+| `gideonblaauw-creator/cth-datalab` | 36 | 2026-10-19 | Propuesta del sandbox cerrado Air4U (tablero HTML  | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/36) |
+| `gideonblaauw-creator/cth-datalab` | 37 | 2026-10-19 | Earth Observatory concept-note deck | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/37) |
+| `gideonblaauw-creator/cth-datalab` | 38 | 2026-10-19 | Quote unquoted commas in observatories.csv overlap | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/38) |
+| `gideonblaauw-creator/cth-datalab` | 39 | 2026-10-19 | Plan the move of teclogi-financial-model to apps.c | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/39) |
+| `gideonblaauw-creator/cth-datalab` | 40 | 2026-10-19 | Plan: move Mubon workshop off Vercel (no live chan | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/40) |
+| `gideonblaauw-creator/cth-datalab` | 42 | 2026-10-19 | Air4U deck v2 check: fail on fit, print, cover, an | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/42) |
+| `gideonblaauw-creator/cth-datalab` | 43 | 2026-10-20 | Earth Observatory deck: L1 Bruto, L2 Limpio, L3 Li | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/43) |
+| `gideonblaauw-creator/cth-datalab` | 44 | 2026-10-20 | Add the CTH sandbox fee structure slide | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/44) |
+| `gideonblaauw-creator/cth-datalab` | 45 | 2026-10-20 | Name Air4U deck layers L1 Bruto, L2 Limpio, and L3 | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/45) |
+| `gideonblaauw-creator/cth-datalab` | 47 | 2026-10-20 | Assemble the fully updated Air4U sandbox proposal | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/47) |
+| `gideonblaauw-creator/cth-datalab` | 48 | 2026-10-20 | Protocol check of the Air4U sandbox deck | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/48) |
+| `gideonblaauw-creator/cth-datalab` | 49 | 2026-10-20 | Air4U Climate Data Sandbox v5 proposal | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/49) |
+| `gideonblaauw-creator/cth-datalab` | 50 | 2026-10-21 | Research: is flows → sets → dashboards a peer patt | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/50) |
+| `gideonblaauw-creator/cth-datalab` | 51 | 2026-10-21 | Four house-diagram directions for the Earth Observ | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/51) |
+| `gideonblaauw-creator/cth-datalab` | 54 | 2026-10-26 | LinkedIn pain-point notes for GEB, EPM, Enel, ISA  | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/54) |
+| `gideonblaauw-creator/cth-datalab` | 55 | 2026-10-29 | docs: pack demo cuatro sandboxes Datalab + chequeo | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/55) |
+| `gideonblaauw-creator/cth-datalab` | 56 | 2026-10-29 | GEB vitrina borrador + tabla factores emisión UPME | [PR](https://github.com/gideonblaauw-creator/cth-datalab/pull/56) |
 | `gideonblaauw-creator/cth-matters` | 1 | 2026-08-21 | Park CCB-Bucaramanga proposal inventory (Drive + A | [PR](https://github.com/gideonblaauw-creator/cth-matters/pull/1) |
 | `gideonblaauw-creator/cth-matters` | 2 | 2026-08-21 | Rebuild Behold invoice from INV-7; number [PENDIEN | [PR](https://github.com/gideonblaauw-creator/cth-matters/pull/2) |
 | `gideonblaauw-creator/cth-matters` | 4 | 2026-08-25 | GRP 2026 full proposal first draft for PASO review | [PR](https://github.com/gideonblaauw-creator/cth-matters/pull/4) |
@@ -465,8 +618,67 @@ Counts by repo:
 | `gideonblaauw-creator/cth-plugin` | 134 | 2026-11-04 | Datalab brand book (Nov 2026) — draft | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/134) |
 | `gideonblaauw-creator/cth-plugin` | 135 | 2026-11-04 | Datathon / Earth Observatory social assets + expan | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/135) |
 | `gideonblaauw-creator/cth-plugin` | 136 | 2026-11-04 | Earth Observatory logo concepts (internal review) | [PR](https://github.com/gideonblaauw-creator/cth-plugin/pull/136) |
+| `gideonblaauw-creator/mubon-workshop` | 7 | 2026-10-17 | Move the Mubon workshop onto self-hosted Appwrite | [PR](https://github.com/gideonblaauw-creator/mubon-workshop/pull/7) |
+| `gideonblaauw-creator/runupholdings-matters` | 4 | 2026-10-18 | AIC LinkedIn drafts: DeveloperWeek 2027 + AI DevWo | [PR](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/4) |
+| `gideonblaauw-creator/runupholdings-matters` | 5 | 2026-10-18 | AIC LinkedIn drafts: The AI Frontier (Jan 2027) | [PR](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/5) |
+| `gideonblaauw-creator/runupholdings-matters` | 6 | 2026-10-18 | AIC LinkedIn drafts for NVIDIA GTC 2027 | [PR](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/6) |
+| `gideonblaauw-creator/sustenttia-v2` | 4 | 2026-08-19 | feat: access / security / Word-first hold (PR #3) | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/4) |
+| `gideonblaauw-creator/sustenttia-v2` | 7 | 2026-08-19 | test: PR #3 client-flow suite (no UI, no scoring c | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/7) |
+| `gideonblaauw-creator/sustenttia-v2` | 8 | 2026-08-19 | docs: pack visual del flujo cliente (Fillout + HTM | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/8) |
+| `gideonblaauw-creator/sustenttia-v2` | 13 | 2026-08-21 | Document live Caddy product block; ensure-only mer | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/13) |
+| `gideonblaauw-creator/sustenttia-v2` | 22 | 2026-08-26 | feat: Wompi keys sidebar on VPS admin panel | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/22) |
+| `gideonblaauw-creator/sustenttia-v2` | 28 | 2026-08-26 | GoDaddy plan buttons → app checkout (JS fix + mark | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/28) |
+| `gideonblaauw-creator/sustenttia-v2` | 34 | 2026-09-01 | docs: Juan case library ingest readiness audit | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/34) |
+| `gideonblaauw-creator/sustenttia-v2` | 42 | 2026-09-02 | fix: reset VPS checkout when deploy diverges from  | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/42) |
+| `gideonblaauw-creator/sustenttia-v2` | 44 | 2026-09-02 | Round 4 session-bench: Word + PDF publish for dash | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/44) |
+| `gideonblaauw-creator/sustenttia-v2` | 54 | 2026-09-03 | R7–R12 comparative study: table, 120 samples, rank | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/54) |
+| `gideonblaauw-creator/sustenttia-v2` | 57 | 2026-09-04 | fix: clean untracked VPS files before deploy sync | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/57) |
+| `gideonblaauw-creator/sustenttia-v2` | 62 | 2026-09-09 | fix(benchmark): delete grey sector position track  | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/62) |
+| `gideonblaauw-creator/sustenttia-v2` | 63 | 2026-09-09 | Client review bench 2026-09-09: findings token fix | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/63) |
+| `gideonblaauw-creator/sustenttia-v2` | 64 | 2026-09-10 | Client feedback traceability Excel (Sep 2026 revie | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/64) |
+| `gideonblaauw-creator/sustenttia-v2` | 70 | 2026-09-15 | feat(desk): grok-4.6 depth-bench reports (esquelet | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/70) |
+| `gideonblaauw-creator/sustenttia-v2` | 88 | 2026-09-23 | Ticket 3C: Live hybrid 4-co bench + public Vercel  | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/88) |
+| `gideonblaauw-creator/sustenttia-v2` | 138 | 2026-10-15 | docs: sesión de entrega HTML (15 oct 2026) para fu | [PR](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/138) |
+| `gideonblaauw-creator/teclogi-monday` | 1 | 2026-09-25 | Research: freight WC similar deals & investors (20 | [PR](https://github.com/gideonblaauw-creator/teclogi-monday/pull/1) |
+| `gideonblaauw-creator/teclogi-monday` | 2 | 2026-09-25 | Research: LatAm WC / embedded lending similar deal | [PR](https://github.com/gideonblaauw-creator/teclogi-monday/pull/2) |
+| `gideonblaauw-creator/teclogi-monday` | 3 | 2026-09-25 | Global freight finance comps: 14 NEW deals + inves | [PR](https://github.com/gideonblaauw-creator/teclogi-monday/pull/3) |
+| `gideonblaauw-creator/teclogi-monday` | 4 | 2026-09-25 | HITL workbook: similar deals + NEW investors for G | [PR](https://github.com/gideonblaauw-creator/teclogi-monday/pull/4) |
 
 ## Fold-or-review bucket (October 2026 and older)
+
+### `gideonblaauw-creator/babo-wa` (1 PRs)
+
+- #1 (2026-10-30, draft=False) — still needed — non-draft; review for relevance — [Add POST /send-document for outbox file delivery](https://github.com/gideonblaauw-creator/babo-wa/pull/1)
+
+### `gideonblaauw-creator/cth-datalab` (27 PRs)
+
+- #7 (2026-10-13, draft=True) — close candidate (stale draft) — [Draft: CLP Colombia gate scorecard (HITL, do not deploy)](https://github.com/gideonblaauw-creator/cth-datalab/pull/7)
+- #26 (2026-10-16, draft=True) — close candidate (stale draft) — [Closed Air4U living-lab sandbox (synthetic data only)](https://github.com/gideonblaauw-creator/cth-datalab/pull/26)
+- #27 (2026-10-17, draft=True) — close candidate (stale draft) — [Stage Datalab on self-hosted Appwrite without switching the live host](https://github.com/gideonblaauw-creator/cth-datalab/pull/27)
+- #28 (2026-10-18, draft=True) — close candidate (stale draft) — [Add Air4U closed sandbox architecture diagram (v2) and interactive HTM](https://github.com/gideonblaauw-creator/cth-datalab/pull/28)
+- #29 (2026-10-18, draft=True) — close candidate (stale draft) — [Add an English-only datathon curriculum PDF](https://github.com/gideonblaauw-creator/cth-datalab/pull/29)
+- #30 (2026-10-18, draft=True) — close candidate (stale draft) — [docs(air4u): control-flow proposal and stage decomposition (draft)](https://github.com/gideonblaauw-creator/cth-datalab/pull/30)
+- #31 (2026-10-18, draft=True) — close candidate (stale draft) — [docs: remove client name from Datathon lesson](https://github.com/gideonblaauw-creator/cth-datalab/pull/31)
+- #32 (2026-10-18, draft=True) — close candidate (stale draft) — [Add Air4U closed sandbox interactive wire](https://github.com/gideonblaauw-creator/cth-datalab/pull/32)
+- #33 (2026-10-18, draft=True) — close candidate (stale draft) — [fix: remove client name (for PR #29)](https://github.com/gideonblaauw-creator/cth-datalab/pull/33)
+- #34 (2026-10-18, draft=True) — close candidate (stale draft) — [Draft concept note v2: Earth Observatory on Geels’ MLP](https://github.com/gideonblaauw-creator/cth-datalab/pull/34)
+- #36 (2026-10-19, draft=True) — close candidate (stale draft) — [Propuesta del sandbox cerrado Air4U (tablero HTML v2)](https://github.com/gideonblaauw-creator/cth-datalab/pull/36)
+- #37 (2026-10-19, draft=True) — close candidate (stale draft) — [Earth Observatory concept-note deck](https://github.com/gideonblaauw-creator/cth-datalab/pull/37)
+- #38 (2026-10-19, draft=True) — close candidate (stale draft) — [Quote unquoted commas in observatories.csv overlap_with_datalab](https://github.com/gideonblaauw-creator/cth-datalab/pull/38)
+- #39 (2026-10-19, draft=True) — close candidate (stale draft) — [Plan the move of teclogi-financial-model to apps.cleantechhub.net](https://github.com/gideonblaauw-creator/cth-datalab/pull/39)
+- #40 (2026-10-19, draft=True) — close candidate (stale draft) — [Plan: move Mubon workshop off Vercel (no live changes)](https://github.com/gideonblaauw-creator/cth-datalab/pull/40)
+- #42 (2026-10-19, draft=True) — close candidate (stale draft) — [Air4U deck v2 check: fail on fit, print, cover, and boards](https://github.com/gideonblaauw-creator/cth-datalab/pull/42)
+- #43 (2026-10-20, draft=True) — close candidate (stale draft) — [Earth Observatory deck: L1 Bruto, L2 Limpio, L3 Listo](https://github.com/gideonblaauw-creator/cth-datalab/pull/43)
+- #44 (2026-10-20, draft=True) — close candidate (stale draft) — [Add the CTH sandbox fee structure slide](https://github.com/gideonblaauw-creator/cth-datalab/pull/44)
+- #45 (2026-10-20, draft=True) — close candidate (stale draft) — [Name Air4U deck layers L1 Bruto, L2 Limpio, and L3 Listo](https://github.com/gideonblaauw-creator/cth-datalab/pull/45)
+- #47 (2026-10-20, draft=True) — close candidate (stale draft) — [Assemble the fully updated Air4U sandbox proposal](https://github.com/gideonblaauw-creator/cth-datalab/pull/47)
+- #48 (2026-10-20, draft=True) — close candidate (stale draft) — [Protocol check of the Air4U sandbox deck](https://github.com/gideonblaauw-creator/cth-datalab/pull/48)
+- #49 (2026-10-20, draft=True) — close candidate (stale draft) — [Air4U Climate Data Sandbox v5 proposal](https://github.com/gideonblaauw-creator/cth-datalab/pull/49)
+- #50 (2026-10-21, draft=True) — close candidate (stale draft) — [Research: is flows → sets → dashboards a peer pattern?](https://github.com/gideonblaauw-creator/cth-datalab/pull/50)
+- #51 (2026-10-21, draft=True) — close candidate (stale draft) — [Four house-diagram directions for the Earth Observatory concept note](https://github.com/gideonblaauw-creator/cth-datalab/pull/51)
+- #54 (2026-10-26, draft=True) — close candidate (stale draft) — [LinkedIn pain-point notes for GEB, EPM, Enel, ISA and Vanti](https://github.com/gideonblaauw-creator/cth-datalab/pull/54)
+- #55 (2026-10-29, draft=True) — close candidate (stale draft) — [docs: pack demo cuatro sandboxes Datalab + chequeo ISA (2026-10-29)](https://github.com/gideonblaauw-creator/cth-datalab/pull/55)
+- #56 (2026-10-29, draft=True) — close candidate (stale draft) — [GEB vitrina borrador + tabla factores emisión UPME/XM (SQLite)](https://github.com/gideonblaauw-creator/cth-datalab/pull/56)
 
 ### `gideonblaauw-creator/cth-matters` (33 PRs)
 
@@ -575,3 +787,59 @@ Counts by repo:
 - #93 (2026-10-29, draft=True) — close candidate (stale draft) — [Rebuild Javeriana Nov–Dec 2026 deck (12 slides, ES/EN)](https://github.com/gideonblaauw-creator/cth-plugin/pull/93)
 - #95 (2026-10-30, draft=True) — close candidate (stale draft) — [Add Atenea BankPro 1200 social card](https://github.com/gideonblaauw-creator/cth-plugin/pull/95)
 - #97 (2026-10-30, draft=False) — still needed — large change; review before fold — [EO Externado v7: Dynamic Intelligence Hub + Colombia startup map](https://github.com/gideonblaauw-creator/cth-plugin/pull/97)
+
+### `gideonblaauw-creator/gideon-tracker` (1 PRs)
+
+- #4 (2026-10-23, draft=False) — still needed — large change; review before fold — [Finish Monday and ActivityWatch collectors; dry-run week Oct 19–23](https://github.com/gideonblaauw-creator/gideon-tracker/pull/4)
+
+### `gideonblaauw-creator/granola-reminder` (4 PRs)
+
+- #1 (2026-10-16, draft=False) — still needed — non-draft; review for relevance — [Add macOS package, signed app build, CI, and bilingual README](https://github.com/gideonblaauw-creator/granola-reminder/pull/1)
+- #2 (2026-10-16, draft=False) — still needed — non-draft; review for relevance — [Add Granola launcher and menu-bar app](https://github.com/gideonblaauw-creator/granola-reminder/pull/2)
+- #3 (2026-10-16, draft=False) — still needed — non-draft; review for relevance — [Add the centred meeting alert panel](https://github.com/gideonblaauw-creator/granola-reminder/pull/3)
+- #4 (2026-10-16, draft=False) — still needed — non-draft; review for relevance — [Add calendar scheduler that alerts five minutes before meetings](https://github.com/gideonblaauw-creator/granola-reminder/pull/4)
+
+### `gideonblaauw-creator/mubon-workshop` (1 PRs)
+
+- #7 (2026-10-17, draft=True) — close candidate (stale draft) — [Move the Mubon workshop onto self-hosted Appwrite](https://github.com/gideonblaauw-creator/mubon-workshop/pull/7)
+
+### `gideonblaauw-creator/runupholdings-matters` (7 PRs)
+
+- #4 (2026-10-18, draft=True) — close candidate (stale draft) — [AIC LinkedIn drafts: DeveloperWeek 2027 + AI DevWorld](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/4)
+- #5 (2026-10-18, draft=True) — close candidate (stale draft) — [AIC LinkedIn drafts: The AI Frontier (Jan 2027)](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/5)
+- #6 (2026-10-18, draft=True) — close candidate (stale draft) — [AIC LinkedIn drafts for NVIDIA GTC 2027](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/6)
+- #7 (2026-10-24, draft=False) — still needed — non-draft; review for relevance — [feat(aic): add LinkedIn survey shortlist scoring script](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/7)
+- #8 (2026-10-24, draft=False) — still needed — large change; review before fold — [AIC encuesta 2026: plantilla benchmark, cuestionario e invitaciones](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/8)
+- #9 (2026-10-27, draft=False) — still needed — large change; review before fold — [feat(aic): self-hosted LimeSurvey CE for 2026 cyber survey](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/9)
+- #10 (2026-10-27, draft=False) — still needed — large change; review before fold — [AIC Frank deck: cybersecurity benchmark & Stanford side event (13 slid](https://github.com/gideonblaauw-creator/runupholdings-matters/pull/10)
+
+### `gideonblaauw-creator/sustenttia-v2` (17 PRs)
+
+- #4 (2026-08-19, draft=True) — close candidate (stale draft) — [feat: access / security / Word-first hold (PR #3)](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/4)
+- #7 (2026-08-19, draft=True) — close candidate (stale draft) — [test: PR #3 client-flow suite (no UI, no scoring change)](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/7)
+- #8 (2026-08-19, draft=True) — close candidate (stale draft) — [docs: pack visual del flujo cliente (Fillout + HTML/PDF/Word)](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/8)
+- #13 (2026-08-21, draft=True) — close candidate (stale draft) — [Document live Caddy product block; ensure-only merge; DNS runbook](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/13)
+- #22 (2026-08-26, draft=True) — close candidate (stale draft) — [feat: Wompi keys sidebar on VPS admin panel](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/22)
+- #28 (2026-08-26, draft=True) — close candidate (stale draft) — [GoDaddy plan buttons → app checkout (JS fix + marketing proxy)](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/28)
+- #34 (2026-09-01, draft=True) — close candidate (stale draft) — [docs: Juan case library ingest readiness audit](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/34)
+- #42 (2026-09-02, draft=True) — close candidate (stale draft) — [fix: reset VPS checkout when deploy diverges from main](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/42)
+- #44 (2026-09-02, draft=True) — close candidate (stale draft) — [Round 4 session-bench: Word + PDF publish for dashboard](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/44)
+- #54 (2026-09-03, draft=True) — close candidate (stale draft) — [R7–R12 comparative study: table, 120 samples, ranking (do not merge)](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/54)
+- #57 (2026-09-04, draft=True) — close candidate (stale draft) — [fix: clean untracked VPS files before deploy sync](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/57)
+- #62 (2026-09-09, draft=True) — close candidate (stale draft) — [fix(benchmark): delete grey sector position track bars](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/62)
+- #63 (2026-09-09, draft=True) — close candidate (stale draft) — [Client review bench 2026-09-09: findings token fix + Vercel pack](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/63)
+- #64 (2026-09-10, draft=True) — close candidate (stale draft) — [Client feedback traceability Excel (Sep 2026 review)](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/64)
+- #70 (2026-09-15, draft=True) — close candidate (stale draft) — [feat(desk): grok-4.6 depth-bench reports (esqueleto + Spanish overlays](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/70)
+- #88 (2026-09-23, draft=True) — close candidate (stale draft) — [Ticket 3C: Live hybrid 4-co bench + public Vercel HITL pack (23 Sep 20](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/88)
+- #138 (2026-10-15, draft=True) — close candidate (stale draft) — [docs: sesión de entrega HTML (15 oct 2026) para fundadores](https://github.com/gideonblaauw-creator/sustenttia-v2/pull/138)
+
+### `gideonblaauw-creator/teclogi-financial-model` (1 PRs)
+
+- #1 (2026-10-23, draft=False) — still needed — non-draft; review for relevance — [Price the GAWA mezzanine term sheet on the Teclogi engine](https://github.com/gideonblaauw-creator/teclogi-financial-model/pull/1)
+
+### `gideonblaauw-creator/teclogi-monday` (4 PRs)
+
+- #1 (2026-09-25, draft=True) — close candidate (stale draft) — [Research: freight WC similar deals & investors (2026-09-24)](https://github.com/gideonblaauw-creator/teclogi-monday/pull/1)
+- #2 (2026-09-25, draft=True) — close candidate (stale draft) — [Research: LatAm WC / embedded lending similar deals (Teclogi IR)](https://github.com/gideonblaauw-creator/teclogi-monday/pull/2)
+- #3 (2026-09-25, draft=True) — close candidate (stale draft) — [Global freight finance comps: 14 NEW deals + investor contacts (2026-0](https://github.com/gideonblaauw-creator/teclogi-monday/pull/3)
+- #4 (2026-09-25, draft=True) — close candidate (stale draft) — [HITL workbook: similar deals + NEW investors for Gideon review (2026-0](https://github.com/gideonblaauw-creator/teclogi-monday/pull/4)
