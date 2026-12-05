@@ -1,0 +1,90 @@
+/* eo-rap-pacifico — case grid + fixed CTH mark on photo slides */
+.reveal .fp-logo-tr {
+  position: absolute;
+  top: 64px;
+  right: 96px;
+  z-index: 3;
+}
+.reveal .fp-logo-tr img {
+  height: 56px;
+  width: auto;
+}
+.reveal .fp-cases {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  align-content: stretch;
+}
+.reveal .fp-cases .fp-card {
+  min-height: 300px;
+}
+.reveal section[data-cth-type="case-cards"] .fp-note--box {
+  font-size: 17px !important;
+  line-height: 1.32;
+  padding: 12px 16px;
+}
+.reveal section[data-cth-type="case-cards"] .fp-cases .fp-card {
+  min-height: 200px;
+  padding: 18px 22px;
+}
+.reveal section[data-cth-type="case-cards"] .fp-card__text {
+  font-size: 20px;
+  line-height: 1.32;
+}
+.reveal section[data-cth-type="case-cards"] .fp-head {
+  margin-bottom: 18px;
+}
+.reveal .fp-showcase-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.reveal .fp-showcase-frame img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 18px;
+  border: 3px solid #b2eefa;
+  background: #0c498a;
+}
+.reveal .fp-section-break {
+  justify-content: center;
+  align-items: flex-start;
+}
+.reveal .fp-section-break .fp-section__num {
+  font-size: 120px;
+  font-weight: 700;
+  color: #9dc384;
+  line-height: 1;
+  margin-bottom: 12px !important;
+}
+.reveal .fp-section-break .fp-title::after {
+  margin-top: 24px;
+}
+.reveal .cth-badge-example,
+.reveal .cth-badge {
+  display: none !important;
+}
+
+.reveal .fp-stats--4.fp-stats--compact .fp-stat {
+  min-height: 300px;
+  padding: 24px 20px 18px;
+}
+.reveal .fp-stats--4.fp-stats--compact .fp-stat__value {
+  font-size: 56px;
+}
+.reveal .fp-stats--4.fp-stats--compact .fp-stat__label {
+  font-size: 20px;
+}
+.reveal section[data-cth-type="stat-band"] .fp-note {
+  font-size: 15px;
+  line-height: 1.28;
+  margin-top: 8px !important;
+  max-width: 1680px;
+}
+.reveal section[data-cth-type="stat-band"] .cth-source {
+  font-size: 14px;
+  line-height: 1.3;
+}

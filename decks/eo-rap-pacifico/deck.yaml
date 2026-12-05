@@ -1,0 +1,110 @@
+# Earth Observatory — RAP Pacífico (hand-built index.html + fp-* / FODESEP frame)
+meta:
+  slug: eo-rap-pacifico
+  lang: es
+  title: "Earth Observatory / Observatorio de la Tierra — cooperación con la RAP Pacífico"
+  client: "RAP Pacífico · Viviana Obando"
+  date: "30 de noviembre de 2026"
+
+slides:
+  - type: cover
+    title: "Observatorio de la Tierra"
+    subtitle: "Un modelo de cooperación para territorios resilientes"
+    client: "Para la RAP Pacífico (Región Administrativa y de Planificación del Pacífico)"
+    date: "30 de noviembre de 2026"
+    image: "assets/apaporis.jpg"
+  - type: statement
+    text: "Los territorios resilientes necesitan gemelos digitales que conecten dato abierto, sensores y decisiones verificables."
+    attribution: "Earth Observatory / Observatorio de la Tierra — nota conceptual v3 (nov. 2026)"
+  - type: title-bullets
+    title: "El Observatorio es el lugar donde territorio, academia y operación del motor trabajan con la misma pregunta"
+    eyebrow: "Qué es el Earth Observatory / Observatorio de la Tierra"
+    bullets:
+      - "Nombre del programa: cooperación para leer cómo la innovación cruza del nicho al régimen y llevar lo aprendido a decisiones con evidencia."
+      - "La custodia del contrato y del motor (Datalab) corresponde a CleantechHUB Foundation; no sustituye fuentes oficiales ni autoridades existentes."
+      - "Infraestructura: registro de activos, sensores, capas satelitales, datos abiertos y Living Lab — gemelo digital del territorio."
+      - "No es una segunda aceleradora ni un data warehouse cerrado: es la capa de colaboración sobre datos que la región ya custodia."
+  - type: ecosystem
+    title: "Cinco capas forman el gemelo digital territorial"
+    centre: "Observatorio de la Tierra"
+    nodes:
+      - label: "Satélite"
+        text: "Observación remota y capas abiertas para lectura de territorio y riesgo."
+      - label: "Sensores"
+        text: "Redes locales acordadas con la región; acceso bajo intercambio de datos."
+      - label: "Registro de activos"
+        text: "Inventario verificable de infraestructura y servicios críticos."
+      - label: "Datos abiertos"
+        text: "Publicación con licencia y trazabilidad; crédito a fuentes por nombre."
+      - label: "Living Lab"
+        text: "Pruebas con actores locales antes de escalar al régimen institucional."
+  - type: section-title
+    number: "01"
+    title: "Mompox Inteligente"
+    subtitle: "Referencia de territorio inteligente en Colombia (Bolívar)"
+  - type: stat-band
+    title: "Mompox Inteligente — inversión y ejecución reportadas"
+    footnote: "Convenio 1405-2024; dossier p. 9. Meta hogares: 4.356 / 3.021 internet jun. 2026 — Caracol Radio."
+    stats:
+      - value: "40,4"
+        label: "Inversión programa (COP 40.441.150.683)"
+        source: "Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025, p. 9"
+      - value: ">83 %"
+        label: "Avance superior al 83 % (jun. 2026)"
+        source: "Fuente: MinTIC / Caracol Radio, 11 jun. 2026"
+      - value: "175.240"
+        label: "Usuarios únicos conectados"
+        source: "Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025, p. 11"
+      - value: "68,2 %"
+        label: "Territorio en riesgo de inundación (capa de análisis)"
+        source: "Fuente: Mompox Inteligente, Gobernación de Bolívar, jul. 2025, p. 4"
+  - type: showcase
+    title: "Living Lab Mompox (vitrina Datalab)"
+    text: "Gemelo digital municipal en piloto: capas de riesgo, activos y datos abiertos en un entorno de prueba antes de escalar."
+    images:
+      - "assets/mompox-living-lab-c01-overview.png"
+    link: "datalab.cleantechhub.net/pilot/mompox/"
+  - type: title-bullets
+    title: "Ciudades y territorios inteligentes leen el mismo gemelo digital con distintos órganos de decisión"
+    eyebrow: "Hacia la RAP Pacífico"
+    bullets:
+      - "Planeación regional: priorización de inversiones con capas de riesgo y conectividad compartidas."
+      - "Municipios y corregimientos: registro de activos y sensores bajo acuerdo — la región conserva custodia."
+      - "Comunidades y actores locales: Living Lab para validar alertas y servicios antes del régimen institucional."
+      - "Mompox no copia el Pacífico; muestra qué se puede replicar con intercambio de datos y operación del motor."
+  - type: case-cards
+    title: "Opciones de piloto en la RAP Pacífico (priorización con la región)"
+    cards:
+      - name: "Buenaventura · primer municipio sugerido"
+        text: "Puerto y logística; territorio de referencia del seminario RAP–AECID Resurgir del Pacífico (1–2 dic. 2026, Cali)."
+      - name: "Tumaco"
+        text: "Costa y biodiversidad; conectividad y servicios en territorio disperso. Living Lab con enfoque comunitario."
+      - name: "Quibdó"
+        text: "Cabecera departamental (Chocó); cuencas y planeación con datos abiertos y registro de activos críticos."
+      - name: "Guapi"
+        text: "Opción complementaria; capa de datos más delgada — conviene como segundo anillo, no como primer piloto (ejemplo)."
+  - type: process
+    title: "Ruta del piloto con la RAP Pacífico"
+    steps:
+      - label: "1 · Acuerdo"
+        text: "Acuerdo de intercambio de datos entre la región, actores locales y CleantechHUB Foundation (custodia del motor)."
+      - label: "2 · Activos y sensores"
+        text: "Registro de activos acordado y acceso a sensores existentes o nuevos bajo el mismo acuerdo."
+      - label: "3 · Capa en vivo"
+        text: "Integración satélite + sensores + activos en vitrina Datalab; estimado +12–20 persona-días de operación técnica."
+      - label: "4 · Living Lab"
+        text: "Sesiones con actores de la región para validar alertas, mapas y decisiones antes de escala institucional."
+  - type: closing
+    text: "Primer paso: firmar el acuerdo de intercambio de datos que habilite el piloto en el territorio que la RAP Pacífico priorice."
+    url: "cleantechhub.net"
+  - type: contact
+    title: "Contacto CleantechHUB"
+    people:
+      - name: "Gideon Blaauw"
+        role: "Fundación CleantechHUB — Earth Observatory / Observatorio de la Tierra"
+        email: "hola@cleantechhub.net"
+    links:
+      - kind: "Web"
+        url: "https://cleantechhub.net"
+      - kind: "Datalab (gated)"
+        url: "https://datalab.cleantechhub.net"
