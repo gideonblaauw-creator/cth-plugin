@@ -1,0 +1,279 @@
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/poppins-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/open-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --rein-green: #335d4f;
+  --rein-orange: #ff6633;
+  --rein-ink: #222a27;
+  --rein-gray: #5f6663;
+  --rein-line: #c9d6d1;
+  --rein-bg: #f1f5f3;
+}
+
+.reveal {
+  font-family: "Open Sans", system-ui, sans-serif;
+  color: var(--rein-ink);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal .rein-eyebrow {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--rein-green);
+  font-weight: 700;
+}
+
+.rein-chrome {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.rein-lang {
+  border: 1px solid var(--rein-line);
+  background: #fff;
+  color: var(--rein-green);
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rein-lang.is-active {
+  background: var(--rein-green);
+  color: #fff;
+  border-color: var(--rein-green);
+}
+
+.rein-slide {
+  text-align: left;
+  padding: 0 3.2rem;
+  height: 100%;
+  display: flex !important;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.rein-slide__head {
+  margin-bottom: 1.2rem;
+}
+
+.rein-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rein-orange);
+  margin: 0 0 0.35rem;
+}
+
+.rein-slide__body {
+  flex: 1;
+  min-height: 0;
+}
+
+.rein-foot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.62rem;
+  color: var(--rein-gray);
+  border-top: 1px solid var(--rein-line);
+}
+
+.rein-source {
+  font-size: 0.58rem;
+  color: var(--rein-gray);
+  margin-top: 0.5rem;
+}
+
+.rein-cover {
+  justify-content: center;
+  background: linear-gradient(135deg, #fff 0%, var(--rein-bg) 55%);
+}
+
+.rein-cover h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  max-width: 14ch;
+}
+
+.rein-cover__sub {
+  font-size: 1.05rem;
+  max-width: 36rem;
+  color: var(--rein-gray);
+}
+
+.rein-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.rein-pill {
+  background: #fff;
+  border: 1px solid var(--rein-line);
+  border-left: 3px solid var(--rein-orange);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.rein-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.rein-stat {
+  background: #fff;
+  border: 1px solid var(--rein-line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.rein-stat__num {
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  color: var(--rein-green);
+  font-weight: 700;
+}
+
+.rein-stat__label {
+  font-size: 0.78rem;
+  color: var(--rein-gray);
+}
+
+.rein-chart-wrap {
+  position: relative;
+  min-height: 340px;
+  background: #fff;
+  border: 1px solid var(--rein-line);
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+.rein-chart-wrap .bk-root {
+  width: 100% !important;
+}
+
+.rein-chart-fallback {
+  display: none;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+body.deck-static .rein-chart-live,
+body.print-pdf .rein-chart-live {
+  display: none !important;
+}
+
+body.deck-static .rein-chart-fallback,
+body.print-pdf .rein-chart-fallback {
+  display: block !important;
+}
+
+.rein-pending {
+  display: inline-block;
+  background: var(--rein-orange);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.rein-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.rein-card {
+  background: #fff;
+  border: 1px solid var(--rein-line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.rein-card h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.rein-map {
+  width: 100%;
+  max-height: 380px;
+}
+
+.rein-map .hub-dot {
+  fill: var(--rein-green);
+}
+
+.rein-map .hub-dot--proposed {
+  fill: var(--rein-orange);
+}
+
+.rein-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+}
+
+.rein-table th,
+.rein-table td {
+  border: 1px solid var(--rein-line);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+}
+
+.rein-table th {
+  background: var(--rein-bg);
+  color: var(--rein-green);
+  font-family: "Poppins", sans-serif;
+}
+
+.rein-closing {
+  justify-content: center;
+  text-align: center;
+  background: var(--rein-green);
+  color: #fff;
+}
+
+.rein-closing h2,
+.rein-closing p {
+  color: #fff;
+}
+
+.rein-closing .rein-foot {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.75);
+}
