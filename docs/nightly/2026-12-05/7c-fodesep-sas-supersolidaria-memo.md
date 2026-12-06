@@ -31,7 +31,7 @@ The ticket does **not** specify corporate architecture, capital amounts, or gove
 | Regulation | The **parágrafo** of artículo 89 states that national government shall regulate FODESEP under norms on **instituciones de economía solidaria**. (source: Ley 30 de 1992, art. 89 parágrafo; Gestor Normativo y relatoria, §6) |
 | Estatutos (2025) | FODESEP is an **entidad pública de economía mixta**, classified as **administración pública cooperativa** (Decreto Ley **1482 de 1989**), **descentralizada por servicios**, linked to **Ministerio de Educación Nacional (MEN)**, governed by **economía solidaria** principles and subsidiarily by **sociedades de economía mixta** rules. (source: FODESEP estatutos 2025 PDF, §6) |
 | Supervision | **Decreto 2905 de 1994**, **artículo 4** (as reflected on FODESEP’s public “Entes de Control” page): **inspección y vigilancia** by **Superintendencia de la Economía Solidaria (Supersolidaria)**; fiscal control of public resources by **Contraloría General de la República**. (source: FODESEP entes de control page; MEN FODESEP overview, §6) |
-| Listed as vigilada | Supersolidaria entidades vigiladas listings include **FODESEP** (cod. 1002). (source: Supersolidaria listado entidades vigiladas; concepto unificado vigiladas PDF, §6) |
+| Listed as vigilada | Supersolidaria entidades vigiladas listings include **FODESEP** (cod. 1002). (source: Supersolidaria anexo entidades Carta Circular 36, 20260202; listado entidades vigiladas, §6) |
 
 [^d2905] **Decreto 2905 de 1994**, **artículo 4**, names **Dancoop** (Departamento Nacional de Cooperativas) for **inspección y vigilancia** in the decree text. **Supersolidaria** as supervisor is identified on FODESEP’s public **Entes de control** page and the **MEN** FODESEP overview (successor-agency framing after Ley **454**), not quoted verbatim from Decreto 2905 in this memo. (source: Decreto 2905 art. 4 via legal databases; FODESEP entes de control; MEN overview, §6)
 
@@ -161,12 +161,10 @@ An SAS, a fundación, or another mercantile vehicle is **not** an IES under thes
 
 | Source | URL |
 |--------|-----|
-| Ley 30 de 1992 (Gestor Normativo) | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=253 |
-| Ley 30 de 1992 (relatoria mirror) | https://relatoria.colombiacompra.gov.co/normativa/ley-30-de-1992/ |
+| Ley 30 de 1992 (relatoria) | https://relatoria.colombiacompra.gov.co/normativa/ley-30-de-1992/ |
 | Ley 1258 de 2008 (SIC PDF) | https://sedeelectronica.sic.gov.co/sites/default/files/normatividad/Ley_1258_2008.pdf |
 | Ley 1258 relatoria | https://relatoria.colombiacompra.gov.co/normativa/ley-1258-de-2008/ |
-| Ley 454 de 1998 (Gestor Normativo) | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=3433 |
-| Ley 454 de 1998 relatoria | https://relatoria.colombiacompra.gov.co/normativa/ley-454-de-1998/ |
+| Ley 454 de 1998 (relatoria) | https://relatoria.colombiacompra.gov.co/normativa/ley-454-de-1998/ |
 | Ley 79 de 1988 relatoria | https://relatoria.colombiacompra.gov.co/normativa/ley-79-de-1988/ |
 | Supersolidaria — Circular Básica Jurídica (completa) | https://www.supersolidaria.gov.co/sites/default/files/circularbasica_juridica/20250521_circular_basica_juridica_completa.pdf |
 | Supersolidaria — Título I (20250521) | https://www.supersolidaria.gov.co/sites/default/files/data/20250521_circular_basica_juridica_tit_i.pdf |
@@ -175,6 +173,7 @@ An SAS, a fundación, or another mercantile vehicle is **not** an IES under thes
 | FODESEP — Entes de control | https://fodesep.gov.co/entes-de-control/ |
 | FODESEP — Estatutos 2025 (PDF) | https://fodesep.gov.co/portal/wp-content/uploads/2025/06/estatutos-2025.pdf |
 | MEN — FODESEP overview | https://www.mineducacion.gov.co/1621/article-85379.html |
+| Supersolidaria — anexo entidades Carta Circular 36 (20260202) | https://www.supersolidaria.gov.co/sites/default/files/data/20260202_anexo_circ_36.pdf |
 | Supersolidaria — listado entidades vigiladas | https://www.supersolidaria.gov.co/es/entidades-vigiladas/listado-de-entidades-vigiladas |
 
 ---
