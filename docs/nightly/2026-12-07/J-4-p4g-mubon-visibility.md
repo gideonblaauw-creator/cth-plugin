@@ -75,7 +75,7 @@ Cada fila es una **opción** a evaluar con HITL (Gideon) y acuerdos de programa;
 | Dimensión | Notas |
 | --- | --- |
 | Formato | Historia de cooperación / innovación verde alineada con ecosistema NL–CO — **ángulo a explorar** |
-| Ventajas | Coherente con conversación advisory (Jop Blom, SRP; enfoque europeo en la reunión) |
+| Ventajas | Próximo paso Granola: explorar **embajada de los Países Bajos** como ángulo de medios; revisión bilateral con **Jop Blom (SRP)** |
 | Riesgos / dependencias | Mensaje diplomático vs. comercial; aprobación embajada y programas |
 | Estado | **Exploración** — sin evidencia de interés en el bundle |
 
@@ -83,11 +83,10 @@ Cada fila es una **opción** a evaluar con HITL (Gideon) y acuerdos de programa;
 
 ## 5. Criterios sugeridos para elegir (internos, no citados literalmente en Granola)
 
-Aplicar criterios habituales CleantechHUB mencionados en la misma reunión donde aplica:
-
-- Mensaje verificable y sin inflar cifras (solo las del resumen hasta que haya otra fuente citada).
-- Voces con mandato para hablar del cierre (Julio/Nelson nombrados; validar con cada parte).
-- Un canal primario en H1 vs. varios medios a medias (eco de «2 casos de calidad» vs. cuatro a medias en objetivos 2027).
+- Voces nombradas en próximos pasos para podcast o YouTube: **Julio (P4G)** y **Nelson (MubOn)**; validar mandato con cada parte.
+- Preferencia citada en objetivos 2027: **2 casos de alta calidad en H1** frente a **4 a medias**.
+- **[inferencia]** Mensaje verificable y sin inflar cifras (solo las del resumen hasta que haya otra fuente citada).
+- **[inferencia]** Un canal primario de visibilidad en H1 vs. varios formatos a medias (analogía con la preferencia anterior).
 
 ---
 
@@ -116,8 +115,8 @@ Aplicar criterios habituales CleantechHUB mencionados en la misma reunión donde
 | Sin notas privadas en la exportación | Detalle operativo del cierre no presente |
 | Sin confirmación de outlets | Opciones C y D permanecen exploratorias |
 | Apellidos / cargos de Julio y Nelson no en el resumen | Briefing y consentimiento requieren fuentes adicionales |
-| Marca MubOn | Skill desk marca playbook de marca **[PENDIENTE]**; no mezclar `cleantechhub-brand` salvo co-brand explícito |
-| Contactos externos MubOn | Desk skill: externos **[PENDIENTE]** en playbook |
+| Marca MubOn **[fuente: skills/mubon-comms/SKILL.md, no Granola]** | Playbook de marca **[PENDIENTE]**; no mezclar `cleantechhub-brand` salvo co-brand explícito |
+| Contactos externos MubOn **[fuente: skills/mubon-comms/SKILL.md, no Granola]** | Externos **[PENDIENTE]** en playbook desk |
 
 ---
 
