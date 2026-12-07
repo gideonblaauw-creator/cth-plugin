@@ -96,7 +96,7 @@
 
 **[inferencia]** **Oferta núcleo:** *CleantechHUB conecta retos corporativos de sostenibilidad con startups validadas y datos accionables, en ciclos cortos de sandbox, apoyado por Nexus como sistema de matching y evidencia.*
 
-**[fuente]** Los componentes (retos corporativos, startups, sandbox 3 meses, Nexus) están en el resumen; el enunciado unificado es síntesis.
+**[fuente]** Los componentes (retos corporativos, startups, sandbox 3 meses, Nexus) están en el resumen. **[inferencia]** El enunciado unificado es síntesis.
 
 **Versión ES (contrapartes colombianas / marca CTH):**  
 **[inferencia]** *CleantechHUB convierte prioridades de sostenibilidad corporativa en pilotos con startups cleantech, con trazabilidad y herramientas de decisión en un laboratorio de datos de tres meses.*
@@ -116,10 +116,10 @@
 | Segmento | Evidencia en fuente | Rol 2027 | Etiqueta |
 |----------|---------------------|----------|----------|
 | **Corporativos con retos de sostenibilidad** (informes públicos, pilotos) | Datalab, ejemplo Constructora Bolívar | Cliente de pago recurrente (sandbox) | **[fuente]** + **[inferencia]** |
-| **Startups cleantech escalables** (≥~€1M raise, reporting) | Criterios casos growth; perfiles Nexus/Datalab | Suministro de soluciones y fees indirectos vía growth | **[fuente]** |
+| **Startups cleantech escalables** (≥~€1M raise, reporting) | Criterios casos growth; perfiles Nexus/Datalab | Suministro de soluciones **[fuente]**; fees indirectos vía growth **[inferencia]** | **[fuente]** + **[inferencia]** |
 | **Inversores / fondos** (Elea, Cava mencionados) | Matching fund criteria | Canal para growth services | **[fuente]** |
-| **Donors / tenders** (UNON, GIZ) | Pipeline vivo 2026 | Ingresos puntuales, no núcleo GTM 2027 en el mandato del ticket | **[fuente]** |
-| **Patrocinadores programa** (Public, etc.) | CLP 2027 | Subvención / co-brand, no core product | **[fuente]** |
+| **Donors / tenders** (UNON, GIZ) | Pipeline vivo 2026 | Ingresos puntuales **[fuente]**; no núcleo GTM 2027 en el mandato del ticket **[fuente: ticket]** | **[fuente]** + **[fuente: ticket]** |
+| **Patrocinadores programa** (Public, etc.) | CLP 2027 | Subvención / co-brand **[fuente]**; no core product **[inferencia]** | **[fuente]** + **[inferencia]** |
 
 **[inferencia]** Segmento **primario para ingreso recurrente escalable** en el sentido del resumen: corporates en Datalab (ya ~100 en sistema como base de conversión).
 
@@ -158,7 +158,7 @@
 | A favor | En contra |
 |---------|-----------|
 | **[fuente]** Pipeline de casos nombrados y criterios claros | **[fuente]** Sin fee estándar en la fuente; ingresos menos predecibles que suscripción |
-| **[fuente]** Alineado con meta €10M+ capital (no necesariamente fee CTH) | **[fuente]** Preferencia explícita por pocos casos bien hechos — techo de revenue por volumen de mandates |
+| **[fuente]** Alineado con meta €10M+ capital; **[inferencia]** no necesariamente fee CTH | **[fuente]** Preferencia explícita por pocos casos bien hechos; **[inferencia]** techo de revenue por volumen de mandates |
 | **[fuente]** Deal tech muestra capacidad en tickets grandes | **[inferencia]** Alta dependencia de cierres y DD |
 
 ### 7.4 Ambos (recomendación estructurada)
@@ -181,11 +181,11 @@
 
 ## 8. Posicionamiento y Climate Launchpad
 
-**[fuente]** Año 8 CLP; presión presupuestal regional; opciones Colombia-only o Colombia + 2 wildcards.
+**[fuente]** Año 8 CLP; Costa Rica, El Salvador, Guatemala y Perú confirmaron sin presupuesto para el año siguiente; opciones Colombia-only o Colombia + 2 wildcards.
 
 **[inferencia]** Para GTM 2027, CLP debe posicionarse como **generador de deal flow** hacia Datalab (startups) y growth (casos escalables), no como producto de margen principal.
 
-**[fuente]** Idea patrocinio Public €25–50k — tratar como línea de ingreso **[fuente]** condicionada a cierre, etiquetada aparte del core Datalab.
+**[fuente]** Idea patrocinio Public €25–50k. **[inferencia]** Tratar como línea de ingreso condicionada a cierre, etiquetada aparte del core Datalab.
 
 ---
 
@@ -227,7 +227,7 @@ Todos **[fuente]** provienen de la lista “Next Steps” del resumen, salvo pri
 | Sin publish / send / pay / deploy | Cumplido |
 | Cifras solo de Granola `not_sfyftcupem3hl8` | Cumplido; aritmética derivada etiquetada **[inferencia]** |
 | Etiquetas fuente vs inferencia | Cumplido |
-| Rama `cursor/j6-cth-2027-gtm-brief`, no `main` | Pendiente commit (maker) |
+| Rama `cursor/j6-cth-2027-gtm-brief`, no `main` | Cumplido |
 
 **Referencia Granola:** https://notes.granola.ai/d/not_sfyftcupem3hl8  
 
