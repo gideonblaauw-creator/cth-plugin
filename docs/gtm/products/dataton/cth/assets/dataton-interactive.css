@@ -1,0 +1,163 @@
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+html, body {
+  font-family: "Open Sans", sans-serif;
+}
+h1, h2, .stat b, .scrim-num {
+  font-family: "Open Sans", sans-serif;
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 2mm;
+  margin: 0 0 2.4mm;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: "Open Sans", sans-serif;
+  font-size: 9pt;
+  font-weight: 600;
+  padding: 1.4mm 3mm;
+  border: 0.35mm solid #0C498A;
+  background: #ffffff;
+  color: #0C498A;
+  cursor: pointer;
+  border-radius: 0.8mm;
+}
+.tab-btn:hover, .tab-btn:focus-visible {
+  background: #B2EEFA;
+  outline: 2px solid #69B5FA;
+  outline-offset: 1px;
+}
+.tab-btn[aria-selected="true"] {
+  background: #0C498A;
+  color: #ffffff;
+}
+.tab-panels { margin: 0 0 2.8mm; min-height: 14mm; }
+.tab-panel { display: none; font-size: 9.5pt; line-height: 1.35; color: #0C498A; }
+.tab-panel.active { display: block; }
+.tab-panel ul { margin: 0; padding-left: 4mm; }
+
+.flow-strip {
+  margin: 0 0 3mm;
+  padding: 2mm 2.4mm;
+  background: #B2EEFA;
+  border-left: 1.2mm solid #669348;
+}
+.flow-strip h3 {
+  margin: 0 0 1.6mm;
+  font-size: 10pt;
+  color: #0C498A;
+}
+.flow-view {
+  font-size: 9.5pt;
+  line-height: 1.35;
+  min-height: 10mm;
+}
+.flow-controls {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-top: 1.6mm;
+}
+.flow-controls button {
+  font-family: "Open Sans", sans-serif;
+  font-size: 11pt;
+  width: 7mm;
+  height: 7mm;
+  border: 0.35mm solid #0C498A;
+  background: #ffffff;
+  color: #0C498A;
+  cursor: pointer;
+  border-radius: 50%;
+  line-height: 1;
+}
+.flow-controls button:hover, .flow-controls button:focus-visible {
+  background: #69B5FA;
+  color: #ffffff;
+}
+.flow-dots { font-size: 9pt; color: #0C498A; flex: 1; text-align: center; }
+
+.stat { position: relative; cursor: help; }
+.stat:focus-within .stat-tip, .stat:hover .stat-tip {
+  opacity: 1;
+  visibility: visible;
+}
+.stat-tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 5;
+  margin-top: 1mm;
+  padding: 1.6mm;
+  background: #0C498A;
+  color: #B2EEFA;
+  font-size: 8pt;
+  line-height: 1.3;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s;
+  box-shadow: 0 1mm 2mm rgba(12, 73, 138, 0.25);
+}
+
+body.rein .tab-btn {
+  border-color: #335D4F;
+  color: #335D4F;
+}
+body.rein .tab-btn:hover, body.rein .tab-btn:focus-visible {
+  background: #F1F5F3;
+  outline-color: #FF6633;
+}
+body.rein .tab-btn[aria-selected="true"] {
+  background: #335D4F;
+  color: #ffffff;
+}
+body.rein .tab-panel { color: #222A27; }
+body.rein .flow-strip {
+  background: #ffffff;
+  border-left-color: #FF6633;
+}
+body.rein .flow-strip h3, body.rein .flow-view, body.rein .flow-dots { color: #222A27; }
+body.rein .flow-controls button {
+  border-color: #335D4F;
+  color: #335D4F;
+}
+body.rein .flow-controls button:hover, body.rein .flow-controls button:focus-visible {
+  background: #FF6633;
+  border-color: #FF6633;
+  color: #ffffff;
+}
+body.rein .stat-tip {
+  background: #335D4F;
+  color: #F1F5F3;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  html, body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .tab-panel { display: none !important; }
+  .tab-panel.print-default { display: block !important; }
+  .stat-tip { display: none !important; }
+  .flow-view { min-height: auto; }
+}
