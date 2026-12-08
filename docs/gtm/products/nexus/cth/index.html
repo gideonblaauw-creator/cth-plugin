@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus — CleantechHUB</title>
+<link rel="stylesheet" href="assets/onepager.css">
+<link rel="stylesheet" href="assets/onepager-extra.css">
+</head>
+<body>
+<article class="sheet">
+  <header class="hero">
+    <img class="hero-img" src="img/hero-03.jpg" alt="Espacio abstracto, sin personas">
+    <div class="sheen"></div>
+    <div class="scrim">
+      <img class="logo" src="img/logo-white.png" alt="CleantechHUB">
+      <p class="scrim-kicker">Plataforma digital</p>
+      <p class="scrim-num">NX</p>
+      <p class="scrim-sub">Portafolio · mentores · mapa</p>
+    </div>
+    <p class="hero-cap">Imagen abstracta de referencia (sin personas)</p>
+  </header>
+  <div class="body">
+    <p class="eyebrow">CleantechHUB Foundation</p>
+    <h1>Nexus</h1>
+    <p class="meta">Tu ecosistema cleantech, en un lugar. Inspira. Actúa. Transforma. Nexus reúne portafolio, mentores, hubs y vía hacia inversores; el equipo criba pymes verdes y apoya emparejamientos, también en República Dominicana.</p>
+    <p class="figures-note">Cifras públicas al 21 oct 2026 (extracto del one-pager interno del 21 oct 2026).</p>
+
+    <div class="stats" role="group" aria-label="Indicadores clave">
+      <div class="stat" tabindex="0">
+        <b>174</b><span>Startups en el portafolio</span>
+        <div class="stat-detail">Portafolio público 2018–2026; ocho programas en filtros (CLAC 2021–2025, CLP, CLP 2020, CLP 2025).</div>
+      </div>
+      <div class="stat" tabindex="0">
+        <b>126</b><span>Con sitio web</span>
+        <div class="stat-detail">De las 174 fichas publicadas; 11 países; Colombia concentra 152 empresas.</div>
+      </div>
+      <div class="stat" tabindex="0">
+        <b>87</b><span>Mentores publicados</span>
+        <div class="stat-detail">64 activos y 23 alumni; seis áreas de expertise en el directorio.</div>
+      </div>
+      <div class="stat" tabindex="0">
+        <b>381</b><span>Actores en el mapa</span>
+        <div class="stat-detail">HubMap con 40 relaciones verificadas con fuente citada.</div>
+      </div>
+    </div>
+
+    <div class="no-print tabs" role="tablist" aria-label="Secciones del producto">
+      <button type="button" class="tab" role="tab" id="tab-port" aria-controls="panel-port" aria-selected="true">Portafolio</button>
+      <button type="button" class="tab" role="tab" id="tab-ment" aria-controls="panel-ment" aria-selected="false">Mentores</button>
+      <button type="button" class="tab" role="tab" id="tab-hubs" aria-controls="panel-hubs" aria-selected="false">Hubs</button>
+      <button type="button" class="tab" role="tab" id="tab-flujo" aria-controls="panel-flujo" aria-selected="false">Flujo</button>
+    </div>
+
+    <div id="panel-port" class="panel print-default" role="tabpanel" aria-labelledby="tab-port">
+      El portafolio lista 174 startups. ClimateLaunchpad 2026 publica 233 ideas. Colombia 152; siguen México, Chile, Perú, Costa Rica, Guatemala, España, Panamá, Argentina, Brasil y Ecuador. La portada del sitio muestra «+10 Millons Capital Raised» sin moneda indicada.
+    </div>
+    <div id="panel-ment" class="panel" role="tabpanel" aria-labelledby="tab-ment" hidden>
+      87 mentores: impacto y sostenibilidad; negocios y estrategia; finanzas e inversión; operaciones y tecnología; ventas y mercadeo; recursos humanos y cultura. Nexus describe ángel, VC, family offices en cleantech latinoamericano y fondos multilaterales. Contacto de inversores solo para personal autorizado de CleantechHUB.
+    </div>
+    <div id="panel-hubs" class="panel" role="tabpanel" aria-labelledby="tab-hubs" hidden>
+      HubMap publica cinco hubs universitarios. CLP 2026: 22 startups Externado (Colombia), 7 Landívar (Guatemala), 11 Emprende UP (Perú), 8 UTEC (El Salvador); perfil Costa Rica en construcción. Mapa: 293 actores Perú, 77 El Salvador, 6 Colombia, 4 Estados Unidos, 1 Corea del Sur.
+    </div>
+    <div id="panel-flujo" class="panel" role="tabpanel" aria-labelledby="tab-flujo" hidden>
+      <ol class="steps">
+        <li data-step="1">Buscar — portafolio, ideas y HubMap para la lista de pymes verdes.</li>
+        <li data-step="2">Cribar — tema, etapa y país; contraste con mentores y Datalab.</li>
+        <li data-step="3">Emparejar — el equipo conecta empresas listas con inversores.</li>
+      </ol>
+    </div>
+
+    <div class="no-print slider-wrap" aria-live="polite">
+      <div class="slider-head">
+        <p class="slider-title" id="slider-label">Vista: startups por tema</p>
+        <div class="slider-nav">
+          <button type="button" class="slider-btn" id="slider-prev" aria-label="Vista anterior">‹</button>
+          <button type="button" class="slider-btn" id="slider-next" aria-label="Vista siguiente">›</button>
+        </div>
+      </div>
+      <p class="meta" id="slider-body" style="margin:0;font-size:9.8pt;">Explora el portafolio con filtros por tema, etapa, país y hub en nexus.cleantechhub.net.</p>
+    </div>
+
+    <button type="button" class="no-print tab" id="view-toggle" aria-pressed="false" style="margin-bottom:2mm;">Vista resumida / detallada</button>
+
+    <div class="cols">
+      <section class="col">
+        <h2>Qué ofrece</h2>
+        <ul>
+          <li>Portafolio público con fichas, filtros y programa ClimateLaunchpad 2026.</li>
+          <li>Directorio de mentores por área y mapa de actores del ecosistema.</li>
+          <li>Cinco hubs universitarios visibles y relaciones verificadas en HubMap.</li>
+          <li>Desde 2019: emprendimiento climático en Colombia, Perú, El Salvador, Guatemala y Costa Rica.</li>
+        </ul>
+      </section>
+      <section class="col">
+        <h2>Cómo trabajamos</h2>
+        <ul>
+          <li>Búsqueda abierta en portafolio, ideas y mapa para armar listas de pymes verdes.</li>
+          <li>Cribado por tema, etapa y país, alineado con mentores y datos Datalab.</li>
+          <li>Emparejamiento gestionado por CleantechHUB; datos de inversores protegidos.</li>
+          <li>Coordinación de cribado y emparejamiento bajo demanda con aliados.</li>
+        </ul>
+      </section>
+    </div>
+  <section class="partners">
+      <h2>Enlaces</h2>
+      <p>
+        <a href="https://nexus.cleantechhub.net/p/home">Inicio Nexus</a>
+        · <a href="https://nexus.cleantechhub.net/p/startup-portfolio">Portafolio</a>
+        · <a href="https://nexus.cleantechhub.net/mentor-directory">Mentores</a>
+        · <a href="https://nexus.cleantechhub.net/ecosystem">Mapa</a>
+        · <a href="https://nexus.cleantechhub.net/hubs/">Hubs</a>
+        · <a href="https://cleantechhub.net/">CleantechHUB</a>
+      </p>
+    </section>
+  </div>
+  <footer class="foot">
+    <p>CleantechHUB · Inspira. Actúa. Transforma. · Fuentes: SOURCES.md en esta carpeta · Cifras al 21 oct 2026.</p>
+    <div class="bar"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+  </footer>
+</article>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = {
+    'tab-port': document.getElementById('panel-port'),
+    'tab-ment': document.getElementById('panel-ment'),
+    'tab-hubs': document.getElementById('panel-hubs'),
+    'tab-flujo': document.getElementById('panel-flujo')
+  };
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = panels[t.id];
+      if (p) { p.hidden = !on; }
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectTab(tabs[(i + 1) % tabs.length]); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab(tabs[(i - 1 + tabs.length) % tabs.length]); }
+    });
+  });
+
+  var views = [
+    { title: 'Vista: startups por tema', body: 'Filtro por tema en el portafolio público (174 startups, oct 2026).' },
+    { title: 'Vista: startups por etapa', body: 'Filtro por etapa de madurez; 126 fichas con sitio web publicado.' },
+    { title: 'Vista: actores por país', body: '381 actores: 293 Perú, 77 El Salvador, 6 Colombia, 4 EE. UU., 1 Corea del Sur.' },
+    { title: 'Vista: CLP 2026 por hub', body: '22 Externado, 7 Landívar, 11 Emprende UP, 8 UTEC; Costa Rica en construcción.' }
+  ];
+  var vi = 0;
+  var label = document.getElementById('slider-label');
+  var body = document.getElementById('slider-body');
+  function renderView() {
+    label.textContent = views[vi].title;
+    body.textContent = views[vi].body;
+  }
+  document.getElementById('slider-prev').addEventListener('click', function () {
+    vi = (vi - 1 + views.length) % views.length;
+    renderView();
+  });
+  document.getElementById('slider-next').addEventListener('click', function () {
+    vi = (vi + 1) % views.length;
+    renderView();
+  });
+
+  var toggle = document.getElementById('view-toggle');
+  var detailed = false;
+  toggle.addEventListener('click', function () {
+    detailed = !detailed;
+    toggle.setAttribute('aria-pressed', detailed ? 'true' : 'false');
+    toggle.textContent = detailed ? 'Vista detallada (activa)' : 'Vista resumida / detallada';
+    document.querySelector('.cols').style.opacity = detailed ? '1' : '0.92';
+  });
+})();
+</script>
+</body>
+</html>
