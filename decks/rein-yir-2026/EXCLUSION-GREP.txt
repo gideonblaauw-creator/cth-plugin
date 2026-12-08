@@ -1,0 +1,14 @@
+Exclusion grep over /opt/claude-files/Projects/REIN/year-in-review-2026/flashy-v2/site
+Run: 2026-12-08 00:24 UTC
+Terms pattern (base64): UWF0YXJ8QWwgVGhhbml8UUZ8TkNVS3xNYXJtb2xlam98TXViT258SW52ZXNkb3J8VGVjbG9naQ==
+Tags pattern  (base64): XFtQRU5ESUVOVEVcXXxQRU5ESUVOVEV8VE9ET3xGSVhNRXxUQkR8WFhYfENPTVBVVEVEfFZFUklGSUVEfFNFTEYtUkVQT1JURUR8UFJPSkVDVElPTnx2M2Z8c291cmNlOnwvd29ya3NwYWNlLw==
+
+1. Text files, terms, case-sensitive:   grep -rIn -E "$TERMS" .    -> 0 hits
+2. Text files, terms, case-insensitive: grep -rIni -E "$TERMS" .   -> 0 hits
+3. Text files, internal tags:           grep -rIn -E "$TAGS" .     -> 0 hits
+4a. PDF text (pdftotext), terms, case-insensitive -> 0 hits
+4b. PDF text (pdftotext), internal tags -> 0 hits
+5. Image / audio / video metadata (exiftool), terms + tags, case-insensitive -> 0 hits
+6. Filenames, terms, case-insensitive -> 0 hits
+
+Files: 329. Text files grepped in checks 1-3: 46. Binary files (283: fonts, images, audio, video, PDF) are covered by checks 4-6.

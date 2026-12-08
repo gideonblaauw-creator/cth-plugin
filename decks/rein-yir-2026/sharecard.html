@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>REIN Hubs 2026 · share card</title>
+<style>
+  @font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/poppins-600.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/poppins-700.woff2") format("woff2"); }
+  @font-face { font-family: "Lora"; font-weight: 400; src: url("assets/fonts/lora-400.ttf") format("truetype"); }
+  :root { --green: #335D4F; --green-800: #1C382F; --green-900: #11241D; --green-950: #0B1915; --orange: #FF6633; --cream: #F7F0E3; --mint: #CFE6D9; --white: #FFFFFF; }
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; }
+  body { background: var(--green); color: var(--cream); position: relative; font-family: "Lora", serif; -webkit-font-smoothing: antialiased; }
+  .sh { position: absolute; }
+  .sun { width: 820px; height: 820px; border-radius: 50%; background: var(--orange); right: -360px; bottom: -400px; }
+  .quarter { width: 300px; height: 300px; border-radius: 0 0 0 100%; background: var(--cream); right: 0; top: 0; }
+  .ring { width: 200px; height: 200px; border-radius: 50%; border: 22px solid var(--green-800); right: 72px; top: 318px; box-sizing: border-box; }
+  .dot { width: 64px; height: 64px; border-radius: 50%; background: var(--orange); right: 120px; top: 120px; }
+  .star { width: 96px; height: 96px; left: 820px; top: 760px; }
+  .logo { position: absolute; left: 84px; top: 88px; width: 340px; height: auto; }
+  .content { position: absolute; left: 84px; right: 84px; top: 340px; }
+  .kicker { font: 700 26px/1 "Poppins", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); margin: 0 0 26px; display: flex; gap: 16px; align-items: center; }
+  .kicker::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); flex: none; }
+  .place { font: 700 128px/.9 "Poppins", sans-serif; letter-spacing: -.045em; margin: 0; white-space: nowrap; }
+  .num { font: 700 600px/.78 "Poppins", sans-serif; letter-spacing: -.07em; color: var(--white); margin: 40px 0 0 -26px; position: relative; white-space: nowrap; display: inline-block; }
+  .num small { font-size: .42em; letter-spacing: -.04em; margin-right: .04em; }
+  .label { font: 400 50px/1.2 "Lora", serif; margin: 34px 0 0; max-width: 660px; position: relative; }
+  .label b { font-family: "Poppins", sans-serif; font-weight: 700; }
+  .foot { position: absolute; left: 84px; right: 84px; bottom: 76px; display: flex; justify-content: space-between; align-items: center; font: 600 24px/1 "Poppins", sans-serif; letter-spacing: .06em; color: var(--green-950); }
+  .foot span:first-child { color: var(--cream); }
+
+  body.dark { background: var(--green-900); }
+  body.dark .star, body.warm .star { top: 1000px; left: 860px; }
+  body.dark .ring { border-color: var(--green); }
+  body.warm { background: var(--orange); color: var(--green-900); }
+  body.warm .sun { background: var(--cream); }
+  body.warm .quarter { background: var(--green-900); }
+  body.warm .dot { background: var(--cream); }
+  body.warm .ring { border-color: var(--green-900); right: 68px; top: 332px; }
+  body.warm .star path { fill: var(--green-900); }
+  body.warm .kicker { color: var(--green-900); }
+  body.warm .kicker::before { background: var(--cream); }
+  body.warm .num { color: var(--green-900); }
+  body.warm .foot, body.warm .foot span:first-child { color: var(--green-900); }
+</style>
+</head>
+<body>
+  <span class="sh sun"></span><span class="sh quarter"></span><span class="sh ring"></span><span class="sh dot"></span>
+  <svg class="sh star" viewBox="0 0 100 100"><path d="M50 0 L58 42 L100 50 L58 58 L50 100 L42 58 L0 50 L42 42 Z" fill="#F7F0E3"/></svg>
+  <img class="logo" id="logo" src="assets/img/rein-logo-white.png" alt="REIN">
+  <div class="content">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="place" id="place"></h1>
+    <p class="num" id="num"></p>
+    <p class="label" id="label"></p>
+  </div>
+  <div class="foot"><span>REIN Hubs · 2026</span><span>#REINHubs2026</span></div>
+<script>
+  const CARDS = {
+    story: { theme: 'dark', kicker: '2026 Year in Review', place: 'REIN Hubs', num: '2026', label: '<b>5 university hubs</b>, one climate venture network' },
+    data: { kicker: '2026 Year in Review · The network', place: 'Capital mobilised', num: '<small>US$</small>42.2M', label: 'raised by ventures in our network across <b>23 deals</b>, 2021–2026' },
+    colombia: { kicker: '2026 Year in Review · Hub spotlight', place: 'Colombia', num: '26', label: '<b>ventures</b> in the 2026 incubation portfolio, the largest of our five hubs' },
+    peru: { kicker: '2026 Year in Review · Hub spotlight', place: 'Peru', num: '94', label: '<b>ClimateLaunchpad</b> 2026 applications, the most of our five hubs' },
+    'costa-rica': { kicker: '2026 Year in Review · Hub spotlight', place: 'Costa Rica', num: '64', label: '<b>ClimateLaunchpad</b> 2026 applications' },
+    guatemala: { kicker: '2026 Year in Review · Hub spotlight', place: 'Guatemala', num: '10', label: '<b>ventures</b> in the 2026 incubation portfolio' },
+    'el-salvador': { kicker: '2026 Year in Review · Hub spotlight', place: 'El Salvador', num: '43', label: '<b>ClimateLaunchpad</b> 2026 applications' },
+    2027: { theme: 'warm', kicker: 'Year in Review · What comes next', place: 'Next up', num: '2027', label: 'Thank you to our five university hubs. <b>On to 2027.</b>' },
+  };
+  const id = new URLSearchParams(location.search).get('c') || 'colombia';
+  const c = CARDS[id] || CARDS.colombia;
+  if (c.theme) document.body.classList.add(c.theme);
+  if (c.theme === 'warm') document.getElementById('logo').src = 'assets/img/rein-logo.png';
+  for (const k of ['kicker', 'place', 'num', 'label']) document.getElementById(k).innerHTML = c[k];
+  document.title = `REIN Hubs 2026 · ${c.place} share card`;
+  document.fonts.ready.then(() => {
+    const fit = (el, start, max) => {
+      let size = start;
+      while (el.getBoundingClientRect().width > max && size > 40) { size -= 4; el.style.fontSize = `${size}px`; }
+    };
+    const place = document.getElementById('place');
+    place.style.display = 'inline-block';
+    fit(place, 128, 760);
+    fit(document.getElementById('num'), 600, 860);
+    document.documentElement.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>
