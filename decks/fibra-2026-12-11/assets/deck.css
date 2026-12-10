@@ -4,7 +4,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --rein-green:#335D4F;--rein-orange:#FF6633;--ink:#222A27;--gray:#5F6663;--line:#C9D6D1;
-  --paper:#F1F5F3;--white:#FFFFFF;--stage-w:1920px;--stage-h:1080px;
+  --paper:#F1F5F3;--white:#FFFFFF;--muted:#5F6663;--stage-w:1920px;--stage-h:1080px;
   --font:'Open Sans',sans-serif;--heading:'Poppins',sans-serif;
   --topbar-h:52px;--footer-h:44px;
 }
@@ -107,8 +107,19 @@ p,li,td,th{font-size:20px;line-height:1.38}
 .slide--dark .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:var(--white)}
 .slide--dark .pill--lead{background:var(--rein-orange);border-color:var(--rein-orange)}
 
+.slide--dark .card-white,
+.slide--dark .agenda-bento .card.card-white{
+  background:var(--white);border-color:var(--line);color:var(--ink)
+}
+.slide--dark .card-white h1,.slide--dark .card-white h2,.slide--dark .card-white h3,.slide--dark .card-white h4,
+.slide--dark .card-white strong,
+.slide--dark .agenda-bento .card.card-white h3,.slide--dark .agenda-bento .card.card-white strong{color:var(--ink)}
+.slide--dark .card-white p,.slide--dark .card-white li,
+.slide--dark .agenda-bento .card.card-white p,.slide--dark .agenda-bento .card.card-white li{color:var(--muted)}
+
 .agenda-bento{flex:1;min-height:520px}
 .agenda-bento .card{background:var(--white);color:var(--ink)}
+.agenda-bento .card.card-white p,.agenda-bento .card.card-white li{color:var(--muted)}
 .agenda-bento .num{font-size:48px;line-height:1;margin-bottom:8px}
 .agenda-timing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 18px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);border-radius:14px;font-size:19px}
 
@@ -143,6 +154,9 @@ p,li,td,th{font-size:20px;line-height:1.38}
 .eu-table-wrap{overflow:auto;border-radius:12px;border:2px solid var(--line)}
 
 .wrapped-stage{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.slide--dark .wrapped-card.card-white{background:var(--white);border:3px solid var(--line);color:var(--ink)}
+.slide--dark .wrapped-card.card-white>p,.slide--dark .wrapped-card.card-white li{color:var(--muted)}
+.slide--dark .wrapped-card.card-white ul{color:var(--muted)}
 .wrapped-card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);color:var(--white)}
 .wrapped-card ul{font-size:20px;gap:8px}
 .wrapped-side{display:flex;flex-direction:column;gap:12px}

@@ -83,6 +83,45 @@ async function assertDrawerInViewport(page) {
   });
 }
 
+function parseRgb(color) {
+  const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (!m) return null;
+  return { r: +m[1], g: +m[2], b: +m[3] };
+}
+
+function isLightTextColor(color) {
+  const c = parseRgb(color);
+  if (!c) return false;
+  return c.r >= 200 && c.g >= 200 && c.b >= 200;
+}
+
+async function assertWhiteCardContrastOnSlide(page, slideIndex) {
+  return page.evaluate(
+    ({ idx, isLight }) => {
+      const slide = document.querySelectorAll(".deck .slide")[idx];
+      if (!slide) return { bad: [{ reason: "no slide" }] };
+      const cards = slide.querySelectorAll(".card-white");
+      const bad = [];
+      cards.forEach((card) => {
+        card.querySelectorAll("p, li, h3, h4, strong").forEach((el) => {
+          if (el.closest(".copy-btn, button")) return;
+          const color = getComputedStyle(el).color;
+          const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (!m) return;
+          const r = +m[1];
+          const g = +m[2];
+          const b = +m[3];
+          if (r >= 200 && g >= 200 && b >= 200) {
+            bad.push({ tag: el.tagName, sample: el.textContent.slice(0, 50), color });
+          }
+        });
+      });
+      return { bad };
+    },
+    { idx: slideIndex, isLight: true }
+  );
+}
+
 async function assertTopbarVisible(page) {
   return page.evaluate(() => {
     const t = document.querySelector(".deck-topbar");
@@ -134,6 +173,15 @@ async function main() {
     if (v.overflowX) throw new Error(`Horizontal overflow on slide ${i + 1}`);
     if (v.headClip) throw new Error(`Header clip on slide ${i + 1}`);
     if (v.voidRatio > 0.24) throw new Error(`Lower void ${(v.voidRatio * 100).toFixed(1)}% on slide ${i + 1}`);
+  }
+
+  for (const idx of [1, 10]) {
+    await setRoomSlide(page, idx);
+    await page.waitForTimeout(200);
+    const contrast = await assertWhiteCardContrastOnSlide(page, idx);
+    if (contrast.bad.length) {
+      throw new Error(`Light text on .card-white slide ${idx + 1}: ${JSON.stringify(contrast.bad.slice(0, 3))}`);
+    }
   }
 
   await setRoomSlide(page, 3);
