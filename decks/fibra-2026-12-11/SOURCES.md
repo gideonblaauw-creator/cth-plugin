@@ -58,13 +58,28 @@ EU EPR framing: `https://environment.ec.europa.eu/news/revised-waste-framework-d
 
 ---
 
+## Build (FB-10)
+
+```bash
+cd tools/reveal && npm ci
+./outline.sh --force ../../decks/fibra-2026-12-11/deck.yaml
+node ../../decks/fibra-2026-12-11/apply-fibra-brand.mjs
+./build.sh fibra-2026-12-11
+./lint.sh fibra-2026-12-11
+```
+
+REIN identity: `assets/rein-fibra-skin.css` + `apply-fibra-brand.mjs` (credit: **REIN Hubs · with CleantechHUB**). Re-run the brand patch after any `outline.sh --force` refresh.
+
+Outputs: `index.html`, `fibra-2026-12-11.pdf` (12 pages), `dist/` (local preview; gitignored).
+
 ## Run metadata
 
 | Item | Value |
 |------|--------|
 | Notion | `https://app.notion.com/p/432dfee50be981fc842dfa7bcbddce02` |
-| Control | `decks/fibra-2026-12-11/fb-09.asset.control.json` |
-| Validator | `tools/reveal/outline.sh decks/fibra-2026-12-11/deck.yaml` |
+| Control (outline) | `decks/fibra-2026-12-11/fb-09.asset.control.json` |
+| Control (built deck) | `decks/fibra-2026-12-11/fb-10.asset.control.json` |
+| Validator | `tools/reveal/lint.sh fibra-2026-12-11` |
 
 ---
 

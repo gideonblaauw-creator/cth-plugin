@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const pdfParse = require("pdf-parse");
-const { BRAND_HEX, ALLOWED_FONTS } = require("./brand");
+const { BRAND_HEX, REIN_BRAND_HEX, ALLOWED_FONTS } = require("./brand");
 
 const TOOL_ROOT = path.resolve(__dirname, "..");
 const REPO_ROOT = path.resolve(TOOL_ROOT, "../..");
@@ -56,14 +56,32 @@ function collectColourTargets(html) {
   return chunks.join("\n");
 }
 
-function lintColours(html) {
+function deckBrandSlug(slug) {
+  const metaPath = path.join(REPO_ROOT, "decks", slug, "deck-meta.json");
+  if (!fs.existsSync(metaPath)) return null;
+  try {
+    const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+    return meta.brand || null;
+  } catch {
+    return null;
+  }
+}
+
+function allowedPaletteForDeck(slug) {
+  if (deckBrandSlug(slug) === "REIN") {
+    return REIN_BRAND_HEX;
+  }
+  return BRAND_HEX;
+}
+
+function lintColours(html, palette = BRAND_HEX) {
   const errors = [];
   const scoped = collectColourTargets(html);
   const hexRe = /#([0-9a-fA-F]{3,8})\b/g;
   let m;
   while ((m = hexRe.exec(scoped)) !== null) {
     const hex = normalizeHex(`#${m[1]}`);
-    if (!BRAND_HEX.has(hex)) {
+    if (!palette.has(hex)) {
       errors.push(`off-brand colour ${hex}`);
     }
   }
@@ -183,7 +201,8 @@ function runOverflowCheck(slug) {
 async function lintDeck(slug, opts = {}) {
   const errors = [];
   const html = readHtml(slug);
-  errors.push(...lintColours(html));
+  const palette = allowedPaletteForDeck(slug);
+  errors.push(...lintColours(html, palette));
   errors.push(...lintFonts(html));
   errors.push(...lintRemoteFontUrls(html));
   errors.push(...lintSources(html));
