@@ -1,0 +1,170 @@
+{
+  "schema_version": 5,
+  "run_id": "FB-13",
+  "run_type": "research",
+  "pillar": "others",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "internal",
+  "brand": "REIN",
+  "language": "en",
+  "retrieval_date": "2026-12-10",
+  "checker": "Cloud Hands FB-13 (independent; maker ≠ checker)",
+  "maker_runs": [
+    {
+      "run_id": "FB-04",
+      "pr": 255,
+      "branch": "cursor/fibra-fb04-source-dossier-dbac",
+      "verdict": "PASS",
+      "blockers": [],
+      "minors": [
+        {
+          "file": "runs/fibra-2026-12-10/fb-04.asset.control.json",
+          "line": null,
+          "issue": "Missing required retrieval_date for RUN-FILE-SCHEMA v5"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/source-dossier.md",
+          "line": 158,
+          "issue": "Duplicate sha256 for two input files is correct per MANIFEST; add clarifying footnote"
+        }
+      ]
+    },
+    {
+      "run_id": "FB-05",
+      "pr": 253,
+      "branch": "cursor/fb-05-benchmark-latam-0121",
+      "verdict": "PASS",
+      "blockers": [],
+      "minors": [
+        {
+          "file": "runs/fibra-2026-12-10/benchmark-latam.md",
+          "line": 17,
+          "issue": "Programme 7 Fashion for Good is global, not LatAm-only (12 programmes still ≥10)"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/benchmark-latam.md",
+          "line": 259,
+          "issue": "SOURCES S17 omits mx.fashionnetwork.com URL cited in programme 10 profile"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/benchmark-latam.md",
+          "line": null,
+          "issue": "inexmoda.org.co URLs return HTTP 403 to automated HEAD from checker VM (WAF)"
+        }
+      ],
+      "acceptance": {
+        "latam_programmes_verified": 12,
+        "min_required": 10,
+        "url_spot_check": {
+          "sampled": 7,
+          "total_http_urls": 21,
+          "ok": 4,
+          "http_403": 3
+        }
+      }
+    },
+    {
+      "run_id": "FB-06",
+      "pr": 254,
+      "branch": "cursor/fibra-fb-06-benchmark-global-8f1e",
+      "verdict": "PASS",
+      "blockers": [],
+      "minors": [
+        {
+          "file": "runs/fibra-2026-12-10/fb-06.asset.control.json",
+          "line": null,
+          "issue": "Does not conform to RUN-FILE-SCHEMA v5 (camelCase; missing schema_version, run_id, retrieval_date, assets)"
+        }
+      ],
+      "acceptance": {
+        "global_programmes_documented": 15,
+        "min_required": 10,
+        "sponsor_tier_table": true,
+        "url_spot_check": {
+          "sampled": 10,
+          "total_http_urls": 29,
+          "ok": 9,
+          "http_403": 1
+        }
+      }
+    },
+    {
+      "run_id": "FB-07",
+      "pr": 256,
+      "branch": "cursor/fb-07-accelerator-map-2897",
+      "verdict": "PASS",
+      "blockers": [],
+      "minors": [
+        {
+          "file": "runs/fibra-2026-12-10/accelerator-to-fibra-map.md",
+          "line": 180,
+          "issue": "Stray characters in ACC-COMP-25 (FIBRA资产) — use English FIBRA asset"
+        }
+      ],
+      "acceptance": {
+        "english_translation_complete": true,
+        "accelerator_elements_mapped": 63,
+        "one_to_one_map": true,
+        "fibra_gaps_section": true
+      }
+    },
+    {
+      "run_id": "FB-11",
+      "pr": 257,
+      "branch": "cursor/fibra-fb11-desk-brief-6de0",
+      "verdict": "FAIL",
+      "blockers": [
+        {
+          "file": "runs/fibra-2026-12-10/fb-11.asset.control.json",
+          "line": null,
+          "issue": "Invalid RUN-FILE-SCHEMA v5: missing required property retrieval_date"
+        }
+      ],
+      "minors": [
+        {
+          "file": "runs/fibra-2026-12-10/FIBRA_Desk_Brief.html",
+          "line": 142,
+          "issue": "HTML tables abridged vs sunco-format.md (missing Note/Source columns; simplified money table)"
+        }
+      ],
+      "acceptance": {
+        "sunco_markdown_sections": 8,
+        "rein_html_brand": true,
+        "cleantechhub_credit_on_html": true,
+        "control_json_schema_v5": false,
+        "primary_sha256_verified": true
+      }
+    }
+  ],
+  "gates": {
+    "wave_1": {
+      "runs": ["FB-04", "FB-05", "FB-06", "FB-07"],
+      "verdict": "PASS"
+    },
+    "desk_brief": {
+      "runs": ["FB-11"],
+      "verdict": "FAIL"
+    },
+    "combined_wave1_and_brief": {
+      "verdict": "FAIL",
+      "reason": "FB-11 control JSON fails schema v5; Wave 1 content cleared for internal prep"
+    }
+  },
+  "rein_v3b_guardrail_scan": {
+    "unguarded_usd_33m": false,
+    "unguarded_5m_plus_co2": false,
+    "unguarded_1500_jobs": false,
+    "canonical_figures_documented_in": [
+      "runs/fibra-2026-12-10/source-dossier.md",
+      "runs/fibra-2026-12-10/FIBRA_Desk_Brief.md"
+    ]
+  },
+  "inputs_pack": {
+    "staged_path": "/cursor/stores/bot/fibra-2026-12-10/inputs/",
+    "manifest": "MANIFEST.sha256",
+    "sunco_template": "/cursor/stores/bot/fibra-2026-12-10/sunco-format.md"
+  },
+  "schema_ref_used": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json@origin/cursor/fb-07-accelerator-map-2897",
+  "report_markdown": "runs/fibra-2026-12-10/checkers/fb-13-wave1-and-brief-check.md",
+  "created_at": "2026-12-10T16:35:00Z"
+}
