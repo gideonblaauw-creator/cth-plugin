@@ -210,6 +210,30 @@ Extracto o anexo alineado a necesidades del cliente (GRI 305 / calidad del aire 
 - **Taller:** ejercicios de mesa.
 - **Post-taller:** **[PENDIENTE: número]** slots de asesoría 1:1 patrocinados para conversión a sandbox pagado (modelo Cambra Mallorca / founding cohort).
 
+### 7.5 Taller práctico: Identificación de Doble Materialidad
+
+*Taller autónomo o módulo extendido (3 h – 3 h 20 min) para equipos interfuncionales de **finanzas, operaciones, riesgos y sostenibilidad**. La versión maquetada con diagrama y guía de facilitación está en el HTML/PDF de este manual (Manual de Marca CleantechHUB, enero 2024).*
+
+**Introducción.** La doble materialidad evalúa los temas de sostenibilidad desde dos perspectivas: **materialidad de impacto** (*inside-out*: cómo la empresa afecta a las personas y al medio ambiente) y **materialidad financiera** (*outside-in*: cómo los riesgos y oportunidades de sostenibilidad afectan los flujos de caja, la valoración y el costo de capital de la empresa).
+
+| # | Ejercicio | Tiempo | Enfoque |
+|---|-----------|--------|---------|
+| 1 | Mapear la cadena de valor y los puntos de contacto con grupos de interés | 30–40 min | Línea base interfuncional |
+| 2 | Construir la lista larga de temas de sostenibilidad (IROs) | 30 min | Generación de temas |
+| 3 | Puntuar la materialidad de impacto (*Inside-Out*) | 45 min | Severidad, probabilidad y remediabilidad |
+| 4 | Puntuar la materialidad financiera (*Outside-In*) | 45 min | Lente financiero y de riesgos |
+| 5 | Graficar la matriz dual y someter a prueba los umbrales | 30–40 min | Alineación y aprobación de gobierno |
+
+**1 — Cadena de valor y grupos de interés.** Dibujar la cadena de valor de extremo a extremo (muro o tablero digital) cubriendo aguas arriba (*upstream*: materias primas, proveedores tier-1 y tier-2), operaciones propias (instalaciones, fuerza laboral, I+D) y aguas abajo (*downstream*: distribución, uso del producto, fin de vida). **Acción:** etiquetar cada etapa con los grupos de interés afectados (trabajadores, comunidades locales, clientes, reguladores, financiadores). **Salida:** mapa compartido de cadena de valor que evita omitir emisiones/impactos de Alcance 3 o aguas abajo.
+
+**2 — Lista larga de IROs.** Traducir el mapa en temas candidatos e **IROs** (*Impactos, Riesgos y Oportunidades*) en ambiental, social y gobernanza. **Acción:** escribir cada candidato en una tarjeta con enunciado verbo-sustantivo (p. ej., *«Extracción de agua en cuencas de proveedores con estrés hídrico»* en lugar de solo *«Agua»*). **Salida:** lista larga depurada de 20–35 temas e IROs concretos listos para puntuar.
+
+**3 — Materialidad de impacto.** Evaluar cuán severa y probable es la afectación de cada tema sobre personas o medio ambiente (impactos reales y potenciales, positivos y negativos). **Acción:** puntuar cada IRO en **escala** (severidad del efecto), **alcance** (amplitud o irreversibilidad) y **probabilidad** de ocurrencia, anotando si los impactos negativos son remediables. **Salida:** lista priorizada por impacto (impactos graves en derechos humanos o medio ambiente pueden ser materiales aun con baja probabilidad).
+
+**4 — Materialidad financiera.** Evaluar cómo los riesgos y oportunidades de sostenibilidad pueden afectar la posición financiera, el desempeño y el acceso a capital en horizontes corto, mediano y largo plazo. **Acción:** emparejar líderes de sostenibilidad con finanzas, legal y riesgos para estimar **magnitud** (ingresos, costos operativos, deterioro de activos, litigios, seguros/financiamiento) y **probabilidad**. **Salida:** lista priorizada de temas financieramente materiales anclados en canales concretos de transmisión financiera.
+
+**5 — Matriz dual y umbrales.** Graficar cada tema en ambos ejes (materialidad de impacto y materialidad financiera) y examinar casos límite cerca de los umbrales. **Acción:** debatir temas que puntúan alto en un solo eje para confirmar por qué entran o quedan fuera del alcance. **Salida:** lista borrador de materialidad, criterio claro de umbrales y supuestos documentados para auditoría y revisión ejecutiva.
+
 ---
 
 ## 8. Plantilla esquemática — Carta de Sostenibilidad
@@ -352,4 +376,4 @@ Usar este manual como base; bloques sugeridos (ver también AM-05):
 
 ---
 
-*CleantechHUB · Inter, sistema sans-serif · Colores marca: #2D6A4F, #1B4332, #95D5B2*
+*CleantechHUB · Open Sans · Manual de Marca ene. 2024: #0C498A, #B2EEFA, #9DC384, #669348, #69B5FA*
