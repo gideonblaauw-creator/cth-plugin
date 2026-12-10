@@ -1,0 +1,11 @@
+{
+  "name": "fibra-deck-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qa": "node qa-playwright.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}
