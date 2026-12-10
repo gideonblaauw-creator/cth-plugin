@@ -56,6 +56,27 @@ def ensure_playwright() -> None:
         subprocess.check_call([sys.executable, "-m", "playwright", "install", "chromium"])
 
 
+def rasterize_pages() -> list[Path]:
+    prefix = RUN_DIR / "qa-page"
+    subprocess.run(
+        ["pdftoppm", "-png", "-r", "150", str(PDF), str(prefix)],
+        check=True,
+    )
+    pages = sorted(RUN_DIR.glob("qa-page-*.png"))
+    for i, src in enumerate(pages, start=1):
+        dest = RUN_DIR / f"AC-06-AC-Transformacion-Desk-Brief-page{i}.png"
+        dest.write_bytes(src.read_bytes())
+    for src in pages:
+        src.unlink(missing_ok=True)
+    return [RUN_DIR / f"AC-06-AC-Transformacion-Desk-Brief-page{i}.png" for i in range(1, len(pages) + 1)]
+
+
+def verify_margins(pngs: list[Path]) -> None:
+    script = RUN_DIR / "verify-desk-brief-margins.py"
+    cmd = [sys.executable, str(script), *[str(p) for p in pngs]]
+    subprocess.run(cmd, check=True)
+
+
 def export_pdf() -> None:
     if not HTML.is_file():
         raise FileNotFoundError(f"Missing HTML: {HTML}")
@@ -82,6 +103,10 @@ def main() -> int:
     try:
         crop_letterhead_bands()
         export_pdf()
+        before = PDF.stat().st_size
+        pngs = rasterize_pages()
+        print(f"PDF bytes: {before}")
+        verify_margins(pngs)
     except Exception as exc:
         print(exc, file=sys.stderr)
         return 1

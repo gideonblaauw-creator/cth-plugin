@@ -46,8 +46,8 @@ Store bands in `brand-assets/` next to the HTML. Render **edge-to-edge** at **21
 | Footer band | 210mm × 10mm | Fixed; full width |
 | Top body clearance | **54mm** | `page-shell` `<thead>` `.header-spacer` (repeats every page) |
 | Bottom body clearance | **18mm** | `page-shell` `<tfoot>` `.footer-spacer` (repeats every page) |
-| Left / right body margin | **20mm** each | `.page-content` horizontal padding |
-| Content column | **170mm** | Centered on 210mm (`box-sizing: border-box` on `.page-content`) |
+| Left / right body margin | **20mm** each | Inner **`.content-wrap`** (never padding on `td` alone) |
+| Content column | **170mm** | `.content-wrap { width: 170mm; margin: 0 auto; }` inside full-width `td.page-content` |
 
 Playwright PDF: `margin: 0` on all sides; clearance comes from the shell table, not from conflicting `@page` margins alone.
 
@@ -56,7 +56,7 @@ Playwright PDF: `margin: 0` on all sides; clearance comes from the shell table, 
 ```html
 <table class="page-shell">
   <thead><tr><td class="header-spacer"></td></tr></thead>
-  <tbody><tr><td class="page-content">…entire brief…</td></tr></tbody>
+  <tbody><tr><td class="page-content"><div class="content-wrap">…entire brief…</div></td></tr></tbody>
   <tfoot><tr><td class="footer-spacer"></td></tr></tfoot>
 </table>
 ```
@@ -66,6 +66,8 @@ Playwright PDF: `margin: 0` on all sides; clearance comes from the shell table, 
 - `@page { size: A4 portrait; margin: 0; }`
 - In print: `.page-shell thead/tfoot { display: table-header-group / table-footer-group; }`
 - In print: nested `.data-table thead { display: table-row-group; }` so data table headers do not repeat under the wave on page 2+.
+
+**Why `.content-wrap` is mandatory:** `.page-shell td { padding: 0; }` outranks `.page-content` padding in Chromium print — horizontal padding on the `td` is silently zeroed. Wrap all body nodes in `<div class="content-wrap">` with a **170mm** centered column; keep `td.page-content` at **210mm** with **no** horizontal padding.
 
 ### CSS tokens (copy into every desk brief HTML)
 
@@ -84,11 +86,16 @@ Playwright PDF: `margin: 0` on all sides; clearance comes from the shell table, 
   --cth-body: #1A2332;
   --cth-muted: #334155;
 }
-.page-content {
-  box-sizing: border-box;
+.page-shell td.page-content {
+  padding: 0;
   width: var(--page-width);
-  padding-left: var(--margin-h);
-  padding-right: var(--margin-h);
+}
+.content-wrap {
+  width: var(--content-width);
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
 ```
 
@@ -125,9 +132,9 @@ Use class `data-table` for content tables (not `page-shell`). Table headers insi
 
 ## 7. Export workflow
 
-1. `python3 export-desk-brief-pdf.py` (crop bands, then Playwright A4 PDF, `print_background: true`, `prefer_css_page_size: true`).
-2. `pdftoppm -png -r 150 <pdf> <prefix>` — export **every** page.
-3. Complete the visual QA checklist (§8); fix HTML and re-export until pass.
+1. `python3 export-desk-brief-pdf.py` (crop bands, Playwright A4 PDF, `pdftoppm` at 150 DPI, then **programmatic margin check** — AC-06 reference run bundles this).
+2. Or manually: `pdftoppm -png -r 150 <pdf> <prefix>` then `python3 verify-desk-brief-margins.py page*.png`.
+3. Complete the visual + programmatic QA (§8); fix HTML and re-export until both pass.
 4. Update `*.asset.control.json` SHA-256 hashes; `python3 -m jsonschema -i <control> nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json`.
 
 Dependencies: `Pillow`, `playwright` + Chromium (install on demand per `skills/html-to-pdf/SKILL.md`).
@@ -150,6 +157,16 @@ Inspect **every** page PNG before marking the ticket done:
 | Sanitization | No forbidden URLs/codes; fee language per desk policy |
 
 Save QA PNGs under `/opt/cursor/artifacts/` for Cloud Hands evidence and PR attachments.
+
+### Programmatic white-margin check (required)
+
+On each page PNG (~1240px wide at 150 DPI), in the body band **`y = 320..1550`**, every pixel in the left gutter **`x = 0..100`** and right gutter **`x = width-100..width`** must be white (`R,G,B >= 250`). Copy `runs/ac-transformacion-2026-12-10/verify-desk-brief-margins.py` or call it from your export script.
+
+```bash
+python3 verify-desk-brief-margins.py AC-06-AC-Transformacion-Desk-Brief-page{1,2,3}.png
+```
+
+Report **min** and **max** non-white `x` in the body band in the ticket / PR summary. **FAIL** if margin gutters are not pure white or if PDF byte size unchanged after a margin CSS fix (stale export).
 
 ---
 

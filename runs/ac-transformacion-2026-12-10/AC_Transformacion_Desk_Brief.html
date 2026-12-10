@@ -85,6 +85,18 @@
       padding: 0;
       vertical-align: top;
     }
+    /* Shell cells stay full width; never put horizontal padding on td (page-shell td wins). */
+    .page-shell td.page-content {
+      padding: 0;
+      width: var(--page-width);
+    }
+    .content-wrap {
+      width: var(--content-width);
+      max-width: var(--content-width);
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+    }
     .header-spacer {
       height: 54mm;
       line-height: 0;
@@ -94,13 +106,6 @@
       height: 18mm;
       line-height: 0;
       font-size: 0;
-    }
-    .page-content {
-      box-sizing: border-box;
-      width: var(--page-width);
-      max-width: var(--page-width);
-      padding-left: var(--margin-h);
-      padding-right: var(--margin-h);
     }
     .section-block {
       break-inside: avoid;
@@ -270,6 +275,7 @@
     <tbody>
       <tr>
         <td class="page-content">
+          <div class="content-wrap">
           <p class="confidential">CleantechHUB internal · Partner-review draft · Not for external send until approved</p>
           <div class="title-block">
             <h1>AC Transformación Desk Brief</h1>
@@ -359,6 +365,7 @@
             <li>Obtain Andrea’s portfolio PDFs and specialist identity before convocatoria copy.</li>
           </ol>
           <p class="footer-note">Awaiting Gideon's approval for external use. CleantechHUB · Manual de Marca (Jan 2024) palette and official letterhead.</p>
+          </div>
         </td>
       </tr>
     </tbody>
