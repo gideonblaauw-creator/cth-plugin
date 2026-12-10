@@ -24,7 +24,8 @@
     "FB-07"
   ],
   "maker": "Hands A",
-  "checker": "Hands X (FB-13)",
+  "checker": "FB-14",
+  "retrieval_date": "2026-12-10",
   "hitl": "Awaiting Gideon's approval before external send, post, or publication. Do not cite REIN Hubs dollar amounts.",
   "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-10/FIBRA-Handbook.pdf",
   "repo_mirror_dir": "runs/fibra-2026-12-10/",
@@ -61,19 +62,18 @@
       "mime": "text/markdown"
     },
     {
-      "role": "rendered",
+      "role": "support",
       "kind": "pdf",
       "path": "runs/fibra-2026-12-10/FIBRA-Handbook.pdf",
-      "sha256": "6db4f60415b2ee48fe2788bbfb06092c52b4db113677f9475e0959bcd5c00a04",
+      "sha256": "2658a956adb4314e2452abf965d63336da1b980415272e0c1c1720a7b77d085b",
       "mime": "application/pdf",
-      "page_count": 20,
+      "page_count": 27,
       "brand": "REIN Hubs with CleantechHUB credit"
     },
     {
       "role": "control",
       "kind": "run-file",
       "path": "runs/fibra-2026-12-10/fb-08.asset.control.json",
-      "sha256": "75b015983519f9495cd25185d519360e7cd217d96dd7b3e1d6ce03e8aeb75dc5",
       "mime": "application/json"
     }
   ],
