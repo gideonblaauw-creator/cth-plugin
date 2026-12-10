@@ -179,7 +179,7 @@ Please mark decisions inline or in review comments.
 | **J-P1** | **Hub focus** | Rank Mexico vs Qatar vs Manchester for the **two** 2027 hub slots; accept FIBRA as fixed third vertical? |
 | **J-P2** | **REIN ideation pricing** | Is **US$50,000** sufficient scope for Mar–Sep 2027 CLP/barebones, or do we pair with in-country sponsor top-ups? |
 | **J-P3** | **Consulting SKUs** | Standard commercial packages (ideation week, 90-day sandbox, incubation cohort) — target **price bands** for UNON/GIZ/Greentec contexts. |
-| **J-P4** | **Grant vs consult mix** | Target % revenue from grants vs SL consulting vs REIN/PVB LIC in 2027. |
+| **J-P4** | **Grant vs consult mix** | Target % revenue from grants vs SL consulting vs REIN/PVBLIC in 2027. |
 | **J-P5** | **Nexus monetisation** | Keep Nexus at **revenue 0** for 2027 or pilot listing fees / partner APIs? |
 | **J-P6** | **Baseline vs upside** | Endorse **USD 340K** operating baseline or re-base on three-driver model `[PENDIENTE: model bridge]`. |
 

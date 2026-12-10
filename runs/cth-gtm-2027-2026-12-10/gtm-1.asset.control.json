@@ -20,22 +20,30 @@
   "maker": "GTM-1",
   "checker": "GTM-1-CHK",
   "retrieval_date": "2026-12-10",
-  "hitl": "Awaiting Gideon's approval before external send to Jop Blom (GTM-2).",
+  "hitl": "Awaiting Gideon's approval before external send to Jop Blom (GTM-2). Partner PDF: CTH-2027-GTM-Strategy.pdf (no repo links).",
   "repo_mirror_dir": "runs/cth-gtm-2027-2026-12-10/",
   "assets": [
     {
       "role": "primary",
       "kind": "document",
       "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.md",
-      "sha256": "58d5ed14d480faf09b8311489cfdae3eb696d14fac3c6af7162c0ef994884fc9",
+      "sha256": "3b9a005b4a717dfb06896a08c7aadf3dcb55b5042c969fda88a197385e70c0ba",
       "mime": "text/markdown"
     },
     {
       "role": "support",
       "kind": "html",
       "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.html",
-      "sha256": "6874e63bdc772db608f0ecfbe604a3216f7fa9cf760979bf2ae672211db87deb",
+      "sha256": "18c45e14f506a354931dc391693b2c4b9eedbe913d31691929f0a8377c9a7daf",
       "mime": "text/html"
+    },
+    {
+      "role": "support",
+      "kind": "pdf",
+      "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.pdf",
+      "sha256": "09b49df9d8f742cdc8cbffcdc74531f4d703d096fea4e1715f13164331126dd8",
+      "mime": "application/pdf",
+      "page_count": 3
     },
     {
       "role": "control",
@@ -57,5 +65,6 @@
   ],
   "status": "draft",
   "created_at": "2026-12-10T18:15:00Z",
+  "updated_at": "2026-12-10T19:02:00Z",
   "created_by": "Cloud Hands GTM-1"
 }

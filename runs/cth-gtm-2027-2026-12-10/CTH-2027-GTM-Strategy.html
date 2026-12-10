@@ -62,7 +62,7 @@
       font-weight: 500;
     }
     main { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
-    section { margin-bottom: 2.5rem; }
+    section { margin-bottom: 2.5rem; break-inside: avoid; page-break-inside: avoid; }
     h2 {
       font-size: 1.35rem;
       color: var(--cth-dark);
@@ -84,6 +84,8 @@
       border-left: 4px solid var(--cth-primary);
       padding: 1rem 1.25rem;
       border-radius: 0 8px 8px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .pipeline {
       background: var(--cth-dark);
@@ -94,13 +96,19 @@
       font-weight: 500;
       text-align: center;
       line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.92rem;
       margin: 1rem 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
     th, td {
       text-align: left;
       padding: 0.65rem 0.75rem;
@@ -133,8 +141,34 @@
       background: #fafafa;
     }
     footer strong { color: var(--cth-dark); }
+    header { break-inside: avoid; page-break-inside: avoid; }
+    @page {
+      size: A4;
+      margin: 14mm 12mm 16mm;
+    }
     @media print {
-      header { background: var(--cth-dark); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body {
+        width: 210mm;
+        font-size: 11pt;
+      }
+      body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header {
+        background: linear-gradient(135deg, var(--cth-dark) 0%, var(--cth-primary) 100%) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      main { padding: 1.25rem 0 2rem; }
+      section, .lead, .pipeline, table, ul {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -157,7 +191,7 @@
 
     <section>
       <h2>Master pipeline</h2>
-      <p class="pipeline">Academy LMS → Programs → CTH listing → Nexus Startup Card → Nexus Micro Page → Datalab (optional) → Growth (optional)</p>
+      <p class="pipeline">Academy LMS → Programs → CTH listing → Nexus Startup Card → Nexus Startup Micro Page → Datalab (optional) → Growth (optional)</p>
     </section>
 
     <section>
@@ -213,7 +247,7 @@
           <tr><td>J-P1</td><td>Rank hub candidates (2 of Mexico / Qatar / Manchester) vs FIBRA as fixed vertical</td></tr>
           <tr><td>J-P2</td><td>US$50K ideation scope vs in-country sponsor top-ups</td></tr>
           <tr><td>J-P3</td><td>Consulting SKU price bands (UNON / GIZ / Greentec)</td></tr>
-          <tr><td>J-P4</td><td>Target mix: grants vs consulting vs REIN/PVB LIC</td></tr>
+          <tr><td>J-P4</td><td>Target mix: grants vs consulting vs REIN/PVBLIC</td></tr>
           <tr><td>J-P5</td><td>Nexus revenue 0 vs pilot monetisation in 2027</td></tr>
           <tr><td>J-P6</td><td>USD 340K four-pillar baseline vs three-driver bridge <span class="pendiente">[PENDIENTE]</span></td></tr>
         </tbody>
@@ -233,7 +267,7 @@
   </main>
 
   <footer>
-    <strong>CleantechHUB</strong> · Draft GTM-1 · Repo: <code>runs/cth-gtm-2027-2026-12-10/</code> · Not for distribution without Gideon GO
+    <strong>CleantechHUB</strong> · Draft for Jop Blom · 10 December 2026 · Not for distribution without Gideon GO
   </footer>
 </body>
 </html>
