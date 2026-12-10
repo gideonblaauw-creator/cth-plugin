@@ -30,7 +30,13 @@ Selectors refer to keys/functions in the embedded `<script>` unless noted as HTM
 | Breakpoints **900px**, **560px** | CSS | `@media(max-width:900px)`, `@media(max-width:560px)` |
 | `prefers-reduced-motion` | CSS | `@media(prefers-reduced-motion:reduce)` |
 | `.wrap` max-width **1310px** | CSS | `.wrap` |
+| `.wrap` horizontal padding **42px** (default) | CSS | `.wrap{max-width:1310px;margin:auto;padding:0 42px}` |
+| `.wrap` horizontal padding **23px** (mobile ≤900px) | CSS | `@media(max-width:900px){.wrap{padding:0 23px}}` |
 | Section padding **76px** / **48px** mobile | CSS | `.section`, `@media 900px` |
+| Lens SVG fill **#537b29** (lens index 0, Ambiental) | CSS/JS | `lenses()` — `fill="${['#537b29','#17495c','#2f6950','#467f84','#244a36'][i]}"` |
+| Lens SVG fill **#2f6950** (lens index 2, Rural) | CSS/JS | `lenses()` fill array index 2 |
+| Lens SVG fill **#467f84** (lens index 3, Ciudadana) | CSS/JS | `lenses()` fill array index 3 |
+| Lens SVG fill **#244a36** (lens index 4, Del mercado) | CSS/JS | `lenses()` fill array index 4 |
 | `--forest` **#06452e** | CSS | `:root{--forest:#06452e;…}` |
 | `--deep` **#032e20** | CSS | `:root` |
 | `--olive` **#4a761d** | CSS | `:root` |
