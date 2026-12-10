@@ -70,36 +70,36 @@ DOUBLE_MATERIALITY_BLOCK = f"""
     </ul>
     <p>Diseñado para ejecutarse de forma interfuncional con equipos de <strong>finanzas, operaciones, riesgos y sostenibilidad</strong>.</p>
   </div>
-  <figure class="dm-figure avoid-break">{DUAL_MATERIALITY_SVG}</figure>
-  <div class="exercise">
+  <figure class="dm-figure matrix-wrap avoid-break">{DUAL_MATERIALITY_SVG}</figure>
+  <div class="exercise step-card">
     <h3><span class="ex-n">1</span> Mapear la cadena de valor y los puntos de contacto con grupos de interés</h3>
     <p class="ex-meta"><strong>30–40 minutos</strong> · <span class="tag">Línea base interfuncional</span></p>
     <p>Dibujar la cadena de valor de extremo a extremo (muro o tablero digital) cubriendo aguas arriba (<em>upstream</em>: materias primas, proveedores tier-1 y tier-2), operaciones propias (instalaciones, fuerza laboral, I+D) y aguas abajo (<em>downstream</em>: distribución, uso del producto, fin de vida).</p>
     <p><strong>Acción:</strong> etiquetar cada etapa con los grupos de interés afectados (trabajadores, comunidades locales, clientes, reguladores, financiadores).</p>
     <p><strong>Salida:</strong> mapa compartido de cadena de valor que evita omitir emisiones/impactos de Alcance 3 o aguas abajo.</p>
   </div>
-  <div class="exercise">
+  <div class="exercise step-card">
     <h3><span class="ex-n">2</span> Construir la lista larga de temas de sostenibilidad (IROs)</h3>
     <p class="ex-meta"><strong>30 minutos</strong> · <span class="tag">Generación de temas</span></p>
     <p>Traducir el mapa de cadena de valor en temas candidatos de sostenibilidad e <strong>IROs</strong> específicos (<em>Impactos, Riesgos y Oportunidades</em>), agrupados en ambiental, social y gobernanza.</p>
     <p><strong>Acción:</strong> escribir cada candidato en una tarjeta con un enunciado verbo-sustantivo (p. ej., <em>«Extracción de agua en cuencas de proveedores con estrés hídrico»</em> en lugar de solo <em>«Agua»</em>).</p>
     <p><strong>Salida:</strong> lista larga depurada de 20–35 temas e IROs concretos listos para puntuar.</p>
   </div>
-  <div class="exercise">
+  <div class="exercise step-card">
     <h3><span class="ex-n">3</span> Puntuar la materialidad de impacto (Inside-Out)</h3>
     <p class="ex-meta"><strong>45 minutos</strong> · <span class="tag">Severidad, probabilidad y remediabilidad</span></p>
     <p>Evaluar cuán severa y probable es la afectación de cada tema sobre personas o medio ambiente (impactos reales y potenciales, positivos y negativos).</p>
     <p><strong>Acción:</strong> puntuar cada IRO en <strong>escala</strong> (severidad del efecto), <strong>alcance</strong> (amplitud o irreversibilidad) y <strong>probabilidad</strong> de ocurrencia, anotando si los impactos negativos son remediables.</p>
     <p><strong>Salida:</strong> lista priorizada de temas materiales por impacto (recordando que impactos graves en derechos humanos o medio ambiente pueden ser materiales aun con baja probabilidad).</p>
   </div>
-  <div class="exercise">
+  <div class="exercise step-card">
     <h3><span class="ex-n">4</span> Puntuar la materialidad financiera (Outside-In)</h3>
     <p class="ex-meta"><strong>45 minutos</strong> · <span class="tag">Lente financiero y de riesgos</span></p>
     <p>Evaluar cómo los riesgos y oportunidades de sostenibilidad pueden afectar la posición financiera, el desempeño financiero y el acceso a capital en horizontes de corto, mediano y largo plazo.</p>
     <p><strong>Acción:</strong> emparejar líderes de sostenibilidad con finanzas, legal y riesgos para estimar <strong>magnitud</strong> (impacto potencial en ingresos, costos operativos, deterioro de activos, litigios o costos de seguros/financiamiento) y <strong>probabilidad</strong>.</p>
     <p><strong>Salida:</strong> lista priorizada de temas financieramente materiales anclados en canales concretos de transmisión financiera.</p>
   </div>
-  <div class="exercise">
+  <div class="exercise step-card">
     <h3><span class="ex-n">5</span> Graficar la matriz dual y someter a prueba los umbrales</h3>
     <p class="ex-meta"><strong>30–40 minutos</strong> · <span class="tag">Alineación y aprobación de gobierno</span></p>
     <p>Graficar cada tema en ambos ejes (materialidad de impacto y materialidad financiera) y examinar los casos límite cerca de los umbrales de materialidad.</p>
@@ -337,10 +337,52 @@ html, body {{
   height: auto;
   display: block;
 }}
-.document-body {{
-  padding: 52mm 14mm 18mm 14mm;
-  position: relative;
-  z-index: 10;
+table.print-shell {{
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+}}
+.print-shell thead {{
+  display: table-header-group;
+}}
+.print-shell tfoot {{
+  display: table-footer-group;
+}}
+.print-shell tbody {{
+  display: table-row-group;
+}}
+.header-spacer,
+.footer-spacer {{
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  line-height: 0;
+  font-size: 0;
+  vertical-align: top;
+}}
+.header-spacer {{
+  height: 50mm;
+}}
+.footer-spacer {{
+  height: 18mm;
+}}
+.interior-cell {{
+  padding: 0 14mm;
+  vertical-align: top;
+}}
+.step-card,
+.callout,
+.matrix-wrap,
+.dm-figure,
+.exercise {{
+  break-inside: avoid;
+  page-break-inside: avoid;
+}}
+table.data tr {{
+  break-inside: avoid;
+  page-break-inside: avoid;
 }}
 .cover {{
   position: relative;
@@ -498,9 +540,21 @@ code {{
   <p class="partners"><strong>CleantechHUB (Datalab)</strong> × Air4U × AC Transformación</p>
   <p>Guía de facilitación · Español · {__import__('datetime').date.today().strftime('%d %b %Y')}</p>
 </section>
-<div class="document-body">
+<table class="print-shell">
+  <thead>
+    <tr><td class="header-spacer"></td></tr>
+  </thead>
+  <tfoot>
+    <tr><td class="footer-spacer"></td></tr>
+  </tfoot>
+  <tbody>
+    <tr>
+      <td class="interior-cell">
 {body}
-</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
 </body>
 </html>"""
 
