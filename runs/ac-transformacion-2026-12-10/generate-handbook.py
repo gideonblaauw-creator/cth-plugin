@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 FONTS = REPO / "decks/cth-estrategia-2027/assets/fonts"
 BRAND = Path("/cursor/stores/bot/cth-brand")
+LETTERHEAD_DIR = ROOT / "letterhead"
+HEADER_BAND = LETTERHEAD_DIR / "CTH_header_band.png"
+FOOTER_BAND = LETTERHEAD_DIR / "CTH_footer_band.png"
+HEADER_CROP = (0, 0, 1275, 290)
+FOOTER_CROP = (0, 1595, 1275, 1650)
 MD_PATH = ROOT / "AC-07-Workshop-Handbook-ES.md"
 HTML_PATH = ROOT / "AC-07-Workshop-Handbook-ES.html"
 PDF_PATH = ROOT / "AC-07-Workshop-Handbook-ES.pdf"
@@ -107,6 +112,26 @@ DOUBLE_MATERIALITY_BLOCK = f"""
 
 def b64_file(path: Path) -> str:
     return base64.standard_b64encode(path.read_bytes()).decode("ascii")
+
+
+def ensure_letterhead_bands() -> tuple[Path, Path]:
+    """Crop full-page letterhead PNGs to content bands only (PIL)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        import subprocess
+
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "pillow", "-q"])
+        from PIL import Image
+
+    LETTERHEAD_DIR.mkdir(parents=True, exist_ok=True)
+    src_header = BRAND / "CTH_header.png"
+    src_footer = BRAND / "CTH_footer.png"
+    if not HEADER_BAND.exists() or HEADER_BAND.stat().st_mtime < src_header.stat().st_mtime:
+        Image.open(src_header).crop(HEADER_CROP).save(HEADER_BAND, optimize=True)
+    if not FOOTER_BAND.exists() or FOOTER_BAND.stat().st_mtime < src_footer.stat().st_mtime:
+        Image.open(src_footer).crop(FOOTER_CROP).save(FOOTER_BAND, optimize=True)
+    return HEADER_BAND, FOOTER_BAND
 
 
 def font_face(weight: int, filename: str) -> str:
@@ -243,8 +268,9 @@ def md_to_html_body(md: str) -> str:
 def build_html() -> str:
     md = MD_PATH.read_text(encoding="utf-8")
     body = md_to_html_body(md)
-    header_b64 = b64_file(BRAND / "CTH_header.png")
-    footer_b64 = b64_file(BRAND / "CTH_footer.png")
+    ensure_letterhead_bands()
+    header_b64 = b64_file(HEADER_BAND)
+    footer_b64 = b64_file(FOOTER_BAND)
     css_faces = font_face(400, "open-sans-latin-400-normal.woff2")
     css_faces += font_face(600, "open-sans-latin-600-normal.woff2")
     css_faces += font_face(700, "open-sans-latin-700-normal.woff2")
@@ -277,7 +303,7 @@ html, body {{
   color: var(--cth-ink);
   background: var(--cth-white);
 }}
-@page {{ margin: 0; }}
+@page {{ margin: 0; size: A4 portrait; }}
 @media print {{
   html, body {{ width: 210mm; }}
   body {{
@@ -287,30 +313,50 @@ html, body {{
   .page-break {{ page-break-before: always; }}
   .avoid-break {{ page-break-inside: avoid; }}
 }}
-.cth-letterhead {{
-  width: 100%;
-  max-height: 22mm;
-  object-fit: contain;
-  object-position: left top;
+.cth-print-header,
+.cth-print-footer {{
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 210mm;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}}
+.cth-print-header {{
+  top: 0;
+}}
+.cth-print-footer {{
+  bottom: 0;
+}}
+.cth-print-header img,
+.cth-print-footer img {{
+  width: 210mm;
+  max-width: 100%;
+  height: auto;
   display: block;
 }}
-.cth-footer {{
-  width: 100%;
-  max-height: 14mm;
-  object-fit: contain;
-  object-position: left bottom;
-  display: block;
-  margin-top: 8mm;
-}}
-.page-shell {{
-  padding: 10mm 14mm 8mm 14mm;
+.document-body {{
+  padding: 52mm 14mm 18mm 14mm;
+  position: relative;
+  z-index: 10;
 }}
 .cover {{
-  min-height: 250mm;
+  position: relative;
+  z-index: 20;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  height: 297mm;
+  max-height: 297mm;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 18mm 16mm;
+  padding: 24mm 18mm;
+  margin: 0;
+  page-break-after: always;
+  break-after: page;
   background: linear-gradient(165deg, var(--cth-cyan) 0%, var(--cth-white) 42%, var(--cth-sky) 100%);
 }}
 .cover h1 {{
@@ -437,26 +483,23 @@ code {{
   font-size: 10pt;
 }}
 .ex-meta {{ font-size: 9pt; margin-bottom: 6px; }}
-.doc-foot {{
-  font-size: 8pt;
-  color: var(--cth-ink-muted);
-  text-align: center;
-  margin-top: 6mm;
-}}
 </style>
 </head>
 <body>
-<section class="cover page-break">
-  <p class="badge">CleantechHUB · Manual de Marca ene. 2024</p>
+<div class="cth-print-header" aria-hidden="true">
+  <img alt="" src="data:image/png;base64,{header_b64}"/>
+</div>
+<div class="cth-print-footer" aria-hidden="true">
+  <img alt="" src="data:image/png;base64,{footer_b64}"/>
+</div>
+<section class="cover">
+  <p class="badge">CleantechHUB · AC Transformación · Manual del taller</p>
   <h1>Manual del Taller de Datos de Sostenibilidad</h1>
   <p class="partners"><strong>CleantechHUB (Datalab)</strong> × Air4U × AC Transformación</p>
   <p>Guía de facilitación · Español · {__import__('datetime').date.today().strftime('%d %b %Y')}</p>
 </section>
-<div class="page-shell">
-<img class="cth-letterhead" alt="" src="data:image/png;base64,{header_b64}"/>
+<div class="document-body">
 {body}
-<p class="doc-foot">CleantechHUB · Open Sans · Paleta Manual de Marca ene. 2024</p>
-<img class="cth-footer" alt="" src="data:image/png;base64,{footer_b64}"/>
 </div>
 </body>
 </html>"""
@@ -481,7 +524,7 @@ async def html_to_pdf(html_path: Path, pdf_path: Path) -> None:
         await page.pdf(
             path=str(pdf_path),
             format="A4",
-            margin={"top": "12mm", "right": "12mm", "bottom": "14mm", "left": "12mm"},
+            margin={"top": "0mm", "right": "0mm", "bottom": "0mm", "left": "0mm"},
             print_background=True,
             prefer_css_page_size=True,
         )
