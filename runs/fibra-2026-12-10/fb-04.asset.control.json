@@ -1,0 +1,78 @@
+{
+  "schema_version": 5,
+  "schema_ref": "/workspace/nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "run_id": "FB-04",
+  "action_id": "FB-04",
+  "run_type": "research",
+  "pillar": "others",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "internal",
+  "brand": "REIN",
+  "language": "en",
+  "model": "composer-2.5",
+  "fast": false,
+  "desk_id": "fd48890b",
+  "desk_name": "REIN Hubs",
+  "owner": "REIN Hubs desk (fd48890b), ticketing Cloud Hands",
+  "notion_url": "https://app.notion.com/p/432dfee50be981038f2add29a2940675",
+  "wave": "W1",
+  "depends_on": [
+    "FB-02",
+    "FB-03"
+  ],
+  "maker": "Hands A",
+  "checker": "Hands X (FB-13)",
+  "hitl": "Nothing sent, posted, published, or shared. Internal dossier only.",
+  "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-10/source-dossier.md",
+  "repo_mirror_dir": "runs/fibra-2026-12-10/",
+  "inputs_pack": {
+    "staged_path": "/cursor/stores/bot/fibra-2026-12-10/inputs/",
+    "archive_path": "/opt/claude-files/Projects/REIN/fibra-2026-12-10/inputs/",
+    "manifest": "MANIFEST.sha256",
+    "file_count": 28,
+    "readme": "README.md"
+  },
+  "canonical_external_figures": {
+    "source": "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf",
+    "sha256": "39dae00b1efba997f639c5e06d74cc0db0adc291cdb0defddf3ee90ae7c09f92",
+    "guardrails": [
+      "US$42.2M capital mobilised (23 deals, 13 ventures, 2021-2026)",
+      "Up to 4.3M t CO2e lifetime (central 2.6M t; ~125,000 t/yr)",
+      "~1,000 green jobs",
+      "5 hubs",
+      "~1,400 programme participants"
+    ],
+    "do_not_use": [
+      "5M+ t CO2",
+      "1,500+ green jobs",
+      "25 Nov v2 US$33M / 21 deals",
+      "PVBLIC deck $30M+ / $23M+ / $15M+ set",
+      "Internal deal amounts from deals-expanded.md Growth Services",
+      "co2-estimates.INTERNAL-ONLY.md headline claims"
+    ]
+  },
+  "assets": [
+    {
+      "role": "primary",
+      "kind": "document",
+      "path": "runs/fibra-2026-12-10/source-dossier.md",
+      "sha256": "8e9401095173d7729a61b46bee0bcd9d4d9cd287a37d0748146adae6e9ef4ce2",
+      "mime": "text/markdown"
+    },
+    {
+      "role": "control",
+      "kind": "run-file",
+      "path": "runs/fibra-2026-12-10/fb-04.asset.control.json",
+      "sha256": "fbdd0becfacf9db4fec0ce37863a376bd6ab496ecf81d6249c6e12b37a44feef",
+      "mime": "application/json"
+    }
+  ],
+  "linked_work": {
+    "call": "Fri 11 Dec 2026 09:30-10:00 COT \u2014 Valentina Marschik, Kerry Bannigan (PVBLIC)",
+    "notion_related": "I-9Dec-06 (FIBRA handbook for PVBLIC)",
+    "preview_deck_url": "https://decks.cleantechhub.net/fibra-2026-12-11"
+  },
+  "status": "draft",
+  "created_at": "2026-12-10T16:30:00Z",
+  "created_by": "Cloud Hands FB-04"
+}
