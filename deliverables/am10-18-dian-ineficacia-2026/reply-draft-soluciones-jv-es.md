@@ -31,10 +31,16 @@ Cuadro mes a mes del **$12.543.000** agregado, con: fecha de presentación, fech
 Liquidación **itemizada** de la **sanción por extemporaneidad** y de los **intereses moratorios** por cada período afectado, conforme a la normativa aplicable (incluida confirmación de si procede reducción de sanción, por ejemplo **Art. 640 del E.T.**, u otra figura). **No autorizo** radicación ni pago hasta revisar y aprobar estos valores.
 
 **3. Octubre 2026 — vía separada**  
-Gestión inmediata del **recibo oficial de pago** por el saldo de **$37.000** de octubre, con confirmación de que el vencimiento del **10 de enero de 2027** corresponde al formulario y período correctos. Octubre debe tramitarse sin demora, pero **igualmente** requiere mi revisión y autorización escrita antes de pagar.
+Gestión del **recibo oficial de pago** por el saldo de **$37.000** de octubre. Confirmen si la fecha del **10 de enero de 2027** que citan corresponde al formulario y período correctos, y reconcilien esa fecha con el **Art. 580-1 parágrafo 3** del E.T. (Ley 2277/2022): el saldo de **$37.000** es inferior a **10 UVT** para 2026, por lo que —según marco legal que debemos validar con **contador público**— la ineficacia por ese saldo podría no producirse en esa fecha si se cumple el plazo de **un (1) año** desde el vencimiento de la declaración, pagando saldo pendiente más intereses moratorios. Aun así, conviene pagar pronto para detener intereses. **Todo pago** requiere mi autorización escrita.
 
 **4. Causa raíz y controles**  
 Explicación documentada de cómo nueve períodos consecutivos llegaron a **ineficacia** sin escalamiento previo a la Fundación, y cuál será el **proceso de alerta** (plazos, responsables, evidencia en DIAN) para que no vuelva a ocurrir.
+
+**5. Estado de cobro en DIAN**  
+Confirmar si la DIAN ha emitido **emplazamiento**, **requerimiento** o **mandamiento de pago** respecto de cualquier período de retención en la fuente de la vigencia 2026, y adjuntar copia o constancia.
+
+**6. Parágrafo 3, Arts. 640 y 639 — evaluación mes a mes (enero–octubre 2026)**  
+Antes de cualquier presentación extemporánea o pago, evaluar por escrito —revisado por **contador público** o asesor tributario colombiano— el **Art. 580-1 parágrafo 3** (saldo ≤ 10 UVT) en **cada** período, incluyendo octubre (**$37.000** por debajo de 10 UVT), y la aplicabilidad de las reducciones del **Art. 640** y el piso del **Art. 639** del E.T. por declaración. Entregar conclusión firmada sobre si procede curar períodos sin volver a presentar, y montos de sanción e intereses **solo** con soporte de liquidación (**montos en COP de la Fundación: pendientes de su cuadro**).
 
 Reitero: **por favor no presenten declaraciones extemporáneas ni realicen pagos** a nombre de la Fundación hasta que yo revise la conciliación, los cálculos de sanción e intereses, y confirme por escrito los pasos a seguir.
 
@@ -50,18 +56,28 @@ gideon.blaauw@cleantechhub.net
 
 ## SOURCES
 
-| ID | Dato o cifra usada en el borrador | Fuente |
-| --- | --- | --- |
-| S1 | Reenvíos 9 y 10 dic 2026 sobre ineficacia retención 2026 | Gmail `1a25c6b752b9f131`, `1a260f0dce8cf738` |
-| S2 | Balance **$12.543.000** pendiente; períodos **enero a septiembre de 2026**; declaraciones **ineficaces** | Cuerpo Angie Romero en S1/S2 |
-| S3 | **Art. 580-1 E.T.** — pago total a más tardar dentro de **dos (2) meses** desde el vencimiento del plazo para declarar; intereses moratorios | Cita en correo Angie Romero |
-| S4 | Sugerencia de presentación **extemporánea** con **sanción** e **intereses** | Cuerpo Angie Romero |
-| S5 | Octubre 2026: saldo **$37.000** | Cuerpo Angie Romero |
-| S6 | Plazo máximo de pago octubre para evitar ineficacia: **10 de enero de 2027** | Cuerpo Angie Romero |
-| S7 | Destinatarios operativos Soluciones JV (Leidy, Angie Castro, Tatiana) | Encabezados y firmas en hilo S1–S3 |
-| S8 | **Art. 640 del E.T.** (reducción de sanción) | No citado en el correo fuente — mencionado en borrador solo como punto a **confirmar**; monto y aplicación **`[PENDIENTE]`** |
+### (a) Cifras de cuenta Fundación Cleantech — solo Gmail `1a25c6b752b9f131`
 
-**Nota:** No se incluyen en el borrador montos en COP de sanción (**Art. 641** u otros) ni tasas de interés porque **no figuran** en el correo fuente.
+| ID | Dato en el borrador | Fuente |
+| --- | --- | --- |
+| S1 | Reenvíos 9 y 10 dic 2026 | Gmail `1a25c6b752b9f131`, `1a260f0dce8cf738` |
+| S2 | **$12.543.000**; **enero–septiembre 2026**; declaraciones **ineficaces** | Angie Romero (S1/S2) |
+| S3 | **Art. 580-1** citado: **dos (2) meses**; intereses moratorios | Angie Romero |
+| S4 | Presentación **extemporánea** sugerida | Angie Romero |
+| S5 | Octubre: **$37.000** | Angie Romero |
+| S6 | Fecha citada para octubre: **10 de enero de 2027** | Angie Romero |
+| S7 | Destinatarios Soluciones JV | Encabezados S1–S3 |
+
+### (b) Referencias legales — Legal desk `4b96b1e8`
+
+| ID | Referencia en el borrador | Fuente |
+| --- | --- | --- |
+| L3 | **Art. 580-1 parágrafo 3** (Ley 2277/2022); ≤ 10 UVT; 1 año desde vencimiento | Legal desk `4b96b1e8` |
+| L4 | **10 UVT** / umbral 2026 (sin repetir montos de liquidación Fundación) | Resolución DIAN **000238**, **15 dic 2025** (via Legal) |
+| L5–L7 | **Arts. 640, 639, 641** E.T. — pedido de evaluación mes a mes | Legal desk `4b96b1e8` |
+| L1 | *Emplazamiento* / *requerimiento* / *mandamiento de pago* | Legal desk `4b96b1e8` |
+
+**Nota:** Montos en COP de sanción, intereses o desglose mensual de la Fundación: **`[PENDIENTE]`** hasta entrega de Soluciones JV.
 
 ---
 
@@ -70,7 +86,7 @@ gideon.blaauw@cleantechhub.net
 | Check | Result |
 | --- | --- |
 | **ND-1** | Pass |
-| **ND-2** | Pass — cifras $12.543.000, $37.000, 10 ene 2027, dos meses: SOURCES S2–S6 |
+| **ND-2** | Pass — montos cuenta S2, S5, S6; marco legal L3–L7; liquidación COP Fundación `[PENDIENTE]` |
 | **ND-3** | Pass — borrador; no envío |
 | **ND-4** | Pass — instrucción explícita de no radicar/pagar |
 | **ND-5** | Pass — Art. 640 marcado como confirmación pendiente en S8 |

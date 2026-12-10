@@ -14,11 +14,12 @@
   "maker_ne_checker": true,
   "status": "made",
   "source_thread": "1a25c6b752b9f131",
+  "legal_second_check": "4b96b1e8",
   "deliverables": {
     "memo_en": "memo-dian-ineficacia-2026-en.md",
     "reply_draft_es": "reply-draft-soluciones-jv-es.md"
   },
-  "gate_note": "Internal memo + Spanish reply draft only. No Gmail, no DIAN filing, no payment.",
+  "gate_note": "Memo + reply updated with Legal desk 4b96b1e8 statutory cites. Fundación COP amounts Gmail-only. No send/pay.",
   "ND-1": {
     "rule": "no_fabricated_data",
     "pass": true,
@@ -27,7 +28,7 @@
   "ND-2": {
     "rule": "no_unsourced_numbers",
     "pass": true,
-    "note": "COP 12,543,000; COP 37,000; 2 months; 10 Jan 2027 — SOURCES in memo/reply."
+    "note": "Account: Gmail S4/S7/S8. Statutory: Legal L1-L8. Fundación penalty/interest/monthly COP [PENDIENTE]."
   },
   "ND-3": {
     "rule": "no_skipped_hitl",
@@ -42,6 +43,6 @@
   "ND-5": {
     "rule": "pendiente_markers_for_unknowns",
     "pass": true,
-    "note": "Penalties, interest, month breakdown, cuenta corriente — [PENDIENTE] in memo."
+    "note": "Fundación monthly COP sanctions/interest/breakdown [PENDIENTE]; Parágrafo 3 per-month map [PENDIENTE]."
   }
 }
