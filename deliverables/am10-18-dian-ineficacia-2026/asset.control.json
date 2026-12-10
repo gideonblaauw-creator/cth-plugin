@@ -1,0 +1,47 @@
+{
+  "schema_version": 5,
+  "run_id": "AM10-18",
+  "run_type": "decision_memo",
+  "product_line": "internal_operations",
+  "sub_product": "finance_tax_compliance",
+  "audience": "internal_executive",
+  "brand": "CTH",
+  "hitl_gate": "pending",
+  "executor": "cursor-cloud-hands",
+  "maker_model": "composer-2.5",
+  "maker_bc_id": "bc-166046a2-6fa5-546f-958c-d1e791118cb1",
+  "checker_bc_id": null,
+  "maker_ne_checker": true,
+  "status": "made",
+  "source_thread": "1a25c6b752b9f131",
+  "deliverables": {
+    "memo_en": "memo-dian-ineficacia-2026-en.md",
+    "reply_draft_es": "reply-draft-soluciones-jv-es.md"
+  },
+  "gate_note": "Internal memo + Spanish reply draft only. No Gmail, no DIAN filing, no payment.",
+  "ND-1": {
+    "rule": "no_fabricated_data",
+    "pass": true,
+    "note": "Narrative limited to Gmail thread; gaps marked [PENDIENTE]."
+  },
+  "ND-2": {
+    "rule": "no_unsourced_numbers",
+    "pass": true,
+    "note": "COP 12,543,000; COP 37,000; 2 months; 10 Jan 2027 — SOURCES in memo/reply."
+  },
+  "ND-3": {
+    "rule": "no_skipped_hitl",
+    "pass": true,
+    "note": "hitl_gate pending; reply awaits Gideon approval."
+  },
+  "ND-4": {
+    "rule": "no_payment_or_send_execution",
+    "pass": true,
+    "note": "Doc-only run; no external actions."
+  },
+  "ND-5": {
+    "rule": "pendiente_markers_for_unknowns",
+    "pass": true,
+    "note": "Penalties, interest, month breakdown, cuenta corriente — [PENDIENTE] in memo."
+  }
+}
