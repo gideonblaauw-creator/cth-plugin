@@ -17,8 +17,9 @@
   "notion_url": "https://app.notion.com/p/432dfee50be981fc842dfa7bcbddce02",
   "wave": "W2",
   "depends_on": ["FB-09"],
+  "retrieval_date": "2026-12-10",
   "maker": "Cloud Hands FB-10",
-  "checker": "Hands X (FB-13)",
+  "checker": "FB-15",
   "hitl": "Draft PR only. Awaiting Gideon's approval before external send, deploy, or merge. Do not distribute PDF/HTML until GO.",
   "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-11/",
   "repo_mirror_dir": "decks/fibra-2026-12-11/",
@@ -64,49 +65,56 @@
       "kind": "deck-html",
       "path": "decks/fibra-2026-12-11/index.html",
       "sha256": "ff5977a39b65aa8eba07578f3a752e68bb24a4d5db592c88169e2eadc27da3ff",
-      "mime": "text/html"
+      "mime": "text/html",
+      "retrieval_date": "2026-12-10"
     },
     {
-      "role": "print",
+      "role": "support",
       "kind": "pdf",
       "path": "decks/fibra-2026-12-11/fibra-2026-12-11.pdf",
       "sha256": "6a65fb1735ad84191310f3b3cecfd08daa868467aa037ccca9762c741068659a",
       "mime": "application/pdf",
-      "page_count": 12
+      "page_count": 12,
+      "retrieval_date": "2026-12-10"
     },
     {
-      "role": "source-outline",
+      "role": "support",
       "kind": "deck-outline",
       "path": "decks/fibra-2026-12-11/deck.yaml",
       "sha256": "eb616e594725d2fc00fcc72b3d88a09e48a95461d0fdfbf00b329000532e6a0f",
-      "mime": "text/yaml"
+      "mime": "text/yaml",
+      "retrieval_date": "2026-12-10"
     },
     {
-      "role": "brand",
+      "role": "support",
       "kind": "stylesheet",
       "path": "decks/fibra-2026-12-11/assets/rein-fibra-skin.css",
       "sha256": "f35a58f17f75c3027888c11199155eb18276238641fa499289507a79bc58b68f",
-      "mime": "text/css"
+      "mime": "text/css",
+      "retrieval_date": "2026-12-10"
     },
     {
-      "role": "meta",
+      "role": "support",
       "kind": "json",
       "path": "decks/fibra-2026-12-11/deck-meta.json",
       "sha256": "92bb0203322a0ba841770b8ae586436d7c9cff3bc329fbfa6701971edcb4f7f3",
-      "mime": "application/json"
+      "mime": "application/json",
+      "retrieval_date": "2026-12-10"
     },
     {
-      "role": "sources",
+      "role": "support",
       "kind": "document",
       "path": "decks/fibra-2026-12-11/SOURCES.md",
-      "sha256": "9c76173aeaefb8e40114491cdb2f5a7d9a9f855f2bf13a3e72a2bd3ade4e87d9",
-      "mime": "text/markdown"
+      "sha256": "ee9626a67d17e3bde2e7b0ab0650011f1c3f6e18d41767a79c822687c25e9627",
+      "mime": "text/markdown",
+      "retrieval_date": "2026-12-10"
     },
     {
       "role": "control",
       "kind": "run-file",
       "path": "decks/fibra-2026-12-11/fb-10.asset.control.json",
-      "mime": "application/json"
+      "mime": "application/json",
+      "retrieval_date": "2026-12-10"
     }
   ],
   "linked_work": {
