@@ -24,10 +24,10 @@
   "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-11/",
   "repo_mirror_dir": "decks/fibra-2026-12-11/",
   "build_pipeline": {
-    "outline": "tools/reveal/outline.sh --force decks/fibra-2026-12-11/deck.yaml",
-    "brand_patch": "node decks/fibra-2026-12-11/apply-fibra-brand.mjs",
-    "build": "tools/reveal/build.sh fibra-2026-12-11",
-    "lint": "tools/reveal/lint.sh fibra-2026-12-11"
+    "outline": "deck.yaml copy source for chapter copy",
+    "brand_patch": "css/site.css + assets/pdf-download.css (REIN YIR scroll-story)",
+    "build": "python3 decks/_templates/export-deck-pdf.py --index decks/fibra-2026-12-11/index.html --pdf decks/fibra-2026-12-11/fibra-2026-12-11.pdf --mode scroll",
+    "lint": "partner-safe grep + jsonschema control + pypdf page_count==12"
   },
   "canonical_external_figures": {
     "source": "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf",
@@ -64,7 +64,7 @@
       "role": "primary",
       "kind": "deck-html",
       "path": "decks/fibra-2026-12-11/index.html",
-      "sha256": "2db6808afd53a67d83db8ccf4e4b6c2988c8adbcc7b9962a5682c5d51f23955c",
+      "sha256": "5eff55223da54402cedf8b80f9889ceaf079c87b2f8e64b3833efb4e06e76fc7",
       "mime": "text/html",
       "retrieval_date": "2026-12-10"
     },
@@ -72,7 +72,7 @@
       "role": "support",
       "kind": "pdf",
       "path": "decks/fibra-2026-12-11/fibra-2026-12-11.pdf",
-      "sha256": "697b05a0d8612b2671c3bde21af91cec0439e008be088f2a9efec231d2772e9a",
+      "sha256": "dfdc5c80ccc770daab8750a658b6f8064ad87c09afb317b027c694b2a6c761a6",
       "mime": "application/pdf",
       "page_count": 12,
       "retrieval_date": "2026-12-10"
@@ -88,9 +88,25 @@
     {
       "role": "support",
       "kind": "stylesheet",
-      "path": "decks/fibra-2026-12-11/assets/rein-fibra-skin.css",
-      "sha256": "f35a58f17f75c3027888c11199155eb18276238641fa499289507a79bc58b68f",
+      "path": "decks/fibra-2026-12-11/css/site.css",
+      "sha256": "c0a2b4b66cf98238fe965194bd25c155ecefe826158638fda102b7e8425b992c",
       "mime": "text/css",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "stylesheet",
+      "path": "decks/fibra-2026-12-11/assets/pdf-download.css",
+      "sha256": "51bbc924a0af5586fcac36d2712262622ac611675a892da992778ecf65b39547",
+      "mime": "text/css",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "script",
+      "path": "decks/fibra-2026-12-11/js/site.js",
+      "sha256": "c80ada9a3f43f04047e5801c1f22dc8e46520cc130753938c0b4d12b10971d7e",
+      "mime": "text/javascript",
       "retrieval_date": "2026-12-10"
     },
     {

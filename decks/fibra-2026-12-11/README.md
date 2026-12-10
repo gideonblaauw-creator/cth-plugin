@@ -1,11 +1,14 @@
-# Deck workspace
+# FIBRA partner deck · 11 Dec 2026
 
-Built with `tools/reveal`.
+Scroll-story HTML deck (editorial layout aligned with `rein-yir-2026` on decks.cleantechhub.net). Copy source: `deck.yaml`.
 
-`deck-meta.json` → `"gated": true` is a **label only** (default for new decks). **Enforcement** is Caddy + oauth2-proxy on the decks server. Public on `decks.cleantechhub.net` needs **Gideon GO per slug** plus an Infra **Caddy** change — not something this repo metadata controls.
+`deck-meta.json` → `"gated": true` is a **label only**. Enforcement is Caddy + oauth2-proxy on the decks server.
 
 ```bash
-../../tools/reveal/build.sh <slug>
+python3 ../_templates/export-deck-pdf.py \
+  --index index.html \
+  --pdf fibra-2026-12-11.pdf \
+  --mode scroll
 ```
 
-Output: `dist/` (static site) and `<slug>.pdf` in this folder.
+Outputs: co-located `index.html` + `fibra-2026-12-11.pdf` (12 A4 landscape pages).
