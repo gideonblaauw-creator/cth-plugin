@@ -63,18 +63,13 @@ def export_pdf() -> None:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-gpu"])
         page = browser.new_page()
         page.goto(HTML.as_uri(), wait_until="networkidle")
-        # Margins reserve space below cropped letterhead bands (290px @ 1275w, 55px footer).
+        # Top/bottom clearance comes from page-shell thead/tfoot spacers in HTML.
         page.pdf(
             path=str(PDF),
             format="A4",
             print_background=True,
             prefer_css_page_size=True,
-            margin={
-                "top": "58mm",
-                "right": "14mm",
-                "bottom": "21mm",
-                "left": "14mm",
-            },
+            margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
         )
         browser.close()
     print(PDF)

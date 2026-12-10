@@ -18,13 +18,6 @@
       --cth-body: #1A2332;
       --cth-muted: #334155;
       --font-family: "Open Sans", "DejaVu Sans", sans-serif;
-      /* Cropped band aspect ratios (1275px wide source): header 290px, footer 55px */
-      --header-band-h: calc(210mm * 290 / 1275);
-      --footer-band-h: calc(210mm * 55 / 1275);
-      --band-gap: 10mm;
-      --side-pad: 14mm;
-      --page-margin-top: calc(210mm * 290 / 1275 + var(--band-gap));
-      --page-margin-bottom: calc(210mm * 55 / 1275 + var(--band-gap));
     }
     * { box-sizing: border-box; }
     html, body {
@@ -36,30 +29,69 @@
       color: var(--cth-body);
       background: var(--cth-white);
     }
-    .letterhead-header,
-    .letterhead-footer {
+    .letterhead-header {
       position: fixed;
+      top: 0;
       left: 0;
-      width: 100%;
-      z-index: 100;
+      width: 210mm;
+      height: 48mm;
+      z-index: 10;
       line-height: 0;
       background: var(--cth-white);
       pointer-events: none;
+      overflow: hidden;
     }
-    .letterhead-header { top: 0; }
-    .letterhead-footer { bottom: 0; }
-    .letterhead-header img,
-    .letterhead-footer img {
-      width: 100%;
-      max-width: 210mm;
-      height: auto;
+    .letterhead-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 210mm;
+      height: 10mm;
+      z-index: 10;
+      line-height: 0;
+      background: var(--cth-white);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .letterhead-header img {
+      width: 210mm;
+      height: 48mm;
       display: block;
-      margin: 0 auto;
+      object-fit: cover;
+      object-position: top center;
     }
-    .doc-body {
+    .letterhead-footer img {
+      width: 210mm;
+      height: 10mm;
+      display: block;
+      object-fit: cover;
+      object-position: bottom center;
+    }
+    .page-shell {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+    .page-shell thead { display: table-header-group; }
+    .page-shell tfoot { display: table-footer-group; }
+    .page-shell td {
+      border: none;
       padding: 0;
-      max-width: 210mm;
-      margin: 0 auto;
+      vertical-align: top;
+    }
+    .header-spacer {
+      height: 54mm;
+      line-height: 0;
+      font-size: 0;
+    }
+    .footer-spacer {
+      height: 18mm;
+      line-height: 0;
+      font-size: 0;
+    }
+    .page-content {
+      padding: 0 16mm;
     }
     .section-block {
       break-inside: avoid;
@@ -103,7 +135,7 @@
     }
     .callout,
     .card,
-    tr {
+    .data-table tr {
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -129,14 +161,14 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    table {
+    .data-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 9.5pt;
       margin: 8px 0 12px;
     }
-    thead { display: table-header-group; }
-    th {
+    .data-table thead { display: table-header-group; }
+    .data-table th {
       background: var(--cth-deep-blue);
       color: var(--cth-white);
       font-weight: 600;
@@ -144,13 +176,15 @@
       padding: 6px 8px;
       vertical-align: top;
     }
-    td {
+    .data-table td {
       border-bottom: 1px solid var(--cth-light-cyan);
       padding: 6px 8px;
       vertical-align: top;
       color: var(--cth-body);
     }
-    tr:nth-child(even) td { background: rgba(178, 238, 250, 0.2); }
+    .data-table tbody tr:nth-child(even) td {
+      background: rgba(178, 238, 250, 0.2);
+    }
     .fees-callout,
     .callout {
       background: var(--cth-white);
@@ -171,14 +205,23 @@
       color: var(--cth-muted);
       font-style: normal;
     }
-    .page-break { page-break-before: always; }
-    .avoid-break { page-break-inside: avoid; }
     .footer-note {
       margin-top: 16px;
       font-size: 8.5pt;
       color: var(--cth-muted);
       border-top: 1px solid var(--cth-light-cyan);
       padding-top: 8px;
+    }
+    .data-table--continued { margin-top: 0; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
     }
     @media print {
       html, body {
@@ -191,6 +234,15 @@
         size: A4 portrait;
         margin: 0;
       }
+      .page-shell thead {
+        display: table-header-group;
+      }
+      .page-shell tfoot {
+        display: table-footer-group;
+      }
+      .data-table thead {
+        display: table-row-group;
+      }
     }
   </style>
 </head>
@@ -202,107 +254,108 @@
     <img src="brand-assets/CTH_footer_band.png" alt="" width="1275" height="55" />
   </div>
 
-  <div class="doc-body">
-    <p class="confidential">CleantechHUB internal · Partner-review draft · Not for external send until approved</p>
-
-    <div class="title-block">
-      <h1>AC Transformación Desk Brief</h1>
-      <p class="meta">Prepared for Gideon Blaauw · Compiled 10 Dec 2026 (America/Bogotá) · Programs / Sustainability Data workshop</p>
-    </div>
-
-    <div class="intro card">
-      <p>Desk context for the <strong>AC Transformación</strong> relationship with CleantechHUB: governance consultancy partner for a proposed two-phase Sustainability Data programme. Gaps are marked <strong>[PENDIENTE]</strong>. Odoo was not checked for billing in this brief.</p>
-    </div>
-
-    <h2>1. Who AC Transformación is</h2>
-    <ul>
-      <li><strong>Canonical name:</strong> AC Transformación — led by <strong>Andrea</strong> (surname <strong>[PENDIENTE]</strong>). Primary email: <code>actransformacion@gmail.com</code>. Legal entity <strong>[PENDIENTE]</strong>.</li>
-      <li><strong>Practice:</strong> Organizational transformation and governance consulting; ~5 years independent practice; specialist network model.</li>
-      <li><strong>CleantechHUB programme:</strong> Two-phase Sustainability Data workshop — Phase 1 CleantechHUB Datalab (data and insights); Phase 2 AC Transformación (governance and <strong>sustainability charter</strong>). Q1 pilot target: 1–3 clients, air-quality focus.</li>
-      <li><strong>Calendar note:</strong> Some invites still say “AC Consultores”; canonical desk name is <strong>AC Transformación</strong>.</li>
-    </ul>
-
-    <h2>2. CleantechHUB relationship and history</h2>
-    <p><strong>Nov 2026:</strong> Event registration links Andrea to AC Transformación.</p>
-    <p><strong>3 Dec 2026:</strong> Origin call agreed collaboration model, pilot scope, executive workshop (~25–30 participants), target window late Jan / early Feb 2027, convocatoria ≥2 weeks from early Jan 2027, and cycle: challenge → roundtable → 30–60 day sandbox → sustainability report / charter. Commercial fee split was not agreed on that call.</p>
-    <p><strong>10 Dec 2026:</strong> Wave 1 research (packaging benchmark and market scan) informs default product spine <strong>Option B — Charter complete</strong>.</p>
-    <p><strong>11 Dec 2026:</strong> In-person planning session scheduled 10:00–12:00 COT (Holland House / Cámara Colombo-Holandesa area, Bogotá).</p>
-
-    <div class="section-block">
-      <h2>3. Key contacts</h2>
-      <table>
-        <thead>
-          <tr><th>Organization</th><th>Name</th><th>Role</th><th>Contact</th><th>Note</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>AC Transformación</td><td>Andrea</td><td>Principal; Phase 2 lead</td><td>actransformacion@gmail.com</td><td>Legal entity [PENDIENTE]</td></tr>
-          <tr><td>AC Transformación</td><td>[PENDIENTE]</td><td>Sustainability specialist</td><td>—</td><td>Expected 11 Dec attendee</td></tr>
-          <tr><td>CleantechHUB</td><td>Gideon Blaauw</td><td>Programmes / Datalab host</td><td>gideon.blaauw@cleantechhub.net</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="section-block">
-    <h2>4. Fees and money</h2>
-    <div class="fees-callout callout avoid-break">
-      <strong>Fees to be determined with Andrea</strong>
-      <em>Honorarios por definir con Andrea</em>
-    </div>
-    <p>No CleantechHUB invoices to AC Transformación appear in the email and drive sweep for this relationship (Dec 2026).</p>
-    <table>
-      <thead><tr><th></th><th>Amount</th><th>Confidence</th></tr></thead>
-      <tbody>
-        <tr><td>Invoiced</td><td>USD 0 (no rows)</td><td>High for absence in sweep</td></tr>
-        <tr><td>Paid</td><td>USD 0</td><td>High</td></tr>
-        <tr><td>Owed</td><td>USD 0</td><td>High</td></tr>
-        <tr><td>Workshop / partner commercial models</td><td>See callout above</td><td>Pending Andrea alignment</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h2>5. Open actions with owners</h2>
-    <table>
-      <thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>Hold 11 Dec planning session</td><td>Gideon + Andrea</td><td>Scheduled</td></tr>
-        <tr><td>2</td><td>Confirm room / building access</td><td>Gideon</td><td>[PENDIENTE]</td></tr>
-        <tr><td>3</td><td>Attendee names for entry</td><td>Andrea</td><td>[PENDIENTE]</td></tr>
-        <tr><td>4</td><td>Portfolio docs (governance + sustainability)</td><td>Andrea</td><td>[PENDIENTE]</td></tr>
-        <tr><td>5</td><td>Align commercial terms and fee model</td><td>Gideon + Andrea</td><td>[PENDIENTE]</td></tr>
-        <tr><td>6</td><td>Handbook and meeting deck refresh post-planning</td><td>CleantechHUB</td><td>In flight</td></tr>
-        <tr><td>7</td><td>Launch convocatoria (≥2 weeks before workshop)</td><td>Joint</td><td>Target early Jan 2027</td></tr>
-        <tr><td>8</td><td>Confirm Externado venue (backup: Cámara Colombo-Holandesa)</td><td>Gideon</td><td>[PENDIENTE]</td></tr>
-      </tbody>
-    </table>
-
-    <h2>6. Risks</h2>
-    <ol>
-      <li><strong>Naming drift</strong> — Calendar “AC Consultores” vs canonical <strong>AC Transformación</strong>.</li>
-      <li><strong>Fees not locked</strong> — No verified fee schedule; align with Andrea before external proposals (see Section 4).</li>
-      <li><strong>Thin direct email trail</strong> — Much context is from meetings and registration; portfolio and legal entity unverified.</li>
-      <li><strong>11 Dec logistics</strong> — Room booking and same-morning schedule compression.</li>
-      <li><strong>Phase boundaries</strong> — Phase 1 (Datalab data) vs Phase 2 (AC charter) needs explicit statements of work before pilot.</li>
-      <li><strong>Market positioning</strong> — LatAm benchmarks skew to reporting/compliance workshops; air-quality corporate workshops remain rare — clear Datalab proof matters.</li>
-    </ol>
-
-    <h2>7. Corrections and guardrails</h2>
-    <ul>
-      <li><strong>Firm name:</strong> Use <strong>AC Transformación</strong> in external materials until Andrea confirms legal entity documents.</li>
-      <li><strong>Fees:</strong> Do not cite draft or assumed figures externally — <strong>Fees to be determined with Andrea</strong> / <em>Honorarios por definir con Andrea</em>.</li>
-      <li><strong>Commission models</strong> — Not agreed on the 3 Dec call; treat as [PENDIENTE].</li>
-    </ul>
-
-    <h2>8. Suggested next steps</h2>
-    <ol>
-      <li>Run the 11 Dec session; capture decisions on phases, pilot client, and charter ownership.</li>
-      <li>Close commercial and fee alignment with Andrea before priced proposals.</li>
-      <li>Adopt packaging Option B (Charter complete) unless the meeting selects another spine.</li>
-      <li>Complete handbook and deck refresh after planning; approval before external share.</li>
-      <li>Rename calendar invites to AC Transformación when editing next.</li>
-      <li>Obtain Andrea’s portfolio PDFs and specialist identity before convocatoria copy.</li>
-    </ol>
-
-    <p class="footer-note">Awaiting Gideon's approval for external use. CleantechHUB · Manual de Marca (Jan 2024) palette and official letterhead.</p>
-  </div>
+  <table class="page-shell">
+    <thead>
+      <tr><td class="header-spacer" colspan="1"></td></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="page-content">
+          <p class="confidential">CleantechHUB internal · Partner-review draft · Not for external send until approved</p>
+          <div class="title-block">
+            <h1>AC Transformación Desk Brief</h1>
+            <p class="meta">Prepared for Gideon Blaauw · Compiled 10 Dec 2026 (America/Bogotá) · Programs / Sustainability Data workshop</p>
+          </div>
+          <div class="intro card">
+            <p>Desk context for the <strong>AC Transformación</strong> relationship with CleantechHUB: governance consultancy partner for a proposed two-phase Sustainability Data programme. Gaps are marked <strong>[PENDIENTE]</strong>. Odoo was not checked for billing in this brief.</p>
+          </div>
+          <h2>1. Who AC Transformación is</h2>
+          <ul>
+            <li><strong>Canonical name:</strong> AC Transformación — led by <strong>Andrea</strong> (surname <strong>[PENDIENTE]</strong>). Primary email: <code>actransformacion@gmail.com</code>. Legal entity <strong>[PENDIENTE]</strong>.</li>
+            <li><strong>Practice:</strong> Organizational transformation and governance consulting; ~5 years independent practice; specialist network model.</li>
+            <li><strong>CleantechHUB programme:</strong> Two-phase Sustainability Data workshop — Phase 1 CleantechHUB Datalab (data and insights); Phase 2 AC Transformación (governance and <strong>sustainability charter</strong>). Q1 pilot target: 1–3 clients, air-quality focus.</li>
+            <li><strong>Calendar note:</strong> Some invites still say “AC Consultores”; canonical desk name is <strong>AC Transformación</strong>.</li>
+          </ul>
+          <h2>2. CleantechHUB relationship and history</h2>
+          <p><strong>Nov 2026:</strong> Event registration links Andrea to AC Transformación.</p>
+          <p><strong>3 Dec 2026:</strong> Origin call agreed collaboration model, pilot scope, executive workshop (~25–30 participants), target window late Jan / early Feb 2027, convocatoria ≥2 weeks from early Jan 2027, and cycle: challenge → roundtable → 30–60 day sandbox → sustainability report / charter. Commercial fee split was not agreed on that call.</p>
+          <p><strong>10 Dec 2026:</strong> Wave 1 research (packaging benchmark and market scan) informs default product spine <strong>Option B — Charter complete</strong>.</p>
+          <p><strong>11 Dec 2026:</strong> In-person planning session scheduled 10:00–12:00 COT (Holland House / Cámara Colombo-Holandesa area, Bogotá).</p>
+          <div class="section-block">
+            <h2>3. Key contacts</h2>
+            <table class="data-table">
+              <thead>
+                <tr><th>Organization</th><th>Name</th><th>Role</th><th>Contact</th><th>Note</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AC Transformación</td><td>Andrea</td><td>Principal; Phase 2 lead</td><td>actransformacion@gmail.com</td><td>Legal entity [PENDIENTE]</td></tr>
+                <tr><td>AC Transformación</td><td>[PENDIENTE]</td><td>Sustainability specialist</td><td>—</td><td>Expected 11 Dec attendee</td></tr>
+                <tr><td>CleantechHUB</td><td>Gideon Blaauw</td><td>Programmes / Datalab host</td><td>gideon.blaauw@cleantechhub.net</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="section-block">
+            <h2>4. Fees and money</h2>
+            <div class="fees-callout callout">
+              <strong>Fees to be determined with Andrea</strong>
+              <em>Honorarios por definir con Andrea</em>
+            </div>
+            <p>No CleantechHUB invoices to AC Transformación appear in the email and drive sweep for this relationship (Dec 2026).</p>
+            <table class="data-table">
+              <thead><tr><th></th><th>Amount</th><th>Confidence</th></tr></thead>
+              <tbody>
+                <tr><td>Invoiced</td><td>USD 0 (no rows)</td><td>High for absence in sweep</td></tr>
+                <tr><td>Paid</td><td>USD 0</td><td>High</td></tr>
+                <tr><td>Owed</td><td>USD 0</td><td>High</td></tr>
+                <tr><td>Workshop / partner commercial models</td><td>See callout above</td><td>Pending Andrea alignment</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2>5. Open actions with owners</h2>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Hold 11 Dec planning session</td><td>Gideon + Andrea</td><td>Scheduled</td></tr>
+              <tr><td>2</td><td>Confirm room / building access</td><td>Gideon</td><td>[PENDIENTE]</td></tr>
+              <tr><td>3</td><td>Attendee names for entry</td><td>Andrea</td><td>[PENDIENTE]</td></tr>
+              <tr><td>4</td><td>Portfolio docs (governance + sustainability)</td><td>Andrea</td><td>[PENDIENTE]</td></tr>
+              <tr><td>5</td><td>Align commercial terms and fee model</td><td>Gideon + Andrea</td><td>[PENDIENTE]</td></tr>
+              <tr><td>6</td><td>Handbook and meeting deck refresh post-planning</td><td>CleantechHUB</td><td>In flight</td></tr>
+              <tr><td>7</td><td>Launch convocatoria (≥2 weeks before workshop)</td><td>Joint</td><td>Target early Jan 2027</td></tr>
+              <tr><td>8</td><td>Confirm Externado venue (backup: Cámara Colombo-Holandesa)</td><td>Gideon</td><td>[PENDIENTE]</td></tr>
+            </tbody>
+          </table>
+          <h2>6. Risks</h2>
+          <ol>
+            <li><strong>Naming drift</strong> — Calendar “AC Consultores” vs canonical <strong>AC Transformación</strong>.</li>
+            <li><strong>Fees not locked</strong> — No verified fee schedule; align with Andrea before external proposals (see Section 4).</li>
+            <li><strong>Thin direct email trail</strong> — Much context is from meetings and registration; portfolio and legal entity unverified.</li>
+            <li><strong>11 Dec logistics</strong> — Room booking and same-morning schedule compression.</li>
+            <li><strong>Phase boundaries</strong> — Phase 1 (Datalab data) vs Phase 2 (AC charter) needs explicit statements of work before pilot.</li>
+            <li><strong>Market positioning</strong> — LatAm benchmarks skew to reporting/compliance workshops; air-quality corporate workshops remain rare — clear Datalab proof matters.</li>
+          </ol>
+          <h2>7. Corrections and guardrails</h2>
+          <ul>
+            <li><strong>Firm name:</strong> Use <strong>AC Transformación</strong> in external materials until Andrea confirms legal entity documents.</li>
+            <li><strong>Fees:</strong> Do not cite draft or assumed figures externally — <strong>Fees to be determined with Andrea</strong> / <em>Honorarios por definir con Andrea</em>.</li>
+            <li><strong>Commission models</strong> — Not agreed on the 3 Dec call; treat as [PENDIENTE].</li>
+          </ul>
+          <h2>8. Suggested next steps</h2>
+          <ol>
+            <li>Run the 11 Dec session; capture decisions on phases, pilot client, and charter ownership.</li>
+            <li>Close commercial and fee alignment with Andrea before priced proposals.</li>
+            <li>Adopt packaging Option B (Charter complete) unless the meeting selects another spine.</li>
+            <li>Complete handbook and deck refresh after planning; approval before external share.</li>
+            <li>Rename calendar invites to AC Transformación when editing next.</li>
+            <li>Obtain Andrea’s portfolio PDFs and specialist identity before convocatoria copy.</li>
+          </ol>
+          <p class="footer-note">Awaiting Gideon's approval for external use. CleantechHUB · Manual de Marca (Jan 2024) palette and official letterhead.</p>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td class="footer-spacer" colspan="1"></td></tr>
+    </tfoot>
+  </table>
 </body>
 </html>
