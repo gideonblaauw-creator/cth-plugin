@@ -19,8 +19,8 @@
   "depends_on": ["FB-09"],
   "retrieval_date": "2026-12-10",
   "maker": "Cloud Hands FB-10",
-  "checker": "FB-15",
-  "hitl": "Draft PR only. Awaiting Gideon's approval before external send, deploy, or merge. Do not distribute PDF/HTML until GO.",
+  "checker": "FB-15, FB-16",
+  "hitl": "External GO (Gideon, 10 Dec 2026) for PVBLIC call 11 Dec 2026 09:30 COT. Merge/deploy still HITL per Infra.",
   "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-11/",
   "repo_mirror_dir": "decks/fibra-2026-12-11/",
   "build_pipeline": {
@@ -64,7 +64,7 @@
       "role": "primary",
       "kind": "deck-html",
       "path": "decks/fibra-2026-12-11/index.html",
-      "sha256": "ff5977a39b65aa8eba07578f3a752e68bb24a4d5db592c88169e2eadc27da3ff",
+      "sha256": "2db6808afd53a67d83db8ccf4e4b6c2988c8adbcc7b9962a5682c5d51f23955c",
       "mime": "text/html",
       "retrieval_date": "2026-12-10"
     },
@@ -72,7 +72,7 @@
       "role": "support",
       "kind": "pdf",
       "path": "decks/fibra-2026-12-11/fibra-2026-12-11.pdf",
-      "sha256": "6a65fb1735ad84191310f3b3cecfd08daa868467aa037ccca9762c741068659a",
+      "sha256": "697b05a0d8612b2671c3bde21af91cec0439e008be088f2a9efec231d2772e9a",
       "mime": "application/pdf",
       "page_count": 12,
       "retrieval_date": "2026-12-10"
@@ -81,7 +81,7 @@
       "role": "support",
       "kind": "deck-outline",
       "path": "decks/fibra-2026-12-11/deck.yaml",
-      "sha256": "eb616e594725d2fc00fcc72b3d88a09e48a95461d0fdfbf00b329000532e6a0f",
+      "sha256": "7bb44d186adc9a6738485a244cc7a477ba85a9ba1be83da2be266af1d030ff47",
       "mime": "text/yaml",
       "retrieval_date": "2026-12-10"
     },
@@ -130,7 +130,7 @@
     "pdf_pages": 12,
     "slide_count": 12
   },
-  "status": "draft",
+  "status": "external-ready",
   "created_at": "2026-12-10T21:40:00Z",
   "created_by": "Cloud Hands FB-10"
 }
