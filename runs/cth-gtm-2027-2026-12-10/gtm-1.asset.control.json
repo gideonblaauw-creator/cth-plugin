@@ -1,0 +1,61 @@
+{
+  "schema_version": 5,
+  "schema_ref": "origin/cursor/fb-07-accelerator-map-2897:nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "run_id": "GTM-01",
+  "action_id": "GTM-1",
+  "run_type": "asset",
+  "pillar": "cross-pillar",
+  "sub_product": "GTM Strategy 2027",
+  "audience": "mixed",
+  "brand": "CTH",
+  "language": "en",
+  "model": "composer-2.5",
+  "fast": false,
+  "desk_id": "462857ec",
+  "desk_name": "CTH GTM Strategy",
+  "owner": "CTH GTM Strategy desk, ticketing Cloud Hands",
+  "notion_url": "https://www.notion.so/432dfee50be9819da981fe20a84ff9a1",
+  "parent_action": "J-6",
+  "depends_on": [],
+  "maker": "GTM-1",
+  "checker": "GTM-1-CHK",
+  "retrieval_date": "2026-12-10",
+  "hitl": "Awaiting Gideon's approval before external send to Jop Blom (GTM-2).",
+  "repo_mirror_dir": "runs/cth-gtm-2027-2026-12-10/",
+  "assets": [
+    {
+      "role": "primary",
+      "kind": "document",
+      "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.md",
+      "sha256": "58d5ed14d480faf09b8311489cfdae3eb696d14fac3c6af7162c0ef994884fc9",
+      "mime": "text/markdown"
+    },
+    {
+      "role": "support",
+      "kind": "html",
+      "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.html",
+      "sha256": "6874e63bdc772db608f0ecfbe604a3216f7fa9cf760979bf2ae672211db87deb",
+      "mime": "text/html"
+    },
+    {
+      "role": "control",
+      "kind": "run-file",
+      "path": "runs/cth-gtm-2027-2026-12-10/gtm-1.asset.control.json",
+      "mime": "application/json"
+    }
+  ],
+  "pendiente": [
+    "J-P1 hub ranking",
+    "J-P2 ideation pricing scope",
+    "J-P3 consulting SKU price bands",
+    "J-P4 grant vs consult mix",
+    "J-P5 Nexus monetisation",
+    "J-P6 baseline bridge",
+    "UNON contract value",
+    "GIZ GreenTech USD 500K confirmation",
+    "Greentec 2027 commercial SKU"
+  ],
+  "status": "draft",
+  "created_at": "2026-12-10T18:15:00Z",
+  "created_by": "Cloud Hands GTM-1"
+}
