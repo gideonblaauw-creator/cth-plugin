@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cleantechhub.net/schemas/run-file/v5.json",
+  "title": "CTH Nightly Lanes run-file control (v5)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "run_id",
+    "run_type",
+    "pillar",
+    "audience",
+    "brand",
+    "language",
+    "retrieval_date",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 5
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,}-[0-9]{2,}$"
+    },
+    "run_type": {
+      "type": "string",
+      "enum": ["research", "asset", "categorization", "pr", "n/a"]
+    },
+    "pillar": {
+      "type": "string"
+    },
+    "sub_product": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 5
+    },
+    "notion_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "desk": {
+      "type": "string"
+    },
+    "maker": {
+      "type": "string"
+    },
+    "checker": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "fast": {
+      "type": "boolean"
+    },
+    "retrieval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "programme_count_verified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "x_research": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "mime"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": {
+            "type": "string",
+            "enum": ["primary", "control", "support"]
+          },
+          "mime": { "type": "string" },
+          "sha256": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pendiente": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
