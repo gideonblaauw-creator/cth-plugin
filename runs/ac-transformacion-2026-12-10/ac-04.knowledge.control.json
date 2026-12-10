@@ -1,0 +1,29 @@
+{
+  "schema_version": 5,
+  "run_id": "ac-04",
+  "run_type": "research",
+  "pillar": "programs",
+  "sub_product": "workshop",
+  "audience": "internal",
+  "brand": "cth",
+  "language": "en",
+  "desk": "x-desk",
+  "title": "AC-04 — Sustainability Data workshop packaging benchmark (web-verified)",
+  "parent_initiative": "ac-transformacion-2026-12-10",
+  "depends_on": ["ac-01"],
+  "parallel_with": ["ac-03"],
+  "checker": "ac-05",
+  "deliverables": [
+    "runs/ac-transformacion-2026-12-10/AC-04-packaging-benchmark.md"
+  ],
+  "verified_inputs": [
+    "/cursor/stores/bot/ac-transformacion-2026-12-10/inputs/ac-consultores-batch.md",
+    "/cursor/stores/bot/ac-transformacion-2026-12-10/inputs/granola-2026-12-03.md",
+    "/cursor/stores/bot/ac-transformacion-2026-12-10/inputs/AM-05-air4u-ac-planning-doc-11dec.md"
+  ],
+  "hitl": "Internal only. Draft PR — do not merge or distribute externally.",
+  "status": "complete",
+  "completed_at": "2026-12-10",
+  "program_count_verified": 16,
+  "notes": "Canonical partner name per AC-01: AC Transformación. Pillar mapping: Programs / workshop (CTH brand, EN report)."
+}

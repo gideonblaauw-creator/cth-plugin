@@ -1,0 +1,103 @@
+# DRAFT — AC Transformación Desk profile + FLEET_REGISTRY snippet
+# Status: AWAITING HITL-2 (post 11 Dec 2026 meeting). DO NOT merge into FLEET_REGISTRY.yaml or create bot until Gideon GO (AC-13).
+# Canonical name: AC Transformación (AC-01). Pillar: Programs / workshop. Brand: CTH. Internal docs: EN.
+
+desk_profile:
+  display_name: AC Transformación
+  canonical_firm_name: AC Transformación
+  legacy_calendar_labels:
+    - AC Consultores  # superseded by AC-01; fix on next calendar edit
+  pillar: programs
+  sub_product: workshop
+  brand: cth
+  internal_language: en
+  external_language: es
+  primary_contact:
+    name: Andrea
+    surname: "[PENDIENTE]"
+    email: actransformacion@gmail.com
+    linkedin_handle: lacoachac
+  partner_parties:
+    - name: Air4U
+      contact: Miguel Rozo
+      emails:
+        - air4u.co@gmail.com
+        - miguel@air4u.co
+  programme_summary: >
+    Two-phase Sustainability Data workshop — Phase 1 CleantechHUB Datalab + Air4U (data, sensors, sandbox);
+    Phase 2 AC Transformación (governance, sustainability charter). Q1 pilot 1–3 clients, air quality only.
+  hitl:
+    external_send: hard
+    desk_bot_activation: blocked_until_hitl_2
+    commercial_m1_m6: internal_pre_read_only
+  source_brief: runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.md
+  wave1_inputs:
+    - runs/ac-transformacion-2026-12-10/AC-02-source-pack.md
+    - runs/ac-transformacion-2026-12-10/AC-03-x-desk-research.md
+    - runs/ac-transformacion-2026-12-10/AC-04-packaging-benchmark.md
+
+# Proposed bot description (for Grok / fleet UI) — paste after HITL-2
+proposed_description: |
+  Gideon Blaauw's isolated desk for AC Transformación (Andrea, actransformacion@gmail.com) and the
+  CleantechHUB × Air4U × Datalab Sustainability Data workshop programme. Owns relationship context,
+  meeting prep and follow-ups, and internal briefs — not Air4U IR, not Sunco, not grants.
+  Coordination only: file packs, handbook, deck, and research tickets go to Cursor Cloud Hands
+  (composer-2.5, fast:false). Sources: Gmail, Calendar, Granola, Drive, repo runs under
+  runs/ac-transformacion-2026-12-10/. HITL HARD: nothing sent, shared, or posted to Andrea, Miguel,
+  or Air4U without Gideon's explicit yes. Miguel M1–M6 commercial answers stay internal with
+  [PENDIENTE] — never invent fees or legal entities. Spanish for partner-facing drafts when the
+  live thread is Spanish; English for internal desk voice. Reports to Orchestrator (5dc64ea4).
+  Fleet: tier 1b isolated client desk (proposed). Source: cth-plugin AC-06 draft.
+
+# --- FLEET_REGISTRY.yaml snippet (DRAFT — do not apply until AC-13 GO) ---
+# Replace id / id_full with allocated UUIDs at activation. bot_count +1 when merged.
+fleet_registry_snippet:
+  status: draft
+  enforcement: report_only
+  proposed_bot:
+    id: "[PENDIENTE: allocate on HITL-2]"
+    id_full: "[PENDIENTE: allocate on HITL-2]"
+    name: AC Transformación
+    tier: 1b
+    type: isolated_desk
+    org_layer: Isolated client desk
+    parent:
+      id: 5dc64ea4
+      reason: Programs partner desk; same pattern as Sunco / PASO isolated desks.
+      status: draft
+    status: draft
+    tools_whitelist:
+      - gmail
+      - google_calendar
+      - google_drive
+      - granola
+      - hands
+    max_context_tokens: 50000
+    reset:
+      max_turns: 5
+      at_tokens: 80000
+      clone_and_reset: true
+      enforcement: report_only
+    model:
+      model_tier: tier-reasoning
+      enforcement: report_only
+      fast: false
+    stateless: false
+    budget_share_cap: 6%
+    routines: []
+    enforcement: report_only
+    isolation:
+      kind: partner_program
+      enforcement: report_only
+    related_internal_desks:
+      - id: 76808b5e
+        name: Datalab Desk
+        relationship: Phase 1 data / sandbox owner
+      - id: f1a2eba2
+        name: X · Desks
+        relationship: AC-03 / AC-04 research (completed Wave 1)
+  merge_instructions: |
+    1. Gideon HITL-2 after 11 Dec 2026 meeting (AC-13).
+    2. Allocate bot id; set status active; bump fleet_registry.bot_count.
+    3. Add orphan_parent_proposals entry only if parent metadata missing in live profile.
+    4. Do NOT create Cursor/Grok bot until registry row is merged and description uploaded.

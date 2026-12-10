@@ -1,0 +1,69 @@
+{
+  "$schema": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "schema_version": 5,
+  "run_id": "AC-06",
+  "run_type": "asset",
+  "pillar": "programs",
+  "sub_product": "workshop",
+  "audience": "internal",
+  "brand": "cth",
+  "language": "en",
+  "desk": "AC Transformación (draft — HITL-2)",
+  "maker": "Cloud Hands",
+  "checker": "AC-09",
+  "model": "composer-2.5",
+  "fast": false,
+  "retrieval_date": "2026-12-10",
+  "depends_on": ["AC-05"],
+  "parent_initiative": "ac-transformacion-2026-12-10",
+  "hitl": {
+    "external_send": false,
+    "desk_bot": "blocked_until_HITL-2_AC-13",
+    "pr": "draft_only"
+  },
+  "wave1_citations": [
+    "runs/ac-transformacion-2026-12-10/AC-02-source-pack.md",
+    "runs/ac-transformacion-2026-12-10/AC-03-x-desk-research.md",
+    "runs/ac-transformacion-2026-12-10/AC-04-packaging-benchmark.md"
+  ],
+  "assets": [
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.md",
+      "role": "primary",
+      "mime": "text/markdown",
+      "sha256": "feee51736db32f756b6c8a14ad13be62808b8f9e7f93556c1673ffc8fefb0dde"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.html",
+      "role": "primary",
+      "mime": "text/html",
+      "sha256": "4f5eed5cecb91debe3ea174794d905e1220784d05eaefac45a847d146c5c1106"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/ac-transformacion-desk-profile-draft.yaml",
+      "role": "support",
+      "mime": "text/yaml",
+      "sha256": "ff4533b430d4ffa68f14027eadf3d10df27b4687593b12d968f4ff0bfd50d731"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/ac-06.asset.control.json",
+      "role": "control",
+      "mime": "application/json"
+    },
+    {
+      "path": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+      "role": "support",
+      "mime": "application/json",
+      "sha256": "ac179384611b2dfa24409dcac688e293e252660afb9e2eddcef907e33ac65be7",
+      "ref": "origin/cursor/fb-07-accelerator-map-2897"
+    }
+  ],
+  "pendiente": [
+    "Andrea surname and AC Transformación legal entity",
+    "Sustainability specialist name for 11 Dec and workshop role",
+    "Room booking confirmation Holland House / Virey",
+    "M1–M6 commercial answers — internal Gideon only",
+    "Fleet bot UUID allocation and FLEET_REGISTRY merge — HITL-2 after 11 Dec meeting",
+    "Odoo not consulted for money section"
+  ]
+}
