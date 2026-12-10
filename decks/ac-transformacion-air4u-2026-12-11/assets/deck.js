@@ -97,6 +97,35 @@
     },
   };
 
+  const AGENDA_ITEMS = [
+    { es: { t: "Propósito y tesis de valor", d: "Vender la decisión de cúpula, no solo el reporte.", m: "Manual §2 · §6.1" }, en: { t: "Purpose and value thesis", d: "Sell the executive decision, not the report alone.", m: "Handbook §2 · §6.1" } },
+    { es: { t: "Roles y arquitectura L1→L3", d: "Cuatro lentes + flujo Air4U → Datalab → salidas ESG.", m: "Manual §2 · §5 RACI" }, en: { t: "Roles and L1→L3 architecture", d: "Four lenses + Air4U → Datalab → ESG outputs flow.", m: "Handbook §2 · §5 RACI" } },
+    { es: { t: "Ciclo piloto y KPIs", d: "Reto → taller → sandbox → carta con metas verificadas.", m: "Manual §3 · §11 KPIs" }, en: { t: "Pilot cycle and KPIs", d: "Challenge → workshop → sandbox → charter with verified targets.", m: "Handbook §3 · §11 KPIs" } },
+    { es: { t: "Calendario ene./feb. 2027", d: "Convocatoria ≥2 semanas antes del taller ejecutivo.", m: "Desk Brief · Manual §10" }, en: { t: "Jan./Feb. 2027 calendar", d: "Convocatoria ≥2 weeks before executive workshop.", m: "Desk Brief · Handbook §10" } },
+    { es: { t: "Seis decisiones de planificación", d: "Marcar en sala con Andrea esta mañana.", m: "Manual §14–15" }, en: { t: "Six planning decisions", d: "Mark in room with Andrea this morning.", m: "Handbook §14–15" } },
+    { es: { t: "Doble materialidad §7.5", d: "5 pasos + matriz 2×2 en vivo (3 h–3 h 20 min).", m: "Manual §7.5" }, en: { t: "Dual materiality §7.5", d: "5 steps + live 2×2 matrix (3 h–3 h 20 min).", m: "Handbook §7.5" } },
+    { es: { t: "Honorarios y checklist", d: "Honorarios por definir con Andrea · cierre conjunto.", m: "Desk Brief §4" }, en: { t: "Fees and checklist", d: "Fees to be defined with Andrea · joint close.", m: "Desk Brief §4" } },
+  ];
+
+  const ROLE_DATA = {
+    ac: {
+      es: { headline: "AC Transformación — Gobernanza Fase 2", mandate: "Liderazgo Andrea: RACI, Carta de Sostenibilidad e informe al usuario final.", items: ["Validar Opción B — Charter complete.", "RACI con nombres (tres partes).", "Propiedad de carta y cadencia de comité.", "Alinear honorarios con Andrea."], deliver: "Carta + informe extracto auditables.", handoff: ["Air4U", "→", "Datalab", "→", "Usuario final"] },
+      en: { headline: "AC Transformación — Phase 2 governance", mandate: "Led by Andrea: RACI, Sustainability Charter, report to the end user.", items: ["Validate Option B — Charter complete.", "RACI with names (three parties).", "Charter ownership and committee cadence.", "Align fees with Andrea."], deliver: "Charter + auditable report excerpt.", handoff: ["Air4U", "→", "Datalab", "→", "End user"] },
+    },
+    air4u: {
+      es: { headline: "Air4U — L1 Captura", mandate: "Sensores, purificación y tres fuentes en el taller.", items: ["Hardware en sitio del usuario final.", "Lecturas sandbox 30–60 días.", "Series a Datalab (L2).", "Soporte tema aire §7.5."], deliver: "Series crudas + metadatos de sitio.", handoff: ["Usuario final", "→", "Datalab", "→", "AC"] },
+      en: { headline: "Air4U — L1 capture", mandate: "Sensors, purification, three sources in workshop.", items: ["Hardware on end-user site.", "30–60 day sandbox reads.", "Series to Datalab (L2).", "Air theme support §7.5."], deliver: "Raw series + site metadata.", handoff: ["End user", "→", "Datalab", "→", "AC"] },
+    },
+    datalab: {
+      es: { headline: "CTH Datalab — L2 Curaduría", mandate: "Custodia, QA/QC, catálogo y tableros Fase 1.", items: ["Ingesta tres fuentes Air4U.", "Data steward + traza ⓘ.", "Kickoff y office hours.", "Extractos hacia L3."], deliver: "Datasets curados + dashboards.", handoff: ["Air4U", "→", "Usuario final", "→", "AC"] },
+      en: { headline: "CTH Datalab — L2 curation", mandate: "Custody, QA/QC, catalog, Phase 1 dashboards.", items: ["Ingest three Air4U sources.", "Data steward + ⓘ trace.", "Kickoff and office hours.", "Extracts toward L3."], deliver: "Curated datasets + dashboards.", handoff: ["Air4U", "→", "End user", "→", "AC"] },
+    },
+    enduser: {
+      es: { headline: "Usuario final", mandate: "Patrocinador piloto Q1 (1–3) calidad del aire.", items: ["Reto 1–2 semanas previas.", "Compromisos sandbox ≥3.", "Mesas 5–6 en taller.", "Valida extracto carta."], deliver: "Decisión de cúpula con datos creíbles.", handoff: ["Air4U", "→", "Datalab", "→", "AC"] },
+      en: { headline: "End user", mandate: "Q1 pilot sponsor (1–3) air quality.", items: ["Challenge 1–2 weeks prior.", "≥3 sandbox commitments.", "Tables of 5–6 at workshop.", "Validate charter excerpt."], deliver: "Executive decision on credible data.", handoff: ["Air4U", "→", "Datalab", "→", "AC"] },
+    },
+  };
+
   const MAT_STEPS = {
     1: {
       es: { t: "Mapear cadena de valor y grupos de interés", d: "30–40 min · equipos interfuncionales · Finanzas · Operaciones · Riesgos · Sostenibilidad", c: "Manual §7.5 paso 1" },
@@ -129,8 +158,10 @@
     localStorage.setItem(LS_LANG, next);
     document.getElementById("btn-lang-es").setAttribute("aria-pressed", next === "es");
     document.getElementById("btn-lang-en").setAttribute("aria-pressed", next === "en");
-    renderArch(document.querySelector(".layer-btn[aria-pressed='true']")?.dataset.layer || "l2");
+    renderArch(document.querySelector(".pipe-node[aria-pressed='true']")?.dataset.layer || "l2");
+    renderRolePanel(document.querySelector(".role-tabs button[aria-selected='true']")?.dataset.role || "ac");
     updateMatDetail();
+    updateAgendaPreview(agendaIdx);
   }
 
   function setMode(mode) {
@@ -167,7 +198,7 @@
       document.querySelectorAll(".chapter-rail button").forEach((b, j) => {
         b.setAttribute("aria-current", j === idx ? "true" : "false");
       });
-      animateKpisForSlide(slides[idx]);
+      triggerKpiEntrance(slides[idx]);
     };
     if (document.startViewTransition && !staticMode) {
       document.startViewTransition(change);
@@ -182,7 +213,9 @@
     const h = 1080;
     const pad = 20;
     const availW = window.innerWidth - pad * 2 - 48;
-    const availH = window.innerHeight - 52 - pad * 2;
+    const chromeH = document.querySelector(".deck-chrome")?.offsetHeight || 56;
+    document.documentElement.style.setProperty("--chrome-h", chromeH + "px");
+    const availH = window.innerHeight - chromeH - pad * 2 - 8;
     const scale = Math.min(availW / w, availH / h, 1);
     frame.style.width = w * scale + "px";
     frame.style.height = h * scale + "px";
@@ -199,7 +232,7 @@
       const v = getByPath(data, el.dataset.kpi);
       if (v != null) {
         el.dataset.raw = String(v);
-        if (staticMode) el.textContent = v;
+        el.textContent = v;
       }
     });
     document.querySelectorAll("[data-kpi-text]").forEach((el) => {
@@ -207,8 +240,10 @@
       if (v != null) el.textContent = v;
     });
     buildKpiCards(data);
-    if (staticMode) finalizeAllKpis();
-    else animateKpisForSlide(slides[idx]);
+    renderRolePanel(document.querySelector(".role-tabs button[aria-selected='true']")?.dataset.role || "ac");
+    updateAgendaPreview(agendaIdx);
+    updateChecklistCount();
+    triggerKpiEntrance(slides[idx]);
   }
 
   function buildKpiCards(data) {
@@ -226,7 +261,7 @@
       .map(
         (it) =>
           `<article class="kpi-card" data-kpi-card="${it.key}">
-            <span class="kpi-val" data-count-raw="${it.raw}">${staticMode ? it.raw : "0"}</span>
+            <span class="kpi-val" data-count-raw="${it.raw}">${it.raw}</span>
             <p class="kpi-lbl lang-es">${it.es} <button type="button" class="src-chip" data-cite="${it.src}">ⓘ</button></p>
             <p class="kpi-lbl lang-en">${it.en} <button type="button" class="src-chip" data-cite="${it.src}">ⓘ</button></p>
           </article>`
@@ -235,49 +270,13 @@
     bindSourceChips(grid);
   }
 
-  function parseCountRaw(raw) {
-    const m = String(raw).match(/^≥?(\d+)/);
-    if (m) return { prefix: raw.startsWith("≥") ? "≥" : "", target: parseInt(m[1], 10), suffix: raw.slice(m[0].length) };
-    return { prefix: "", target: null, suffix: raw };
-  }
-
-  function animateCount(el, raw) {
-    const s = String(raw);
-    if (staticMode || /[–\-–]/.test(s) || /[^\d≥%]/.test(s.replace(/^≥/, "").replace(/%$/, ""))) {
-      el.textContent = raw;
-      return;
-    }
-    const parsed = parseCountRaw(raw);
-    if (parsed.target == null) {
-      el.textContent = raw;
-      return;
-    }
-    const duration = 900;
-    const start = performance.now();
-    function frame(t) {
-      const p = Math.min(1, (t - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = parsed.prefix + Math.round(parsed.target * eased) + parsed.suffix;
-      if (p < 1) requestAnimationFrame(frame);
-      else el.textContent = raw;
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function animateKpisForSlide(slide) {
+  function triggerKpiEntrance(slide) {
     if (!slide || staticMode) return;
-    slide.querySelectorAll("[data-count-raw]").forEach((el) => animateCount(el, el.dataset.countRaw));
-    slide.querySelectorAll("[data-kpi]").forEach((el) => {
-      if (el.dataset.raw) animateCount(el, el.dataset.raw);
-    });
-  }
-
-  function finalizeAllKpis() {
-    document.querySelectorAll("[data-count-raw]").forEach((el) => {
-      el.textContent = el.dataset.countRaw;
-    });
-    document.querySelectorAll("[data-kpi]").forEach((el) => {
-      if (el.dataset.raw) el.textContent = el.dataset.raw;
+    if (slide.getAttribute("data-cth-type") !== "key-facts") return;
+    slide.querySelectorAll(".kpi-card").forEach((card, i) => {
+      card.classList.remove("is-enter");
+      void card.offsetWidth;
+      setTimeout(() => card.classList.add("is-enter"), i * 60);
     });
   }
 
@@ -308,44 +307,108 @@
   function renderArch(layerId) {
     const L = ARCH[layerId];
     if (!L) return;
-    const block = document.getElementById("arch-detail");
-    if (!block) return;
     const l = lang();
     const d = L[l];
-    block.innerHTML = `
-      <h3>${d.title}</h3>
-      <p class="lede">${d.flow}</p>
-      <dl class="arch-kv">
-        <dt class="lang-es">Unidades</dt><dt class="lang-en">Units</dt><dd>${d.units}</dd>
-        <dt class="lang-es">Cadencia</dt><dt class="lang-en">Cadence</dt><dd>${d.cadence}</dd>
-        <dt class="lang-es">Roles</dt><dt class="lang-en">Roles</dt><dd>${d.roles}</dd>
-        <dt class="lang-es">Entregables</dt><dt class="lang-en">Deliverables</dt><dd>${d.outputs}</dd>
-      </dl>
-      <button type="button" class="src-chip" data-cite="${d.cite}">ⓘ <span class="lang-es">Fuente</span><span class="lang-en">Source</span></button>`;
-    bindSourceChips(block);
+    document.querySelectorAll(".pipe-node").forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.layer === layerId ? "true" : "false");
+    });
+    const cols = document.getElementById("arch-columns");
+    if (!cols) return;
+    const labels = {
+      es: ["Entradas y unidades", "Gobernanza y QA/QC", "Entregable auditable"],
+      en: ["Inputs and units", "Governance and QA/QC", "Auditable deliverable"],
+    };
+    const blocks = {
+      es: [d.flow, `${d.roles} · ${d.cadence}`, d.outputs],
+      en: [d.flow, `${d.roles} · ${d.cadence}`, d.outputs],
+    };
+    cols.innerHTML = labels[l]
+      .map(
+        (lab, i) =>
+          `<article class="arch-col active" data-layer="${layerId}">
+            <h4>${lab}</h4>
+            <p>${blocks[l][i]}</p>
+            ${i === 0 ? `<p><strong>${d.units}</strong></p>` : ""}
+            ${i === 2 ? `<button type="button" class="src-chip" data-cite="${d.cite}">ⓘ</button>` : ""}
+          </article>`
+      )
+      .join("");
+    bindSourceChips(cols);
   }
 
   function initArch() {
-    document.querySelectorAll(".layer-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".layer-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
-        btn.setAttribute("aria-pressed", "true");
-        renderArch(btn.dataset.layer);
-      });
+    document.querySelectorAll(".pipe-node").forEach((btn) => {
+      btn.addEventListener("click", () => renderArch(btn.dataset.layer));
     });
     renderArch("l2");
   }
 
+  function renderRolePanel(roleId) {
+    const mount = document.getElementById("role-mount");
+    const R = ROLE_DATA[roleId];
+    if (!mount || !R) return;
+    const l = lang();
+    const d = R[l];
+    const fees =
+      l === "es"
+        ? (kpiData?.fees_es || "Honorarios por definir con Andrea")
+        : (kpiData?.fees_en || "Fees to be defined with Andrea");
+    mount.innerHTML = `
+      <div class="role-copy">
+        <h3 class="role-headline">${d.headline}</h3>
+        <p class="role-mandate">${d.mandate}</p>
+        <ol class="role-ol">${d.items.map((t) => `<li>${t}</li>`).join("")}</ol>
+      </div>
+      <div class="role-aside">
+        <div class="deliver-card"><h4 class="lang-es">Entregables clave</h4><h4 class="lang-en">Key deliverables</h4><p>${d.deliver}</p></div>
+        <div class="handoff-row">${d.handoff.map((x) => (x === "→" ? `<span class="handoff-arrow">→</span>` : `<span class="pill">${x}</span>`)).join("")}</div>
+        <div class="fees-callout">${fees}</div>
+        <button type="button" class="src-chip" data-cite="Desk Brief §4 · Manual §5 RACI">ⓘ</button>
+      </div>`;
+    bindSourceChips(mount);
+  }
+
   function initRoles() {
-    const tabs = document.querySelectorAll(".role-tabs button");
-    const panels = document.querySelectorAll(".role-panel");
-    tabs.forEach((tab) => {
+    document.querySelectorAll(".role-tabs button").forEach((tab) => {
       tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+        document.querySelectorAll(".role-tabs button").forEach((t) => t.setAttribute("aria-selected", "false"));
         tab.setAttribute("aria-selected", "true");
-        panels.forEach((p) => p.classList.toggle("active", p.id === "role-" + tab.dataset.role));
+        renderRolePanel(tab.dataset.role);
       });
     });
+    renderRolePanel("ac");
+  }
+
+  let agendaIdx = 0;
+  function updateAgendaPreview(i) {
+    const box = document.getElementById("agenda-preview-body");
+    if (!box) return;
+    const item = AGENDA_ITEMS[i] || AGENDA_ITEMS[0];
+    const l = lang();
+    const d = item[l];
+    box.innerHTML = `
+      <h3>${d.t}</h3>
+      <p class="body-copy">${d.d}</p>
+      <div class="meta-row">
+        <span class="pill pill--navy">11 Dec 2026 · 10:00–12:00 COT</span>
+        <span class="pill lang-es">Holland House · Bogotá</span>
+        <span class="pill lang-en">Holland House · Bogotá</span>
+        <button type="button" class="src-chip" data-cite="${d.m}">ⓘ</button>
+      </div>`;
+    bindSourceChips(box);
+    document.querySelectorAll(".chapter-list li").forEach((li, j) => li.classList.toggle("active", j === i));
+  }
+
+  function initAgenda() {
+    document.querySelectorAll(".chapter-list li").forEach((li, i) => {
+      li.addEventListener("mouseenter", () => updateAgendaPreview(i));
+      li.addEventListener("focus", () => updateAgendaPreview(i));
+      li.addEventListener("click", () => {
+        agendaIdx = i;
+        updateAgendaPreview(i);
+      });
+    });
+    updateAgendaPreview(0);
   }
 
   let matStepId = "1";
@@ -358,9 +421,11 @@
     const step = MAT_STEPS[matStepId][l];
     const node = MAT_NODES[matNodeId][l];
     el.innerHTML = `
-      <p><strong class="lang-es">Paso activo:</strong><strong class="lang-en">Active step:</strong> ${step.t}</p>
-      <p>${step.d}</p>
-      <p style="margin-top:8px"><strong class="lang-es">Tema matriz:</strong><strong class="lang-en">Matrix topic:</strong> ${node.t} — ${node.d}</p>
+      <p class="detail-title lang-es">Paso ${matStepId}: ${step.t}</p>
+      <p class="detail-title lang-en">Step ${matStepId}: ${step.t}</p>
+      <p class="body-copy">${step.d}</p>
+      <p class="body-copy"><strong class="lang-es">Tema matriz:</strong><strong class="lang-en">Matrix topic:</strong> ${node.t}</p>
+      <p class="body-copy">${node.d}</p>
       <button type="button" class="src-chip" data-cite="${node.c}">ⓘ</button>`;
     bindSourceChips(el);
   }
@@ -385,15 +450,37 @@
     updateMatDetail();
   }
 
+  function updateChecklistCount() {
+    const keys = ["chk-b", "chk-raci", "chk-date", "chk-pilot", "chk-fees"];
+    let n = 0;
+    keys.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el?.checked) n++;
+    });
+    const html =
+      lang() === "es"
+        ? `${n} <span>/ 5 alineados hoy</span>`
+        : `${n} <span>/ 5 aligned today</span>`;
+    const c1 = document.getElementById("align-counter");
+    const c2 = document.getElementById("align-counter-en");
+    if (c1) c1.innerHTML = html;
+    if (c2) c2.innerHTML = html;
+  }
+
   function initChecklist() {
     const saved = JSON.parse(localStorage.getItem(LS_CHECK) || "{}");
     document.querySelectorAll(".checklist input").forEach((input) => {
       if (saved[input.id]) input.checked = true;
       input.addEventListener("change", () => {
         saved[input.id] = input.checked;
+        const pair = input.id.replace(/-en$/, "");
+        const alt = document.getElementById(input.id.endsWith("-en") ? pair : pair + "-en");
+        if (alt) alt.checked = input.checked;
         localStorage.setItem(LS_CHECK, JSON.stringify(saved));
+        updateChecklistCount();
       });
     });
+    updateChecklistCount();
   }
 
   function buildChapterRail() {
@@ -446,19 +533,20 @@
   bindSourceChips(document);
   initArch();
   initRoles();
+  initAgenda();
   initMat();
   initChecklist();
 
-  setLang(localStorage.getItem(LS_LANG) || "es");
+    setLang(localStorage.getItem(LS_LANG) || "es");
+    updateChecklistCount();
   setMode(localStorage.getItem(LS_MODE) || "room");
 
+  const emb = document.getElementById("kpi-embedded");
+  if (emb) bindKpis(JSON.parse(emb.textContent));
   fetch("data/kpis.json")
     .then((r) => r.json())
     .then(bindKpis)
-    .catch(() => {
-      const emb = document.getElementById("kpi-embedded");
-      if (emb) bindKpis(JSON.parse(emb.textContent));
-    });
+    .catch(() => {});
 
   show(0);
   scaleStage();

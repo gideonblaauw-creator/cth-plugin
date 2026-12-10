@@ -82,6 +82,12 @@ for (let i = 0; i < slideCount; i++) {
   if (overflow.sw > overflow.cw + 2) fail(`Slide ${i + 1}: horizontal overflow ${overflow.sw} > ${overflow.cw}`);
   const box = await page.locator(".slide.active").boundingBox();
   if (box && box.height < 400) fail(`Slide ${i + 1}: short active slide height ${box.height}`);
+  if (i === 6) {
+    const zeros = await page.evaluate(() =>
+      [...document.querySelectorAll("#kpi-grid .kpi-val")].filter((el) => el.textContent.trim() === "0").length
+    );
+    if (zeros > 0) fail(`Slide 7: ${zeros} KPI cards show 0`);
+  }
   await page.locator(".slide.active").screenshot({
     path: join(ROOT, "review", `slide-${String(i + 1).padStart(2, "0")}.png`),
   });
@@ -100,10 +106,10 @@ await page.evaluate((idx) => {
   document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === idx));
 }, 4);
 await page.waitForTimeout(300);
-await page.click(".layer-btn[data-layer='l1']");
+await page.click(".pipe-node[data-layer='l1']");
 await page.waitForTimeout(200);
-const arch = await page.locator("#arch-detail h3").textContent();
-if (!arch || arch.length < 5) fail("L1 architecture detail empty");
+const arch = await page.locator("#arch-columns .arch-col").first().textContent();
+if (!arch || arch.length < 8) fail("L1 architecture columns empty");
 
 await page.evaluate((idx) => {
   document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === idx));
@@ -119,8 +125,8 @@ await page.evaluate((idx) => {
 await page.waitForTimeout(300);
 await page.click(".role-tabs button[data-role='datalab']");
 await page.waitForTimeout(200);
-const roleVisible = await page.locator("#role-datalab.active").count();
-if (roleVisible !== 1) fail("Role tab Datalab not active");
+const roleHead = await page.locator("#role-mount .role-headline").textContent();
+if (!roleHead || !/Datalab|Curaduría|curation/i.test(roleHead)) fail("Role tab Datalab content missing");
 
 await page.evaluate((idx) => {
   document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === idx));
@@ -130,6 +136,21 @@ await page.click(".slide.active .src-chip").catch(() => fail("No src chip"));
 await page.waitForTimeout(300);
 const drawerOpen = await page.evaluate(() => document.getElementById("source-drawer").classList.contains("open"));
 if (!drawerOpen) fail("#source-drawer not .open after chip click");
+const drawerClip = await page.evaluate(() => {
+  const d = document.getElementById("source-drawer");
+  const t = document.getElementById("source-drawer-text");
+  t.textContent =
+    "Manual de Taller — Resumen ejecutivo; Desk Brief — Sesión 11 Dic 2026; verificación de citas largas sin recorte horizontal.";
+  return t.scrollWidth <= d.clientWidth + 2;
+});
+if (!drawerClip) fail("#source-drawer text horizontally clipped");
+
+await page.evaluate((idx) => {
+  document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === idx));
+}, 9);
+const stepBox = await page.locator(".mat-step").first().boundingBox();
+const slideBox = await page.locator(".slide.active").boundingBox();
+if (stepBox && slideBox && stepBox.y < slideBox.y + 8) fail("Materiality step clipped at top of slide");
 
 await page.click("#btn-lang-en");
 await page.waitForTimeout(200);
@@ -178,14 +199,14 @@ await page.evaluate(() => {
 await page.evaluate((idx) => {
   document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === idx));
 }, 4);
-await page.click(".layer-btn[data-layer='l1']");
+await page.click(".pipe-node[data-layer='l1']");
 await page.click(".slide.active .src-chip");
 await page.evaluate((idx) => {
   document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === idx));
 }, 9);
 await page.click(".mat-node[data-node='q4']");
 await page.click("#btn-lang-en");
-await page.screenshot({ path: join(ROOT, "review", "interactive-proof.png"), fullPage: false });
+await page.locator("#stage").screenshot({ path: join(ROOT, "review", "interactive-proof.png") });
 
 const { execSync } = await import("child_process");
 execSync("python3 review/build-contact-sheet.py", { cwd: ROOT, stdio: "inherit" });

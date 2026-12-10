@@ -72,29 +72,29 @@
               <img class="logo" src="assets/cth-logo.png" alt="" />
             </div>
             <div class="scene-body agenda-grid">
-              <ol class="chapter-list lang-es">
-                <li><span class="n">01</span> Propósito y tesis de valor <button class="src-chip" data-cite="Manual §2; §6.1">ⓘ</button></li>
-                <li><span class="n">02</span> Roles y arquitectura L1→L3</li>
-                <li><span class="n">03</span> Ciclo piloto y KPIs</li>
-                <li><span class="n">04</span> Calendario ene./feb. 2027</li>
-                <li><span class="n">05</span> Seis decisiones de planificación</li>
-                <li><span class="n">06</span> Doble materialidad §7.5 (vivo)</li>
-                <li><span class="n">07</span> Honorarios y checklist de sala</li>
-              </ol>
-              <ol class="chapter-list lang-en">
-                <li><span class="n">01</span> Purpose and value thesis <button class="src-chip" data-cite="Handbook §2; §6.1">ⓘ</button></li>
-                <li><span class="n">02</span> Roles and L1→L3 architecture</li>
-                <li><span class="n">03</span> Pilot cycle and KPIs</li>
-                <li><span class="n">04</span> Jan./Feb. 2027 calendar</li>
-                <li><span class="n">05</span> Six planning decisions</li>
-                <li><span class="n">06</span> Dual materiality §7.5 (live)</li>
-                <li><span class="n">07</span> Fees and room checklist</li>
-              </ol>
-              <div class="agenda-visual">
-                <span class="dossier-badge lang-es">Modo sala + lectura</span>
-                <span class="dossier-badge lang-en">Room + reader modes</span>
-                <p class="lang-es" style="font-size:20px;line-height:1.45">Cada cifra lleva chip <strong>ⓘ</strong> con traza a Desk Brief o Manual de Taller. Sin PDF como producto: experiencia HTML para decidir en vivo.</p>
-                <p class="lang-en" style="font-size:20px;line-height:1.45">Every figure has an <strong>ⓘ</strong> chip tracing to the Desk Brief or Workshop Handbook. Not a PDF product: HTML to decide live.</p>
+              <div class="agenda-left">
+                <ol class="chapter-list lang-es" tabindex="0">
+                  <li><span class="n">01</span> Propósito y tesis de valor</li>
+                  <li><span class="n">02</span> Roles y arquitectura L1→L3</li>
+                  <li><span class="n">03</span> Ciclo piloto y KPIs</li>
+                  <li><span class="n">04</span> Calendario ene./feb. 2027</li>
+                  <li><span class="n">05</span> Seis decisiones de planificación</li>
+                  <li><span class="n">06</span> Doble materialidad §7.5 (vivo)</li>
+                  <li><span class="n">07</span> Honorarios y checklist de sala</li>
+                </ol>
+                <ol class="chapter-list lang-en" tabindex="0">
+                  <li><span class="n">01</span> Purpose and value thesis</li>
+                  <li><span class="n">02</span> Roles and L1→L3 architecture</li>
+                  <li><span class="n">03</span> Pilot cycle and KPIs</li>
+                  <li><span class="n">04</span> Jan./Feb. 2027 calendar</li>
+                  <li><span class="n">05</span> Six planning decisions</li>
+                  <li><span class="n">06</span> Dual materiality §7.5 (live)</li>
+                  <li><span class="n">07</span> Fees and room checklist</li>
+                </ol>
+              </div>
+              <div class="agenda-preview">
+                <div class="agenda-preview-photo" aria-hidden="true"></div>
+                <div class="agenda-preview-body" id="agenda-preview-body"></div>
               </div>
             </div>
             <footer class="scene-foot"><span>11 Dec 2026</span><span>CleantechHUB Datalab</span></footer>
@@ -138,96 +138,7 @@
                 <button type="button" role="tab" data-role="datalab" aria-selected="false">CTH Datalab</button>
                 <button type="button" role="tab" data-role="enduser" aria-selected="false"><span class="lang-es">Usuario final</span><span class="lang-en">End user</span></button>
               </div>
-              <div id="role-ac" class="role-panel active" role="tabpanel">
-                <div class="lang-es">
-                  <h3>Fase 2 — Gobernanza y carta</h3>
-                  <ul>
-                    <li>Liderazgo Andrea; RACI tres partes con nombres hoy.</li>
-                    <li>Carta de Sostenibilidad e informe al usuario final.</li>
-                    <li>Opción B — Charter complete recomendada.</li>
-                  </ul>
-                </div>
-                <div class="lang-en">
-                  <h3>Phase 2 — Governance and charter</h3>
-                  <ul>
-                    <li>Led by Andrea; three-party RACI with names today.</li>
-                    <li>Sustainability Charter and report to the end user.</li>
-                    <li>Option B — Charter complete recommended.</li>
-                  </ul>
-                </div>
-                <div class="meta-grid">
-                  <div class="meta-card lang-es"><strong>Honorarios</strong><br /><em data-kpi-text="fees_es">Honorarios por definir con Andrea</em></div>
-                  <div class="meta-card lang-en"><strong>Fees</strong><br /><em data-kpi-text="fees_en">Fees to be defined with Andrea</em></div>
-                  <button type="button" class="src-chip" data-cite="Desk Brief §4, §8; Manual §5 RACI">ⓘ</button>
-                </div>
-              </div>
-              <div id="role-air4u" class="role-panel" role="tabpanel">
-                <div class="lang-es">
-                  <h3>Captura L1 y socio implementador</h3>
-                  <ul>
-                    <li>Sensores, purificación, datos de aire en el taller.</li>
-                    <li>Tres fuentes: abiertos, patrocinador, Air4U.</li>
-                    <li>Entrega series a Datalab para QA/QC.</li>
-                  </ul>
-                </div>
-                <div class="lang-en">
-                  <h3>L1 capture and implementation partner</h3>
-                  <ul>
-                    <li>Sensors, purification, air data in the workshop.</li>
-                    <li>Three sources: open, sponsor, Air4U.</li>
-                    <li>Hands time series to Datalab for QA/QC.</li>
-                  </ul>
-                </div>
-                <div class="meta-grid">
-                  <div class="meta-card lang-es">Socio implementador en sitio del usuario final.</div>
-                  <div class="meta-card lang-en">Implementation partner on the end-user site.</div>
-                  <button type="button" class="src-chip" data-cite="Manual §2 tabla; fuentes Air4U">ⓘ</button>
-                </div>
-              </div>
-              <div id="role-datalab" class="role-panel" role="tabpanel">
-                <div class="lang-es">
-                  <h3>Fase 1 — Custodia y curaduría</h3>
-                  <ul>
-                    <li>Conciencia e insights; intermediación de datos.</li>
-                    <li>QA/QC, catálogo y tableros en sandbox.</li>
-                    <li>CTH data steward con trazabilidad ⓘ por indicador.</li>
-                  </ul>
-                </div>
-                <div class="lang-en">
-                  <h3>Phase 1 — Custody and curation</h3>
-                  <ul>
-                    <li>Awareness and insights; data intermediation.</li>
-                    <li>QA/QC, catalog, and dashboards in sandbox.</li>
-                    <li>CTH data steward with per-indicator ⓘ traceability.</li>
-                  </ul>
-                </div>
-                <div class="meta-grid">
-                  <button type="button" class="src-chip" data-cite="Manual — Datalab; Desk Brief Fase 1">ⓘ</button>
-                </div>
-              </div>
-              <div id="role-enduser" class="role-panel" role="tabpanel">
-                <div class="lang-es">
-                  <h3>Usuario final</h3>
-                  <ul>
-                    <li>Patrocinador del reto y beneficiario del piloto Q1 (1–3).</li>
-                    <li>Tema calidad del aire; valida relevancia de salidas L3.</li>
-                    <li>No es audiencia pasiva: compromisos sandbox ≥3.</li>
-                  </ul>
-                </div>
-                <div class="lang-en">
-                  <h3>End user</h3>
-                  <ul>
-                    <li>Sponsor of the challenge and Q1 pilot beneficiary (1–3).</li>
-                    <li>Air quality theme; validates L3 output relevance.</li>
-                    <li>Not passive: ≥3 sandbox commitments.</li>
-                  </ul>
-                </div>
-                <div class="trio-strip">
-                  <div class="trio-card"><strong>Datalab</strong> Fase 1</div>
-                  <div class="trio-card"><strong>Air4U</strong> L1</div>
-                  <div class="trio-card"><strong>AC Transformación</strong> Fase 2</div>
-                </div>
-              </div>
+              <div id="role-mount" class="role-panel active" role="tabpanel"></div>
             </div>
             <footer class="scene-foot">
               <span class="lang-es">Terminología bloqueada: usuario final</span>
@@ -246,25 +157,26 @@
               </div>
               <img class="logo" src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="scene-body arch-layout">
-              <div class="layer-stack">
-                <button type="button" class="layer-btn" data-layer="l1" aria-pressed="false">
-                  <span class="tag">L1</span>
-                  <h3 class="lang-es">Captura y sensores Air4U</h3>
-                  <h3 class="lang-en">Air4U capture and sensors</h3>
-                </button>
-                <button type="button" class="layer-btn" data-layer="l2" aria-pressed="true">
-                  <span class="tag">L2</span>
-                  <h3 class="lang-es">Gobernanza y curaduría Datalab</h3>
-                  <h3 class="lang-en">Datalab governance and curation</h3>
-                </button>
-                <button type="button" class="layer-btn" data-layer="l3" aria-pressed="false">
-                  <span class="tag">L3</span>
-                  <h3 class="lang-es">Salidas ESG / GRI / IFRS / CSRD</h3>
-                  <h3 class="lang-en">ESG / GRI / IFRS / CSRD outputs</h3>
-                </button>
+            <div class="scene-body arch-stage">
+              <div class="pipeline-band">
+                <svg viewBox="0 0 900 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#00A8E8"/></marker></defs>
+                  <rect x="20" y="28" width="240" height="44" rx="10" fill="#0B2545"/>
+                  <rect x="330" y="28" width="240" height="44" rx="10" fill="#0066B3"/>
+                  <rect x="640" y="28" width="240" height="44" rx="10" fill="#2E9E5B"/>
+                  <text x="140" y="56" text-anchor="middle" fill="#fff" font-family="Open Sans,sans-serif" font-size="15" font-weight="600">L1 · Air4U</text>
+                  <text x="450" y="56" text-anchor="middle" fill="#fff" font-family="Open Sans,sans-serif" font-size="15" font-weight="600">L2 · Datalab</text>
+                  <text x="760" y="56" text-anchor="middle" fill="#fff" font-family="Open Sans,sans-serif" font-size="15" font-weight="600">L3 · ESG</text>
+                  <line x1="262" y1="50" x2="328" y2="50" stroke="#00A8E8" stroke-width="4" marker-end="url(#arr)"/>
+                  <line x1="572" y1="50" x2="638" y2="50" stroke="#00A8E8" stroke-width="4" marker-end="url(#arr)"/>
+                </svg>
+                <div class="pipeline-taps">
+                  <button type="button" class="pipe-node" data-layer="l1" aria-pressed="false"><span class="lbl">L1</span><strong class="lang-es">Captura Air4U</strong><strong class="lang-en">Air4U capture</strong></button>
+                  <button type="button" class="pipe-node" data-layer="l2" aria-pressed="true"><span class="lbl">L2</span><strong class="lang-es">Curaduría Datalab</strong><strong class="lang-en">Datalab curation</strong></button>
+                  <button type="button" class="pipe-node" data-layer="l3" aria-pressed="false"><span class="lbl">L3</span><strong class="lang-es">Salidas auditables</strong><strong class="lang-en">Auditable outputs</strong></button>
+                </div>
               </div>
-              <div class="arch-detail" id="arch-detail"></div>
+              <div class="arch-columns" id="arch-columns"></div>
             </div>
             <footer class="scene-foot">
               <span class="lang-es">Clic en capa para inspeccionar flujo</span>
@@ -281,37 +193,44 @@
               </div>
               <img class="logo" src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="scene-body">
-              <div class="process-ribbon" aria-hidden="true"></div>
-              <div class="steps-4">
-                <article class="step-card">
-                  <span class="num">1</span>
-                  <h3 class="lang-es">Reto del patrocinador</h3>
-                  <h3 class="lang-en">Sponsor challenge</h3>
-                  <p class="lang-es">1–2 semanas previas; narrativa y convocatoria (≥2 semanas antes del taller).</p>
-                  <p class="lang-en">1–2 weeks prior; narrative and convocatoria (≥2 weeks before workshop).</p>
-                </article>
-                <article class="step-card">
-                  <span class="num">2</span>
-                  <h3 class="lang-es">Taller ejecutivo</h3>
-                  <h3 class="lang-en">Executive workshop</h3>
-                  <p><span data-kpi="programme.executive_workshop_attendees">25–30</span> <span class="lang-es">líderes · mesas 5–6</span><span class="lang-en">leaders · tables of 5–6</span>
-                  <button type="button" class="src-chip" data-cite="Manual §3 ciclo">ⓘ</button></p>
-                </article>
-                <article class="step-card">
-                  <span class="num">3</span>
-                  <h3>Sandbox</h3>
-                  <p><span data-kpi="programme.sandbox_days_min">30</span>–<span data-kpi="programme.sandbox_days_max">60</span>
-                  <span class="lang-es"> días · kickoff y office hours</span><span class="lang-en"> days · kickoff and office hours</span></p>
-                </article>
-                <article class="step-card">
-                  <span class="num">4</span>
-                  <h3 class="lang-es">Carta + informe</h3>
-                  <h3 class="lang-en">Charter + report</h3>
-                  <p class="lang-es">Gobernanza AC; extracto alineado al usuario final.</p>
-                  <p class="lang-en">AC governance; excerpt aligned to the end user.</p>
-                </article>
-              </div>
+            <div class="scene-body roadmap">
+              <article class="road-phase">
+                <span class="time-pill lang-es">1–2 sem. previas</span>
+                <span class="time-pill lang-en">1–2 wks prior</span>
+                <h3 class="lang-es">Reto del patrocinador</h3>
+                <h3 class="lang-en">Sponsor challenge</h3>
+                <ul class="lang-es"><li>Narrativa del usuario final</li><li>Convocatoria ≥2 sem. antes</li></ul>
+                <ul class="lang-en"><li>End-user narrative</li><li>Convocatoria ≥2 wks before</li></ul>
+                <p class="deliver lang-es">Hito: brief del reto acordado</p>
+                <p class="deliver lang-en">Milestone: challenge brief agreed</p>
+              </article>
+              <article class="road-phase">
+                <span class="time-pill lang-es">Taller · 25–30</span>
+                <span class="time-pill lang-en">Workshop · 25–30</span>
+                <h3 class="lang-es">Mesa ejecutiva</h3>
+                <h3 class="lang-en">Executive roundtable</h3>
+                <ul class="lang-es"><li>Mesas 5–6 · §7.5 materialidad</li><li>Tres fuentes de datos aire</li></ul>
+                <ul class="lang-en"><li>Tables of 5–6 · §7.5 materiality</li><li>Three air-data sources</li></ul>
+                <p class="deliver"><span data-kpi="programme.executive_workshop_attendees">25–30</span> <button type="button" class="src-chip" data-cite="Manual §3 ciclo">ⓘ</button></p>
+              </article>
+              <article class="road-phase">
+                <span class="time-pill"><span data-kpi="programme.sandbox_days_min">30</span>–<span data-kpi="programme.sandbox_days_max">60</span> d</span>
+                <h3>Sandbox</h3>
+                <ul class="lang-es"><li>Kickoff + office hours</li><li>Compromisos ≥3</li></ul>
+                <ul class="lang-en"><li>Kickoff + office hours</li><li>≥3 commitments</li></ul>
+                <p class="deliver lang-es">Datalab curado en vivo</p>
+                <p class="deliver lang-en">Live curated Datalab</p>
+              </article>
+              <article class="road-phase">
+                <span class="time-pill lang-es">Fase 2</span>
+                <span class="time-pill lang-en">Phase 2</span>
+                <h3 class="lang-es">Carta + informe</h3>
+                <h3 class="lang-en">Charter + report</h3>
+                <ul class="lang-es"><li>Gobernanza AC Transformación</li><li>Extracto al usuario final</li></ul>
+                <ul class="lang-en"><li>AC Transformación governance</li><li>Excerpt to end user</li></ul>
+                <p class="deliver lang-es">Opción B — Charter complete</p>
+                <p class="deliver lang-en">Option B — Charter complete</p>
+              </article>
             </div>
           </section>
 
@@ -326,8 +245,8 @@
             </div>
             <div class="scene-body kpi-grid" id="kpi-grid"></div>
             <footer class="scene-foot">
-              <span class="lang-es">Metas ilustrativas — contador al entrar</span>
-              <span class="lang-en">Illustrative targets — count-up on enter</span>
+              <span class="lang-es">Metas ilustrativas del piloto (Manual §11)</span>
+              <span class="lang-en">Illustrative pilot targets (Handbook §11)</span>
             </footer>
           </section>
 
@@ -340,33 +259,37 @@
               </div>
               <img class="logo" src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="scene-body data-table-wrap">
-              <table class="data">
-                <thead>
-                  <tr>
-                    <th style="width:44%"><span class="lang-es">Hito</span><span class="lang-en">Milestone</span></th>
-                    <th><span class="lang-es">Ventana</span><span class="lang-en">Window</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="lang-es">Planificación conjunta (hoy)</span><span class="lang-en">Joint planning (today)</span></td>
-                    <td>11 Dec 2026 · 10:00–12:00 COT <button type="button" class="src-chip" data-cite="Desk Brief — Sesión 11 Dic">ⓘ</button></td>
-                  </tr>
-                  <tr>
-                    <td><span class="lang-es">Lanzamiento convocatoria (≥2 semanas antes)</span><span class="lang-en">Convocatoria launch (≥2 weeks prior)</span></td>
-                    <td><span class="lang-es" data-kpi-text="programme.convocatoria_launch_es">—</span><span class="lang-en" data-kpi-text="programme.convocatoria_launch_en">—</span></td>
-                  </tr>
-                  <tr>
-                    <td><span class="lang-es">Taller ejecutivo</span><span class="lang-en">Executive workshop</span></td>
-                    <td><span class="lang-es" data-kpi-text="programme.executive_workshop_window_es">—</span><span class="lang-en" data-kpi-text="programme.executive_workshop_window_en">—</span></td>
-                  </tr>
-                  <tr>
-                    <td><span class="lang-es">Pilotos Q1 — calidad del aire</span><span class="lang-en">Q1 pilots — air quality</span></td>
-                    <td><span data-kpi="programme.pilot_end_users_q1">1–3</span> <span class="lang-es">usuarios finales</span><span class="lang-en">end users</span></td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="scene-body milestone-track">
+              <div class="track-line" aria-hidden="true"></div>
+              <div class="track-nodes">
+                <article class="milestone-card">
+                  <p class="when">11 Dec 2026</p>
+                  <h3 class="lang-es">Planificación conjunta</h3>
+                  <h3 class="lang-en">Joint planning</h3>
+                  <p>10:00–12:00 COT · Holland House</p>
+                  <button type="button" class="src-chip" data-cite="Desk Brief — Sesión 11 Dic">ⓘ</button>
+                </article>
+                <article class="milestone-card">
+                  <p class="when lang-es">Ene. 2027</p>
+                  <p class="when lang-en">Jan. 2027</p>
+                  <h3 class="lang-es">Convocatoria</h3>
+                  <h3 class="lang-en">Convocatoria launch</h3>
+                  <p><span class="lang-es" data-kpi-text="programme.convocatoria_launch_es">—</span><span class="lang-en" data-kpi-text="programme.convocatoria_launch_en">—</span></p>
+                </article>
+                <article class="milestone-card">
+                  <p class="when lang-es">Ene./Feb. 2027</p>
+                  <p class="when lang-en">Jan./Feb. 2027</p>
+                  <h3 class="lang-es">Taller ejecutivo</h3>
+                  <h3 class="lang-en">Executive workshop</h3>
+                  <p><span class="lang-es" data-kpi-text="programme.executive_workshop_window_es">—</span><span class="lang-en" data-kpi-text="programme.executive_workshop_window_en">—</span></p>
+                </article>
+                <article class="milestone-card">
+                  <p class="when">Q1 2027</p>
+                  <h3 class="lang-es">Pilotos calidad del aire</h3>
+                  <h3 class="lang-en">Air-quality pilots</h3>
+                  <p><span data-kpi="programme.pilot_end_users_q1">1–3</span> <span class="lang-es">usuarios finales</span><span class="lang-en">end users</span></p>
+                </article>
+              </div>
             </div>
           </section>
 
@@ -379,25 +302,19 @@
               </div>
               <img class="logo" src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="scene-body data-table-wrap">
-              <table class="data">
-                <thead><tr><th style="width:64px">#</th><th><span class="lang-es">Decisión</span><span class="lang-en">Decision</span></th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td><span class="lang-es">Validar empaque Opción B — Charter complete</span><span class="lang-en">Validate Option B — Charter complete packaging</span></td></tr>
-                  <tr><td>2</td><td><span class="lang-es">Asignar RACI con nombres (tres partes)</span><span class="lang-en">Assign RACI with names (three parties)</span></td></tr>
-                  <tr><td>3</td><td><span class="lang-es">Sede y fecha del taller ene./feb. 2027</span><span class="lang-en">Workshop venue and date Jan./Feb. 2027</span></td></tr>
-                  <tr><td>4</td><td><span class="lang-es">Lista piloto 1–3 usuarios finales o criterios ICP</span><span class="lang-en">Pilot list 1–3 end users or ICP criteria</span></td></tr>
-                  <tr><td>5</td><td><span class="lang-es">Owner convocatoria y ensayo Datalab previo</span><span class="lang-en">Convocatoria owner and pre-launch Datalab rehearsal</span></td></tr>
-                  <tr><td>6</td><td><span class="lang-es">Alineación comercial y honorarios con Andrea</span><span class="lang-en">Commercial alignment and fees with Andrea</span>
-                    <button type="button" class="src-chip" data-cite="Manual §14–15; Desk Brief §8">ⓘ</button></td></tr>
-                </tbody>
-              </table>
+            <div class="scene-body decision-grid">
+              <article class="decision-card"><span class="num">1</span><h3 class="lang-es">Validar Opción B — Charter complete</h3><h3 class="lang-en">Validate Option B — Charter complete</h3><div class="tags"><span class="tag-owner">Andrea</span><span class="tag-impact lang-es">Empaque</span><span class="tag-impact lang-en">Packaging</span></div></article>
+              <article class="decision-card"><span class="num">2</span><h3 class="lang-es">RACI con nombres (3 partes)</h3><h3 class="lang-en">RACI with names (3 parties)</h3><div class="tags"><span class="tag-owner">AC · Air4U · Datalab</span><span class="tag-impact lang-es">Gobernanza</span><span class="tag-impact lang-en">Governance</span></div></article>
+              <article class="decision-card"><span class="num">3</span><h3 class="lang-es">Sede y fecha taller ene./feb. 2027</h3><h3 class="lang-en">Workshop venue and date</h3><div class="tags"><span class="tag-owner lang-es">Logística</span><span class="tag-owner lang-en">Logistics</span><span class="tag-impact lang-es">Calendario</span><span class="tag-impact lang-en">Calendar</span></div></article>
+              <article class="decision-card"><span class="num">4</span><h3 class="lang-es">Lista 1–3 usuarios finales o ICP</h3><h3 class="lang-en">List 1–3 end users or ICP</h3><div class="tags"><span class="tag-owner lang-es">Usuario final</span><span class="tag-owner lang-en">End user</span><span class="tag-impact">Q1</span></div></article>
+              <article class="decision-card"><span class="num">5</span><h3 class="lang-es">Owner convocatoria + ensayo Datalab</h3><h3 class="lang-en">Convocatoria owner + Datalab rehearsal</h3><div class="tags"><span class="tag-owner">Datalab</span><span class="tag-impact lang-es">Operación</span><span class="tag-impact lang-en">Operations</span></div></article>
+              <article class="decision-card"><span class="num">6</span><h3 class="lang-es">Honorarios con Andrea</h3><h3 class="lang-en">Fees with Andrea</h3><div class="tags"><span class="tag-owner">Andrea</span><span class="tag-impact lang-es">Comercial</span><span class="tag-impact lang-en">Commercial</span></div><button type="button" class="src-chip" data-cite="Manual §14–15; Desk Brief §8">ⓘ</button></article>
             </div>
           </section>
 
           <!-- 10 Materiality -->
           <section class="slide" data-cth-type="materiality" data-chapter="Materialidad" data-i="9">
-            <div class="scene-top">
+            <div class="scene-top compact">
               <div>
                 <p class="eyebrow lang-es">Taller práctico §7.5</p>
                 <p class="eyebrow lang-en">Hands-on workshop §7.5</p>
@@ -417,20 +334,20 @@
                 <p style="font-size:17px;margin-top:6px" class="lang-en">3 h to 3 h 20 min · cross-functional teams</p>
               </div>
               <div class="mat-matrix-wrap">
-                <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matriz dual">
-                  <rect width="480" height="400" fill="#F4F7FA"/>
-                  <rect x="48" y="32" width="360" height="320" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
-                  <line x1="48" y1="192" x2="408" y2="192" stroke="#0066B3" stroke-dasharray="6 5"/>
-                  <line x1="228" y1="32" x2="228" y2="352" stroke="#0066B3" stroke-dasharray="6 5"/>
-                  <rect x="228" y="32" width="180" height="160" fill="#2E9E5B" opacity="0.22"/>
-                  <text x="318" y="100" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="13" fill="#0B2545" font-weight="600" class="lang-es">Zona prioridad</text>
-                  <text x="318" y="118" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="11" fill="#0B2545" class="lang-en">Priority zone</text>
-                  <g class="mat-node" data-node="q1" transform="translate(300,80)"><circle r="14"/><title>Q1</title></g>
-                  <g class="mat-node" data-node="q2" transform="translate(120,100)"><circle r="14"/></g>
-                  <g class="mat-node" data-node="q3" transform="translate(340,260)"><circle r="14"/></g>
-                  <g class="mat-node" data-node="q4" transform="translate(100,280)"><circle r="14"/></g>
-                  <text x="240" y="378" text-anchor="middle" font-size="11" fill="#111827" class="lang-es">Materialidad financiera →</text>
-                  <text x="240" y="378" text-anchor="middle" font-size="11" fill="#111827" class="lang-en">Financial materiality →</text>
+                <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matriz dual">
+                  <rect width="520" height="360" fill="#F4F7FA"/>
+                  <rect x="40" y="24" width="400" height="280" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+                  <line x1="40" y1="164" x2="440" y2="164" stroke="#0066B3" stroke-dasharray="6 5"/>
+                  <line x1="240" y1="24" x2="240" y2="304" stroke="#0066B3" stroke-dasharray="6 5"/>
+                  <rect x="240" y="24" width="200" height="140" fill="#2E9E5B" opacity="0.2"/>
+                  <text x="340" y="52" text-anchor="middle" font-size="12" fill="#0B2545" font-weight="600" class="lang-es">Zona prioridad</text>
+                  <text x="340" y="52" text-anchor="middle" font-size="12" fill="#0B2545" font-weight="600" class="lang-en">Priority zone</text>
+                  <g class="mat-node" data-node="q1" transform="translate(320,90)"><circle r="12"/><text y="28" text-anchor="middle" class="lang-es">Aire interior</text><text y="28" text-anchor="middle" class="lang-en">Indoor air</text></g>
+                  <g class="mat-node" data-node="q2" transform="translate(110,100)"><circle r="12"/><text y="28" text-anchor="middle" class="lang-es">Salud ocupacional</text><text y="28" text-anchor="middle" class="lang-en">Occupational health</text></g>
+                  <g class="mat-node" data-node="q3" transform="translate(350,230)"><circle r="12"/><text y="28" text-anchor="middle" class="lang-es">Energía HVAC</text><text y="28" text-anchor="middle" class="lang-en">HVAC energy</text></g>
+                  <g class="mat-node" data-node="q4" transform="translate(95,250)"><circle r="12"/><text y="28" text-anchor="middle" class="lang-es">Riesgo / cumplimiento</text><text y="28" text-anchor="middle" class="lang-en">Risk / compliance</text></g>
+                  <text x="260" y="330" text-anchor="middle" font-size="11" fill="#111827" class="lang-es">Materialidad financiera →</text>
+                  <text x="260" y="330" text-anchor="middle" font-size="11" fill="#111827" class="lang-en">Financial materiality →</text>
                 </svg>
                 <div class="mat-detail" id="mat-detail"></div>
               </div>
@@ -441,9 +358,9 @@
           </section>
 
           <!-- 11 Closing -->
-          <section class="slide slide--navy" data-cth-type="closing" data-chapter="Cierre" data-i="10">
-            <img class="statement-logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
-            <div class="scene-top" style="border:none;margin-bottom:12px">
+          <section class="slide slide--navy slide--closing" data-cth-type="closing" data-chapter="Cierre" data-i="10">
+            <div class="scene-top compact" style="border:none">
+              <img class="statement-logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
               <h2 class="lang-es">Sala de decisiones — checklist en vivo</h2>
               <h2 class="lang-en">Decision room — live checklist</h2>
             </div>
@@ -462,17 +379,25 @@
                 <li><label><input type="checkbox" id="chk-pilot-en" /> 1–3 Q1 pilot end users</label></li>
                 <li><label><input type="checkbox" id="chk-fees-en" /> Fees to be defined with Andrea — aligned</label></li>
               </ul>
-              <div class="offer-block lang-es">
-                <p><strong data-kpi-text="packaging_recommended_es">Opción B — Charter complete</strong></p>
-                <p>Taller + sandbox 30–60 d + Fase 2 gobernanza.</p>
-                <p class="fees" data-kpi-text="fees_es">Honorarios por definir con Andrea</p>
-                <button type="button" class="src-chip" data-cite="Desk Brief — Honorarios">ⓘ</button>
+              <div class="close-panel-right lang-es">
+                <p class="align-counter" id="align-counter">0 <span>/ 5 alineados hoy</span></p>
+                <div class="offer-block">
+                  <p><strong data-kpi-text="packaging_recommended_es">Opción B — Charter complete</strong></p>
+                  <p class="body-copy">Taller + sandbox 30–60 d + Fase 2 gobernanza.</p>
+                  <p class="fees" data-kpi-text="fees_es">Honorarios por definir con Andrea</p>
+                  <button type="button" class="src-chip" data-cite="Desk Brief — Honorarios">ⓘ</button>
+                </div>
+                <p class="cth-signoff">Inspire. Act. Transform.</p>
               </div>
-              <div class="offer-block lang-en">
-                <p><strong data-kpi-text="packaging_recommended_en">Option B — Charter complete</strong></p>
-                <p>Workshop + 30–60 day sandbox + Phase 2 governance.</p>
-                <p class="fees" data-kpi-text="fees_en">Fees to be defined with Andrea</p>
-                <button type="button" class="src-chip" data-cite="Desk Brief — Fees">ⓘ</button>
+              <div class="close-panel-right lang-en">
+                <p class="align-counter" id="align-counter-en" aria-hidden="true">0 <span>/ 5 aligned today</span></p>
+                <div class="offer-block">
+                  <p><strong data-kpi-text="packaging_recommended_en">Option B — Charter complete</strong></p>
+                  <p class="body-copy">Workshop + 30–60 day sandbox + Phase 2 governance.</p>
+                  <p class="fees" data-kpi-text="fees_en">Fees to be defined with Andrea</p>
+                  <button type="button" class="src-chip" data-cite="Desk Brief — Fees">ⓘ</button>
+                </div>
+                <p class="cth-signoff">Inspire. Act. Transform.</p>
               </div>
             </div>
             <footer class="scene-foot"><span class="lang-es">Nos vemos 10:00 COT</span><span class="lang-en">See you at 10:00 COT</span></footer>
