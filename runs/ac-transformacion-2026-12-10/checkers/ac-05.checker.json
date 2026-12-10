@@ -1,0 +1,72 @@
+{
+  "schema_version": 5,
+  "run_id": "AC-05",
+  "run_type": "n/a",
+  "pillar": "programs",
+  "sub_product": "workshop",
+  "audience": "internal",
+  "brand": "cth",
+  "language": "en",
+  "retrieval_date": "2026-12-10",
+  "checker_role": "wave1_independent_fresh_context",
+  "parent_initiative": "ac-transformacion-2026-12-10",
+  "depends_on": ["AC-02", "AC-03", "AC-04"],
+  "schema_ref": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "wave1_gate": "GO",
+  "wave2_runs_cleared": ["AC-06", "AC-07", "AC-08"],
+  "verdicts": {
+    "AC-02": {
+      "verdict": "PASS",
+      "content": "PASS",
+      "control_json_schema": "FAIL",
+      "pr": 263,
+      "branch": "cursor/ac-02-source-pack-preread-b85a",
+      "findings": [
+        "ac-02.knowledge.control.json missing required retrieval_date and assets"
+      ]
+    },
+    "AC-03": {
+      "verdict": "PASS",
+      "content": "PASS",
+      "store_path": "/cursor/stores/bot/ac-transformacion-2026-12-10/AC-03-x-desk-research.md",
+      "repo_copy": "runs/ac-transformacion-2026-12-10/AC-03-x-desk-research.md",
+      "sha256": "5c1624fd583563cf05f3788ad32e5976ebe2e2bbcc6015d2d476dea2de09ad97",
+      "core_examples_latam": 9,
+      "core_examples_global": 8,
+      "distinct_x_urls": 29
+    },
+    "AC-04": {
+      "verdict": "PASS",
+      "content": "PASS",
+      "control_json_schema": "FAIL",
+      "pr": 264,
+      "branch": "cursor/ac-04-packaging-benchmark-f662",
+      "programmes_verified": 16,
+      "url_check_date": "2026-12-10",
+      "url_check_result": "16/16 HTTP 200",
+      "findings": [
+        "ac-04.knowledge.control.json run_id must be AC-04 per schema pattern",
+        "missing required retrieval_date and assets"
+      ]
+    }
+  },
+  "ac01_compliance": "PASS",
+  "assets": [
+    {
+      "path": "runs/ac-transformacion-2026-12-10/checkers/ac-05-wave1-check.md",
+      "role": "primary",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/checkers/ac-05.checker.json",
+      "role": "control",
+      "mime": "application/json"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC-03-x-desk-research.md",
+      "role": "support",
+      "mime": "text/markdown",
+      "sha256": "5c1624fd583563cf05f3788ad32e5976ebe2e2bbcc6015d2d476dea2de09ad97"
+    }
+  ]
+}
