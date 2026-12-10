@@ -32,12 +32,56 @@
       "result": "pass",
       "evidence": "jq empty on asset.control.json and run.v5.json; all numbers traced in SOURCES.md; diff scoped to docs/earth-observatory/am10-06b/",
       "at": "2026-12-10T20:08:02Z"
+    },
+    {
+      "step": "gate0",
+      "result": "pass",
+      "evidence": "Re-check after bd87da9: CONTROL v1 required fields present; run.v5.json maker + timestamps; jq empty.",
+      "at": "2026-12-10T20:09:13Z"
+    },
+    {
+      "step": "am1",
+      "result": "pass",
+      "evidence": "programs/ideation + client + client_pillars [programs,datalab]; asset_map const; CTH brand.",
+      "at": "2026-12-10T20:09:13Z"
+    },
+    {
+      "step": "1",
+      "result": "pass",
+      "evidence": "git diff --name-only origin/main...HEAD → only docs/earth-observatory/am10-06b/*.",
+      "at": "2026-12-10T20:09:13Z"
+    },
+    {
+      "step": "6b",
+      "result": "pass",
+      "evidence": "D7–D8: SOURCES.md rows for 42px/23px wrap padding and lens SVG hex palette; primary byte/hash/JPEG traces intact.",
+      "at": "2026-12-10T20:09:13Z"
+    },
+    {
+      "step": "6c",
+      "result": "pass",
+      "evidence": "Observatorio/EO alignment; client_pillars programs+datalab; HITL gate present.",
+      "at": "2026-12-10T20:09:13Z"
+    },
+    {
+      "step": "10",
+      "result": "pass",
+      "evidence": "No CJK in brief; [PENDIENTE] on images; dummy/prototype flagged.",
+      "at": "2026-12-10T20:09:13Z"
+    },
+    {
+      "step": "11",
+      "result": "pass",
+      "evidence": "Draft PR #289; no merge/deploy/send.",
+      "at": "2026-12-10T20:09:13Z"
     }
   ],
   "timestamps": {
     "ticketed": "2026-12-10T19:59:00Z",
     "maker_started": "2026-12-10T20:00:00Z",
-    "maker_done": "2026-12-10T20:08:02Z"
+    "maker_done": "2026-12-10T20:08:02Z",
+    "checker_started": "2026-12-10T20:05:30Z",
+    "checker_done": "2026-12-10T20:09:13Z"
   },
-  "status": "made"
+  "status": "pass"
 }
