@@ -1,0 +1,55 @@
+{
+  "schema_version": 5,
+  "schema_ref": "/workspace/nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "run_id": "REIN-12",
+  "action_id": "N12",
+  "run_type": "asset",
+  "pillar": "programs",
+  "sub_product": "REIN Hubs - Data Room API",
+  "audience": "mixed",
+  "brand": "REIN",
+  "language": "en",
+  "retrieval_date": "2026-12-10",
+  "model": "composer-2.5",
+  "fast": false,
+  "desk_id": "fd48890b",
+  "desk_name": "REIN Hubs",
+  "owner": "Infrastructure Desk + REIN Hubs Desk, Cloud Hands N12",
+  "notion_url": "https://app.notion.com/p/432dfee50be981a290a6d94e833f9fa9",
+  "wave": "AM10",
+  "depends_on": [],
+  "maker": "N12",
+  "checker": "N12-CHK",
+  "hitl": "Spec only. No credentials provisioned. Awaiting Gideon's GO before rollout gates R1–R7.",
+  "inputs_pack": {
+    "repo_search": "cth-plugin skills/harness, rein-hubs-comms, google-drive, infisical; VPS /opt/claude-files rule",
+    "open_action_source": "Gmail 1a1d0e7568b5e2b1 — data-room API access with Chris"
+  },
+  "recommended_option": "A — scoped Google Drive service account + read-only Drive MCP on OVH VPS; Docmost (C) for NCUK/handbooks",
+  "assets": [
+    {
+      "role": "primary",
+      "kind": "document",
+      "path": "runs/rein-dataroom-access-2026-12-10/N12-rein-dataroom-claude-api-spec.md",
+      "sha256": "aaad74ae8b0365806bf89ec0011e566ce5148e18bc9159df23c363b5d5f7c61d",
+      "mime": "text/markdown"
+    },
+    {
+      "role": "control",
+      "kind": "run-file",
+      "path": "runs/rein-dataroom-access-2026-12-10/n12.asset.control.json",
+      "mime": "application/json"
+    }
+  ],
+  "pendiente": [
+    "Chris email and organisation",
+    "Google Drive folder ids for REIN core, FIBRA, NCUK vertical roots",
+    "Docmost NCUK share ids for read-only partner slice",
+    "Audit log sink (90-day retention)",
+    "Confirm Sebastian and Chris vertical scope with REIN Desk",
+    "REIN HOLD clearance before partner-facing connect instructions (gate R7)"
+  ],
+  "status": "draft",
+  "created_at": "2026-12-10T18:10:00Z",
+  "created_by": "Cloud Hands N12"
+}
