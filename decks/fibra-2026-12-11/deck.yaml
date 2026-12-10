@@ -1,0 +1,189 @@
+# FIBRA Wave 2 — Fri 11 Dec 2026 09:30 COT · 30-min call (outline for tools/reveal/outline.sh)
+# Run FB-09 · ~15–18 min talk + Q&A · Handbook carries depth
+meta:
+  slug: fibra-2026-12-11
+  lang: en
+  title: "FIBRA — Launching & Hosting a Circular-Fashion Accelerator"
+  client: "PVBLIC Foundation × REIN Hubs (in partnership with CleantechHUB)"
+  date: "2026-12-11"
+
+slides:
+  - type: cover
+    title: "FIBRA — Launching & Hosting a Circular-Fashion Accelerator"
+    subtitle: "REIN Hubs × PVBLIC · in partnership with CleantechHUB"
+    client: "Valentina Marschik & Kerry Bannigan · PVBLIC Foundation"
+    date: "Fri 11 Dec 2026 · 09:30 COT · 30 minutes"
+    notes: "SPEAKER: Gideon. Meet: https://meet.google.com/zuq-qhxb-maa. Awaiting Gideon's approval before external send."
+
+  - type: statement
+    text: "Why FIBRA now — EU textile extended producer responsibility moves into force for in-scope textiles from 2028; nearshoring hubs and circular innovation are no longer optional for fashion supply chains."
+    attribution: "EU revised waste framework / EPR timeline — Gideon guidance 12 Nov 2026; FB-06 benchmarks"
+    notes: "SPEAKER: Frame regulation without over-precise DPP dates. Use “from 2028” until legal review signs off."
+
+  - type: stat-band
+    title: "REIN Hubs proof — canonical figures only (26 Nov 2026 v3b)"
+    stats:
+      - value: "US$42.2M"
+        label: "Capital mobilised (2021–2026, conservative total)"
+        source: "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf (sha256 39dae00b…)"
+      - value: "23 deals · 13 ventures"
+        label: "Publicly reported deal / venture count (aligned to 26 Nov send)"
+        source: "gmail-digest.md + v3b pack; PDF prints 21 deals — flag typo on call"
+      - value: "Up to 4.3M t CO₂e"
+        label: "Lifetime avoided (central ~2.6M t; ~125k t/yr operational)"
+        source: "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf"
+      - value: "~1,000"
+        label: "Green jobs (central 1,026; range 800–1,400)"
+        source: "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf"
+    notes: "Also speak: 5 university hubs (CO, PE, CR, GT, SV) and ~1,400 programme participants — v3b / Gideon 26 Nov. Never 5M+ t CO₂, 1,500+ jobs, or 25 Nov US$33M."
+
+  - type: programme-trio
+    title: "FIBRA programme spine on REIN rails"
+    programmes:
+      - name: "Track 1 — Circular & sustainable fashion"
+        text: "Flagship REEMADE SAS (Colombia). Second venture SLOW / TR Global proposed 4 Dec — track placement [PENDIENTE]. NRK (Guatemala) alternative."
+      - name: "Track 2 — Textile innovation & EU readiness"
+        text: "Green Leaf Natural Fibers (Colombia). Piña & Kakaw added per Gideon 12 Nov — entrepreneur pack [PENDIENTE]."
+      - name: "5 regional REIN hubs"
+        text: "Colombia, Peru, Costa Rica, Guatemala, El Salvador — hub delivery, mentors, weekly accountability. 16-week cohort · 10 ventures · four thematic tracks (handbook detail)."
+    notes: "Oct Founding Partner invitation for tracks 3–4 (artisan heritage · supply-chain transparency) — generic illustrations until second ventures locked."
+
+  - type: process
+    title: "What launching a FIBRA takes — six operational phases"
+    steps:
+      - label: "OP1 · Programme design"
+        text: "Mission, eligibility, two-phase delivery logic, methodology — PVBLIC + CleantechHUB (joint)."
+      - label: "OP2 · Sponsor mobilisation"
+        text: "Investor and ally value props; Demo Day as sponsor moment — PVBLIC lead, REIN proof from CTH."
+      - label: "OP3 · Hub readiness"
+        text: "Footprint, local team, masterclasses and mentor delivery — regional REIN hubs host."
+      - label: "OP4 · Recruitment & selection"
+        text: "Application portal, interviews, cohort slots — CTH ops with hub outreach."
+      - label: "OP5 · Cohort delivery"
+        text: "16-week FIBRA design — curriculum (CTH), execution (hubs), thematic modules (sponsors)."
+      - label: "OP6 · Demo Day & alumni"
+        text: "Global convening (PVBLIC), pitch prep (CTH), deal flow and impact reporting."
+    notes: "Source: FB-07 accelerator-to-fibra-map.md OP1–OP6. Not the same as CTH Accelerator Fase 1/2 gates."
+
+  - type: timeline
+    title: "T-minus launch calendar (indicative — lock on call)"
+    items:
+      - date: "T−12 w"
+        label: "Governance & sponsor menu"
+        text: "Supporting vs Platinum tiers; v3b figures in all PVBLIC materials; warm-lead review on Monday board."
+      - date: "T−10 w"
+        label: "Hub readiness"
+        text: "Venues, local mentors, translation, safeguarding checklists per hub [PENDIENTE: FB-08 §4]."
+      - date: "T−8 w"
+        label: "Call for applications"
+        text: "FIBRA URL / portal live; hub-led outreach. Sample CTH dates on Accelerator page are not copied."
+      - date: "T−4 w"
+        label: "Selection & onboarding"
+        text: "Interviews, jury gate to intensive phase, participation agreements."
+      - date: "T0"
+        label: "Cohort kickoff"
+        text: "Target Q1 2027 in invitation materials [PENDIENTE: Gideon lock vs hub calendars]."
+      - date: "T+16 w"
+        label: "Demo Day & alumni"
+        text: "PVBLIC-led global moment; regional watch parties; defensible impact close-out."
+    notes: "Fundraising / partner close Oct–Dec 2026 per Oct invitation. Exact T-anchors [PENDIENTE] until handbook calendar signed."
+
+  - type: team-grid
+    title: "Roles to launch and host FIBRA"
+    people:
+      - name: "PVBLIC Foundation"
+        role: "Convening, UN-facing narrative, sponsor relationships, Demo Day stage"
+        photo: ""
+      - name: "CleantechHUB"
+        role: "Programme SoT, curriculum, selection ops, mentor QA, REIN impact evidence"
+        photo: ""
+      - name: "Regional REIN hubs"
+        role: "Local delivery, venues, mentors, weekly accountability, applicant outreach"
+        photo: ""
+      - name: "Sponsors"
+        role: "Funded modules — visibility, mentors, pilots, deal-flow seats (Supporting or Platinum)"
+        photo: ""
+    notes: "Valentina / Kerry (PVBLIC); Jennifer + Gideon (CTH). Hub leads [PENDIENTE: named roster in handbook]."
+
+  - type: offer
+    title: "Sponsor packages (2–3 years · 2–3 cohorts)"
+    price: "Two public tiers"
+    currency: "USD"
+    includes:
+      - "Supporting Partner — multi-cohort visibility, mentorship modules, regional demo access, gender-lens / M&E options [PENDIENTE: refreshed fee sheet; Kerry rename from Founding 6 Dec]"
+      - "Platinum Naming Sponsor — programme naming rights, UN / SDG convening moments, deal-flow and pilot selection seats (2–3 year horizon per Gideon 12 Nov) [PENDIENTE: Gideon + PVBLIC sign-off]"
+      - "Benefits mirror corporate-underwritten models (e.g. logistics / fair triad in LatAm benchmarks) — publish funnel metrics, not open-ended CSR"
+    note: "Do not use “Founding Partner” label. Oct 2026 invitation HTML still says Founding — stale until Canva refresh."
+    notes: "Never cite REIN Hubs portfolio dollar amounts here. Package economics marked [PENDIENTE] until PVBLIC locks."
+
+  - type: data-table
+    title: "Benchmark takeaways — LatAm + global (FB-05 & FB-06)"
+    columns:
+      - "Archetype"
+      - "Example"
+      - "What FIBRA copies"
+    rows:
+      - - "Hub + fair + corporate pilot"
+        - "INEXMODA CircuLAB / Mercado Circular (CO)"
+        - "EU expert pipeline + trade-fair capstone for donor-visible pilots"
+      - - "Brand accelerator + production units"
+        - "ÉPICA + Encadenamientos (Medellín)"
+        - "Track 1 ventures alongside Track 2 mills / supply-chain actors"
+      - - "Corporate logistics sponsor"
+        - "SONNAR (FedEx × INEXMODA)"
+        - "Non-cash pillar + tri-national cohort metrics for PVBLIC reporting"
+      - - "Rolling innovation platform"
+        - "Fashion for Good"
+        - "Rolling intake + partner-led selection → Platinum governance template"
+      - - "Prize + fellowship"
+        - "H&M Foundation GCA (€200k × 10, no equity)"
+        - "Optional innovation award track without cap-table noise"
+      - - "EU EPR readiness"
+        - "EMF Make Fashion Circular + EU WFD"
+        - "Modules on sortation, traceability, DPP literacy from 2028"
+    source: "runs/fibra-2026-12-10/benchmark-latam.md (FB-05) · runs/fibra-2026-12-10/benchmark-global.md (FB-06) · retrieved 2026-12-10"
+    note: "Internal synthesis — Awaiting Gideon's approval before external reuse."
+
+  - type: ecosystem
+    title: "Sponsor pipeline — 61 leads across three waves"
+    centre: "FIBRA sponsor CRM"
+    nodes:
+      - label: "Wave 1"
+        text: "29 leads — first outreach wave (merged list 5 Dec 2026)"
+      - label: "Wave 2"
+        text: "22 leads — second wave"
+      - label: "Parked / Not a fit"
+        text: "10 leads — deprioritised pending strategy"
+      - label: "Monday.com board"
+        text: "cleantechhub-foundation.monday.com/boards/18442768148 — Kerry + Valentina marking warm contacts [PENDIENTE before/during call]"
+      - label: "PVBLIC seed list"
+        text: "35 leads shared 2 Dec + 26 from CTH research → 61 merged (Gideon 5 Dec)"
+    notes: "Do not paste lead names on this slide without HITL. Ecosystem slide counts only."
+
+  - type: key-facts
+    title: "Key decisions for Friday's call"
+    items:
+      - icon: "check"
+        label: "Supporting copy & tiers"
+        text: "Retire Founding label; align Canva deck to Supporting + Platinum menu [PENDIENTE]"
+      - icon: "bar-chart"
+        label: "Aligned REIN figures"
+        text: "v3b only — replace $30M / $23M / $15M variants; resolve 23 vs 21 deals PDF typo"
+      - icon: "map"
+        label: "Hub hosting"
+        text: "Confirm hub readiness checklist depth for handbook vs call walk-through [PENDIENTE]"
+      - icon: "users"
+        label: "Venture examples"
+        text: "Track placement for SLOW; Piña & Kakaw assets; second Track 1 entrepreneur materials [PENDIENTE]"
+      - icon: "calendar"
+        label: "Calendar & Kerry on invite"
+        text: "Q1 2027 cohort vs hub comms; confirm Kerry on Google Meet [PENDIENTE]"
+      - icon: "globe"
+        label: "Forward programme numbers"
+        text: "Kerry's projected FIBRA set — not in input pack; do not invent [PENDIENTE]"
+    notes: "30 minutes — prioritise decisions 1–3; handbook FB-08 follows Accelerator structure link (9 Dec)."
+
+  - type: closing
+    text: "Immediate next steps — walk the FIBRA Handbook outline (FB-08) on REIN rails; lock calendar, tiers, and v3b figures; warm-lead pass on Monday board before sponsor Wave 1 sends."
+    url: "https://programs.cleantechhub.net/share/cpvkca2tvt/p/programa-de-aceleracion-fPeH8D7G8Y"
+    notes: "Handbook deep detail in FB-08; preview deck gated at decks.cleantechhub.net/fibra-2026-12-11 after build. Awaiting Gideon's approval before any external send."
