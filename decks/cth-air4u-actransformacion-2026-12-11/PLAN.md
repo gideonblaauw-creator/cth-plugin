@@ -22,7 +22,7 @@ Shown live in the room by Gideon; then sent as a **PDF** to Air4U and AC Transfo
 - **Gated:** `deck-meta.json` stays `gated: true`; no merge, no public deploy.
 - Facts **only** from Granola note `not_5vjkvorkl8u3js` (3 Dec 2026). Allowed figures: **1–3** clients, **25–30** people, **30–60** days, **~2** weeks.
 - Hero images: full visibility (no scrim/blur/overlay); **no photos of people or teams**.
-- **11 slides** → PDF **11** pages.
+- **12 slides** (AC-08 extends PR #245) → PDF **12** pages.
 
 ## Slide map (deck.yaml → source)
 

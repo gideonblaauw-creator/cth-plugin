@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
 const REVIEW = __dirname;
 const DIST_DIR = path.join(DECK_ROOT, "dist");
-const SLIDES = 11;
+const SLIDES = 12;
 
 const require = createRequire(
   path.resolve(DECK_ROOT, "../../tools/reveal/package.json")
