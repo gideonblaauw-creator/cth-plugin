@@ -29,13 +29,8 @@
       animation: none !important; transition: none !important;
     }
 
-  .lang-en { display: none; }
-  html[lang="en"] .lang-es { display: none !important; }
-  html[lang="en"] .lang-en { display: revert; }
-  html[lang="en"] .lang-en.block { display: block; }
-  html[lang="en"] .lang-en.flex { display: flex; }
-  html[lang="en"] .lang-en.grid { display: grid; }
-  html[lang="en"] .lang-en.inline { display: inline; }
+    html[lang="es"] .lang-en { display: none !important; }
+    html[lang="en"] .lang-es { display: none !important; }
 
     .deck-chrome {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -59,7 +54,7 @@
     .seg button + button { border-left: 2px solid var(--navy); }
 
     body.room-mode { overflow: hidden; }
-    body.reader-mode { overflow: auto; background: #e8f4fc; }
+    body.reader-mode { overflow: auto; background: rgba(178, 238, 250, 0.20); }
     .deck-viewport.room-mode {
       position: fixed; inset: 0; top: 56px;
       display: flex; align-items: center; justify-content: center;
@@ -109,6 +104,15 @@
       font-size: 20px; color: var(--navy); display: flex; justify-content: space-between;
     }
     .slide--navy .slide-foot { border-color: rgba(178,238,250,.4); color: var(--cyan); }
+    .slide-brand-logo {
+      height: 36px; width: auto; max-width: 240px; object-fit: contain;
+      align-self: flex-start; flex-shrink: 0; margin-bottom: 28px;
+    }
+
+    .slide-body--fill {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; align-items: stretch; min-height: 0;
+    }
 
     .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; flex: 1; align-items: center; }
     .panel-img {
@@ -118,33 +122,63 @@
     .panel-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .img-credit { font-size: 18px; color: var(--forest); margin-top: 8px; }
 
-    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cols-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      align-items: start; align-content: center; width: 100%;
+    }
     .card {
       background: var(--white); border: 3px solid var(--sky); border-radius: 14px;
-      padding: 20px 22px; height: 100%;
+      padding: 32px 28px; height: auto; min-height: 0;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
     }
-    .card h3 { font-size: 28px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
-    .card p { font-size: 24px; }
+    .card h3 { font-size: 30px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .card p { font-size: 24px; line-height: 1.4; }
 
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+      align-items: start; align-content: center; width: 100%;
+    }
     .step {
-      background: linear-gradient(180deg, var(--cyan) 0%, var(--white) 45%);
-      border: 2px solid var(--forest); border-radius: 12px; padding: 16px;
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--white) 50%);
+      border: 2px solid var(--forest); border-radius: 12px; padding: 26px 22px;
+      height: auto; min-height: 0;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
     }
-    .step-num { font-size: 32px; font-weight: 600; color: var(--navy); }
-    .step h3 { font-size: 24px; margin: 8px 0; }
-    .step p { font-size: 22px; }
+    .step-num { font-size: 36px; font-weight: 600; color: var(--navy); line-height: 1; }
+    .step h3 { font-size: 26px; margin: 4px 0; font-weight: 600; color: var(--navy); }
+    .step p { font-size: 24px; line-height: 1.35; }
 
-    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .facts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%;
+      align-content: center; align-items: stretch;
+    }
     .fact {
-      text-align: center; padding: 24px 16px; border-radius: 14px;
+      text-align: center; padding: 28px 18px; border-radius: 14px;
       background: var(--cyan); border: 2px solid var(--navy);
+      min-height: 160px; display: flex; flex-direction: column; justify-content: center;
     }
-    .fact .num { font-size: 48px; font-weight: 600; color: var(--navy); display: block; }
-    .fact .lbl { font-size: 22px; margin-top: 8px; }
+    .fact .num { font-size: 44px; font-weight: 600; color: var(--navy); display: block; line-height: 1.1; }
+    .fact .lbl { font-size: 24px; margin-top: 10px; line-height: 1.3; }
 
-    table.data { width: 100%; border-collapse: collapse; font-size: 22px; }
-    table.data th, table.data td { border: 2px solid var(--sky); padding: 10px 14px; text-align: left; vertical-align: top; }
+    .slide-body--fill .slide-table-shell,
+    .slide-table-shell.slide-body--fill {
+      flex: 1; width: 100%; min-height: 0;
+      display: flex; align-items: center; justify-content: stretch;
+    }
+    .slide-body--fill .cols-3,
+    .slide-body--fill .steps,
+    .slide-body--fill .facts,
+    .slide-body--fill .offer-layout {
+      width: 100%;
+    }
+    table.data {
+      width: 100%; border-collapse: collapse; font-size: 26px; table-layout: fixed;
+    }
+    table.data tbody tr { min-height: 88px; }
+    table.data th, table.data td {
+      border: 2px solid var(--sky); padding: 22px 20px;
+      text-align: left; vertical-align: middle; line-height: 1.4;
+    }
     table.data th { background: var(--navy); color: var(--white); font-weight: 600; }
     table.data tr:nth-child(even) td { background: rgba(178,238,250,.35); }
 
@@ -159,11 +193,23 @@
     .steps-five { display: flex; flex-direction: column; gap: 10px; }
     .steps-five li { font-size: 22px; padding: 10px 14px; background: rgba(157,195,132,.25); border-radius: 8px; border-left: 6px solid var(--forest); }
 
-    .offer-box {
-      padding: 28px 32px; border-radius: 16px; background: var(--cyan);
-      border: 3px solid var(--navy); max-width: 1400px;
+    .offer-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 32px; width: 100%; max-width: 1680px; margin: 0 auto;
     }
-    .offer-box strong { font-size: 32px; display: block; margin-bottom: 12px; }
+    .offer-box {
+      padding: 36px 40px; border-radius: 16px; background: var(--cyan);
+      border: 3px solid var(--navy); width: 100%;
+    }
+    .offer-box strong {
+      font-size: 36px; font-weight: 600; display: block; margin-bottom: 16px; color: var(--navy);
+    }
+    .offer-box p { font-size: 26px; line-height: 1.4; max-width: 1200px; }
+    .offer-fees {
+      width: 100%; padding: 28px 36px; border-radius: 14px;
+      background: var(--white); border: 3px solid var(--forest);
+      font-size: 34px; font-weight: 600; color: var(--navy); line-height: 1.3;
+    }
 
     .src-badge {
       display: inline-flex; align-items: center; justify-content: center;
@@ -192,9 +238,13 @@
     }
     body.reader-mode .nav-hint { display: none; }
 
-    @media print, body.print-all {
+    @media print {
       .deck-chrome, .nav-hint, .src-drawer, .src-badge { display: none !important; }
     }
+    body.print-all .deck-chrome,
+    body.print-all .nav-hint,
+    body.print-all .src-drawer,
+    body.print-all .src-badge { display: none !important; }
     body.print-all {
       overflow: visible; background: var(--white);
     }
@@ -294,7 +344,7 @@
           </section>
 
           <section class="slide slide--navy" data-cth-type="statement" data-i="2">
-            <img src="assets/cth-logo-white.png" alt="" style="height:56px;margin-bottom:32px" />
+            <img class="slide-brand-logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
             <p class="eyebrow lang-es">Hipótesis de valor</p>
             <p class="eyebrow lang-en">Value hypothesis</p>
             <h1 class="lang-es" style="max-width:1500px">De datos creíbles de aire a decisión de cúpula, gobernanza y Carta de Sostenibilidad.</h1>
@@ -320,7 +370,8 @@
               </div>
               <img src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="cols-3 slide-body">
+            <div class="slide-body slide-body--fill">
+            <div class="cols-3">
               <article class="card">
                 <h3>CleantechHUB Datalab</h3>
                 <p class="lang-es">Fase 1 — conciencia e insights; custodia e intermediación de datos y visualización.</p>
@@ -337,6 +388,7 @@
                 <p class="lang-en">Phase 2 — governance, roles/RACI, and Sustainability Charter (led by Andrea).</p>
               </article>
             </div>
+            </div>
             <footer class="slide-foot">
               <span class="lang-es">Programa de datos de sostenibilidad</span>
               <span class="lang-en">Sustainability data programme</span>
@@ -351,7 +403,8 @@
               </div>
               <img src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="steps slide-body">
+            <div class="slide-body slide-body--fill">
+            <div class="steps">
               <div class="step">
                 <div class="step-num">1</div>
                 <h3 class="lang-es">Reto</h3>
@@ -378,6 +431,7 @@
                 <p class="lang-en">AC governance; excerpt aligned to end-user needs.</p>
               </div>
             </div>
+            </div>
             <footer class="slide-foot">
               <span class="lang-es">Reto → mesa → sandbox → carta</span>
               <span class="lang-en">Challenge → roundtable → sandbox → charter</span>
@@ -393,7 +447,7 @@
               </div>
               <img src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="facts slide-body" id="kpi-facts"></div>
+            <div class="slide-body slide-body--fill"><div class="facts" id="kpi-facts"></div></div>
             <footer class="slide-foot">
               <span class="lang-es">Metas ilustrativas del piloto</span>
               <span class="lang-en">Illustrative pilot targets</span>
@@ -403,14 +457,17 @@
 
           <section class="slide" data-cth-type="timeline" data-i="6">
             <div class="slide-head">
-              <h2 class="lang-es">Calendario orientativo</h2>
-              <h2 class="lang-en">Orientation timeline</h2>
+              <div>
+                <h2 class="lang-es">Calendario orientativo</h2>
+                <h2 class="lang-en">Orientation timeline</h2>
+              </div>
               <img src="assets/cth-logo.png" alt="" />
             </div>
-            <table class="data slide-body">
+            <div class="slide-table-shell slide-body--fill">
+            <table class="data">
               <thead>
                 <tr>
-                  <th><span class="lang-es">Hito</span><span class="lang-en">Milestone</span></th>
+                  <th style="width:42%"><span class="lang-es">Hito</span><span class="lang-en">Milestone</span></th>
                   <th><span class="lang-es">Ventana</span><span class="lang-en">Window</span></th>
                 </tr>
               </thead>
@@ -433,6 +490,7 @@
                 </tr>
               </tbody>
             </table>
+            </div>
             <footer class="slide-foot">
               <button type="button" class="src-badge" data-src="Desk Brief — Sesión 11 Dic 2026">i</button>
             </footer>
@@ -440,21 +498,25 @@
 
           <section class="slide" data-cth-type="data-table" data-i="7">
             <div class="slide-head">
-              <h2 class="lang-es">Decisiones para marcar hoy</h2>
-              <h2 class="lang-en">Decisions to mark today</h2>
+              <div>
+                <h2 class="lang-es">Decisiones para marcar hoy</h2>
+                <h2 class="lang-en">Decisions to mark today</h2>
+              </div>
               <img src="assets/cth-logo.png" alt="" />
             </div>
-            <table class="data slide-body">
-              <thead><tr><th>#</th><th class="lang-es">Decisión</th><th class="lang-en">Decision</th></tr></thead>
+            <div class="slide-table-shell slide-body--fill">
+            <table class="data">
+              <thead><tr><th style="width:72px">#</th><th><span class="lang-es">Decisión</span><span class="lang-en">Decision</span></th></tr></thead>
               <tbody>
-                <tr><td>1</td><td class="lang-es">Validar empaque Opción B — Charter complete</td><td class="lang-en">Validate Option B — Charter complete packaging</td></tr>
-                <tr><td>2</td><td class="lang-es">Asignar RACI con nombres (tres partes)</td><td class="lang-en">Assign RACI with names (three parties)</td></tr>
-                <tr><td>3</td><td class="lang-es">Sede y fecha del taller ene./feb. 2027</td><td class="lang-en">Workshop venue and date Jan./Feb. 2027</td></tr>
-                <tr><td>4</td><td class="lang-es">Lista piloto 1–3 o criterios ICP</td><td class="lang-en">Pilot list 1–3 or ICP criteria</td></tr>
-                <tr><td>5</td><td class="lang-es">Owner convocatoria y ensayo Datalab previo</td><td class="lang-en">Convocatoria owner and pre-launch Datalab rehearsal</td></tr>
-                <tr><td>6</td><td class="lang-es">Alineación comercial y honorarios con Andrea</td><td class="lang-en">Commercial alignment and fees with Andrea</td></tr>
+                <tr><td>1</td><td><span class="lang-es">Validar empaque Opción B — Charter complete</span><span class="lang-en">Validate Option B — Charter complete packaging</span></td></tr>
+                <tr><td>2</td><td><span class="lang-es">Asignar RACI con nombres (tres partes)</span><span class="lang-en">Assign RACI with names (three parties)</span></td></tr>
+                <tr><td>3</td><td><span class="lang-es">Sede y fecha del taller ene./feb. 2027</span><span class="lang-en">Workshop venue and date Jan./Feb. 2027</span></td></tr>
+                <tr><td>4</td><td><span class="lang-es">Lista piloto 1–3 o criterios ICP</span><span class="lang-en">Pilot list 1–3 or ICP criteria</span></td></tr>
+                <tr><td>5</td><td><span class="lang-es">Owner convocatoria y ensayo Datalab previo</span><span class="lang-en">Convocatoria owner and pre-launch Datalab rehearsal</span></td></tr>
+                <tr><td>6</td><td><span class="lang-es">Alineación comercial y honorarios con Andrea</span><span class="lang-en">Commercial alignment and fees with Andrea</span></td></tr>
               </tbody>
             </table>
+            </div>
             <footer class="slide-foot">
               <button type="button" class="src-badge" data-src="Manual de Taller — Checklist planificación 11 dic">i</button>
             </footer>
@@ -517,24 +579,26 @@
               </div>
               <img src="assets/cth-logo.png" alt="" />
             </div>
-            <div class="slide-body">
-              <div class="offer-box">
-                <strong class="lang-es" data-kpi-text="packaging_recommended_es">Opción B — Charter complete</strong>
-                <strong class="lang-en" data-kpi-text="packaging_recommended_en">Option B — Charter complete</strong>
-                <p class="lang-es">Taller completo + sandbox 30–60 días + Fase 2 gobernanza — piloto 1–3 usuarios finales Q1 (tema aire).</p>
-                <p class="lang-en">Full workshop + 30–60 day sandbox + Phase 2 governance — Q1 pilot for 1–3 end users (air theme).</p>
+            <div class="slide-body slide-body--fill">
+              <div class="offer-layout">
+                <div class="offer-box">
+                  <strong class="lang-es" data-kpi-text="packaging_recommended_es">Opción B — Charter complete</strong>
+                  <strong class="lang-en" data-kpi-text="packaging_recommended_en">Option B — Charter complete</strong>
+                  <p class="lang-es">Taller completo + sandbox 30–60 días + Fase 2 gobernanza — piloto 1–3 usuarios finales Q1 (tema aire).</p>
+                  <p class="lang-en">Full workshop + 30–60 day sandbox + Phase 2 governance — Q1 pilot for 1–3 end users (air theme).</p>
+                </div>
+                <div class="offer-fees">
+                  <span class="lang-es" data-kpi-text="fees_es">Honorarios por definir con Andrea</span>
+                  <span class="lang-en" data-kpi-text="fees_en">Fees to be defined with Andrea</span>
+                  <button type="button" class="src-badge" data-src="Desk Brief — Honorarios">i</button>
+                </div>
               </div>
-              <p style="margin-top:28px;font-size:32px;font-weight:600">
-                <span class="lang-es" data-kpi-text="fees_es">Honorarios por definir con Andrea</span>
-                <span class="lang-en" data-kpi-text="fees_en">Fees to be defined with Andrea</span>
-                <button type="button" class="src-badge" data-src="Desk Brief — Honorarios">i</button>
-              </p>
             </div>
             <footer class="slide-foot"><span>CleantechHUB</span></footer>
           </section>
 
           <section class="slide slide--navy" data-cth-type="closing" data-i="10">
-            <img src="assets/cth-logo-white.png" alt="" style="height:56px;margin-bottom:24px" />
+            <img class="slide-brand-logo" src="assets/cth-logo-white.png" alt="CleantechHUB" />
             <h2 class="lang-es">Próximos pasos conjuntos</h2>
             <h2 class="lang-en">Joint next steps</h2>
             <ul style="margin-top:20px;max-width:1400px;padding-left:28px" class="lang-es">
