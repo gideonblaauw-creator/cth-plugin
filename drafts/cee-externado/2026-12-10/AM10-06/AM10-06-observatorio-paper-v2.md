@@ -220,7 +220,9 @@ Bogotá — banda fundadora del Observatorio.
 ### 12.4 Lectura desde el Observatorio
 REIN como ruta de cohortes cuando esté **confirmada** institucionalmente; el prototipo lo marcó como pendiente de confirmación.
 
-### 12.5 Cifras de prueba (9 dic 2026 — todas pendientes de YIR auditado)
+### 12.5 Cifras de prueba (Granola 9 Dec 2026 — todas pendientes de YIR auditado)
+
+*Fuente verbal de la reunión del 9 dic 2026. Cada cifra lleva **[PENDIENTE: verify against audited REIN YIR 2026]** hasta cruce con el YIR auditado.*
 
 | Indicador | Valor citado | Etiqueta |
 |-----------|--------------|----------|

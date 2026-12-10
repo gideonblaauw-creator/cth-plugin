@@ -26,6 +26,7 @@ Paths are relative to repo root unless noted. Baseline white paper v3 lives off-
 | Themes: **cambio climático, tecnología, vivienda**; **turismo sostenible** tactical (Fontur) | Granola `not_6dg5hlkhwufiwl` |
 | Three-level glossary for otrosí | Granola `not_6dg5hlkhwufiwl` |
 | Datatón: **3 or 4 facultades**; positive balance; tablero needs funding | Granola `not_6dg5hlkhwufiwl` |
+| Datatón de referencia **24 nov 2026** (ejemplo en §9.2 entorno datatón) | `decks/observatorio-tierra-dataton/deck.yaml` (`date: 2026-11-24`); `decks/observatorio-tierra-dataton/SOURCES.md`; Granola `not_6dg5hlkhwufiwl` (balance post-datatón, 9 Dec 2026) |
 | Otro sí, contracts office, dean signature, before rector change | Granola `not_6dg5hlkhwufiwl` |
 | Resolución CID; Alejandro HTML architecture draft | Granola `not_6dg5hlkhwufiwl`; AM10-06b documents DID prototype IA |
 | **~80%** innovation funding Bogotá; Ruta Milagro; iNNpulsa proposal gap | Granola `not_6dg5hlkhwufiwl` |
