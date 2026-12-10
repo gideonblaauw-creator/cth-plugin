@@ -3,6 +3,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
@@ -60,9 +61,43 @@ async function assertNoBilingualLeak(page) {
   });
 }
 
+async function assertNoKpiZero(page) {
+  return page.evaluate(() => {
+    const bad = [];
+    document.querySelectorAll("[data-kpi]").forEach((el) => {
+      const t = el.textContent.trim();
+      if (!t || t === "0") bad.push(el.getAttribute("data-kpi") + "=" + t);
+    });
+    return bad;
+  });
+}
+
+async function assertDrawerInViewport(page) {
+  return page.evaluate(() => {
+    const d = document.getElementById("source-drawer");
+    if (!d || !d.classList.contains("open")) return { ok: false, reason: "not open" };
+    const r = d.getBoundingClientRect();
+    const pad = 2;
+    const ok = r.left >= -pad && r.right <= window.innerWidth + pad && r.width > 200;
+    return { ok, right: r.right, vw: window.innerWidth, textW: d.scrollWidth, clientW: d.clientWidth };
+  });
+}
+
+async function assertTopbarVisible(page) {
+  return page.evaluate(() => {
+    const t = document.querySelector(".deck-topbar");
+    if (!t) return false;
+    const r = t.getBoundingClientRect();
+    return r.top >= -1 && r.bottom <= window.innerHeight && r.height >= 40;
+  });
+}
+
 async function shotDeck(page, outPath) {
-  const frame = page.locator(".deck-frame");
-  await frame.screenshot({ path: outPath });
+  await page.locator(".deck-frame").screenshot({ path: outPath });
+}
+
+async function shotViewport(page, outPath) {
+  await page.screenshot({ path: outPath, fullPage: false });
 }
 
 async function main() {
@@ -82,6 +117,12 @@ async function main() {
   const url = BASE.replace(/\/?$/, "/");
   await page.goto(url, { waitUntil: "networkidle" });
   await page.waitForSelector(".slide.active");
+  await setRoomSlide(page, 6);
+  await page.waitForSelector(".slide.active .op-detail__left", { timeout: 8000 });
+
+  const kpiBad = await assertNoKpiZero(page);
+  if (kpiBad.length) throw new Error("KPI zero/empty: " + kpiBad.join(", "));
+  if (!(await assertTopbarVisible(page))) throw new Error("Top bar clipped or missing");
 
   const slideCount = await page.locator(".deck .slide").count();
   console.log("scene_count", slideCount);
@@ -96,7 +137,6 @@ async function main() {
   }
 
   await setRoomSlide(page, 3);
-  await page.waitForTimeout(400);
   await page.locator(".network-node").first().click();
   await page.waitForSelector(".network-node.active");
 
@@ -105,13 +145,15 @@ async function main() {
   await page.waitForSelector(".phase-btn.active");
 
   await setRoomSlide(page, 6);
-  await page.locator(".op-tab").nth(2).click();
+  await page.locator(".op-tab").nth(1).click();
   await page.waitForSelector(".op-tab.active");
+  await page.waitForSelector(".deliver-card");
 
   await setRoomSlide(page, 2);
-  await page.waitForTimeout(300);
   await page.locator(".slide.active .source-chip").first().click();
   await page.waitForSelector("#source-drawer.open");
+  const drawerOk = await assertDrawerInViewport(page);
+  if (!drawerOk.ok) throw new Error("Source drawer clipping: " + JSON.stringify(drawerOk));
   await page.click("#source-drawer-close");
 
   await page.click("#btn-lang");
@@ -125,7 +167,6 @@ async function main() {
 
   await page.goto(url + "?rm=1", { waitUntil: "networkidle" });
   await page.waitForSelector("body.reduced-motion");
-
   await page.goto(url + "?still=1", { waitUntil: "networkidle" });
   await page.waitForSelector("body.still-mode");
 
@@ -137,38 +178,49 @@ async function main() {
     document.body.classList.remove("reader-mode");
   });
   await page.reload({ waitUntil: "networkidle" });
+  await setRoomSlide(page, 6);
+  await page.waitForSelector(".slide.active .op-detail__left");
 
   for (let i = 0; i < slideCount; i++) {
     await setRoomSlide(page, i);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(320);
     await shotDeck(page, path.join(REVIEW, `slide-${String(i + 1).padStart(2, "0")}.png`));
   }
 
   await setRoomSlide(page, 3);
-  await page.locator(".network-node").nth(2).click();
+  await page.locator(".network-node").nth(1).click();
+  await page.waitForTimeout(350);
+  await shotDeck(page, path.join(REVIEW, "proof-ecosystem.png"));
+
+  await setRoomSlide(page, 7);
+  await page.locator(".phase-btn").nth(2).click();
+  await page.waitForTimeout(350);
+  await shotDeck(page, path.join(REVIEW, "proof-roadmap.png"));
+
   await setRoomSlide(page, 6);
   await page.locator(".op-tab").nth(1).click();
-  await page.locator(".slide.active .source-chip").first().click();
-  await page.click("#btn-lang");
-  await shotDeck(page, path.join(REVIEW, "interactive-proof.png"));
+  await page.waitForSelector(".deliver-card");
+  await page.locator(".op-detail__right .drawer-source-pill").click();
+  await page.waitForSelector("#source-drawer.open");
+  const drawerOk2 = await assertDrawerInViewport(page);
+  if (!drawerOk2.ok) throw new Error("OP drawer proof clipping: " + JSON.stringify(drawerOk2));
+  await shotViewport(page, path.join(REVIEW, "proof-op-drawer.png"));
 
-  const cols = 4;
-  const rows = Math.ceil(slideCount / cols);
-  const sheet = await browser.newPage();
-  const imgs = Array.from({ length: slideCount }, (_, i) => `slide-${String(i + 1).padStart(2, "0")}.png`);
-  await sheet.setViewportSize({ width: 1920, height: rows * 304 });
-  await sheet.setContent(
-    `<body style="margin:0;background:#1a2420;display:grid;grid-template-columns:repeat(${cols},1fr);gap:6px;padding:6px">` +
-      imgs.map((n) => `<img src="file://${path.join(REVIEW, n)}" />`).join("") +
-      "</body>"
-  );
-  await sheet.screenshot({ path: path.join(REVIEW, "contact-sheet.png"), fullPage: true });
-  await sheet.close();
+  await page.click("#source-drawer-close");
+  await page.click("#btn-lang");
+  await page.waitForTimeout(300);
+  await setRoomSlide(page, 0);
+  await shotDeck(page, path.join(REVIEW, "proof-es.png"));
+
+  execFileSync("python3", [path.join(REVIEW, "build_review_composites.py")], { stdio: "inherit" });
+
+  const cs = fs.statSync(path.join(REVIEW, "contact-sheet.png"));
+  if (cs.size < 400_000) throw new Error(`contact-sheet.png only ${cs.size} bytes`);
 
   if (errors.length) throw new Error("Console errors: " + errors.join(" | "));
 
   await browser.close();
-  console.log("QA_PASS");
+  console.log("QA_PASS", "contact_sheet_bytes", cs.size);
 }
 
 main().catch((e) => {

@@ -26,6 +26,16 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll('.deck .slide'));
   var current = 0;
 
+  function hydrateKpis(values) {
+    Object.keys(values).forEach(function (k) {
+      document.querySelectorAll('[data-kpi="' + k + '"]').forEach(function (el) {
+        el.textContent = values[k];
+        el.setAttribute('data-final', values[k]);
+      });
+    });
+  }
+  hydrateKpis(KPI_FALLBACK);
+
   var lang = localStorage.getItem('fibra-deck-lang') || 'en';
   document.documentElement.lang = lang;
 
@@ -196,12 +206,11 @@
 
   /* KPI load */
   function applyKpis(data) {
+    var map = {};
     (data.metrics || []).forEach(function (m) {
-      document.querySelectorAll('[data-kpi="' + m.id + '"]').forEach(function (el) {
-        el.setAttribute('data-final', m.value);
-        if (!el.classList.contains('count-up')) el.textContent = m.value;
-      });
+      map[m.id] = m.value;
     });
+    hydrateKpis(map);
     document.querySelectorAll('[data-bar-kpi]').forEach(function (bar) {
       var id = bar.getAttribute('data-bar-kpi');
       var m = (data.metrics || []).find(function (x) {
@@ -230,30 +239,9 @@
     });
 
   function animateCountersInSlide(slide) {
-    if (!slide || reduced) return;
-    slide.querySelectorAll('.count-up[data-final]').forEach(function (el) {
-      var final = el.getAttribute('data-final');
-      if (!final || el.dataset.done === '1') return;
-      el.dataset.done = '1';
-      var num = parseFloat(final.replace(/[^\d.]/g, ''));
-      if (isNaN(num)) {
-        el.textContent = final;
-        return;
-      }
-      var prefix = final.trim().startsWith('~') ? '~' : '';
-      var suffix = final.replace(/[~0-9.,\s]/g, '');
-      var start = 0;
-      var dur = 900;
-      var t0 = performance.now();
-      function tick(now) {
-        var p = Math.min(1, (now - t0) / dur);
-        var eased = 1 - Math.pow(1 - p, 3);
-        var v = Math.round(start + (num - start) * eased);
-        el.textContent = prefix + v.toLocaleString(lang === 'es' ? 'es' : 'en') + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = final;
-      }
-      requestAnimationFrame(tick);
+    if (!slide) return;
+    slide.querySelectorAll('[data-kpi][data-final]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-final');
     });
   }
 
@@ -272,16 +260,26 @@
   var drawer = document.getElementById('source-drawer');
   var drawerTitle = document.getElementById('source-drawer-title');
   var drawerBody = document.getElementById('source-drawer-body');
-  document.querySelectorAll('[data-source]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (!drawer) return;
-      drawerTitle.textContent = lang === 'es' ? 'Fuente' : 'Source';
-      drawerBody.textContent = btn.getAttribute('data-source');
-      drawer.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
+  function openDrawer(sourceText) {
+    if (!drawer) return;
+    drawerTitle.textContent = lang === 'es' ? 'Fuente del manual' : 'Handbook source';
+    drawerBody.textContent = sourceText;
+    drawer.style.left = 'auto';
+    drawer.style.right = '0';
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+  }
+  function bindSourceButtons(root) {
+    (root || document).querySelectorAll('[data-source]').forEach(function (btn) {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openDrawer(btn.getAttribute('data-source'));
+      });
     });
-  });
+  }
+  bindSourceButtons(document);
   document.getElementById('source-drawer-close').addEventListener('click', function () {
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
@@ -309,21 +307,31 @@
   var activeRoad = 0;
   var activeTrack = 0;
 
-  fetch('data/deck-interactive.json')
-    .then(function (r) {
-      return r.json();
-    })
-    .then(function (d) {
-      deckData = d;
-      initNetwork(d.network);
-      initOps(d.ops);
-      initRoadmap(d.roadmap);
-      initWrapped(d.wrapped);
-      buildCharts();
-    })
-    .catch(function () {
-      console.warn('deck-interactive.json unavailable');
-    });
+  function bootDeckData(d) {
+    deckData = d;
+    initNetwork(d.network);
+    initOps(d.ops);
+    initRoadmap(d.roadmap);
+    initWrapped(d.wrapped);
+    buildCharts();
+  }
+  var embedded = document.getElementById('fibra-deck-data');
+  if (embedded) {
+    try {
+      bootDeckData(JSON.parse(embedded.textContent));
+    } catch (e) {
+      console.warn('fibra-deck-data parse failed', e);
+    }
+  } else {
+    fetch('data/deck-interactive.json')
+      .then(function (r) {
+        return r.json();
+      })
+      .then(bootDeckData)
+      .catch(function () {
+        console.warn('deck-interactive.json unavailable');
+      });
+  }
 
   function initNetwork(nodes) {
     var svg = document.getElementById('network-svg');
@@ -404,17 +412,12 @@
       ':</strong> ' +
       (lang === 'es' ? node.value_es : node.value_en) +
       '</p>' +
-      '<button type="button" class="source-chip" style="margin-top:12px;width:auto;border-radius:8px;padding:6px 12px" data-source="' +
+      '<button type="button" class="drawer-source-pill" data-source="' +
       node.source +
       '">ⓘ ' +
-      (lang === 'es' ? 'Fuente' : 'Source') +
+      (lang === 'es' ? 'Cita del manual' : 'Handbook citation') +
       '</button>';
-    panel.querySelector('[data-source]').addEventListener('click', function (e) {
-      e.stopPropagation();
-      drawerTitle.textContent = lang === 'es' ? 'Fuente' : 'Source';
-      drawerBody.textContent = node.source;
-      drawer.classList.add('open');
-    });
+    bindSourceButtons(panel);
   }
 
   function initOps(ops) {
@@ -447,34 +450,68 @@
       t.classList.toggle('active', t.textContent === activeOp);
     });
     var dels = lang === 'es' ? op.deliverables_es : op.deliverables_en;
+    var L = lang === 'es';
     el.innerHTML =
-      '<span class="phase-tag">' +
+      '<div class="op-detail__left">' +
+      '<span class="op-badge">' +
       op.id +
       '</span>' +
       '<h3>' +
-      (lang === 'es' ? op.title_es : op.title_en) +
+      (L ? op.title_es : op.title_en) +
       '</h3>' +
-      '<p><strong>' +
-      (lang === 'es' ? 'Liderazgo' : 'Lead') +
-      ':</strong> ' +
-      (lang === 'es' ? op.lead_es : op.lead_en) +
-      '</p>' +
-      '<h4 style="font-family:var(--heading);color:var(--rein-green);margin-top:6px">' +
-      (lang === 'es' ? 'Entregables' : 'Deliverables') +
+      '<div class="pill-row">' +
+      '<span class="pill pill--lead">' +
+      (L ? 'Liderazgo' : 'Lead') +
+      ': ' +
+      (L ? op.lead_es : op.lead_en) +
+      '</span>' +
+      '<span class="pill">' +
+      (L ? op.partners_es : op.partners_en) +
+      '</span>' +
+      '</div>' +
+      '<h4 style="font-family:var(--heading);font-size:22px;color:var(--rein-green)">' +
+      (L ? 'Entregables' : 'Deliverables') +
       '</h4>' +
-      '<ul>' +
-      dels.map(function (d) {
-        return '<li>' + d + '</li>';
-      }).join('') +
-      '</ul>' +
-      '<button type="button" class="source-chip" style="width:auto;border-radius:8px;padding:6px 12px;margin-top:auto;align-self:flex-start" data-source="' +
+      '<div class="deliver-grid">' +
+      dels
+        .map(function (d, idx) {
+          return (
+            '<article class="deliver-card"><span class="deliver-card__num">' +
+            (idx + 1) +
+            '</span><p>' +
+            d +
+            '</p></article>'
+          );
+        })
+        .join('') +
+      '</div></div>' +
+      '<div class="op-detail__right">' +
+      '<div class="proof-block"><span class="proof-label">' +
+      (L ? 'Hito clave' : 'Key milestone') +
+      '</span><p>' +
+      (L ? op.milestone_es : op.milestone_en) +
+      '</p></div>' +
+      '<div class="proof-block"><span class="proof-label">' +
+      (L ? 'Ventana' : 'Window') +
+      '</span><p>' +
+      (L ? op.window_es : op.window_en) +
+      '</p></div>' +
+      '<div class="proof-block"><span class="proof-label">' +
+      (L ? 'Salida de éxito' : 'Success output') +
+      '</span><p>' +
+      (L ? op.success_es : op.success_en) +
+      '</p></div>' +
+      '<div class="proof-block"><span class="proof-label">' +
+      (L ? 'División de responsables' : 'Owner split') +
+      '</span><p><strong>' +
+      (L ? op.owners_es : op.owners_en) +
+      '</strong></p></div>' +
+      '<button type="button" class="drawer-source-pill" data-source="' +
       op.source +
-      '">ⓘ</button>';
-    el.querySelector('[data-source]').addEventListener('click', function (e) {
-      e.stopPropagation();
-      drawerBody.textContent = op.source;
-      drawer.classList.add('open');
-    });
+      '">ⓘ ' +
+      (L ? 'Cita del manual' : 'Handbook citation') +
+      '</button></div>';
+    bindSourceButtons(el);
   }
 
   function initRoadmap(phases) {
@@ -537,7 +574,8 @@
       })
       .join('');
     var btn = document.getElementById('wrapped-copy');
-    if (btn) {
+    if (btn && btn.dataset.bound !== '1') {
+      btn.dataset.bound = '1';
       btn.addEventListener('click', function () {
         var text = (lang === 'es' ? wrapped.es : wrapped.en).join('\n• ');
         navigator.clipboard.writeText('FIBRA · 11 Dec 2026\n• ' + text).then(function () {
