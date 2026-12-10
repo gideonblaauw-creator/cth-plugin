@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Crop letterhead bands, export AC Transformación Desk Brief HTML to A4 PDF."""
+"""Crop letterhead bands, export AC Transformación Desk Brief HTML to A4 PDF.
+
+Canonical layout: docs/standards/DESK-BRIEF-PROTOCOL.md
+"""
 from __future__ import annotations
 
 import subprocess

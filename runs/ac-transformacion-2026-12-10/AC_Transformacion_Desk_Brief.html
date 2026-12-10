@@ -18,6 +18,9 @@
       --cth-body: #1A2332;
       --cth-muted: #334155;
       --font-family: "Open Sans", "DejaVu Sans", sans-serif;
+      --page-width: 210mm;
+      --margin-h: 20mm;
+      --content-width: 170mm;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -68,7 +71,9 @@
       object-position: bottom center;
     }
     .page-shell {
-      width: 100%;
+      width: var(--page-width);
+      max-width: var(--page-width);
+      margin: 0 auto;
       border-collapse: collapse;
       border-spacing: 0;
       table-layout: fixed;
@@ -91,7 +96,11 @@
       font-size: 0;
     }
     .page-content {
-      padding: 0 16mm;
+      box-sizing: border-box;
+      width: var(--page-width);
+      max-width: var(--page-width);
+      padding-left: var(--margin-h);
+      padding-right: var(--margin-h);
     }
     .section-block {
       break-inside: avoid;
