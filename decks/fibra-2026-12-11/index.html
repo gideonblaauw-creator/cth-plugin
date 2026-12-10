@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIBRA — Partner call · 11 December 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="cth-deck-gated" content="true">
+<link rel="preload" href="assets/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/open-sans.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/poppins-700.woff2') format('woff2')}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rein-green:#335D4F;--rein-orange:#FF6633;--ink:#222A27;--gray:#5F6663;--line:#C9D6D1;
+  --paper:#F1F5F3;--white:#FFFFFF;--stage-w:1920px;--stage-h:1080px;
+  --font:'Open Sans',sans-serif;--heading:'Poppins',sans-serif;
+}
+html,body{height:100%;font-family:var(--font);font-size:24px;color:var(--ink);background:var(--rein-green)}
+html[lang="en"] .lang-es{display:none!important}
+html[lang="es"] .lang-en{display:none!important}
+.deck-topbar{
+  position:fixed;top:0;left:0;right:0;z-index:10010;display:flex;align-items:center;gap:12px;
+  padding:8px 16px;background:rgba(241,245,243,.96);border-bottom:2px solid var(--line);backdrop-filter:blur(6px)
+}
+.deck-topbar .brand-logo{height:32px;width:auto;object-fit:contain}
+.deck-topbar .credit-mini{font-size:16px;color:var(--gray);margin-right:auto}
+.deck-topbar button,.deck-topbar a.pdf-dl-btn{
+  font-family:var(--heading);font-size:16px;font-weight:600;padding:8px 14px;border-radius:8px;
+  border:2px solid var(--line);background:var(--white);color:var(--rein-green);cursor:pointer;text-decoration:none
+}
+.deck-topbar button.is-on,.deck-topbar button[aria-pressed="true"]{background:var(--rein-green);color:var(--white);border-color:var(--rein-green)}
+.deck-topbar .pdf-dl-btn{background:var(--rein-orange);border-color:var(--rein-orange);color:var(--white)}
+.deck-viewport{position:fixed;inset:0;top:52px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.deck-frame{position:relative;flex-shrink:0;overflow:hidden}
+.deck-stage{position:absolute;top:0;left:0;width:var(--stage-w);height:var(--stage-h);transform-origin:top left;overflow:hidden}
+.deck{position:absolute;inset:0;width:var(--stage-w);height:var(--stage-h)}
+.slide{
+  position:absolute;inset:0;width:var(--stage-w);height:var(--stage-h);padding:28px 44px 18px;
+  display:none;flex-direction:column;background:var(--paper);overflow:hidden
+}
+.slide.active{display:flex;z-index:2}
+.slide-inner{flex:1;display:flex;flex-direction:column;min-height:0;gap:10px}
+.slide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.slide-head img{height:32px;width:auto;object-fit:contain}
+.eyebrow{font-family:var(--heading);font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rein-orange)}
+h1,h2,h3{font-family:var(--heading);font-weight:700;color:var(--rein-green);line-height:1.15}
+h1{font-size:50px}h2{font-size:38px}h3{font-size:26px}
+p,li,td,th{font-size:24px;line-height:1.28}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--white);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin-bottom:6px}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch;min-height:0;flex:1}
+.split__hero{border-radius:14px;overflow:hidden;border:2px solid var(--line);background:var(--white);min-height:320px}
+.split__hero img{width:100%;height:100%;object-fit:cover;display:block}
+.split__hero--tall{min-height:280px;max-height:360px}
+.slide--tracks .track-grid{gap:8px}
+.slide--tracks .track-card{padding:10px 12px}
+.slide--tracks .track-card h3{font-size:22px;margin-bottom:4px}
+.slide--tracks .track-card p{font-size:20px;line-height:1.22}
+.hero-caption{font-size:18px;color:var(--gray);margin-top:6px}
+.contour{position:absolute;inset:0;opacity:.07;pointer-events:none}
+.slide.cover{position:relative;background:var(--rein-green);color:var(--white)}
+.slide.cover h1,.slide.cover h2{color:var(--white)}
+.slide.cover .lede{color:var(--white);font-size:28px;max-width:1100px}
+.slide.cover .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.slide.cover .card p{color:var(--white)}
+.slide.cover .eyebrow{color:var(--rein-orange)}
+.footer{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:20px;color:var(--gray);
+  border-top:2px solid var(--line);padding-top:8px;margin-top:6px
+}
+.slide.cover .footer{color:rgba(255,255,255,.85);border-top-color:rgba(255,255,255,.35)}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.phase-num{font-family:var(--heading);font-size:32px;color:var(--rein-orange);font-weight:700}
+.stat-band{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{text-align:center;padding:16px 12px;background:var(--white);border:2px solid var(--line);border-radius:12px}
+.stat .num{font-family:var(--heading);font-size:40px;color:var(--rein-green);font-weight:700;display:block}
+.stat .lbl{font-size:20px;color:var(--gray);display:block;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:22px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--rein-green);color:var(--white);font-family:var(--heading)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tl-block{background:var(--white);border:2px solid var(--line);border-radius:10px;padding:12px}
+.tl-block strong{color:var(--rein-orange);font-family:var(--heading)}
+.source-chip{
+  display:inline-flex;align-items:center;gap:4px;font-size:18px;border:none;background:transparent;
+  color:var(--rein-green);font-weight:700;cursor:pointer;text-decoration:underline;padding:0
+}
+.source-drawer{
+  position:fixed;top:0;right:0;width:min(420px,92vw);height:100%;z-index:10020;background:var(--white);
+  border-left:3px solid var(--rein-green);box-shadow:-8px 0 24px rgba(34,42,39,.2);
+  padding:20px 22px;transform:translateX(100%);transition:transform .25s ease
+}
+.source-drawer.open{transform:translateX(0)}
+.source-drawer h3{font-size:26px;margin-bottom:12px}
+.source-drawer p{font-size:20px;color:var(--gray)}
+.source-drawer button.close{margin-top:16px}
+body.reader-mode .deck-viewport{position:relative;inset:auto;top:52px;height:auto;overflow:auto;display:block;padding:20px}
+body.reader-mode .deck-frame{width:min(1200px,96vw);height:auto;margin:0 auto}
+body.reader-mode .deck-stage{position:relative;transform:none!important;width:100%;height:auto}
+body.reader-mode .deck{position:relative;width:100%;height:auto}
+body.reader-mode .slide{
+  position:relative;display:flex!important;margin:0 0 28px;width:100%;height:auto;min-height:720px
+}
+body.reader-mode .slide:last-child{margin-bottom:80px}
+.deck-chrome-bottom{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:10005;display:flex;gap:8px;align-items:center
+}
+.slide-dots{display:flex;gap:6px}
+.slide-dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--rein-orange);background:transparent;cursor:pointer;padding:0}
+.slide-dots button.active{background:var(--rein-orange)}
+.deck-menu{position:fixed;inset:0;z-index:10030;background:rgba(34,42,39,.72);display:flex;align-items:center;justify-content:center;padding:32px}
+.deck-menu[hidden]{display:none!important}
+.deck-menu-panel{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:20px;max-width:820px;width:100%;max-height:80vh;overflow:auto}
+.deck-menu-list{list-style:none}
+.deck-menu-list button{width:100%;text-align:left;font-size:22px;padding:8px 12px;margin-bottom:6px;border:2px solid var(--line);border-radius:8px;background:var(--white);cursor:pointer}
+.pdf-dl-fixed{position:fixed;right:22px;bottom:22px;z-index:10004}
+@media print{
+  .deck-topbar,.deck-chrome-bottom,.pdf-dl-fixed,.deck-menu,.source-drawer{display:none!important}
+  html,body{background:var(--white);height:auto;overflow:visible}
+  .deck-viewport{position:static;inset:auto;height:auto;display:block;padding:0}
+  .deck-frame,.deck-stage,.deck{width:1920px;height:auto;margin:0}
+  .deck-stage{transform:none!important}
+  .slide{position:relative;display:flex!important;page-break-after:always;width:1920px;height:1080px;margin:0}
+  .slide:last-child{page-break-after:auto}
+}
+@media (prefers-reduced-motion:reduce),body.reduced-motion *{animation:none!important;transition:none!important}
+body.print-all .deck-viewport{position:static;height:auto;overflow:visible}
+body.print-all .deck-topbar{display:none}
+body.print-all .slide{position:relative;display:flex!important;page-break-after:always;height:1080px}
+</style>
+</head>
+<body>
+<header class="deck-topbar" aria-label="Deck controls">
+  <img class="brand-logo" src="assets/rein-hubs-logo.svg" alt="REIN Hubs" width="160" height="32">
+  <span class="credit-mini">REIN Hubs · PVBLIC × CleantechHUB</span>
+  <button type="button" id="btn-lang" aria-pressed="false">EN | ES</button>
+  <button type="button" id="btn-mode" aria-pressed="false">Room</button>
+  <button type="button" id="btn-menu" aria-expanded="false">Menu</button>
+  <a class="pdf-dl-btn" href="fibra-2026-12-11.pdf" download="fibra-2026-12-11.pdf">Download PDF</a>
+</header>
+<a class="pdf-dl-btn pdf-dl-fixed" href="fibra-2026-12-11.pdf" download="fibra-2026-12-11.pdf">Download PDF</a>
+
+<aside class="source-drawer" id="source-drawer" aria-hidden="true" aria-label="Source">
+  <h3 id="source-drawer-title">Source</h3>
+  <p id="source-drawer-body"></p>
+  <button type="button" class="close" id="source-drawer-close">Close</button>
+</aside>
+
+<div class="deck-viewport"><div class="deck-frame"><div class="deck-stage"><div class="deck" id="deck">
+
+<section class="slide cover active" data-cth-type="cover" data-menu-title="Cover">
+  <svg class="contour" viewBox="0 0 1920 1080" aria-hidden="true"><path fill="#FFFFFF" d="M0 540c200-120 400-80 600-40s400 80 600 40 520-60 720 20v460H0z"/></svg>
+  <div class="slide-inner">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow lang-en">Partner alignment call</p>
+        <p class="eyebrow lang-es">Llamada de alineación con socios</p>
+        <h1 class="lang-en">FIBRA</h1>
+        <h1 class="lang-es">FIBRA</h1>
+        <p class="lede lang-en">Fashion Impact Business Regenerative Accelerator — operational handbook walk-through for PVBLIC × CleantechHUB × REIN hubs.</p>
+        <p class="lede lang-es">Fashion Impact Business Regenerative Accelerator — recorrido operativo del manual para PVBLIC × CleantechHUB × hubs REIN.</p>
+      </div>
+      <img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32">
+    </div>
+    <div class="grid-3">
+      <div class="card"><p class="lang-en"><strong>When</strong><br>Friday 11 December 2026 · 09:30–10:00 COT</p><p class="lang-es"><strong>Cuándo</strong><br>Viernes 11 de diciembre de 2026 · 09:30–10:00 COT</p></div>
+      <div class="card"><p class="lang-en"><strong>PVBLIC</strong><br>Valentina Marschik &amp; Kerry Bannigan</p><p class="lang-es"><strong>PVBLIC</strong><br>Valentina Marschik y Kerry Bannigan</p></div>
+      <div class="card"><p class="lang-en"><strong>Audience</strong><br>Mixed internal / partner — internal session</p><p class="lang-es"><strong>Audiencia</strong><br>Mixta interna / socios — sesión interna</p></div>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">1 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="contents" data-menu-title="Agenda">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Contents</p><p class="eyebrow lang-es">Contenido</p><h2 class="lang-en">Suggested 30-minute flow (handbook appendix)</h2><h2 class="lang-es">Flujo sugerido de 30 minutos (apéndice del manual)</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <ol style="padding-left:36px;display:grid;gap:8px;font-size:26px">
+      <li class="lang-en">Confirm attendees and approved REIN network figures for external materials.</li>
+      <li class="lang-es">Confirmar asistentes y cifras de red REIN aprobadas para materiales externos.</li>
+      <li class="lang-en">Walk OP1–OP6 launch spine and the proposed 16-week cohort map.</li>
+      <li class="lang-es">Recorrer las seis fases operativas y el mapa propuesto de 16 semanas.</li>
+      <li class="lang-en">Supporting vs Platinum sponsor menu (no new “Founding Partner” label).</li>
+      <li class="lang-es">Menú Supporting vs Platinum (sin la etiqueta “Founding Partner” en copia nueva).</li>
+      <li class="lang-en">Track ventures: circular fashion, textile innovation, artisan heritage, supply-chain transparency.</li>
+      <li class="lang-es">Emprendimientos por vía: moda circular, innovación textil, patrimonio artesanal, transparencia de cadena.</li>
+      <li class="lang-en">Open decisions, owners, and approval before any external send.</li>
+      <li class="lang-es">Decisiones abiertas, responsables y aprobación antes de cualquier envío externo.</li>
+    </ol>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">2 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="statement" data-menu-title="Purpose">
+  <div class="slide-inner split">
+    <div>
+      <p class="eyebrow lang-en">What FIBRA is</p>
+      <p class="eyebrow lang-es">Qué es FIBRA</p>
+      <h2 class="lang-en">Sector-shaped acceleration for circular fashion and textiles in Latin America</h2>
+      <h2 class="lang-es">Aceleración sectorial para moda circular y textiles en América Latina</h2>
+      <p class="lang-en" style="margin-top:12px">FIBRA answers a concrete gap: innovators and supply-chain actors need structured accompaniment, corporate pilot pathways, and EU-readiness literacy before EU extended producer responsibility for textiles and digital product passport requirements intensify.</p>
+      <p class="lang-es" style="margin-top:12px">FIBRA responde a una brecha concreta: innovadores y actores de cadena necesitan acompañamiento estructurado, rutas de pilotos corporativos y alfabetización sobre la UE antes de que se intensifiquen la responsabilidad ampliada del productor textil y el pasaporte digital del producto.</p>
+      <p class="lang-en" style="margin-top:10px">Fibre innovation, dyeing and finishing, waste and sorting, traceability, artisan heritage, and supply-chain transparency sit at the centre — not a generic cleantech deck with a fashion slide.</p>
+      <p class="lang-es" style="margin-top:10px">Innovación en fibras, tintura y acabados, residuos y clasificación, trazabilidad, patrimonio artesanal y transparencia de cadena están en el centro — no una aceleradora genérica con una diapositiva de moda.</p>
+      <button type="button" class="source-chip" data-source="FIBRA Programme Handbook — 2026, §1.1–1.5">Source</button>
+    </div>
+    <div>
+      <div class="split__hero"><img src="assets/hero-cotton.jpg" alt=""></div>
+      <p class="hero-caption lang-en">Natural fibre context — cotton plant (Louisiana). CC BY-SA 4.0.</p>
+      <p class="hero-caption lang-es">Contexto de fibra natural — planta de algodón (Luisiana). CC BY-SA 4.0.</p>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">3 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="partner-cards" data-menu-title="Partners">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Partnership frame</p><p class="eyebrow lang-es">Marco de alianza</p><h2 class="lang-en">Three partners, distinct accountabilities</h2><h2 class="lang-es">Tres socios, responsabilidades distintas</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <div class="grid-3" style="flex:1">
+      <article class="card">
+        <h3>PVBLIC Foundation</h3>
+        <p class="lang-en">Convening narrative, UN and global visibility, external Canva deck ownership, donor-facing storytelling, Demo Day stage ownership where applicable.</p>
+        <p class="lang-es">Narrativa de convocatoria, visibilidad global y ONU, propiedad del deck Canva externo, relato para donantes, producción de Demo Day cuando corresponda.</p>
+      </article>
+      <article class="card">
+        <h3>REIN Hubs</h3>
+        <p class="lang-en">Regional university hub network in five countries — local recruitment, venues, mentor delivery, and REIN impact evidence.</p>
+        <p class="lang-es">Red de hubs universitarios regionales en cinco países — reclutamiento local, sedes, entrega de mentoría y evidencia de impacto REIN.</p>
+      </article>
+      <article class="card">
+        <h3>CleantechHUB</h3>
+        <p class="lang-en">Programme design source of truth, accelerator operations, mentor quality assurance, application flow, and defensible impact methodology.</p>
+        <p class="lang-es">Fuente de verdad del diseño del programa, operación de la aceleradora, control de calidad de mentores, flujo de aplicaciones y metodología de impacto defendible.</p>
+      </article>
+    </div>
+    <p class="lang-en" style="font-size:20px;color:var(--gray)">External Canva deck is maintained by PVBLIC; CleantechHUB aligns facts via explicit assignment after each call.</p>
+    <p class="lang-es" style="font-size:20px;color:var(--gray)">El deck Canva externo lo mantiene PVBLIC; CleantechHUB alinea hechos mediante asignación explícita tras cada llamada.</p>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">4 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="key-facts" data-menu-title="Programme shape">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Programme shape</p><p class="eyebrow lang-es">Forma del programa</p><h2 class="lang-en">Agreed design elements for walk-through</h2><h2 class="lang-es">Elementos de diseño acordados para el recorrido</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <div class="stat-band" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat"><span class="num" data-kpi="cohort-weeks">16</span><span class="lbl lang-en">Week cohort design target</span><span class="lbl lang-es">Semanas de cohorte (diseño)</span><button type="button" class="source-chip" data-source="FIBRA Programme Handbook — 2026, §1.3">ⓘ</button></div>
+      <div class="stat"><span class="num" data-kpi="ventures-cohort">10</span><span class="lbl lang-en">Ventures · four tracks</span><span class="lbl lang-es">Emprendimientos · cuatro vías</span><button type="button" class="source-chip" data-source="FIBRA Programme Handbook — 2026, §1.3">ⓘ</button></div>
+      <div class="stat"><span class="num" data-kpi="hub-countries">5</span><span class="lbl lang-en">Hub countries</span><span class="lbl lang-es">Países con hub</span><button type="button" class="source-chip" data-source="FIBRA Programme Handbook — 2026, §1.3">ⓘ</button></div>
+      <div class="stat"><span class="num">4</span><span class="lbl lang-en">Operational phases in delivery (OP5)</span><span class="lbl lang-es">Fases operativas en entrega (OP5)</span></div>
+    </div>
+    <div class="grid-2" style="margin-top:8px">
+      <div class="card">
+        <h3 class="lang-en">Five hub countries</h3>
+        <h3 class="lang-es">Cinco países con hub</h3>
+        <p class="lang-en">Colombia · Peru · Guatemala · Costa Rica · El Salvador</p>
+        <p class="lang-es">Colombia · Perú · Guatemala · Costa Rica · El Salvador</p>
+        <p class="lang-en" style="margin-top:8px;font-size:20px;color:var(--gray)">Fundraising and partner-close window referenced Oct–Dec 2026 in invitation materials; firm cohort kickoff dates not locked in handbook.</p>
+        <p class="lang-es" style="margin-top:8px;font-size:20px;color:var(--gray)">La ventana de cierre de socios Oct–dic 2026 aparece en materiales de invitación; fechas firmes de inicio de cohorte no cerradas en el manual.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">5 / 11</span></footer>
+</section>
+
+<section class="slide slide--tracks" data-cth-type="focus-areas" data-menu-title="Four tracks">
+  <div class="slide-inner split">
+    <div>
+      <p class="eyebrow lang-en">Four tracks</p>
+      <p class="eyebrow lang-es">Cuatro vías</p>
+      <div class="grid-2 track-grid">
+        <div class="card track-card"><h3 class="lang-en">1 · Circular fashion</h3><h3 class="lang-es">1 · Moda circular</h3><p class="lang-en">REEMADE SAS; SLOW / TR Global (CO); NRK (GT) alternative.</p><p class="lang-es">REEMADE SAS; SLOW / TR Global (CO); alternativa NRK (GT).</p></div>
+        <div class="card track-card"><h3 class="lang-en">2 · Textile innovation</h3><h3 class="lang-es">2 · Innovación textil</h3><p class="lang-en">Green Leaf Natural Fibers (CO); Piña &amp; Kakaw.</p><p class="lang-es">Green Leaf Natural Fibers (CO); Piña &amp; Kakaw.</p></div>
+        <div class="card track-card"><h3 class="lang-en">3 · Artisan heritage</h3><h3 class="lang-es">3 · Patrimonio artesanal</h3><p class="lang-en">Heritage sub-stream; second ventures confirmed on call.</p><p class="lang-es">Sub-vía patrimonio; segundos emprendimientos en la llamada.</p></div>
+        <div class="card track-card"><h3 class="lang-en">4 · Supply-chain transparency</h3><h3 class="lang-es">4 · Transparencia de cadena</h3><p class="lang-en">Align SLOW with Supporting Partner rename (6 Dec).</p><p class="lang-es">Alinear SLOW con Supporting Partner (6 dic).</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="split__hero split__hero--tall"><img src="assets/hero-pina-yarn.jpg" alt=""></div>
+      <p class="hero-caption lang-en">Piña / natural-fibre yarn · CC BY-SA 4.0 · no people.</p>
+      <p class="hero-caption lang-es">Hilo piña / fibras naturales · CC BY-SA 4.0 · sin personas.</p>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">6 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="process" data-menu-title="OP1–OP6">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Launch spine</p><p class="eyebrow lang-es">Eje de lanzamiento</p><h2 class="lang-en">Six operational phases</h2><h2 class="lang-es">Seis fases operativas</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <div class="process-grid">
+      <div class="card"><p class="phase-num">OP1</p><h3 class="lang-en">Programme design &amp; governance</h3><h3 class="lang-es">Diseño y gobernanza</h3><p class="lang-en">PVBLIC + CTH</p><p class="lang-es">PVBLIC + CTH</p></div>
+      <div class="card"><p class="phase-num">OP2</p><h3 class="lang-en">Sponsor &amp; partner mobilisation</h3><h3 class="lang-es">Movilización de socios</h3><p class="lang-en">PVBLIC lead, CTH REIN proof</p><p class="lang-es">Liderazgo PVBLIC, prueba REIN CTH</p></div>
+      <div class="card"><p class="phase-num">OP3</p><h3 class="lang-en">Hub readiness &amp; hosting</h3><h3 class="lang-es">Preparación de hubs</h3><p class="lang-en">Regional REIN hubs</p><p class="lang-es">Hubs REIN regionales</p></div>
+      <div class="card"><p class="phase-num">OP4</p><h3 class="lang-en">Recruitment, selection &amp; onboarding</h3><h3 class="lang-es">Reclutamiento y selección</h3><p class="lang-en">CTH ops + hubs</p><p class="lang-es">Operación CTH + hubs</p></div>
+      <div class="card"><p class="phase-num">OP5</p><h3 class="lang-en">Cohort delivery (16-week design)</h3><h3 class="lang-es">Entrega de cohorte (16 semanas)</h3><p class="lang-en">CTH curriculum + hubs + sponsors</p><p class="lang-es">Currículo CTH + hubs + patrocinadores</p></div>
+      <div class="card"><p class="phase-num">OP6</p><h3 class="lang-en">Demo Day, impact &amp; alumni</h3><h3 class="lang-es">Demo Day, impacto y alumni</h3><p class="lang-en">PVBLIC stage + CTH pitch prep</p><p class="lang-es">Escenario PVBLIC + prep CTH</p></div>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">7 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="timeline" data-menu-title="16-week map">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Cohort calendar</p><p class="eyebrow lang-es">Calendario de cohorte</p><h2 class="lang-en">Sixteen-week map (proposed handbook spine)</h2><h2 class="lang-es">Mapa de 16 semanas (eje propuesto del manual)</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <div class="timeline">
+      <div class="tl-block"><strong class="lang-en">Weeks 1–4</strong><strong class="lang-es">Semanas 1–4</strong><p class="lang-en">Kickoff, diagnostics, traction sprint — EU regulation primer (Track 2), GC Index baseline, weekly accountability.</p><p class="lang-es">Arranque, diagnósticos, sprint de tracción — primer regulación UE (Vía 2), línea base GC Index, rendición semanal.</p></div>
+      <div class="tl-block"><strong class="lang-en">Weeks 5–8</strong><strong class="lang-es">Semanas 5–8</strong><p class="lang-en">Independent jury midpoint, masterclass blocks on sorting/collection and digital product passport data fields, sponsor modules.</p><p class="lang-es">Jurado independiente a mitad de camino, masterclasses sobre clasificación/colección y campos de pasaporte digital, módulos de patrocinador.</p></div>
+      <div class="tl-block"><strong class="lang-en">Weeks 9–12</strong><strong class="lang-es">Semanas 9–12</strong><p class="lang-en">Mentoring surge, expansion paths, EU buyer readiness from 2028 EPR horizon, financial readiness.</p><p class="lang-es">Oleada de mentoría, rutas de expansión, preparación para compradores UE desde horizonte RAP 2028, preparación financiera.</p></div>
+      <div class="tl-block"><strong class="lang-en">Weeks 13–16</strong><strong class="lang-es">Semanas 13–16</strong><p class="lang-en">Pre-due diligence, pitch craft, rehearsals, Demo Day presentations and hub watch parties.</p><p class="lang-es">Pre-due diligence, narrativa de pitch, ensayos, presentaciones en Demo Day y watch parties en hubs.</p></div>
+    </div>
+    <p class="lang-en" style="font-size:20px;color:var(--gray);margin-top:8px">Exact week numbering subject to final governance lock; structure is the handbook default for this call.</p>
+    <p class="lang-es" style="font-size:20px;color:var(--gray);margin-top:8px">La numeración exacta de semanas sujeta a cierre de gobernanza; la estructura es el predeterminado del manual para esta llamada.</p>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">8 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="stat-band" data-menu-title="REIN impact">
+  <div class="slide-inner split">
+    <div>
+      <p class="eyebrow lang-en">Historical REIN network context</p>
+      <p class="eyebrow lang-es">Contexto histórico de la red REIN</p>
+      <h2 class="lang-en">Approved external figures only (separate from FIBRA cohort KPIs)</h2>
+      <h2 class="lang-es">Solo cifras externas aprobadas (separadas de KPIs de la cohorte FIBRA)</h2>
+      <div class="stat-band">
+        <div class="stat"><span class="num" data-kpi="deals">23</span><span class="lbl lang-en">Deals</span><span class="lbl lang-es">Operaciones</span></div>
+        <div class="stat"><span class="num" data-kpi="ventures-network">13</span><span class="lbl lang-en">Nexus ventures</span><span class="lbl lang-es">Emprendimientos Nexus</span></div>
+        <div class="stat"><span class="num" data-kpi="co2-annual">~125k t</span><span class="lbl lang-en">CO₂e / yr (central)</span><span class="lbl lang-es">t CO₂e / año (central)</span></div>
+        <div class="stat"><span class="num" data-kpi="green-jobs">~1,000</span><span class="lbl lang-en">Green jobs (central)</span><span class="lbl lang-es">Empleos verdes (central)</span></div>
+        <div class="stat"><span class="num" data-kpi="hub-countries">5</span><span class="lbl lang-en">University hubs</span><span class="lbl lang-es">Hubs universitarios</span></div>
+        <div class="stat"><span class="num" data-kpi="participants">~1,400</span><span class="lbl lang-en">Programme participants</span><span class="lbl lang-es">Participantes del programa</span></div>
+      </div>
+      <button type="button" class="source-chip" data-source="REIN network impact fact sheet — 26 November 2026 (handbook Ch. 8)">Source</button>
+      <p class="lang-en" style="font-size:20px;color:var(--gray);margin-top:8px">Do not use superseded narrative versions (5M+ t CO₂, 1,500+ jobs storyline) or uncorroborated forward ROI.</p>
+      <p class="lang-es" style="font-size:20px;color:var(--gray);margin-top:8px">No usar versiones narrativas reemplazadas (relato 5M+ t CO₂, 1,500+ empleos) ni ROI futuro no corroborado.</p>
+    </div>
+    <div>
+      <div class="split__hero"><img src="assets/hero-sisal.jpg" alt=""></div>
+      <p class="hero-caption lang-en">Sisal (Agave sisalana) fields — regenerative fibre context. CC BY 2.0.</p>
+      <p class="hero-caption lang-es">Campos de sisal (Agave sisalana) — contexto de fibra regenerativa. CC BY 2.0.</p>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">9 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="data-table" data-menu-title="EU readiness">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Regulation &amp; call cadence</p><p class="eyebrow lang-es">Regulación y cadencia</p><h2 class="lang-en">EU textile readiness language and timed agenda</h2><h2 class="lang-es">Lenguaje de preparación textil UE y agenda cronometrada</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Topic</span><span class="lang-es">Tema</span></th>
+        <th><span class="lang-en">Handbook language</span><span class="lang-es">Lenguaje del manual</span></th>
+        <th><span class="lang-en">Min</span><span class="lang-es">Min</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="lang-en">Attendees &amp; figures</span><span class="lang-es">Asistentes y cifras</span></td>
+          <td><span class="lang-en">Lock approved REIN network stats for external assets</span><span class="lang-es">Fijar estadísticas de red REIN aprobadas para materiales externos</span></td>
+          <td>0–5</td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Launch spine</span><span class="lang-es">Eje de lanzamiento</span></td>
+          <td><span class="lang-en">OP1–OP6 and 16-week map</span><span class="lang-es">OP1–OP6 y mapa de 16 semanas</span></td>
+          <td>5–12</td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Sponsor menu</span><span class="lang-es">Menú de patrocinio</span></td>
+          <td><span class="lang-en">Supporting Partner (not Founding Partner in new copy); Platinum option on menu</span><span class="lang-es">Supporting Partner (no “Founding Partner” en copia nueva); opción Platinum en menú</span></td>
+          <td>12–18</td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">EU EPR textiles</span><span class="lang-es">RAP textiles UE</span></td>
+          <td><span class="lang-en">From 2028 (17 April 2028 in handbook feedback)</span><span class="lang-es">Desde 2028 (17 abr 2028 en retroalimentación del manual)</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Digital Product Passport</span><span class="lang-es">Pasaporte digital</span></td>
+          <td><span class="lang-en">Rollout 2027–2029 — avoid fixed pre-2027 compliance dates</span><span class="lang-es">Despliegue 2027–2029 — evitar fechas fijas de cumplimiento antes de 2027</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Track ventures</span><span class="lang-es">Emprendimientos por vía</span></td>
+          <td><span class="lang-en">REEMADE, SLOW, Green Leaf, Piña &amp; Kakaw alignment</span><span class="lang-es">Alineación REEMADE, SLOW, Green Leaf, Piña &amp; Kakaw</span></td>
+          <td>18–24</td>
+        </tr>
+        <tr>
+          <td><span class="lang-en">Open decisions</span><span class="lang-es">Decisiones abiertas</span></td>
+          <td><span class="lang-en">Owners before external send; legal review for EU copy</span><span class="lang-es">Responsables antes de envío externo; revisión legal para copia UE</span></td>
+          <td>24–30</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">10 / 11</span></footer>
+</section>
+
+<section class="slide" data-cth-type="closing" data-menu-title="Close">
+  <div class="slide-inner">
+    <div class="slide-head"><div><p class="eyebrow lang-en">Close</p><p class="eyebrow lang-es">Cierre</p><h2 class="lang-en">After this call</h2><h2 class="lang-es">Después de esta llamada</h2></div><img src="assets/rein-hubs-logo.svg" alt="" width="160" height="32"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="lang-en">Confirm on the call</h3>
+        <h3 class="lang-es">Confirmar en la llamada</h3>
+        <ul style="padding-left:28px">
+          <li class="lang-en">Attendees including Kerry; deck figure lock for external materials.</li>
+          <li class="lang-es">Asistentes incluida Kerry; bloqueo de cifras del deck para materiales externos.</li>
+          <li class="lang-en">Supporting vs Platinum sponsor menu and track placement for named ventures.</li>
+          <li class="lang-es">Menú Supporting vs Platinum y ubicación de emprendimientos nombrados.</li>
+          <li class="lang-en">Steering sign-off on calendar, figure usage, and hub readiness checkpoints.</li>
+          <li class="lang-es">Visto bueno del comité directivo sobre calendario, uso de cifras y listas de preparación de hubs.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:8px solid var(--rein-orange)">
+        <h3 class="lang-en">Approval gate</h3>
+        <h3 class="lang-es">Puerta de aprobación</h3>
+        <p class="lang-en">Internal and partner session copy. No outbound to REIN or PVBLIC stakeholders without CleantechHUB approval. External narrative hooks only after human sign-off.</p>
+        <p class="lang-es">Copia de sesión interna y con socios. Sin salida hacia partes REIN o PVBLIC sin aprobación de CleantechHUB. Ganchos narrativos externos solo tras visto bueno humano.</p>
+        <p class="lang-en" style="margin-top:12px;font-weight:700;color:var(--rein-green)">Credit line on all outward materials: REIN Hubs · PVBLIC × CleantechHUB</p>
+        <p class="lang-es" style="margin-top:12px;font-weight:700;color:var(--rein-green)">Línea de crédito en todo material externo: REIN Hubs · PVBLIC × CleantechHUB</p>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><span>REIN Hubs · PVBLIC × CleantechHUB</span><span class="slide-num">11 / 11</span></footer>
+</section>
+
+</div></div></div></div>
+
+<div class="deck-chrome-bottom deck-chrome" aria-hidden="false">
+  <div class="slide-dots" id="slide-dots"></div>
+</div>
+<div class="deck-menu" id="deck-menu" hidden>
+  <div class="deck-menu-panel" role="dialog" aria-label="Slide menu">
+    <h2>Slides</h2>
+    <ol class="deck-menu-list" id="deck-menu-list"></ol>
+  </div>
+</div>
+
+<script type="application/json" id="kpis-embedded">{"handbook":"FIBRA Programme Handbook — 2026"}</script>
+<script>
+(function(){
+  'use strict';
+  var KPI_FALLBACK = {
+    "ventures-cohort":"10","cohort-weeks":"16","hub-countries":"5","deals":"23",
+    "ventures-network":"13","co2-annual":"~125k t","green-jobs":"~1,000","participants":"~1,400"
+  };
+  var frame = document.querySelector('.deck-frame');
+  var stage = document.querySelector('.deck-stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.deck .slide'));
+  var current = 0;
+  var printMode = /\?print(?:=|$)/.test(location.search) || location.hash === '#print';
+  var reduced = /\?rm(?:=|$)/.test(location.search);
+  if (reduced) document.body.classList.add('reduced-motion');
+
+  var lang = localStorage.getItem('fibra-deck-lang') || 'en';
+  document.documentElement.lang = lang;
+  var btnLang = document.getElementById('btn-lang');
+  if (btnLang) {
+    btnLang.textContent = lang === 'en' ? 'EN | ES' : 'ES | EN';
+    btnLang.addEventListener('click', function(){
+      lang = lang === 'en' ? 'es' : 'en';
+      document.documentElement.lang = lang;
+      localStorage.setItem('fibra-deck-lang', lang);
+      btnLang.textContent = lang === 'en' ? 'EN | ES' : 'ES | EN';
+    });
+  }
+
+  var reader = localStorage.getItem('fibra-deck-mode') === 'reader';
+  var btnMode = document.getElementById('btn-mode');
+  function applyMode(){
+    document.body.classList.toggle('reader-mode', reader);
+    if (btnMode) {
+      btnMode.textContent = reader ? 'Reader' : 'Room';
+      btnMode.setAttribute('aria-pressed', reader ? 'true' : 'false');
+    }
+    scaleStage();
+  }
+  if (btnMode) btnMode.addEventListener('click', function(){
+    reader = !reader;
+    localStorage.setItem('fibra-deck-mode', reader ? 'reader' : 'room');
+    applyMode();
+  });
+  applyMode();
+
+  function scaleStage(){
+    if (!frame || !stage || printMode || reader) return;
+    var scale = Math.min(innerWidth / 1920, (innerHeight - 52) / 1080) * 0.96;
+    frame.style.width = Math.round(1920 * scale) + 'px';
+    frame.style.height = Math.round(1080 * scale) + 'px';
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+
+  function setSlide(i){
+    if (reader) return;
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(s, idx){ s.classList.toggle('active', idx === i); });
+    current = i;
+    updateDots();
+    if (!printMode) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function next(){ setSlide(current + 1); }
+  function prev(){ setSlide(current - 1); }
+
+  function updateDots(){
+    document.querySelectorAll('#slide-dots button').forEach(function(b, i){
+      var on = i === current;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  }
+  function initDots(){
+    var wrap = document.getElementById('slide-dots');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    slides.forEach(function(_, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Slide ' + (i+1));
+      b.addEventListener('click', function(e){ e.stopPropagation(); setSlide(i); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function initMenu(){
+    var menu = document.getElementById('deck-menu');
+    var list = document.getElementById('deck-menu-list');
+    var btn = document.getElementById('btn-menu');
+    if (!menu || !list || !btn) return;
+    slides.forEach(function(slide, i){
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (i+1) + '. ' + (slide.getAttribute('data-menu-title') || 'Slide');
+      b.addEventListener('click', function(){ menu.hidden = true; btn.setAttribute('aria-expanded','false'); setSlide(i); });
+      li.appendChild(b); list.appendChild(li);
+    });
+    btn.addEventListener('click', function(){ menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); });
+    menu.addEventListener('click', function(e){ if (e.target === menu) { menu.hidden = true; btn.setAttribute('aria-expanded','false'); } });
+  }
+
+  fetch('data/kpis.json').then(function(r){ return r.json(); }).then(function(data){
+    (data.metrics || []).forEach(function(m){
+      document.querySelectorAll('[data-kpi="'+m.id+'"]').forEach(function(el){ el.textContent = m.value; });
+    });
+  }).catch(function(){
+    Object.keys(KPI_FALLBACK).forEach(function(k){
+      document.querySelectorAll('[data-kpi="'+k+'"]').forEach(function(el){ el.textContent = KPI_FALLBACK[k]; });
+    });
+  });
+
+  var drawer = document.getElementById('source-drawer');
+  var drawerTitle = document.getElementById('source-drawer-title');
+  var drawerBody = document.getElementById('source-drawer-body');
+  document.querySelectorAll('[data-source]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (!drawer) return;
+      drawerTitle.textContent = 'Source';
+      drawerBody.textContent = btn.getAttribute('data-source');
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    });
+  });
+  document.getElementById('source-drawer-close').addEventListener('click', function(){
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (printMode || reader) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    if (e.key === 'Escape' && drawer.classList.contains('open')){
+      drawer.classList.remove('open');
+    }
+  });
+  if (stage && !reader) stage.addEventListener('click', function(e){
+    if (printMode || e.target.closest('button,a,.source-chip')) return;
+    var r = frame.getBoundingClientRect();
+    if (e.clientX - r.left > r.width / 2) next(); else prev();
+  });
+
+  initDots(); initMenu();
+  slides.forEach(function(s, i){
+    var n = s.querySelector('.slide-num');
+    if (n) n.textContent = (i+1) + ' / ' + slides.length;
+  });
+
+  if (printMode){
+    document.body.classList.add('print-all');
+    slides.forEach(function(s){ s.classList.add('active'); });
+  } else if (!reader) {
+    var h = parseInt(location.hash.replace('#',''), 10);
+    setSlide(isNaN(h) ? 0 : h - 1);
+    window.addEventListener('resize', scaleStage);
+  }
+})();
+</script>
+</body>
+</html>
