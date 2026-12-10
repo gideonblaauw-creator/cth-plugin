@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="cth-deck-gated" content="true" />
+  <title>AC Transformación + Air4U + CleantechHUB Datalab — Sesión de Planificación</title>
+  <link rel="icon" type="image/png" href="assets/cth-logo.png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+
+    :root {
+      --navy: #0C498A;
+      --cyan: #B2EEFA;
+      --soft: #9DC384;
+      --forest: #669348;
+      --sky: #69B5FA;
+      --white: #FFFFFF;
+      --ink: #0C498A;
+      --stage-w: 1920px;
+      --stage-h: 1080px;
+      --font: 'Open Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font); font-size: 24px; color: var(--ink); background: var(--navy); }
+    html[data-rm="1"] *, html[data-rm="1"] *::before, html[data-rm="1"] *::after {
+      animation: none !important; transition: none !important;
+    }
+
+  .lang-en { display: none; }
+  html[lang="en"] .lang-es { display: none !important; }
+  html[lang="en"] .lang-en { display: revert; }
+  html[lang="en"] .lang-en.block { display: block; }
+  html[lang="en"] .lang-en.flex { display: flex; }
+  html[lang="en"] .lang-en.grid { display: grid; }
+  html[lang="en"] .lang-en.inline { display: inline; }
+
+    .deck-chrome {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 20px; background: var(--white); border-bottom: 3px solid var(--cyan);
+      font-size: 16px; gap: 12px;
+    }
+    .deck-chrome .brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--navy); }
+    .deck-chrome img { height: 36px; width: auto; }
+    .chrome-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chrome-controls button, .chrome-controls .seg button {
+      font-family: var(--font); font-size: 15px; font-weight: 600;
+      border: 2px solid var(--navy); background: var(--white); color: var(--navy);
+      padding: 6px 14px; border-radius: 8px; cursor: pointer;
+    }
+    .chrome-controls button[aria-pressed="true"], .seg button[aria-pressed="true"] {
+      background: var(--navy); color: var(--white);
+    }
+    .seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 2px solid var(--navy); }
+    .seg button { border: none; border-radius: 0; }
+    .seg button + button { border-left: 2px solid var(--navy); }
+
+    body.room-mode { overflow: hidden; }
+    body.reader-mode { overflow: auto; background: #e8f4fc; }
+    .deck-viewport.room-mode {
+      position: fixed; inset: 0; top: 56px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .deck-viewport.reader-mode {
+      position: relative; margin: 72px auto 48px; max-width: 980px; padding: 0 16px;
+    }
+    .deck-frame { position: relative; flex-shrink: 0; }
+    .deck-stage {
+      width: var(--stage-w); height: var(--stage-h);
+      transform-origin: top left; position: relative;
+    }
+    body.room-mode .deck-stage { position: absolute; top: 0; left: 0; }
+    body.reader-mode .deck-stage { transform: none !important; width: 100%; height: auto; }
+    body.reader-mode .slide {
+      position: relative !important; display: flex !important;
+      width: 100%; height: auto; min-height: 520px;
+      margin: 0 0 24px; border-radius: 12px; box-shadow: 0 8px 32px rgba(12,73,138,.15);
+    }
+
+    .slide {
+      position: absolute; inset: 0; width: var(--stage-w); height: var(--stage-h);
+      padding: 56px 72px 72px; display: none; flex-direction: column;
+      background: var(--white); overflow: hidden;
+    }
+    .slide.active { display: flex; z-index: 2; }
+    .slide--navy { background: var(--navy); color: var(--white); }
+    .slide--navy .eyebrow, .slide--navy h1, .slide--navy h2, .slide--navy p { color: var(--white); }
+    .slide-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 24px; margin-bottom: 20px;
+    }
+    .slide-head img { height: 52px; width: auto; flex-shrink: 0; }
+    .eyebrow {
+      font-size: 22px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--forest); margin-bottom: 8px;
+    }
+    .slide--navy .eyebrow { color: var(--cyan); }
+    h1 { font-size: 56px; font-weight: 600; line-height: 1.12; color: var(--navy); margin-bottom: 12px; }
+    h2 { font-size: 42px; font-weight: 600; line-height: 1.15; color: var(--navy); margin-bottom: 16px; }
+    .slide--navy h1, .slide--navy h2 { color: var(--white); }
+    p, li, td, th { font-size: 26px; line-height: 1.35; }
+    .lede { font-size: 30px; max-width: 1200px; }
+    .slide-body { flex: 1; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+    .slide-foot {
+      margin-top: auto; padding-top: 12px; border-top: 2px solid var(--cyan);
+      font-size: 20px; color: var(--navy); display: flex; justify-content: space-between;
+    }
+    .slide--navy .slide-foot { border-color: rgba(178,238,250,.4); color: var(--cyan); }
+
+    .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; flex: 1; align-items: center; }
+    .panel-img {
+      border-radius: 16px; overflow: hidden; border: 4px solid var(--cyan);
+      height: 100%; max-height: 720px; background: var(--cyan);
+    }
+    .panel-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-credit { font-size: 18px; color: var(--forest); margin-top: 8px; }
+
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--white); border: 3px solid var(--sky); border-radius: 14px;
+      padding: 20px 22px; height: 100%;
+    }
+    .card h3 { font-size: 28px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+    .card p { font-size: 24px; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step {
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--white) 45%);
+      border: 2px solid var(--forest); border-radius: 12px; padding: 16px;
+    }
+    .step-num { font-size: 32px; font-weight: 600; color: var(--navy); }
+    .step h3 { font-size: 24px; margin: 8px 0; }
+    .step p { font-size: 22px; }
+
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .fact {
+      text-align: center; padding: 24px 16px; border-radius: 14px;
+      background: var(--cyan); border: 2px solid var(--navy);
+    }
+    .fact .num { font-size: 48px; font-weight: 600; color: var(--navy); display: block; }
+    .fact .lbl { font-size: 22px; margin-top: 8px; }
+
+    table.data { width: 100%; border-collapse: collapse; font-size: 22px; }
+    table.data th, table.data td { border: 2px solid var(--sky); padding: 10px 14px; text-align: left; vertical-align: top; }
+    table.data th { background: var(--navy); color: var(--white); font-weight: 600; }
+    table.data tr:nth-child(even) td { background: rgba(178,238,250,.35); }
+
+    .contents-list { columns: 2; column-gap: 48px; font-size: 28px; list-style: none; }
+    .contents-list li { margin: 0 0 14px; padding-left: 40px; position: relative; }
+    .contents-list .n {
+      position: absolute; left: 0; font-weight: 600; color: var(--forest);
+    }
+
+    .matrix-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+    .matrix-svg { width: 100%; max-width: 720px; height: auto; }
+    .steps-five { display: flex; flex-direction: column; gap: 10px; }
+    .steps-five li { font-size: 22px; padding: 10px 14px; background: rgba(157,195,132,.25); border-radius: 8px; border-left: 6px solid var(--forest); }
+
+    .offer-box {
+      padding: 28px 32px; border-radius: 16px; background: var(--cyan);
+      border: 3px solid var(--navy); max-width: 1400px;
+    }
+    .offer-box strong { font-size: 32px; display: block; margin-bottom: 12px; }
+
+    .src-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; margin-left: 6px; border-radius: 50%;
+      border: 2px solid var(--forest); background: var(--white);
+      color: var(--forest); font-size: 14px; font-weight: 600; cursor: pointer; vertical-align: middle;
+    }
+    .src-drawer {
+      position: fixed; right: 0; top: 56px; bottom: 0; width: min(420px, 92vw);
+      background: var(--white); border-left: 4px solid var(--navy);
+      padding: 24px; z-index: 200; transform: translateX(100%); transition: transform .25s ease;
+      box-shadow: -8px 0 32px rgba(12,73,138,.2);
+    }
+    .src-drawer.open { transform: translateX(0); }
+    .src-drawer h3 { font-size: 24px; margin-bottom: 12px; }
+    .src-drawer p { font-size: 20px; }
+    .src-drawer button.close {
+      margin-top: 20px; padding: 8px 16px; border-radius: 8px;
+      border: 2px solid var(--navy); background: var(--navy); color: var(--white); cursor: pointer;
+    }
+
+    .nav-hint {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      font-size: 15px; color: var(--white); background: rgba(12,73,138,.85);
+      padding: 6px 14px; border-radius: 20px; z-index: 50;
+    }
+    body.reader-mode .nav-hint { display: none; }
+
+    @media print, body.print-all {
+      .deck-chrome, .nav-hint, .src-drawer, .src-badge { display: none !important; }
+    }
+    body.print-all {
+      overflow: visible; background: var(--white);
+    }
+    body.print-all .deck-viewport {
+      position: static; display: block; margin: 0; padding: 0;
+    }
+    body.print-all .deck-stage { transform: none !important; width: 1920px; height: auto; }
+    body.print-all .slide {
+      position: relative; display: flex !important;
+      page-break-after: always; break-after: page;
+      width: 1920px; height: 1080px;
+    }
+    @page { size: 1920px 1080px; margin: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="room-mode">
+  <header class="deck-chrome" aria-label="Controles">
+    <div class="brand-mark">
+      <img src="assets/cth-logo.png" alt="CleantechHUB" />
+      <span class="lang-es">Dossier viviente · planificación</span>
+      <span class="lang-en">Living dossier · planning</span>
+    </div>
+    <div class="chrome-controls">
+      <div class="seg" role="group" aria-label="Idioma">
+        <button type="button" id="btn-lang-es" aria-pressed="true">ES</button>
+        <button type="button" id="btn-lang-en" aria-pressed="false">EN</button>
+      </div>
+      <div class="seg" role="group" aria-label="Modo">
+        <button type="button" id="btn-room" aria-pressed="true"><span class="lang-es">Sala</span><span class="lang-en">Room</span></button>
+        <button type="button" id="btn-reader" aria-pressed="false"><span class="lang-es">Lectura</span><span class="lang-en">Reader</span></button>
+      </div>
+    </div>
+  </header>
+
+  <p class="nav-hint lang-es" aria-live="polite">← → cambian diapositiva · <kbd>?</kbd> impresión</p>
+  <p class="nav-hint lang-en" aria-live="polite">← → navigate · <kbd>?</kbd> print layout</p>
+
+  <div class="deck-viewport room-mode" id="viewport">
+    <div class="deck-frame" id="frame">
+      <div class="deck-stage" id="stage">
+        <main class="deck" id="deck">
+
+          <section class="slide slide--cover active" data-cth-type="cover" data-i="0">
+            <div class="split">
+              <div>
+                <p class="eyebrow lang-es">Sesión de planificación</p>
+                <p class="eyebrow lang-en">Planning session</p>
+                <h1>AC Transformación + Air4U + CleantechHUB Datalab</h1>
+                <p class="lede lang-es">Datos de sostenibilidad y calidad del aire — programa en dos fases.</p>
+                <p class="lede lang-en">Sustainability data and air quality — two-phase programme.</p>
+                <p style="margin-top:20px;font-weight:600" class="lang-es">11 de diciembre de 2026 · 10:00–12:00 COT · Bogotá</p>
+                <p style="margin-top:20px;font-weight:600" class="lang-en">11 December 2026 · 10:00–12:00 COT · Bogotá</p>
+              </div>
+              <div>
+                <div class="panel-img"><img src="assets/colombia-highland.jpg" alt="" /></div>
+                <p class="img-credit">Páramo de Chingaza, Colombia · Jedidiahhorne · CC BY-SA 4.0</p>
+              </div>
+            </div>
+            <footer class="slide-foot">
+              <span class="lang-es">CleantechHUB · Datalab</span>
+              <span class="lang-en">CleantechHUB · Datalab</span>
+            </footer>
+            <aside class="notes" hidden>Speaker: Gideon opens; frame as cúpula decision, not report-only course.</aside>
+          </section>
+
+          <section class="slide" data-cth-type="contents" data-i="1">
+            <div class="slide-head">
+              <div>
+                <p class="eyebrow lang-es">Agenda</p>
+                <p class="eyebrow lang-en">Agenda</p>
+                <h2 class="lang-es">Qué cerramos esta mañana</h2>
+                <h2 class="lang-en">What we close this morning</h2>
+              </div>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <ul class="contents-list lang-es">
+              <li><span class="n">01</span> Propósito y modelo en dos fases</li>
+              <li><span class="n">02</span> Socios y ciclo piloto</li>
+              <li><span class="n">03</span> Hechos clave y calendario</li>
+              <li><span class="n">04</span> Decisiones para marcar hoy</li>
+              <li><span class="n">05</span> Doble materialidad — taller práctico (5 pasos)</li>
+              <li><span class="n">06</span> Empaque piloto y honorarios</li>
+            </ul>
+            <ul class="contents-list lang-en">
+              <li><span class="n">01</span> Purpose and two-phase model</li>
+              <li><span class="n">02</span> Partners and pilot cycle</li>
+              <li><span class="n">03</span> Key facts and calendar</li>
+              <li><span class="n">04</span> Decisions to mark today</li>
+              <li><span class="n">05</span> Dual materiality — hands-on workshop (5 steps)</li>
+              <li><span class="n">06</span> Pilot packaging and fees</li>
+            </ul>
+            <footer class="slide-foot"><span>11 Dec 2026</span></footer>
+          </section>
+
+          <section class="slide slide--navy" data-cth-type="statement" data-i="2">
+            <img src="assets/cth-logo-white.png" alt="" style="height:56px;margin-bottom:32px" />
+            <p class="eyebrow lang-es">Hipótesis de valor</p>
+            <p class="eyebrow lang-en">Value hypothesis</p>
+            <h1 class="lang-es" style="max-width:1500px">De datos creíbles de aire a decisión de cúpula, gobernanza y Carta de Sostenibilidad.</h1>
+            <h1 class="lang-en" style="max-width:1500px">From credible air data to executive decision, governance, and a Sustainability Charter.</h1>
+            <p class="lede lang-es" style="margin-top:24px;color:var(--cyan)">
+              El taller vende la decisión, no solo el reporte.
+              <button type="button" class="src-badge" data-src="Manual de Taller — Resumen ejecutivo">i</button>
+            </p>
+            <p class="lede lang-en" style="margin-top:24px;color:var(--cyan)">
+              The workshop sells the decision, not the report alone.
+              <button type="button" class="src-badge" data-src="Workshop Handbook — Executive summary">i</button>
+            </p>
+            <footer class="slide-foot"><span>CleantechHUB × AC Transformación × Air4U</span></footer>
+          </section>
+
+          <section class="slide" data-cth-type="programme-trio" data-i="3">
+            <div class="slide-head">
+              <div>
+                <p class="eyebrow lang-es">Tres frentes</p>
+                <p class="eyebrow lang-en">Three fronts</p>
+                <h2 class="lang-es">Un usuario final, tres capacidades</h2>
+                <h2 class="lang-en">One end user, three capabilities</h2>
+              </div>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <div class="cols-3 slide-body">
+              <article class="card">
+                <h3>CleantechHUB Datalab</h3>
+                <p class="lang-es">Fase 1 — conciencia e insights; custodia e intermediación de datos y visualización.</p>
+                <p class="lang-en">Phase 1 — awareness and insights; data custody, intermediation, and visualization.</p>
+              </article>
+              <article class="card">
+                <h3>Air4U</h3>
+                <p class="lang-es">Sensores, purificación y datos de aire; datos abiertos, del patrocinador y Air4U en el taller.</p>
+                <p class="lang-en">Sensors, purification, and air data; open, sponsor, and Air4U data in the workshop.</p>
+              </article>
+              <article class="card">
+                <h3>AC Transformación</h3>
+                <p class="lang-es">Fase 2 — gobernanza, roles/RACI y Carta de Sostenibilidad (liderazgo Andrea).</p>
+                <p class="lang-en">Phase 2 — governance, roles/RACI, and Sustainability Charter (led by Andrea).</p>
+              </article>
+            </div>
+            <footer class="slide-foot">
+              <span class="lang-es">Programa de datos de sostenibilidad</span>
+              <span class="lang-en">Sustainability data programme</span>
+            </footer>
+          </section>
+
+          <section class="slide" data-cth-type="process" data-i="4">
+            <div class="slide-head">
+              <div>
+                <h2 class="lang-es">Ciclo piloto acordado</h2>
+                <h2 class="lang-en">Agreed pilot cycle</h2>
+              </div>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <div class="steps slide-body">
+              <div class="step">
+                <div class="step-num">1</div>
+                <h3 class="lang-es">Reto</h3>
+                <h3 class="lang-en">Challenge</h3>
+                <p class="lang-es">1–2 semanas previas; narrativa del patrocinador y convocatoria.</p>
+                <p class="lang-en">1–2 weeks prior; sponsor narrative and convocatoria.</p>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <h3 class="lang-es">Taller ejecutivo</h3>
+                <h3 class="lang-en">Executive workshop</h3>
+                <p><span data-kpi="programme.executive_workshop_attendees">25–30</span> <span class="lang-es">líderes · mesas 5–6</span><span class="lang-en">leaders · tables of 5–6</span></p>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <h3>Sandbox</h3>
+                <p><span data-kpi="programme.sandbox_days_min">30</span>–<span data-kpi="programme.sandbox_days_max">60</span> <span class="lang-es">días · kickoff y office hours</span><span class="lang-en">days · kickoff and office hours</span></p>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <h3 class="lang-es">Carta + informe</h3>
+                <h3 class="lang-en">Charter + report</h3>
+                <p class="lang-es">Gobernanza AC; extracto alineado a necesidades del usuario final.</p>
+                <p class="lang-en">AC governance; excerpt aligned to end-user needs.</p>
+              </div>
+            </div>
+            <footer class="slide-foot">
+              <span class="lang-es">Reto → mesa → sandbox → carta</span>
+              <span class="lang-en">Challenge → roundtable → sandbox → charter</span>
+              <button type="button" class="src-badge" data-src="Manual de Taller — Ciclo completo">i</button>
+            </footer>
+          </section>
+
+          <section class="slide" data-cth-type="key-facts" data-i="5">
+            <div class="slide-head">
+              <div>
+                <h2 class="lang-es">Hechos que anclan el piloto</h2>
+                <h2 class="lang-en">Facts anchoring the pilot</h2>
+              </div>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <div class="facts slide-body" id="kpi-facts"></div>
+            <footer class="slide-foot">
+              <span class="lang-es">Metas ilustrativas del piloto</span>
+              <span class="lang-en">Illustrative pilot targets</span>
+              <button type="button" class="src-badge" data-src="Manual de Taller — KPIs sugeridos del piloto">i</button>
+            </footer>
+          </section>
+
+          <section class="slide" data-cth-type="timeline" data-i="6">
+            <div class="slide-head">
+              <h2 class="lang-es">Calendario orientativo</h2>
+              <h2 class="lang-en">Orientation timeline</h2>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <table class="data slide-body">
+              <thead>
+                <tr>
+                  <th><span class="lang-es">Hito</span><span class="lang-en">Milestone</span></th>
+                  <th><span class="lang-es">Ventana</span><span class="lang-en">Window</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="lang-es">Planificación conjunta (hoy)</span><span class="lang-en">Joint planning (today)</span></td>
+                  <td>11 Dec 2026 · 10:00–12:00 COT</td>
+                </tr>
+                <tr>
+                  <td><span class="lang-es">Lanzamiento convocatoria (≥2 semanas antes)</span><span class="lang-en">Convocatoria launch (≥2 weeks prior)</span></td>
+                  <td><span class="lang-es" data-kpi-text="programme.convocatoria_launch_es">—</span><span class="lang-en" data-kpi-text="programme.convocatoria_launch_en">—</span></td>
+                </tr>
+                <tr>
+                  <td><span class="lang-es">Taller ejecutivo</span><span class="lang-en">Executive workshop</span></td>
+                  <td><span class="lang-es" data-kpi-text="programme.executive_workshop_window_es">—</span><span class="lang-en" data-kpi-text="programme.executive_workshop_window_en">—</span></td>
+                </tr>
+                <tr>
+                  <td><span class="lang-es">Pilotos Q1 (tema aire)</span><span class="lang-en">Q1 pilots (air theme)</span></td>
+                  <td><span data-kpi="programme.pilot_end_users_q1">1–3</span> <span class="lang-es">usuarios finales</span><span class="lang-en">end users</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <footer class="slide-foot">
+              <button type="button" class="src-badge" data-src="Desk Brief — Sesión 11 Dic 2026">i</button>
+            </footer>
+          </section>
+
+          <section class="slide" data-cth-type="data-table" data-i="7">
+            <div class="slide-head">
+              <h2 class="lang-es">Decisiones para marcar hoy</h2>
+              <h2 class="lang-en">Decisions to mark today</h2>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <table class="data slide-body">
+              <thead><tr><th>#</th><th class="lang-es">Decisión</th><th class="lang-en">Decision</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="lang-es">Validar empaque Opción B — Charter complete</td><td class="lang-en">Validate Option B — Charter complete packaging</td></tr>
+                <tr><td>2</td><td class="lang-es">Asignar RACI con nombres (tres partes)</td><td class="lang-en">Assign RACI with names (three parties)</td></tr>
+                <tr><td>3</td><td class="lang-es">Sede y fecha del taller ene./feb. 2027</td><td class="lang-en">Workshop venue and date Jan./Feb. 2027</td></tr>
+                <tr><td>4</td><td class="lang-es">Lista piloto 1–3 o criterios ICP</td><td class="lang-en">Pilot list 1–3 or ICP criteria</td></tr>
+                <tr><td>5</td><td class="lang-es">Owner convocatoria y ensayo Datalab previo</td><td class="lang-en">Convocatoria owner and pre-launch Datalab rehearsal</td></tr>
+                <tr><td>6</td><td class="lang-es">Alineación comercial y honorarios con Andrea</td><td class="lang-en">Commercial alignment and fees with Andrea</td></tr>
+              </tbody>
+            </table>
+            <footer class="slide-foot">
+              <button type="button" class="src-badge" data-src="Manual de Taller — Checklist planificación 11 dic">i</button>
+            </footer>
+          </section>
+
+          <section class="slide" data-cth-type="process" data-i="8">
+            <div class="slide-head">
+              <div>
+                <p class="eyebrow lang-es">Taller práctico · §7.5</p>
+                <p class="eyebrow lang-en">Hands-on workshop · §7.5</p>
+                <h2 class="lang-es">Identificación de Doble Materialidad</h2>
+                <h2 class="lang-en">Dual Materiality Identification</h2>
+              </div>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <div class="matrix-wrap slide-body">
+              <svg class="matrix-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mxTitle">
+                <title id="mxTitle">Matriz dual de materialidad</title>
+                <rect width="520" height="520" fill="#FFFFFF"/>
+                <rect x="60" y="40" width="400" height="400" fill="#B2EEFA" stroke="#0C498A" stroke-width="3"/>
+                <line x1="60" y1="240" x2="460" y2="240" stroke="#0C498A" stroke-width="2" stroke-dasharray="8 6"/>
+                <line x1="260" y1="40" x2="260" y2="440" stroke="#0C498A" stroke-width="2" stroke-dasharray="8 6"/>
+                <rect x="260" y="40" width="200" height="200" fill="#669348" opacity="0.35"/>
+                <text x="360" y="130" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="16" fill="#0C498A" font-weight="600">Zona de prioridad</text>
+                <text x="360" y="155" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="14" fill="#0C498A">Doble materialidad</text>
+                <text x="150" y="380" font-family="Open Sans,sans-serif" font-size="13" fill="#0C498A">Impacto financiero bajo</text>
+                <text x="360" y="380" font-family="Open Sans,sans-serif" font-size="13" fill="#0C498A">Alto impacto financiero</text>
+                <text x="24" y="250" font-family="Open Sans,sans-serif" font-size="12" fill="#0C498A" transform="rotate(-90 24 250)">Materialidad de impacto (inside-out)</text>
+                <text x="260" y="478" text-anchor="middle" font-family="Open Sans,sans-serif" font-size="12" fill="#0C498A">Materialidad financiera (outside-in) →</text>
+                <text x="48" y="55" font-size="12" fill="#669348" font-family="Open Sans,sans-serif">Alto</text>
+                <text x="48" y="435" font-size="12" fill="#669348" font-family="Open Sans,sans-serif">Bajo</text>
+                <text x="70" y="458" font-size="12" fill="#669348" font-family="Open Sans,sans-serif">Bajo</text>
+                <text x="430" y="458" font-size="12" fill="#669348" font-family="Open Sans,sans-serif">Alto</text>
+              </svg>
+              <ol class="steps-five">
+                <li class="lang-es"><strong>1.</strong> Mapear cadena de valor y grupos de interés (30–40 min)</li>
+                <li class="lang-en"><strong>1.</strong> Map value chain and stakeholders (30–40 min)</li>
+                <li class="lang-es"><strong>2.</strong> Lista larga de temas e IROs (30 min)</li>
+                <li class="lang-en"><strong>2.</strong> Long list of topics and IROs (30 min)</li>
+                <li class="lang-es"><strong>3.</strong> Puntuar materialidad de impacto inside-out (45 min)</li>
+                <li class="lang-en"><strong>3.</strong> Score inside-out impact materiality (45 min)</li>
+                <li class="lang-es"><strong>4.</strong> Puntuar materialidad financiera outside-in (45 min)</li>
+                <li class="lang-en"><strong>4.</strong> Score outside-in financial materiality (45 min)</li>
+                <li class="lang-es"><strong>5.</strong> Graficar matriz dual y probar umbrales (30–40 min)</li>
+                <li class="lang-en"><strong>5.</strong> Plot dual matrix and test thresholds (30–40 min)</li>
+              </ol>
+            </div>
+            <p style="font-size:22px;margin-top:8px" class="lang-es">Finanzas · Operaciones · Riesgos · Sostenibilidad — 3 h a 3 h 20 min total.</p>
+            <p style="font-size:22px;margin-top:8px" class="lang-en">Finance · Operations · Risk · Sustainability — 3 h to 3 h 20 min total.</p>
+            <footer class="slide-foot">
+              <button type="button" class="src-badge" data-src="Manual de Taller §7.5 — Doble Materialidad">i</button>
+            </footer>
+          </section>
+
+          <section class="slide" data-cth-type="offer" data-i="9">
+            <div class="slide-head">
+              <div>
+                <h2 class="lang-es">Empaque piloto y honorarios</h2>
+                <h2 class="lang-en">Pilot packaging and fees</h2>
+              </div>
+              <img src="assets/cth-logo.png" alt="" />
+            </div>
+            <div class="slide-body">
+              <div class="offer-box">
+                <strong class="lang-es" data-kpi-text="packaging_recommended_es">Opción B — Charter complete</strong>
+                <strong class="lang-en" data-kpi-text="packaging_recommended_en">Option B — Charter complete</strong>
+                <p class="lang-es">Taller completo + sandbox 30–60 días + Fase 2 gobernanza — piloto 1–3 usuarios finales Q1 (tema aire).</p>
+                <p class="lang-en">Full workshop + 30–60 day sandbox + Phase 2 governance — Q1 pilot for 1–3 end users (air theme).</p>
+              </div>
+              <p style="margin-top:28px;font-size:32px;font-weight:600">
+                <span class="lang-es" data-kpi-text="fees_es">Honorarios por definir con Andrea</span>
+                <span class="lang-en" data-kpi-text="fees_en">Fees to be defined with Andrea</span>
+                <button type="button" class="src-badge" data-src="Desk Brief — Honorarios">i</button>
+              </p>
+            </div>
+            <footer class="slide-foot"><span>CleantechHUB</span></footer>
+          </section>
+
+          <section class="slide slide--navy" data-cth-type="closing" data-i="10">
+            <img src="assets/cth-logo-white.png" alt="" style="height:56px;margin-bottom:24px" />
+            <h2 class="lang-es">Próximos pasos conjuntos</h2>
+            <h2 class="lang-en">Joint next steps</h2>
+            <ul style="margin-top:20px;max-width:1400px;padding-left:28px" class="lang-es">
+              <li>Capturar decisiones de fases, piloto y propiedad de la carta.</li>
+              <li>Cerrar alineación de honorarios con Andrea antes de propuestas con precio.</li>
+              <li>Actualizar manual y este dossier tras la planificación.</li>
+              <li>Preparar convocatoria con ≥2 semanas de anticipación al taller.</li>
+            </ul>
+            <ul style="margin-top:20px;max-width:1400px;padding-left:28px" class="lang-en">
+              <li>Capture decisions on phases, pilot, and charter ownership.</li>
+              <li>Close fee alignment with Andrea before priced proposals.</li>
+              <li>Refresh handbook and this dossier after planning.</li>
+              <li>Prepare convocatoria at least 2 weeks before the workshop.</li>
+            </ul>
+            <footer class="slide-foot"><span class="lang-es">Gracias — nos vemos a las 10:00 COT</span><span class="lang-en">Thank you — see you at 10:00 COT</span></footer>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <aside class="src-drawer" id="srcDrawer" aria-hidden="true">
+    <h3 class="lang-es">Fuente</h3>
+    <h3 class="lang-en">Source</h3>
+    <p id="srcDrawerText"></p>
+    <button type="button" class="close lang-es" id="srcClose">Cerrar</button>
+    <button type="button" class="close lang-en" id="srcCloseEn">Close</button>
+  </aside>
+
+  <script type="application/json" id="kpi-embedded">{"session":{"title_es":"Sesión de Planificación","title_en":"Planning Session","date":"2026-12-11","time_cot":"10:00–12:00","location_es":"Holland House / zona Cámara Colombo-Holandesa, Bogotá","location_en":"Holland House / Dutch–Colombian Chamber area, Bogotá"},"programme":{"executive_workshop_attendees":"25–30","pilot_end_users_q1":"1–3","pilot_theme_es":"calidad del aire","pilot_theme_en":"air quality","sandbox_days_min":30,"sandbox_days_max":60,"convocatoria_lead_weeks":2,"convocatoria_launch_es":"primera o segunda semana de enero de 2027","convocatoria_launch_en":"first or second week of January 2027","executive_workshop_window_es":"última semana de enero o primera de febrero de 2027","executive_workshop_window_en":"last week of January or first week of February 2027"},"kpis_pilot":{"attendance_rate_pct":80,"sandbox_commitments_min":3,"satisfaction_min":4,"satisfaction_scale":5},"fees_es":"Honorarios por definir con Andrea","fees_en":"Fees to be defined with Andrea","packaging_recommended_es":"Opción B — Charter complete","packaging_recommended_en":"Option B — Charter complete"}</script>
+  <script>
+  (function () {
+    const LS_LANG = 'cth-ac-transformacion-lang';
+    const LS_MODE = 'cth-ac-transformacion-mode';
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    let kpi = null;
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('print')) document.body.classList.add('print-all');
+    if (params.has('rm')) document.documentElement.dataset.rm = '1';
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem(LS_LANG, lang);
+      document.getElementById('btn-lang-es').setAttribute('aria-pressed', lang === 'es');
+      document.getElementById('btn-lang-en').setAttribute('aria-pressed', lang === 'en');
+    }
+
+    function setMode(mode) {
+      document.body.classList.toggle('room-mode', mode === 'room');
+      document.body.classList.toggle('reader-mode', mode === 'reader');
+      const vp = document.getElementById('viewport');
+      vp.classList.toggle('room-mode', mode === 'room');
+      vp.classList.toggle('reader-mode', mode === 'reader');
+      document.getElementById('btn-room').setAttribute('aria-pressed', mode === 'room');
+      document.getElementById('btn-reader').setAttribute('aria-pressed', mode === 'reader');
+      localStorage.setItem(LS_MODE, mode);
+      if (mode === 'room') scaleStage();
+    }
+
+    function show(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach((s, j) => s.classList.toggle('active', j === idx));
+    }
+
+    function scaleStage() {
+      if (!document.body.classList.contains('room-mode')) return;
+      const frame = document.getElementById('frame');
+      const stage = document.getElementById('stage');
+      const w = 1920, h = 1080;
+      const pad = 24;
+      const availW = window.innerWidth - pad * 2;
+      const availH = window.innerHeight - 56 - pad * 2;
+      const scale = Math.min(availW / w, availH / h, 1);
+      frame.style.width = (w * scale) + 'px';
+      frame.style.height = (h * scale) + 'px';
+      stage.style.transform = 'scale(' + scale + ')';
+    }
+
+    function bindKpis(data) {
+      kpi = data;
+      document.querySelectorAll('[data-kpi]').forEach(el => {
+        const path = el.dataset.kpi.split('.');
+        let v = data;
+        for (const p of path) v = v && v[p];
+        if (v != null) el.textContent = v;
+      });
+      document.querySelectorAll('[data-kpi-text]').forEach(el => {
+        const path = el.dataset.kpiText.split('.');
+        let v = data;
+        for (const p of path) v = v && v[p];
+        if (v != null) el.textContent = v;
+      });
+      const facts = document.getElementById('kpi-facts');
+      if (!facts) return;
+      const items = [
+        { n: data.programme.executive_workshop_attendees, es: 'asistentes taller ejecutivo', en: 'executive workshop attendees' },
+        { n: '≥' + data.kpis_pilot.attendance_rate_pct + '%', es: 'asistencia meta', en: 'attendance target' },
+        { n: '≥' + data.kpis_pilot.sandbox_commitments_min, es: 'compromisos sandbox', en: 'sandbox commitments' },
+        { n: data.programme.pilot_end_users_q1, es: 'usuarios finales piloto Q1', en: 'Q1 pilot end users' },
+        { n: data.programme.sandbox_days_min + '–' + data.programme.sandbox_days_max, es: 'días sandbox', en: 'sandbox days' },
+        { n: '≥' + data.kpis_pilot.satisfaction_min + '/' + data.kpis_pilot.satisfaction_scale, es: 'satisfacción facilitación', en: 'facilitation satisfaction' }
+      ];
+      facts.innerHTML = items.slice(0, 6).map(it => (
+        '<div class="fact"><span class="num">' + it.n + '</span><span class="lbl lang-es">' + it.es +
+        '</span><span class="lbl lang-en">' + it.en + '</span></div>'
+      )).join('');
+    }
+
+    document.getElementById('btn-lang-es').addEventListener('click', () => setLang('es'));
+    document.getElementById('btn-lang-en').addEventListener('click', () => setLang('en'));
+    document.getElementById('btn-room').addEventListener('click', () => setMode('room'));
+    document.getElementById('btn-reader').addEventListener('click', () => setMode('reader'));
+
+    document.addEventListener('keydown', e => {
+      if (!document.body.classList.contains('room-mode')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    });
+    window.addEventListener('resize', scaleStage);
+
+    const drawer = document.getElementById('srcDrawer');
+    const drawerText = document.getElementById('srcDrawerText');
+    document.querySelectorAll('.src-badge').forEach(btn => {
+      btn.addEventListener('click', () => {
+        drawerText.textContent = btn.dataset.src || '';
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      });
+    });
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('srcClose').addEventListener('click', closeDrawer);
+    document.getElementById('srcCloseEn').addEventListener('click', closeDrawer);
+
+    setLang(localStorage.getItem(LS_LANG) || 'es');
+    setMode(localStorage.getItem(LS_MODE) || 'room');
+    fetch('data/kpis.json').then(r => r.json()).then(bindKpis).catch(() => {
+      const emb = document.getElementById('kpi-embedded');
+      if (emb) bindKpis(JSON.parse(emb.textContent));
+    });
+
+    show(0);
+    scaleStage();
+  })();
+  </script>
+</body>
+</html>
