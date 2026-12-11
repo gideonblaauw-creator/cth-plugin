@@ -3,7 +3,11 @@
     "deck": "REIN Hubs · 2026 Year in Review",
     "live_source": "https://decks.cleantechhub.net/rein-yir-2026/",
     "extracted": "2026-12-11",
-    "direction": "CTH Auditable Living Dossier (Presentations Protocol Direction 1)"
+    "direction": "CTH Auditable Living Dossier (Presentations Protocol Direction 1)",
+    "drawer_link": {
+      "en": "Open live chapter",
+      "es": "Abrir capítulo en vivo"
+    }
   },
   "headline": {
     "hubs": {
@@ -13,17 +17,27 @@
       "label_es": "hubs universitarios en cinco países de Latinoamérica",
       "source_chapter": "Chapter 02 · Story / Chapter 03 · The network in numbers",
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#story",
-      "verification": "Five fully active university hubs: Colombia, Peru, Costa Rica, Guatemala, El Salvador."
+      "verification": "Five fully active university hubs: Colombia, Peru, Costa Rica, Guatemala, El Salvador.",
+      "sourceTitleEn": "Network hubs",
+      "sourceTitleEs": "Hubs de la red",
+      "source_chapter_es": "Capítulo 02 · Historia / Capítulo 03 · La red en cifras",
+      "sourceNoteEn": "Five fully active university hubs: Colombia, Peru, Costa Rica, Guatemala, El Salvador.",
+      "sourceNoteEs": "Cinco hubs universitarios plenamente activos: Colombia, Perú, Costa Rica, Guatemala y El Salvador."
     },
     "participants_since_2019": {
       "value": 1400,
-      "display": "~1,400",
+      "display": "1,400",
       "raw_total": 1440,
       "label_en": "programme participants since 2019",
       "label_es": "participantes en programas desde 2019",
       "source_chapter": "Chapter 03 · Participants since 2019 / How to read the numbers",
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#data",
-      "verification": "1,112 Climathon attendees + 233 ClimateLaunchpad teams + 95 ClimAccelerator teams = 1,440 mixed units, shown as about 1,400."
+      "verification": "1,112 Climathon attendees + 233 ClimateLaunchpad teams + 95 ClimAccelerator teams = 1,440 mixed units, shown as about 1,400.",
+      "sourceTitleEn": "Programme participants since 2019",
+      "sourceTitleEs": "Participantes en programas desde 2019",
+      "source_chapter_es": "Capítulo 03 · Participantes desde 2019 / Cómo leer las cifras",
+      "sourceNoteEn": "1,112 Climathon attendees + 233 ClimateLaunchpad teams + 95 ClimAccelerator teams = 1,440 mixed units, shown as about 1,400.",
+      "sourceNoteEs": "1.112 asistentes a Climathon + 233 equipos ClimateLaunchpad + 95 equipos ClimAccelerator = 1.440 unidades mixtas, mostrado como unas 1.400."
     },
     "capital_mobilised_usd_m": {
       "value": 42.2,
@@ -35,7 +49,12 @@
       "period": "2021–2026",
       "source_chapter": "Chapter 03 · Capital / How to read the numbers",
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#capital",
-      "verification": "US$42,210,151 across 23 deals and facilities at 13 ventures. FIBRA fact sheet v3f, 26 Nov 2026."
+      "verification": "US$42,210,151 across 23 deals and facilities at 13 ventures. FIBRA fact sheet v3f, 26 Nov 2026.",
+      "sourceTitleEn": "Capital mobilised",
+      "sourceTitleEs": "Capital movilizado",
+      "source_chapter_es": "Capítulo 03 · Capital / Cómo leer las cifras",
+      "sourceNoteEn": "US$42,210,151 across 23 deals and facilities at 13 ventures. FIBRA fact sheet v3f, 26 Nov 2026.",
+      "sourceNoteEs": "US$42.210.151 en 23 operaciones e instalaciones en 13 ventures. FIBRA fact sheet v3f, 26 nov 2026."
     },
     "deals": {
       "value": 23,
@@ -44,11 +63,16 @@
       "label_es": "operaciones, 2021–2026",
       "source_chapter": "Chapter 03 · Deals, jobs and climate",
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#impact",
-      "verification": "21 public deals plus 2 cleared Teclogi facilities in the deal register."
+      "verification": "21 public deals plus 2 cleared Teclogi facilities in the deal register.",
+      "sourceTitleEn": "Venture deals",
+      "sourceTitleEs": "Operaciones de ventures",
+      "source_chapter_es": "Capítulo 03 · Operaciones, empleos y clima",
+      "sourceNoteEn": "21 public deals plus 2 cleared Teclogi facilities in the deal register.",
+      "sourceNoteEs": "21 operaciones públicas más 2 instalaciones Teclogi registradas."
     },
     "green_jobs": {
       "value": 1000,
-      "display": "~1,000",
+      "display": "1,000",
       "central_estimate": 1026,
       "range_low": 809,
       "range_high": 1388,
@@ -56,7 +80,12 @@
       "label_es": "empleos verdes creados por ventures de la red",
       "source_chapter": "Chapter 03 · Deals, jobs and climate / How to read the numbers",
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#impact",
-      "verification": "Estimated from public company data, filings and venture register."
+      "verification": "Estimated from public company data, filings and venture register.",
+      "sourceTitleEn": "Green jobs",
+      "sourceTitleEs": "Empleos verdes",
+      "source_chapter_es": "Capítulo 03 · Operaciones, empleos y clima / Cómo leer las cifras",
+      "sourceNoteEn": "Estimated from public company data, filings and venture register.",
+      "sourceNoteEs": "Estimado con datos públicos, filings y registro de ventures."
     },
     "co2e_avoidable_mt": {
       "value": 4.3,
@@ -71,7 +100,12 @@
       "label_es": "t CO₂e evitables en la vida útil de activos",
       "source_chapter": "Chapter 03 · Climate impact / How to read the numbers",
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#impact",
-      "verification": "Modelled projection over lifetime of deployed assets; not audited measurement."
+      "verification": "Modelled projection over lifetime of deployed assets; not audited measurement.",
+      "sourceTitleEn": "Climate impact (CO₂e)",
+      "sourceTitleEs": "Impacto climático (CO₂e)",
+      "source_chapter_es": "Capítulo 03 · Impacto climático / Cómo leer las cifras",
+      "sourceNoteEn": "Modelled projection over lifetime of deployed assets; not audited measurement.",
+      "sourceNoteEs": "Proyección modelada sobre la vida útil de activos desplegados; no es medición auditada."
     }
   },
   "capital_breakdown": [
@@ -126,9 +160,22 @@
       "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#programme-year"
     },
     "cohort_years": [
-      { "year": 2024, "ventures": 67, "full_cohort_countries": 3 },
-      { "year": 2025, "ventures": 101, "full_cohort_countries": 5 },
-      { "year": 2026, "ventures": 58, "full_cohort_countries": 5, "note": "incubation only" }
+      {
+        "year": 2024,
+        "ventures": 67,
+        "full_cohort_countries": 3
+      },
+      {
+        "year": 2025,
+        "ventures": 101,
+        "full_cohort_countries": 5
+      },
+      {
+        "year": 2026,
+        "ventures": 58,
+        "full_cohort_countries": 5,
+        "note": "incubation only"
+      }
     ],
     "climaccelerator_2025": {
       "selected": 18,
@@ -138,19 +185,51 @@
     }
   },
   "since_2019": {
-    "climathon_people": { "value": 1112, "display": "1,112" },
-    "clp_teams": { "value": 233, "display": "233" },
-    "climacc_teams": { "value": 95, "display": "95" },
-    "total_selected": { "value": 1440, "display": "1,440" },
+    "climathon_people": {
+      "value": 1112,
+      "display": "1,112"
+    },
+    "clp_teams": {
+      "value": 233,
+      "display": "233"
+    },
+    "climacc_teams": {
+      "value": 95,
+      "display": "95"
+    },
+    "total_selected": {
+      "value": 1440,
+      "display": "1,440"
+    },
     "source_chapter": "Chapter 03 · Participants since 2019",
     "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#since-2019"
   },
   "co2_top_contributors": [
-    { "venture": "Novatio", "display": "1.19M t", "share": 1 },
-    { "venture": "SunCompany", "display": "769k t", "share": 0.646 },
-    { "venture": "Ci Hábitat", "display": "188k t", "share": 0.158 },
-    { "venture": "BNS", "display": "113k t", "share": 0.095 },
-    { "venture": "Ciclorgánicos", "display": "68k t", "share": 0.057 }
+    {
+      "venture": "Novatio",
+      "display": "1.19M t",
+      "share": 1
+    },
+    {
+      "venture": "SunCompany",
+      "display": "769k t",
+      "share": 0.646
+    },
+    {
+      "venture": "Ci Hábitat",
+      "display": "188k t",
+      "share": 0.158
+    },
+    {
+      "venture": "BNS",
+      "display": "113k t",
+      "share": 0.095
+    },
+    {
+      "venture": "Ciclorgánicos",
+      "display": "68k t",
+      "share": 0.057
+    }
   ],
   "hubs": [
     {
@@ -162,7 +241,11 @@
       "lon": -74.072,
       "ventures_2026": 26,
       "clp_applications_2026": 80,
-      "hero_stat": { "value": 26, "display": "26", "metric": "ventures_2026" },
+      "hero_stat": {
+        "value": 26,
+        "display": "26",
+        "metric": "ventures_2026"
+      },
       "story_title_en": "The biggest cohort of the year",
       "story_title_es": "La cohorte más grande del año",
       "story_body_en": "Colombia holds 26 of the 58 ventures in the network's 2026 incubation portfolio.",
@@ -170,7 +253,12 @@
       "caption_en": "REIN Hub Colombia · entrepreneurship marathon on campus",
       "caption_es": "REIN Hub Colombia · maratón de emprendimiento en campus",
       "source_chapter": "Chapter 04 · Hub spotlight — Colombia",
-      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#colombia"
+      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#colombia",
+      "sourceTitleEn": "Colombia hub spotlight",
+      "sourceTitleEs": "Foco hub Colombia",
+      "source_chapter_es": "Capítulo 04 · Foco en hub",
+      "sourceNoteEn": "Colombia holds 26 of the 58 ventures in the network's 2026 incubation portfolio.",
+      "sourceNoteEs": "Colombia concentra 26 de las 58 ventures del portafolio de incubación 2026 de la red."
     },
     {
       "id": "peru",
@@ -181,7 +269,11 @@
       "lon": -77.042,
       "ventures_2026": 11,
       "clp_applications_2026": 94,
-      "hero_stat": { "value": 94, "display": "94", "metric": "clp_applications_2026" },
+      "hero_stat": {
+        "value": 94,
+        "display": "94",
+        "metric": "clp_applications_2026"
+      },
       "story_title_en": "The busiest call of the year",
       "story_title_es": "La convocatoria más activa del año",
       "story_body_en": "Peru drew 94 of the 313 documented ClimateLaunchpad 2026 applications across the network.",
@@ -189,7 +281,12 @@
       "caption_en": "REIN Hub Peru · Emprende UP",
       "caption_es": "REIN Hub Perú · Emprende UP",
       "source_chapter": "Chapter 05 · Hub spotlight — Peru",
-      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#peru"
+      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#peru",
+      "sourceTitleEn": "Peru hub spotlight",
+      "sourceTitleEs": "Foco hub Perú",
+      "source_chapter_es": "Capítulo 05 · Foco en hub",
+      "sourceNoteEn": "Peru drew 94 of the 313 documented ClimateLaunchpad 2026 applications across the network.",
+      "sourceNoteEs": "Perú registró 94 de las 313 postulaciones documentadas a ClimateLaunchpad 2026 en la red."
     },
     {
       "id": "costa-rica",
@@ -200,7 +297,11 @@
       "lon": -84.091,
       "ventures_2026": 7,
       "clp_applications_2026": 64,
-      "hero_stat": { "value": 64, "display": "64", "metric": "clp_applications_2026" },
+      "hero_stat": {
+        "value": 64,
+        "display": "64",
+        "metric": "clp_applications_2026"
+      },
       "story_title_en": "Three stages, one hub",
       "story_title_es": "Tres etapas, un hub",
       "story_body_en": "Each REIN hub can take climate founders from a first idea to a growing company: Climathon, ClimateLaunchpad, ClimAccelerator.",
@@ -208,7 +309,12 @@
       "caption_en": "REIN Hub Costa Rica",
       "caption_es": "REIN Hub Costa Rica",
       "source_chapter": "Chapter 06 · Hub spotlight — Costa Rica",
-      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#costa-rica"
+      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#costa-rica",
+      "sourceTitleEn": "Costa Rica hub spotlight",
+      "sourceTitleEs": "Foco hub Costa Rica",
+      "source_chapter_es": "Capítulo 06 · Foco en hub",
+      "sourceNoteEn": "Each REIN hub can take climate founders from a first idea to a growing company: Climathon, ClimateLaunchpad, ClimAccelerator.",
+      "sourceNoteEs": "Cada hub REIN acompaña a fundadores climáticos de la idea inicial a una empresa en crecimiento: Climathon, ClimateLaunchpad, ClimAccelerator."
     },
     {
       "id": "guatemala",
@@ -219,7 +325,11 @@
       "lon": -90.507,
       "ventures_2026": 10,
       "clp_applications_2026": 32,
-      "hero_stat": { "value": 10, "display": "10", "metric": "ventures_2026" },
+      "hero_stat": {
+        "value": 10,
+        "display": "10",
+        "metric": "ventures_2026"
+      },
       "story_title_en": "A regional winner from Guatemala",
       "story_title_es": "Una ganadora regional desde Guatemala",
       "story_body_en": "A venture from the Guatemala hub took first place among the region's finalists this year. Piña & Kakaw — Winner, REIN Central America Mini-final.",
@@ -227,7 +337,12 @@
       "caption_en": "REIN Hub Guatemala · Landívar Innovation Lab",
       "caption_es": "REIN Hub Guatemala · Landívar Innovation Lab",
       "source_chapter": "Chapter 07 · Hub spotlight — Guatemala",
-      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#guatemala"
+      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#guatemala",
+      "sourceTitleEn": "Guatemala hub spotlight",
+      "sourceTitleEs": "Foco hub Guatemala",
+      "source_chapter_es": "Capítulo 07 · Foco en hub",
+      "sourceNoteEn": "A venture from the Guatemala hub took first place among the region's finalists this year. Piña & Kakaw — Winner, REIN Central America Mini-final.",
+      "sourceNoteEs": "Una venture del hub de Guatemala ocupó el primer lugar entre las finalistas regionales este año. Piña & Kakaw — Ganadora, Mini-final REIN Centroamérica."
     },
     {
       "id": "el-salvador",
@@ -238,7 +353,11 @@
       "lon": -89.218,
       "ventures_2026": 4,
       "clp_applications_2026": 43,
-      "hero_stat": { "value": 43, "display": "43", "metric": "clp_applications_2026" },
+      "hero_stat": {
+        "value": 43,
+        "display": "43",
+        "metric": "clp_applications_2026"
+      },
       "story_title_en": "Every hub, a full cohort",
       "story_title_es": "Cada hub, cohorte completa",
       "story_body_en": "In 2025 and 2026 all five hub countries, El Salvador included, ran a full incubation cohort. In 2024 it was three.",
@@ -246,7 +365,12 @@
       "caption_en": "REIN Hub El Salvador · university campus",
       "caption_es": "REIN Hub El Salvador · campus universitario",
       "source_chapter": "Chapter 08 · Hub spotlight — El Salvador",
-      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#el-salvador"
+      "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#el-salvador",
+      "sourceTitleEn": "El Salvador hub spotlight",
+      "sourceTitleEs": "Foco hub El Salvador",
+      "source_chapter_es": "Capítulo 08 · Foco en hub",
+      "sourceNoteEn": "In 2025 and 2026 all five hub countries, El Salvador included, ran a full incubation cohort. In 2024 it was three.",
+      "sourceNoteEs": "En 2025 y 2026 los cinco países con hub, incluido El Salvador, ejecutaron cohorte completa de incubación. En 2024 fueron tres."
     }
   ],
   "close_2027": {
@@ -256,7 +380,12 @@
     "body_en": "We want the programme to continue in 2027 (from March to September) which we can do with US$50,000 in support. The ultimate objective is to expand the number of hubs, enter new regions (like Africa and the Middle East) and create focused tracks like FIBRA, which would focus on sustainable fashion innovation.",
     "body_es": "Queremos que el programa continúe en 2027 (de marzo a septiembre), lo cual podemos hacer con US$50,000 de apoyo. El objetivo final es ampliar el número de hubs, entrar en nuevas regiones (como África y Medio Oriente) y crear rutas enfocadas como FIBRA, dedicada a la innovación en moda sostenible.",
     "source_chapter": "Chapter 09 · What comes next",
-    "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#next"
+    "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#next",
+    "sourceTitleEn": "What comes next — 2027",
+    "sourceTitleEs": "Qué sigue — 2027",
+    "source_chapter_es": "Capítulo 09 · Qué sigue",
+    "sourceNoteEn": "We want the programme to continue in 2027 (from March to September) which we can do with US$50,000 in support. The ultimate objective is to expand the number of hubs, enter new regions (like Africa and the Middle East) and create focused tracks like FIBRA, which would focus on sustainable fashion innovation.",
+    "sourceNoteEs": "Queremos que el programa continúe en 2027 (de marzo a septiembre), lo cual podemos hacer con US$50,000 de apoyo. El objetivo final es ampliar el número de hubs, entrar en nuevas regiones (como África y Medio Oriente) y crear rutas enfocadas como FIBRA, dedicada a la innovación en moda sostenible."
   },
   "about_rein": {
     "acronym_en": "REIN stands for Resilience, Entrepreneurship, Innovation & Nature.",
@@ -272,34 +401,134 @@
       "La meta de REIN es construir un futuro resiliente mediante una red conectada de hubs de innovación y emprendimiento ambiental en el mundo."
     ],
     "source_chapter": "Chapter 01 · What is REIN?",
-    "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#about"
+    "source_url": "https://decks.cleantechhub.net/rein-yir-2026/#about",
+    "sourceTitleEn": "What is REIN?",
+    "sourceTitleEs": "¿Qué es REIN?",
+    "source_chapter_es": "Capítulo 01 · ¿Qué es REIN?",
+    "sourceNoteEn": "What began as a U.S. Department of State pilot to expand the pipeline of clean technology and green startups has evolved into REIN, a permanent, multilateral platform managed by PVBLIC Foundation in partnership with CleantechHUB, expanding the model into new countries and regions. REIN currently operates five fully active university hubs in Colombia, Peru, Costa Rica, Guatemala and El Salvador, turning environmental challenges into investment-ready opportunities across the bio-economy, renewable energy, circular economy, AI, data and agriculture. REIN’s goal is to build a resilient future through a connected network of environmental innovation and entrepreneurship hubs around the world.",
+    "sourceNoteEs": "Lo que comenzó como un piloto del Departamento de Estado de EE. UU. para ampliar el pipeline de startups cleantech y verdes evolucionó hacia REIN, una plataforma multilateral permanente gestionada por PVBLIC Foundation en alianza con CleantechHUB, expandiendo el modelo a nuevos países y regiones. REIN opera hoy cinco hubs universitarios plenamente activos en Colombia, Perú, Costa Rica, Guatemala y El Salvador, convirtiendo retos ambientales en oportunidades listas para inversión en bioeconomía, energía renovable, economía circular, IA, datos y agricultura. La meta de REIN es construir un futuro resiliente mediante una red conectada de hubs de innovación y emprendimiento ambiental en el mundo."
   },
   "copy": {
-    "network_eyebrow": { "en": "Chapter 03 · The network in numbers", "es": "Capítulo 03 · La red en cifras" },
-    "network_h2": { "en": "Five hubs. One climate venture network.", "es": "Cinco hubs. Una red de ventures climáticas." },
-    "capital_eyebrow": { "en": "Chapter 03 · Capital", "es": "Capítulo 03 · Capital" },
-    "capital_h2": { "en": "US$42.2M mobilised across 23 deals, 2021–2026", "es": "US$42,2M movilizados en 23 operaciones, 2021–2026" },
-    "capital_lede": { "en": "23 deals and facilities at 13 ventures. The three largest publicly reported lines are shown against the total.", "es": "23 operaciones e instalaciones en 13 ventures. Las tres líneas públicas más grandes se muestran frente al total." },
-    "capital_note": { "en": "Sum of publicly reported equity, debt, grants and prizes (FIBRA fact sheet v3f, 26 Nov 2026).", "es": "Suma de equity, deuda, grants y premios reportados públicamente (FIBRA fact sheet v3f, 26 nov 2026)." },
-    "prog_eyebrow": { "en": "Chapter 03 · The 2026 programme year", "es": "Capítulo 03 · El año de programas 2026" },
-    "prog_h2": { "en": "What ran in 2026, hub by hub", "es": "Qué corrió en 2026, hub por hub" },
-    "prog_lede": { "en": "Every hub country ran an incubation cohort. Selected 2026 ClimateLaunchpad teams are still in progress; no 2026 Climathon is in the register yet.", "es": "Cada país con hub ejecutó cohorte de incubación. Los equipos seleccionados de ClimateLaunchpad 2026 siguen en curso; aún no hay Climathon 2026 en el registro." },
-    "prog_v_label": { "en": "ventures in the 2026 incubation portfolio", "es": "ventures en el portafolio de incubación 2026" },
-    "prog_a_label": { "en": "ClimateLaunchpad 2026 applications documented", "es": "postulaciones documentadas a ClimateLaunchpad 2026" },
-    "grid_eyebrow": { "en": "Chapter 04–08 · Hub spotlights", "es": "Capítulo 04–08 · Focos en hubs" },
-    "grid_h2": { "en": "Wide kinetic hub grid", "es": "Grid cinético amplio de hubs" },
-    "impact_eyebrow": { "en": "Chapter 03 · Deals, jobs and climate", "es": "Capítulo 03 · Operaciones, empleos y clima" },
-    "impact_h2": { "en": "Every deal is a venture scaling up", "es": "Cada operación es una venture escalando" },
-    "impact_d": { "en": "deals closed, 2021–2026", "es": "operaciones cerradas, 2021–2026" },
-    "impact_j": { "en": "green jobs · central 1,026 (809–1,388)", "es": "empleos verdes · central 1.026 (809–1.388)" },
-    "impact_c": { "en": "CO₂e · central 2.6M t · ~125k t/yr run-rate", "es": "CO₂e · central 2,6M t · ~125k t/año" },
-    "since_eyebrow": { "en": "Chapter 03 · Participants since 2019", "es": "Capítulo 03 · Participantes desde 2019" },
-    "since_h2": { "en": "About 1,400 people and teams selected since 2019", "es": "Unas 1.400 personas y equipos seleccionados desde 2019" },
-    "since_p": { "en": "Climathon people", "es": "Personas en Climathon" },
-    "since_clp": { "en": "ClimateLaunchpad teams", "es": "Equipos ClimateLaunchpad" },
-    "since_acc": { "en": "ClimAccelerator teams", "es": "Equipos ClimAccelerator" },
-    "since_mix": { "en": "shown as ~1,400 (mixed units)", "es": "mostrado como ~1.400 (unidades mixtas)" },
-    "close_h2": { "en": "Keep the network running in 2027", "es": "Mantener la red activa en 2027" }
+    "network_eyebrow": {
+      "en": "Chapter 03 · The network in numbers",
+      "es": "Capítulo 03 · La red en cifras"
+    },
+    "network_h2": {
+      "en": "Five hubs. One climate venture network.",
+      "es": "Cinco hubs. Una red de ventures climáticas."
+    },
+    "capital_eyebrow": {
+      "en": "Chapter 03 · Capital",
+      "es": "Capítulo 03 · Capital"
+    },
+    "capital_h2": {
+      "en": "US$42.2M mobilised across 23 deals, 2021–2026",
+      "es": "US$42,2M movilizados en 23 operaciones, 2021–2026"
+    },
+    "capital_lede": {
+      "en": "23 deals and facilities at 13 ventures. The three largest publicly reported lines are shown against the total.",
+      "es": "23 operaciones e instalaciones en 13 ventures. Las tres líneas públicas más grandes se muestran frente al total."
+    },
+    "capital_note": {
+      "en": "Sum of publicly reported equity, debt, grants and prizes (FIBRA fact sheet v3f, 26 Nov 2026).",
+      "es": "Suma de equity, deuda, grants y premios reportados públicamente (FIBRA fact sheet v3f, 26 nov 2026)."
+    },
+    "prog_eyebrow": {
+      "en": "Chapter 03 · The 2026 programme year",
+      "es": "Capítulo 03 · El año de programas 2026"
+    },
+    "prog_h2": {
+      "en": "What ran in 2026, hub by hub",
+      "es": "Qué corrió en 2026, hub por hub"
+    },
+    "prog_lede": {
+      "en": "Every hub country ran an incubation cohort. Selected 2026 ClimateLaunchpad teams are still in progress; no 2026 Climathon is in the register yet.",
+      "es": "Cada país con hub ejecutó cohorte de incubación. Los equipos seleccionados de ClimateLaunchpad 2026 siguen en curso; aún no hay Climathon 2026 en el registro."
+    },
+    "prog_v_label": {
+      "en": "ventures in the 2026 incubation portfolio",
+      "es": "ventures en el portafolio de incubación 2026"
+    },
+    "prog_a_label": {
+      "en": "ClimateLaunchpad 2026 applications documented",
+      "es": "postulaciones documentadas a ClimateLaunchpad 2026"
+    },
+    "grid_eyebrow": {
+      "en": "Chapter 04–08 · Hub spotlights",
+      "es": "Capítulo 04–08 · Focos en hubs"
+    },
+    "grid_h2": {
+      "en": "Wide kinetic hub grid",
+      "es": "Grid cinético amplio de hubs"
+    },
+    "impact_eyebrow": {
+      "en": "Chapter 03 · Deals, jobs and climate",
+      "es": "Capítulo 03 · Operaciones, empleos y clima"
+    },
+    "impact_h2": {
+      "en": "Every deal is a venture scaling up",
+      "es": "Cada operación es una venture escalando"
+    },
+    "impact_d": {
+      "en": "deals closed, 2021–2026",
+      "es": "operaciones cerradas, 2021–2026"
+    },
+    "impact_j": {
+      "en": "green jobs · central 1,026 (809–1,388)",
+      "es": "empleos verdes · central 1.026 (809–1.388)"
+    },
+    "impact_c": {
+      "en": "CO₂e · central 2.6M t · ~125k t/yr run-rate",
+      "es": "CO₂e · central 2,6M t · ~125k t/año"
+    },
+    "since_eyebrow": {
+      "en": "Chapter 03 · Participants since 2019",
+      "es": "Capítulo 03 · Participantes desde 2019"
+    },
+    "since_h2": {
+      "en": "About 1,400 people and teams selected since 2019",
+      "es": "Unas 1.400 personas y equipos seleccionados desde 2019"
+    },
+    "since_p": {
+      "en": "Climathon people",
+      "es": "Personas en Climathon"
+    },
+    "since_clp": {
+      "en": "ClimateLaunchpad teams",
+      "es": "Equipos ClimateLaunchpad"
+    },
+    "since_acc": {
+      "en": "ClimAccelerator teams",
+      "es": "Equipos ClimAccelerator"
+    },
+    "since_mix": {
+      "en": "shown as ~1,400 (mixed units)",
+      "es": "mostrado como ~1.400 (unidades mixtas)"
+    },
+    "close_h2": {
+      "en": "Keep the network running in 2027",
+      "es": "Mantener la red activa en 2027"
+    },
+    "roadmap_title": {
+      "en": "2027 programme roadmap",
+      "es": "Hoja de ruta del programa 2027"
+    },
+    "roadmap_item1": {
+      "en": "March–September 2027",
+      "es": "Marzo–septiembre de 2027"
+    },
+    "roadmap_item2": {
+      "en": "New regions: Africa & Middle East",
+      "es": "Nuevas regiones: África y Medio Oriente"
+    },
+    "roadmap_item3": {
+      "en": "Focused tracks: FIBRA (sustainable fashion innovation)",
+      "es": "Rutas enfocadas: FIBRA (innovación en moda sostenible)"
+    },
+    "roadmap_support": {
+      "en": "Continue with US$50,000 in programme support",
+      "es": "Continuar con US$50.000 de apoyo al programa"
+    }
   },
   "cover": {
     "title_en": "REIN Hubs 2026, wrapped.",

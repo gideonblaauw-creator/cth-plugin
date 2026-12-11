@@ -102,8 +102,20 @@ try {
   const order2 = await page.$$eval(".hub-flip-card h4", (els) => els.map((e) => e.textContent));
   if (JSON.stringify(order1) === JSON.stringify(order2)) errors.push("FLIP grid order unchanged");
 
+  await page.evaluate(() => document.getElementById("source-drawer")?.classList.remove("open"));
   await page.click('[data-action="lang"]');
   await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector('.src-chip[data-source="headline.capital_mobilised_usd_m"]')?.click());
+  await page.waitForTimeout(250);
+  const drawerEs = await page.textContent("#drawer-title");
+  const drawerEn = await page.textContent("#drawer-chapter");
+  const drawerNote = await page.textContent("#drawer-verify");
+  if (/Capital mobilised|Chapter 03 · Capital/i.test(`${drawerEs} ${drawerEn} ${drawerNote}`)) {
+    errors.push("source drawer English leak in ES mode");
+  }
+  const subEs = await page.textContent("#brand-subtitle");
+  if (!/Dirección 1 · Dossier Auditable/i.test(subEs || "")) errors.push("brand subtitle not translated to ES");
+
   const mixed = await page.evaluate(() => {
     const slides = [...document.querySelectorAll(".slide-inner")].map((el) => el.innerText).join("\n");
     const hasEnglish = /Five university hubs|Chapter 03 · Capital|The biggest cohort/i.test(slides);

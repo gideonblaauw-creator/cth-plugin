@@ -12,6 +12,7 @@ let DATA = null;
 let lang = localStorage.getItem("rein-d1-lang") === "es" ? "es" : "en";
 let slideIndex = 0;
 let globeApi = null;
+let lastSourceId = null;
 
 const SOURCE_INDEX = new Map();
 
@@ -37,8 +38,13 @@ function registerSources() {
   SOURCE_INDEX.set("about_rein", DATA.about_rein);
   SOURCE_INDEX.set("capital", {
     source_chapter: "Chapter 03 · Capital",
+    source_chapter_es: "Capítulo 03 · Capital",
+    sourceTitleEn: "Capital mobilised",
+    sourceTitleEs: "Capital movilizado",
     source_url: "https://decks.cleantechhub.net/rein-yir-2026/#capital",
-    verification: DATA.capital_breakdown[0]?.display + " total — FIBRA fact sheet v3f, 26 Nov 2026.",
+    sourceNoteEn: `${DATA.capital_breakdown[0]?.display} total — FIBRA fact sheet v3f, 26 Nov 2026.`,
+    sourceNoteEs:
+      "Total US$42,2M — suma de equity, deuda, grants y premios reportados públicamente. FIBRA fact sheet v3f, 26 nov 2026.",
   });
 }
 
@@ -46,17 +52,20 @@ function openDrawer(sourceId) {
   const row = SOURCE_INDEX.get(sourceId);
   if (!row) return;
   const drawer = $("#source-drawer");
-  const title = row.country_en
-    ? lang === "es"
-      ? row.country_es
-      : row.country_en
-    : row.source_chapter || "Source";
+  const es = lang === "es";
+  const title = es
+    ? row.sourceTitleEs || row.country_es || row.source_chapter_es || row.source_chapter || "Fuente"
+    : row.sourceTitleEn || row.country_en || row.source_chapter || "Source";
   $("#drawer-title").textContent = title;
-  $("#drawer-chapter").textContent = row.source_chapter || "";
-  $("#drawer-verify").textContent = row.verification || row.story_body_en || "";
+  $("#drawer-chapter").textContent = es
+    ? row.source_chapter_es || row.source_chapter || ""
+    : row.source_chapter || "";
+  $("#drawer-verify").textContent = es
+    ? row.sourceNoteEs || row.verification_es || row.story_body_es || row.verification || ""
+    : row.sourceNoteEn || row.verification || row.story_body_en || "";
   const link = $("#drawer-link");
   link.href = row.source_url || DATA.meta.live_source;
-  link.textContent = row.source_url || DATA.meta.live_source;
+  link.textContent = DATA.meta.drawer_link?.[lang] || (es ? "Abrir capítulo en vivo" : "Open live chapter");
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => {
@@ -96,7 +105,9 @@ function formatKpi(el) {
       minimumFractionDigits: dec,
       maximumFractionDigits: dec,
     });
-  } else el.textContent = val;
+  } else {
+    el.textContent = String(val).replace(/^~+/, "");
+  }
 }
 
 function hydrateKpis() {
@@ -139,6 +150,8 @@ function applyI18n() {
   $$(".flip-toolbar button").forEach((btn, i) => {
     if (c.flip[i]) btn.textContent = c.flip[i];
   });
+  const sub = $("#brand-subtitle");
+  if (sub) sub.textContent = c.subtitle;
   hydrateKpis();
   updateDossier(DATA.hubs.find((h) => h.id === $(".story-rail button[aria-current='true']")?.dataset.hub) || DATA.hubs[0]);
 }
@@ -184,15 +197,21 @@ function updateDossier(hub) {
   chip.dataset.source = `hub.${hub.id}`;
 }
 
+let renderGlobeFallback = null;
+
 function initStoryMap() {
   const host = $("#globe-host");
-  if (forceFallback) {
-    host.classList.add("is-fallback");
-    host.insertAdjacentHTML("beforeend", buildGlobeFallbackSvg(DATA.hubs));
+  renderGlobeFallback = (active) => {
+    const prev = host.querySelector(".globe-fallback-svg");
+    prev?.remove();
+    host.insertAdjacentHTML("beforeend", buildGlobeFallbackSvg(DATA.hubs, active));
     host.querySelectorAll("[data-hub]").forEach((node) => {
-      node.style.cursor = "pointer";
       node.addEventListener("click", () => selectRail(node.dataset.hub));
     });
+  };
+  if (forceFallback) {
+    host.classList.add("is-fallback");
+    renderGlobeFallback(DATA.hubs[0].id);
   } else {
     try {
       globeApi = initGlobe(host, DATA.hubs, {
@@ -201,7 +220,7 @@ function initStoryMap() {
       });
     } catch {
       host.classList.add("is-fallback");
-      host.insertAdjacentHTML("beforeend", buildGlobeFallbackSvg(DATA.hubs));
+      renderGlobeFallback(DATA.hubs[0].id);
     }
   }
   $$(".story-rail button").forEach((btn) => {
@@ -217,6 +236,7 @@ function selectRail(id, spin = true) {
   const hub = DATA.hubs.find((h) => h.id === id);
   updateDossier(hub);
   if (spin && globeApi) globeApi.selectHub(id, false);
+  if (renderGlobeFallback) renderGlobeFallback(id);
 }
 
 let flipResort = null;
@@ -225,14 +245,26 @@ const CHROME = {
   en: {
     room: "Room",
     reader: "Reader",
+    subtitle: "Direction 1 · Auditable Living Dossier",
     chapters: ["01 Cover", "02 About", "03 Network", "04 Capital", "05 Programmes", "06 Globe", "07 Hubs grid", "08 Impact", "09 Since 2019", "10 2027"],
     flip: ["By ventures", "By CLP reach", "By country"],
+    flipSub: {
+      clp: "CLP apps",
+      ventures: "Ventures",
+      countryLine: (v, c) => `${v} ventures · ${c} CLP apps`,
+    },
   },
   es: {
     room: "Sala",
     reader: "Lectura",
+    subtitle: "Dirección 1 · Dossier Auditable",
     chapters: ["01 Portada", "02 Sobre REIN", "03 Red", "04 Capital", "05 Programas", "06 Globo", "07 Grid hubs", "08 Impacto", "09 Desde 2019", "10 2027"],
     flip: ["Por ventures", "Por alcance CLP", "Por país"],
+    flipSub: {
+      clp: "Postulaciones CLP",
+      ventures: "Ventures",
+      countryLine: (v, c) => `${v} ventures · ${c} postulaciones CLP`,
+    },
   },
 };
 
@@ -271,12 +303,21 @@ function initFlipGrid() {
       label_en: "By country A→Z",
       label_es: "Por país A→Z",
       sort: (a, b) => a.dataset.country.localeCompare(b.dataset.country),
-      metric: (c) => c.dataset.country,
-      sub: (c) => `${c.dataset.ventures}v · ${c.dataset.clp} apps`,
+      metric: (c) => c.dataset.ventures,
+      subKey: "country",
     },
   };
 
   let viewKey = "ventures";
+
+  function flipSubText(viewKey, card) {
+    const c = CHROME[lang].flipSub;
+    const v = card.dataset.ventures;
+    const clp = card.dataset.clp;
+    if (viewKey === "ventures") return `${c.clp}: ${clp}`;
+    if (viewKey === "reach") return `${c.ventures}: ${v}`;
+    return c.countryLine(v, clp);
+  }
 
   function flipSort() {
     const view = views[viewKey];
@@ -286,7 +327,7 @@ function initFlipGrid() {
     items.forEach((el) => {
       grid.appendChild(el);
       el.querySelector("[data-metric]").textContent = view.metric(el);
-      el.querySelector("[data-sub]").textContent = view.sub(el);
+      el.querySelector("[data-sub]").textContent = flipSubText(viewKey, el);
       el.querySelector("h4").textContent = lang === "es"
         ? DATA.hubs.find((h) => h.id === el.dataset.id).country_es
         : el.dataset.country;

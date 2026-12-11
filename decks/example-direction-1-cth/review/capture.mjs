@@ -68,7 +68,7 @@ const composites = tileBufs.map((buf, i) => ({
 }));
 await sheet.composite(composites).png({ compressionLevel: 5 }).toFile(path.join(REVIEW, "contact-sheet.png"));
 
-const page2 = await browser.newPage({ viewport: { width: 960, height: 540 } });
+const page2 = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 const shots = async (label, fn) => {
   const p = path.join(REVIEW, `_${label}.png`);
   await fn(page2);
@@ -108,7 +108,7 @@ const collagePieces = ["_globe.png", "_flip.png", "_drawer.png", "_es.png"].map(
   path.join(REVIEW, f)
 );
 const half = await Promise.all(
-  collagePieces.map((f) => sharp(f).resize(960, 540).toBuffer())
+  collagePieces.map((f) => sharp(f).resize(960, 540, { fit: "cover" }).toBuffer())
 );
 await sharp({
   create: { width: 1920, height: 1080, channels: 3, background: "#0B2545" },
