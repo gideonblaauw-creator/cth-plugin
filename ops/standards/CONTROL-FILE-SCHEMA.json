@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cth-harness/control-file/v1.1",
+  "title": "CTH Harness asset control file (asset.control.json)",
+  "description": "v1 (8 Dec 2026) baseline + v1.1 (11 Dec 2026, OPS-AT26 G5): batch_id, fix_round, validation_contract, and documented max-2 automated fix rounds with drop-before-HITL when round-2 validation still fails.",
+  "type": "object",
+  "required": [
+    "control_version",
+    "asset",
+    "target",
+    "brand",
+    "maker",
+    "checks",
+    "timestamps",
+    "status"
+  ],
+  "properties": {
+    "control_version": {
+      "enum": ["1", "1.1"],
+      "description": "1 = original 8 Dec 2026. 1.1 adds G5 batch/fix-loop fields (recommended for all new asset runs from Ops v6 cutover)."
+    },
+    "batch_id": {
+      "type": ["string", "null"],
+      "description": "G5: nightly batch id shared with run file. Null or omitted on legacy single-row controls."
+    },
+    "fix_round": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "description": "G5: automated maker/checker fix round for this asset. Max 2 rounds per run_id per night."
+    },
+    "validation_contract": {
+      "type": "array",
+      "description": "G5: behavioral/deterministic assertions agreed before maker work (Factory milestone / Uber CodeCourt). Checker sets result before human HITL.",
+      "items": {
+        "type": "object",
+        "required": ["assertion", "result"],
+        "properties": {
+          "assertion": { "type": "string" },
+          "result": { "enum": ["pending", "pass", "fail", "n/a"] },
+          "evidence": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["name", "path", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "path": {
+          "type": "string",
+          "description": "VPS path under /opt/claude-files; control file sits in the same folder"
+        },
+        "type": {
+          "type": "string",
+          "description": "inventory asset type, e.g. deck, PDF, certificate"
+        },
+        "commit": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["asset_map", "pillar", "sub_product", "audience"],
+      "properties": {
+        "asset_map": {
+          "const": "/opt/claude-files/Ops/asset-map-2026-12-08.json"
+        },
+        "pillar": {
+          "enum": ["programs", "growth", "datalab", "nexus", "others"]
+        },
+        "sub_product": {
+          "type": "string",
+          "description": "id from the asset map, or n/a only where the map defines none"
+        },
+        "sub_sub_product": {
+          "type": "string",
+          "description": "e.g. academy > certificates"
+        },
+        "audience": {
+          "enum": ["client", "lead", "startup", "funder", "internal", "mixed"]
+        },
+        "secondary_audience": {
+          "enum": ["client", "lead", "startup", "funder", "internal", "mixed"]
+        },
+        "client_pillars": {
+          "type": "array",
+          "description": "required when audience is client"
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["standard", "reference"],
+      "properties": {
+        "standard": { "enum": ["REIN", "CTH"] },
+        "reference": {
+          "type": "string",
+          "description": "reference path + commit, e.g. REIN flashy-v2 @3ca1e1a"
+        },
+        "checker_standard": {
+          "const": "/opt/claude-files/Ops/nightly/checker-v5-flashy-standard.md"
+        }
+      }
+    },
+    "maker": {
+      "type": "object",
+      "required": ["agent_id", "model", "ticket"],
+      "properties": {
+        "agent_id": { "type": "string" },
+        "model": { "type": "string" },
+        "ticket": { "type": "string" }
+      }
+    },
+    "checker": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "description": "must differ from maker.agent_id"
+        },
+        "model": { "type": "string" }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "one row per step: gate0, 1..11, 6b, 6c",
+      "items": {
+        "type": "object",
+        "required": ["step", "result", "at"],
+        "properties": {
+          "step": { "type": "string" },
+          "result": { "enum": ["pending", "pass", "fail", "n/a"] },
+          "evidence": { "type": "string" },
+          "note": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["ticketed", "maker_started"],
+      "properties": {
+        "ticketed": { "type": "string", "format": "date-time" },
+        "maker_started": { "type": "string", "format": "date-time" },
+        "maker_done": { "type": "string", "format": "date-time" },
+        "checker_started": { "type": "string", "format": "date-time" },
+        "checker_done": { "type": "string", "format": "date-time" },
+        "gideon_review": { "type": "string", "format": "date-time" }
+      }
+    },
+    "status": {
+      "enum": ["making", "made", "checking", "pass", "fail", "held", "abandoned"],
+      "description": "abandoned = G5 drop-before-HITL after fix_round 2 still fails validation_contract or checks."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "control_version": { "const": "1.1" } },
+        "required": ["control_version"]
+      },
+      "then": {
+        "required": ["fix_round", "validation_contract"]
+      }
+    }
+  ],
+  "x-g5-fix-loop": {
+    "max_fix_rounds": 2,
+    "flow": [
+      "1. Orchestrator writes validation_contract (all result=pending) before maker launch.",
+      "2. Deterministic Gate 0 / AM-1 / schema checks update contract rows or checks[] before checker Hands job.",
+      "3. Checker verdict fail with fix_round < 2 → re-queue same run_id with fix_round+1 and linked bc_id.",
+      "4. fix_round == 2 and any validation_contract.result==fail OR checker fail → status=abandoned on control file, run file outcome stays unresolved, artifact not staged for Gideon HITL (Uber abandon-on-fail).",
+      "5. Passed rows proceed to gideon_review timestamp only when validation_contract has no fail and checker pass."
+    ],
+    "run_file_fields": ["batch_id", "batch_index", "fix_round", "validation_contract"]
+  }
+}

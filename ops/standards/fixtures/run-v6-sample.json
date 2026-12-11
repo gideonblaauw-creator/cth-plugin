@@ -1,0 +1,51 @@
+{
+  "schema_version": "6.0",
+  "run_id": "OPS-V6-SAMPLE-01",
+  "run_type": "research",
+  "run_family": "knowledge",
+  "action_verb": "research",
+  "product_type": {
+    "pillar": "growth",
+    "sub_product": "client-description"
+  },
+  "audience_type": "internal",
+  "brand": "CTH",
+  "infrastructure_type": null,
+  "channel": null,
+  "output_path": "/opt/claude-files/Ops/standards/fixtures/run-v6-sample-output.md",
+  "sources": ["/opt/claude-files/Ops/research/OPS-AT26-agent-ticketing-2026.md"],
+  "maker": "orchestrator-ticket",
+  "checker": "independent-checker-desk",
+  "status": "queued",
+  "session_state": "pending",
+  "owner": "Ops Desk",
+  "routing_team": "orchestrator",
+  "client_id": null,
+  "close_condition": "resolved: sample v6 run file validates against RUN-FILE-SCHEMA.v6.json",
+  "outcome": null,
+  "confidence": 0.82,
+  "scope_plan": {
+    "steps": ["Validate schema", "Document mappings"],
+    "open_questions": [],
+    "files": ["/opt/claude-files/Ops/standards/RUN-FILE-SCHEMA.v6.json"],
+    "estimated_steps": 8
+  },
+  "fix_round": 0,
+  "validation_contract": [
+    {
+      "assertion": "run.json validates against RUN-FILE-SCHEMA.v6.json",
+      "result": "pending"
+    }
+  ],
+  "batch_id": "single",
+  "batch_index": null,
+  "executor": "cursor-cloud-hands",
+  "checker_executor": "cursor-cloud-hands",
+  "maker_model": "cursor-sonnet",
+  "checker_model": "cursor-haiku",
+  "oss_go": false,
+  "bc_id": null,
+  "timestamps": {
+    "queued": "2026-12-11T19:30:00Z"
+  }
+}

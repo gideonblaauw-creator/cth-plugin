@@ -1,0 +1,1040 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cth-harness/run-file/v6",
+  "title": "CTH Harness run file (one row per run)",
+  "description": "Run types: asset | pr | email | socials | whatsapp (extensible). Families: asset; infrastructure (pr); communication (email, socials, whatsapp). Other type dimensions: product_type, asset_type, audience_type, infrastructure_type. Dependency: pr runs list enables_pillars; asset runs list blocked_by. v5 (Gideon GO 8 Dec 2026 13:28): adds knowledge run types research, categorization, data_export; fold rules for checker and health-gate runs. v5.1 (Gideon 8 Dec 2026 13:30, HARD): every run is made and checked by Cursor Cloud Hands only; no Grok model executes any maker or checker work. v6 (OPS-AT26, 11 Dec 2026): G1 action_verb; G2 scope_plan + confidence + split_reason; G3 owner/routing_team + client_id on batch key; G4 close_condition + outcome + next_run_id; G5 batch_id/batch_index/fix_round + validation_contract; G6 session_state (Linear-aligned). Set schema_version to \"6.0\" on new rows; omit schema_version on legacy rows (validate with RUN-FILE-SCHEMA.v5.json / v5.1 active fields without v6 block).",
+  "type": "object",
+  "required": [
+    "run_id",
+    "run_type",
+    "maker",
+    "status",
+    "timestamps",
+    "executor",
+    "maker_model"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "run_type": {
+      "enum": [
+        "asset",
+        "pr",
+        "email",
+        "socials",
+        "whatsapp",
+        "research",
+        "categorization",
+        "data_export"
+      ],
+      "description": "Extensible (Gideon, 8 Dec 2026). asset = presentations/documentation. pr = infrastructure track. Communication run types: email = emails; socials = social posts (LinkedIn, Instagram, Facebook, Ads per Socials desk); whatsapp = WhatsApp messages. Knowledge run types (v5): research = research notes/briefs with traced sources; categorization = sorting/mapping existing items against a map or taxonomy; data_export = data scans/exports to a file."
+    },
+    "product_type": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Pillar plus sub-product, taken from asset-map-2026-12-08.json.",
+      "properties": {
+        "pillar": {
+          "enum": [
+            "programs",
+            "growth",
+            "datalab",
+            "nexus",
+            "others"
+          ]
+        },
+        "sub_product": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pillar",
+        "sub_product"
+      ]
+    },
+    "asset_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "One of the 48 inventory types, or flagged as a new type."
+    },
+    "audience_type": {
+      "enum": [
+        "client",
+        "lead",
+        "startup",
+        "funder",
+        "internal",
+        "mixed",
+        null
+      ]
+    },
+    "client_pillars": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "programs",
+          "datalab",
+          "nexus"
+        ]
+      },
+      "description": "Required when audience_type = client."
+    },
+    "infrastructure_type": {
+      "enum": [
+        "vps",
+        "harness",
+        "ci",
+        "deploy-keys",
+        "dns",
+        "other-supporting-system",
+        null
+      ],
+      "description": "PRs and changes to the VPS, the harness, CI, deploy keys, DNS and other supporting systems behind the build-out. Not tied to an asset or product."
+    },
+    "infra_target": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What is changed, e.g. repo, host, domain."
+    },
+    "pr_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brand": {
+      "enum": [
+        "CTH",
+        "REIN",
+        null
+      ]
+    },
+    "control_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Path to asset.control.json (asset track)."
+    },
+    "maker": {
+      "type": "string"
+    },
+    "checker": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Must differ from maker."
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "making",
+        "made",
+        "checking",
+        "pass",
+        "fail",
+        "held"
+      ]
+    },
+    "timestamps": {
+      "type": "object"
+    },
+    "enables_pillars": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "datalab",
+          "nexus",
+          "programs",
+          "growth"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Infrastructure track: which core pillar build-outs this infra run/PR enables. At least one."
+    },
+    "enables_sub_products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional, infrastructure track: pillar>sub-product keys from the asset map, e.g. datalab>sandbox."
+    },
+    "blocked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Asset track: run_ids of infrastructure runs this build-out waits on. Empty means not blocked."
+    },
+    "infra_status_for_dependents": {
+      "enum": [
+        "pending",
+        "merged",
+        "deployed",
+        "abandoned",
+        null
+      ],
+      "description": "Infrastructure track: dependents are unblocked only at merged or deployed."
+    },
+    "run_mode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional: how the run was triggered (nightly wave, maker-checker loop, reclaim, heavy-tail, closeout, 06:00 sweep, ...), from /opt/claude-files/Ops/run-types-2026-12-08.json."
+    },
+    "run_family": {
+      "enum": [
+        "asset",
+        "infrastructure",
+        "communication",
+        "knowledge"
+      ],
+      "description": "Derived: asset->asset, pr->infrastructure, email/socials/whatsapp->communication, research/categorization/data_export->knowledge."
+    },
+    "channel": {
+      "enum": [
+        "linkedin",
+        "instagram",
+        "facebook",
+        "google-ads",
+        "gmail",
+        "whatsapp",
+        null
+      ],
+      "description": "Communication runs: where it goes out."
+    },
+    "hitl_gate": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        null
+      ],
+      "description": "Communication runs: nothing is sent or posted until Gideon approves (HITL)."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Source paths/URLs every claim traces to (required for research)."
+    },
+    "output_path": {
+      "type": "string",
+      "description": "Archive path of the produced file (/opt/claude-files/...)."
+    },
+    "target_set": {
+      "type": "string",
+      "description": "What is being sorted or mapped (categorization)."
+    },
+    "map_ref": {
+      "type": "string",
+      "description": "Map or taxonomy file used (categorization)."
+    },
+    "data_source": {
+      "type": "string",
+      "description": "System or dataset scanned/exported (data_export)."
+    },
+    "executor": {
+      "const": "cursor-cloud-hands",
+      "description": "HARD: only Cursor Cloud Hands executes maker work. Any other executor (Grok, box executor, local subagent, VPS cron model call) = reject at 21:30 and Gate 0 FAIL."
+    },
+    "checker_executor": {
+      "const": "cursor-cloud-hands",
+      "description": "HARD: checker jobs also run on Cursor Cloud Hands only."
+    },
+    "maker_model": {
+      "enum": [
+        "cursor-sonnet",
+        "cursor-haiku",
+        "cursor-flash",
+        "cursor-composer-2.5",
+        "opencode-kimi"
+      ],
+      "description": "cursor-sonnet default; cursor-haiku / cursor-flash for mechanical rows; opencode-kimi only with oss_go = true (Gideon said OSS). Any grok-* value is invalid."
+    },
+    "checker_model": {
+      "enum": [
+        "cursor-sonnet",
+        "cursor-haiku",
+        "cursor-flash",
+        "cursor-composer-2.5",
+        "opencode-kimi"
+      ]
+    },
+    "oss_go": {
+      "type": "boolean",
+      "description": "True only when Gideon explicitly said OSS for this run; required for opencode-kimi."
+    },
+    "bc_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^bc-",
+      "description": "Cursor cloud agent id of the maker job."
+    },
+    "schema_version": {
+      "enum": [
+        "6.0"
+      ],
+      "description": "When \"6.0\", all OPS-AT26 G1\u2013G6 fields below are required. Absent = validate as v5.1 row (no v6 requirements)."
+    },
+    "action_verb": {
+      "enum": [
+        "research",
+        "draft",
+        "send",
+        "schedule",
+        "summarize",
+        "review",
+        "triage",
+        "code"
+      ],
+      "description": "G1: verb-level ticket type aligned with Notion Action Items ticket_type. Independent of output-family run_type."
+    },
+    "scope_plan": {
+      "type": "object",
+      "description": "G2: pre-execution micro-ticket plan (Devin bulk-plan shape). Required when schema_version is 6.0 before maker launch.",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "estimated_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "steps"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "G2: scope confidence. >=0.75 auto-run; 0.60\u20130.74 split-or-clarify; <0.60 hold for Gideon."
+    },
+    "split_reason": {
+      "enum": [
+        "client",
+        "input_type",
+        "owner",
+        "due_time",
+        "blast_radius",
+        "step_limit",
+        null
+      ],
+      "description": "G2: why this row was split from a parent ticket."
+    },
+    "micro_parent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "G2/G4: parent run_id when this row is a micro-ticket split. Maps to Notion micro_parent."
+    },
+    "owner": {
+      "type": "string",
+      "description": "G3: accountable desk or human owner for routing (Uber/Coinbase likely-owner pattern)."
+    },
+    "routing_team": {
+      "type": "string",
+      "description": "G3: team/desk lane that clears this ticket in batch sweeps."
+    },
+    "client_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "G3: optional client key on batch grouping. Maps to Notion client_batch_id when audience is client-facing work."
+    },
+    "close_condition": {
+      "type": "string",
+      "description": "G4: machine-checkable done definition, e.g. resolved: deliverable at output_path and checker pass. Maps to Notion close_condition."
+    },
+    "outcome": {
+      "enum": [
+        "resolved",
+        "handoff",
+        "spawns_run",
+        null
+      ],
+      "description": "G4: terminal semantics beyond status. Set when run completes or hands off."
+    },
+    "next_run_id": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "G4: follow-on run_ids when outcome is handoff or spawns_run."
+    },
+    "batch_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "G5: nightly batch launch id. Use literal 'single' for PR/heavy singles."
+    },
+    "batch_index": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "G5: zero-based index within batch_id."
+    },
+    "fix_round": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "description": "G5: automated maker/checker fix round counter. Max 2; after round 2 fail output is dropped before HITL."
+    },
+    "validation_contract": {
+      "type": "array",
+      "description": "G5: upfront pass/fail checks (Factory/Uber). Checker updates result before HITL.",
+      "items": {
+        "type": "object",
+        "required": [
+          "assertion",
+          "result"
+        ],
+        "properties": {
+          "assertion": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pending",
+              "pass",
+              "fail",
+              "n/a"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "session_state": {
+      "enum": [
+        "pending",
+        "active",
+        "awaitingInput",
+        "stale",
+        "error",
+        "complete"
+      ],
+      "description": "G6: human-visible Hands session state (Linear AgentSession). Do not overload status=held for these meanings."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "asset"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "product_type",
+          "asset_type",
+          "audience_type",
+          "brand",
+          "control_file"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "const": null
+          },
+          "product_type": {
+            "type": "object"
+          },
+          "audience_type": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "pr"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "infrastructure_type",
+          "enables_pillars"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "type": "string"
+          },
+          "enables_pillars": {
+            "minItems": 1
+          },
+          "product_type": {
+            "const": null
+          },
+          "audience_type": {
+            "const": null
+          },
+          "asset_type": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "enum": [
+              "email",
+              "socials",
+              "whatsapp"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "audience_type",
+          "brand",
+          "channel",
+          "hitl_gate"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "const": null
+          },
+          "audience_type": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "hitl_gate": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "socials"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channel": {
+            "enum": [
+              "linkedin",
+              "instagram",
+              "facebook",
+              "google-ads"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "email"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channel": {
+            "const": "gmail"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "whatsapp"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channel": {
+            "const": "whatsapp"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "audience_type": {
+            "const": "client"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "client_pillars"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "pr"
+          },
+          "run_mode": {
+            "not": {
+              "enum": [
+                "health-gate",
+                "ops-scan"
+              ]
+            }
+          }
+        },
+        "required": [
+          "run_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "pr_url"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "enum": [
+              "research",
+              "categorization",
+              "data_export"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "output_path"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "const": null
+          },
+          "channel": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "research"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "categorization"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_set",
+          "map_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "data_export"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data_source"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "maker_model": {
+            "const": "opencode-kimi"
+          }
+        },
+        "required": [
+          "maker_model"
+        ]
+      },
+      "then": {
+        "required": [
+          "oss_go"
+        ],
+        "properties": {
+          "oss_go": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "checker_model": {
+            "const": "opencode-kimi"
+          }
+        },
+        "required": [
+          "checker_model"
+        ]
+      },
+      "then": {
+        "required": [
+          "oss_go"
+        ],
+        "properties": {
+          "oss_go": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "checker"
+        ]
+      },
+      "then": {
+        "required": [
+          "checker_executor",
+          "checker_model"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "6.0"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "action_verb",
+          "session_state",
+          "close_condition",
+          "outcome",
+          "owner",
+          "routing_team",
+          "confidence",
+          "scope_plan",
+          "fix_round",
+          "validation_contract"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "6.0"
+          },
+          "batch_id": {
+            "type": "string",
+            "not": {
+              "const": "single"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "batch_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "batch_index"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "handoff",
+              "spawns_run"
+            ]
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "next_run_id"
+        ],
+        "properties": {
+          "next_run_id": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "split_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "split_reason"
+        ]
+      },
+      "then": {
+        "required": [
+          "micro_parent"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "audience_type": {
+            "const": "client"
+          },
+          "schema_version": {
+            "const": "6.0"
+          }
+        },
+        "required": [
+          "audience_type",
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "client_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "x-report-rule": "For each core pillar: blocked = asset runs in that pillar with blocked_by pointing to infra runs not yet merged/deployed; also list pending infra runs whose enables_pillars contains the pillar.",
+  "x-run-types": {
+    "asset": {
+      "requires": [
+        "product_type",
+        "asset_type",
+        "audience_type",
+        "brand",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "pr": {
+      "requires": [
+        "infrastructure_type",
+        "enables_pillars",
+        "pr_url (unless run_mode is health-gate or ops-scan)"
+      ],
+      "forbids": [
+        "product_type",
+        "audience_type",
+        "asset_type"
+      ]
+    },
+    "email": {
+      "requires": [
+        "audience_type",
+        "brand",
+        "channel",
+        "hitl_gate"
+      ],
+      "applicable": [
+        "product_type",
+        "asset_type",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "socials": {
+      "requires": [
+        "audience_type",
+        "brand",
+        "channel",
+        "hitl_gate"
+      ],
+      "applicable": [
+        "product_type",
+        "asset_type",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "whatsapp": {
+      "requires": [
+        "audience_type",
+        "brand",
+        "channel",
+        "hitl_gate"
+      ],
+      "applicable": [
+        "product_type",
+        "asset_type",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "research": {
+      "requires": [
+        "output_path",
+        "sources"
+      ],
+      "applicable": [
+        "product_type",
+        "audience_type",
+        "brand",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type",
+        "channel"
+      ]
+    },
+    "categorization": {
+      "requires": [
+        "output_path",
+        "target_set",
+        "map_ref"
+      ],
+      "applicable": [
+        "product_type"
+      ],
+      "forbids": [
+        "infrastructure_type",
+        "channel"
+      ]
+    },
+    "data_export": {
+      "requires": [
+        "output_path",
+        "data_source"
+      ],
+      "applicable": [
+        "product_type"
+      ],
+      "forbids": [
+        "infrastructure_type",
+        "channel"
+      ]
+    },
+    "_extend": "Add a key here and to the run_type enum; state requires/forbids and run_family."
+  },
+  "x-fold-rules": {
+    "checker_reviews": "Not a run row of their own. Recorded on the run they check: checker field + status (checking/pass/fail/held).",
+    "health_gates_and_ops_scans": "run_type pr with infrastructure_type (e.g. vps), run_mode health-gate or ops-scan; pr_url not required; enables_pillars lists the pillars whose night work the gate protects."
+  },
+  "x-executor-rule": "Cursor-only execution (Gideon 8 Dec 2026 13:30, HARD). Applies to every run_type. The machine a Cursor job runs on (Cursor VM or the vps worker) does not change the executor; VPS workers still never push to GitHub. Grok bots (Orchestrator, desks, workbenches) only select, ticket, log and review.",
+  "x-ops-at26": {
+    "g1_action_verb": "Maps to Notion ticket_type; run_type stays output family.",
+    "g2_confidence_thresholds": {
+      "auto_run": 0.75,
+      "split_or_clarify": 0.6
+    },
+    "g3_batch_key": "run_type + pillar + sub_product + audience + brand + lane + owner + routing_team + optional client_id",
+    "g4_outcomes": "resolved | handoff | spawns_run; close_condition required on v6 rows.",
+    "g5_fix_loop": "fix_round 0\u21922; any validation_contract fail after fix_round==2 \u2192 abandon output, no Gideon HITL on failed artifact.",
+    "g6_session_state": "Use session_state for Hands visibility; reserve status=held for orchestrator policy holds only.",
+    "notion_action_items": {
+      "ticket_type": "action_verb",
+      "close_condition": "close_condition",
+      "client_batch_id": "client_id",
+      "micro_parent": "micro_parent"
+    }
+  }
+}

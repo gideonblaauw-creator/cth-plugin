@@ -1,0 +1,56 @@
+{
+  "run_id": "XC-1211-01",
+  "run_type": "asset",
+  "run_family": "asset",
+  "title": "CleantechHUB End-to-End Process & AI-Opportunity Map (Generous Minds Journey format)",
+  "product_type": {
+    "pillar": "others",
+    "sub_product": "n/a"
+  },
+  "product_type_note": "Cross-pillar internal ops map (Academy, Programs, Nexus, Datalab, Growth + New Business/Intake + Community/Ops). Pillar 'others' with sub_product n/a is a proposal pending Gideon confirmation.",
+  "asset_type": "process & AI-opportunity map (NEW type; nearest inventory #28 interactive data visualisation + #22 protocol/process document)",
+  "audience_type": "internal",
+  "brand": "CTH",
+  "infrastructure_type": null,
+  "control_file": "/opt/claude-files/Ops/nightly/2026-12-11/XC-1211-01/asset.control.json",
+  "blocked_by": [],
+  "run_mode": "day-batch (queued on Gideon request, not a night wave)",
+  "maker": "Presentations Desk (499a82bc) ticketing Cursor Cloud Hands maker (not launched)",
+  "checker": "Independent Cursor Cloud Hands checker (not launched; maker != checker)",
+  "executor": "cursor-cloud-hands",
+  "checker_executor": "cursor-cloud-hands",
+  "maker_model": "cursor-composer-2.5",
+  "checker_model": "cursor-composer-2.5",
+  "fast": false,
+  "oss_go": false,
+  "bc_id": null,
+  "checker_bc_id": null,
+  "status": "queued",
+  "launch_gate": "Gideon GO (or inclusion in today's day batch). Do not launch before GO.",
+  "hitl": "Internal review first. Stage to decks.cleantechhub.net/review/2026-12-11/ for Gideon's 17:00 review. Zero GitHub repo/PR links for HITL review. Nothing sent or published externally.",
+  "lane": "light",
+  "est_hands_runs": 2,
+  "sources": [
+    "/opt/claude-files/Ops/pipeline-spec-2026-12-08.md",
+    "/opt/claude-files/Ops/nightly/ASSET-MAP.md",
+    "/opt/claude-files/Ops/nightly/pillar-interconnections-2026-12-08-v4.mmd",
+    "/opt/claude-files/Ops/asset-map-2026-12-08.json",
+    "/opt/claude-files/Projects/CTH-Brand/letterhead/ (CTH_header.png, CTH_footer.png)",
+    "Gideon reference visual: 'Understanding the Generous Minds Journey - Overview of AI opportunities for Generous Minds' (Sabine Beuk - GENEROUS MINDS), attached in Orchestrator chat 11 Dec 2026"
+  ],
+  "output_dir": "/opt/claude-files/Ops/nightly/2026-12-11/XC-1211-01/",
+  "review_staging": "https://decks.cleantechhub.net/review/2026-12-11/",
+  "deliverables": [
+    "XC-1211-01-CTH-Process-AI-Map.html (interactive single-page visual map)",
+    "XC-1211-01-CTH-Process-AI-Map.pdf (print-ready, 16:9 landscape; A4 landscape acceptable)",
+    "XC-1211-01-process-inventory.(csv|xlsx|md table): step, stage, current tier (Manual / Template-Workflow / AI-Supported), owner/desk, next AI-automation opportunity, source"
+  ],
+  "notion_row": {
+    "database": "Action Items: lanes (collection://42bdfee5-0be9-8139-a343-000b74f66a33)",
+    "action_id": "XC-1211-01"
+  },
+  "requested_by": "Gideon, Orchestrator chat, Fri 11 Dec 2026 ~08:35 COT: 'Can we do mapping of our processes today? Queue the run'",
+  "timestamps": {
+    "queued": "2026-12-11T08:40:00-05:00"
+  }
+}

@@ -51,6 +51,8 @@ This section points at paths that exist on `main`. It is not the CTH Harness rul
 | `skills/harness/references/hands-ticket-hard.md` | Desks + Workbenches → Cloud Hands lock (24 Sep 2026); Mail Finder pattern — pointer only |
 | `skills/harness/references/harness-engineering.md` | CTH-adapted harness-engineering patterns (verification, context map, loops, autonomy bands) — pointer only; rulebook stays in `skills/harness/SKILL.md` |
 | `tickets/TEMPLATE.md` | Seven-field ticket contract |
+| `ops/standards/RUN-FILE-SCHEMA.json` | Run row JSON Schema v6 (`schema_version: "6.0"` mandatory on new runs) |
+| `ops/nightly-runs-process.md` | Nightly fleet process + OPS-AT26 G1–G6 |
 | `AGENTS.md` | Cursor pointer, Skip list, Cursor Cloud validation |
 | `CLAUDE.md` | Claude Desktop plugin pointer |
 
