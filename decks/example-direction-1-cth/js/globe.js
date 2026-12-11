@@ -40,11 +40,13 @@ export function initGlobe(host, hubs, { reduce = false, onSelect } = {}) {
     label: "#F4F7FA",
   };
 
+  /** Rotate so hub meridian sits on the front hemisphere (z > 0), near globe center */
   function hubToRotation(lon) {
-    return (-lon * Math.PI) / 180 - Math.PI / 2;
+    const lonRad = (lon * Math.PI) / 180;
+    return Math.PI / 2 - lonRad;
   }
 
-  let rot = hubToRotation(-74);
+  let rot = hubToRotation(-74.072);
   let targetRot = rot;
   let activeId = hubs[0]?.id;
   let dpr = 1;

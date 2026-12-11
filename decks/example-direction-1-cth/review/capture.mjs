@@ -100,9 +100,15 @@ await page2.evaluate(() => document.querySelector('.src-chip[data-source="headli
 await page2.waitForTimeout(400);
 paths.push(await shots("drawer", async (p) => p.screenshot({ path: path.join(REVIEW, "_drawer.png") })));
 
+await page2.evaluate(() => {
+  document.querySelector(".slides-track").style.transform = "translateX(-200%)";
+});
+await page2.waitForTimeout(250);
+await page2.evaluate(() => document.querySelector('.src-chip[data-source="headline.capital_mobilised_usd_m"]')?.click());
+await page2.waitForTimeout(350);
 await page2.evaluate(() => document.querySelector('[data-action="lang"]')?.click());
-await page2.waitForTimeout(400);
-paths.push(await shots("es", async (p) => p.screenshot({ path: path.join(REVIEW, "_es.png") })));
+await page2.waitForTimeout(450);
+paths.push(await shots("es", async (p) => p.screenshot({ path: path.join(REVIEW, "_es.png"), fullPage: false })));
 
 const collagePieces = ["_globe.png", "_flip.png", "_drawer.png", "_es.png"].map((f) =>
   path.join(REVIEW, f)

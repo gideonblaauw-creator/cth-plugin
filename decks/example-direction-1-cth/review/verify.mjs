@@ -85,7 +85,31 @@ try {
   await page.evaluate(() => {
     document.querySelector(".slides-track").style.transform = "translateX(-500%)";
   });
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(600);
+  const globePx = await page.evaluate(() => {
+    const canvas = document.querySelector("#globe-host canvas");
+    if (!canvas) return { landGreen: 0, pinCyan: 0 };
+    const ctx = canvas.getContext("2d");
+    const { width, height } = canvas;
+    const img = ctx.getImageData(0, 0, width, height);
+    let landGreen = 0;
+    let pinCyan = 0;
+    const near = (r, g, b, tr, tg, tb, tol = 42) =>
+      Math.abs(r - tr) <= tol && Math.abs(g - tg) <= tol && Math.abs(b - tb) <= tol;
+    for (let i = 0; i < img.data.length; i += 4) {
+      const r = img.data[i];
+      const g = img.data[i + 1];
+      const b = img.data[i + 2];
+      const a = img.data[i + 3];
+      if (a < 32) continue;
+      if (near(r, g, b, 46, 158, 91)) landGreen++;
+      if (near(r, g, b, 0, 168, 232) || near(r, g, b, 255, 255, 255, 10)) pinCyan++;
+    }
+    return { landGreen, pinCyan };
+  });
+  if (globePx.landGreen <= 500) errors.push(`globe land pixels too low: ${globePx.landGreen}`);
+  if (globePx.pinCyan <= 20) errors.push(`globe pin pixels too low: ${globePx.pinCyan}`);
+
   for (const hub of ["colombia", "peru", "costa-rica"]) {
     await page.click(`.story-rail button[data-hub="${hub}"]`);
     const country = await page.textContent("#dossier-country");
@@ -102,17 +126,25 @@ try {
   const order2 = await page.$$eval(".hub-flip-card h4", (els) => els.map((e) => e.textContent));
   if (JSON.stringify(order1) === JSON.stringify(order2)) errors.push("FLIP grid order unchanged");
 
-  await page.evaluate(() => document.getElementById("source-drawer")?.classList.remove("open"));
-  await page.click('[data-action="lang"]');
-  await page.waitForTimeout(300);
+  await page.evaluate(() => {
+    document.querySelector(".slides-track").style.transform = "translateX(-200%)";
+  });
+  await page.waitForTimeout(200);
   await page.evaluate(() => document.querySelector('.src-chip[data-source="headline.capital_mobilised_usd_m"]')?.click());
-  await page.waitForTimeout(250);
+  await page.waitForSelector("#source-drawer.open");
+  await page.click('[data-action="lang"]');
+  await page.waitForTimeout(350);
   const drawerEs = await page.textContent("#drawer-title");
   const drawerEn = await page.textContent("#drawer-chapter");
   const drawerNote = await page.textContent("#drawer-verify");
-  if (/Capital mobilised|Chapter 03 · Capital/i.test(`${drawerEs} ${drawerEn} ${drawerNote}`)) {
+  if (!/Capital movilizado/i.test(drawerEs || "")) {
+    errors.push(`drawer title not refreshed to ES while open: ${drawerEs}`);
+  }
+  if (/Capital mobilised|Chapter 03 · Capital/i.test(`${drawerEn} ${drawerNote}`)) {
     errors.push("source drawer English leak in ES mode");
   }
+  const drawerLink = await page.textContent("#drawer-link");
+  if (!/Abrir capítulo en vivo/i.test(drawerLink || "")) errors.push("drawer link not ES while open");
   const subEs = await page.textContent("#brand-subtitle");
   if (!/Dirección 1 · Dossier Auditable/i.test(subEs || "")) errors.push("brand subtitle not translated to ES");
 

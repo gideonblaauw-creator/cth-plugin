@@ -48,10 +48,9 @@ function registerSources() {
   });
 }
 
-function openDrawer(sourceId) {
+function renderDrawerContent(sourceId) {
   const row = SOURCE_INDEX.get(sourceId);
   if (!row) return;
-  const drawer = $("#source-drawer");
   const es = lang === "es";
   const title = es
     ? row.sourceTitleEs || row.country_es || row.source_chapter_es || row.source_chapter || "Fuente"
@@ -66,6 +65,14 @@ function openDrawer(sourceId) {
   const link = $("#drawer-link");
   link.href = row.source_url || DATA.meta.live_source;
   link.textContent = DATA.meta.drawer_link?.[lang] || (es ? "Abrir capítulo en vivo" : "Open live chapter");
+}
+
+function openDrawer(sourceId) {
+  const row = SOURCE_INDEX.get(sourceId);
+  if (!row) return;
+  lastSourceId = sourceId;
+  renderDrawerContent(sourceId);
+  const drawer = $("#source-drawer");
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => {
@@ -154,6 +161,9 @@ function applyI18n() {
   if (sub) sub.textContent = c.subtitle;
   hydrateKpis();
   updateDossier(DATA.hubs.find((h) => h.id === $(".story-rail button[aria-current='true']")?.dataset.hub) || DATA.hubs[0]);
+  if ($("#source-drawer")?.classList.contains("open") && lastSourceId) {
+    renderDrawerContent(lastSourceId);
+  }
 }
 
 function setMode(room) {
