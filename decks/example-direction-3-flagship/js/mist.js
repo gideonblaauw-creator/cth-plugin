@@ -1,6 +1,5 @@
 /**
- * Cover mist layer — 2D fluid-style fog (Direction 3 / #29 Vidar-style).
- * Clears on pointer move, drag, wheel, or "Clear Mist / Reveal" button.
+ * Soft frosted atmospheric mist (#29 / #21) — radial layers over the canopy.
  */
 export function initMist(canvas, options = {}) {
   const reduce = options.reduce || false;
@@ -20,13 +19,7 @@ export function initMist(canvas, options = {}) {
   let target = 0;
   const pointers = new Map();
   let raf = 0;
-
-  const palette = [
-    [51, 93, 79],
-    [241, 245, 243],
-    [17, 26, 23],
-    [95, 213, 178],
-  ];
+  let tick = 0;
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -37,46 +30,70 @@ export function initMist(canvas, options = {}) {
     canvas.height = h;
   }
 
-  function mistAt(x, y, t) {
-    const nx = x / w;
-    const ny = y / h;
-    const n =
-      Math.sin(nx * 8 + t * 0.4) * 0.5 +
-      Math.cos(ny * 6 - t * 0.35) * 0.5 +
-      Math.sin((nx + ny) * 5 + t * 0.2) * 0.35;
-    return 0.55 + n * 0.35;
+  function noise(x, y, t) {
+    return (
+      Math.sin(x * 3.1 + t * 0.7) * 0.22 +
+      Math.sin(y * 2.4 - t * 0.5) * 0.18 +
+      Math.sin((x + y) * 1.7 + t * 0.3) * 0.14
+    );
   }
 
   function draw(t) {
-    const time = t * 0.001;
-    target = Math.min(1, target + (progress < target ? 0.08 : 0));
-    progress += (target - progress) * 0.12;
+    tick = t * 0.001;
+    progress += (target - progress) * 0.1;
     onReveal(progress);
 
-    const img = ctx.createImageData(w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    const blobs = [
+      { x: 0.62, y: 0.38, r: 0.55, a: 0.42 },
+      { x: 0.48, y: 0.55, r: 0.48, a: 0.36 },
+      { x: 0.78, y: 0.62, r: 0.4, a: 0.32 },
+      { x: 0.35, y: 0.42, r: 0.38, a: 0.28 },
+    ];
+
+    blobs.forEach((b, i) => {
+      const cx = (b.x + Math.sin(tick * 0.15 + i) * 0.02) * w;
+      const cy = (b.y + Math.cos(tick * 0.12 + i) * 0.02) * h;
+      const rad = b.r * Math.min(w, h);
+      const g = ctx.createRadialGradient(cx, cy, rad * 0.05, cx, cy, rad);
+      g.addColorStop(0, `rgba(241, 245, 243, ${b.a * (1 - progress * 0.85)})`);
+      g.addColorStop(0.45, `rgba(51, 93, 79, ${b.a * 0.85 * (1 - progress * 0.8)})`);
+      g.addColorStop(1, 'rgba(17, 26, 23, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+
+    const img = ctx.getImageData(0, 0, w, h);
     const data = img.data;
-    const clearR = Math.min(w, h) * (0.08 + progress * 0.55);
+    const clearBase = progress;
+    const pointerRadius = Math.min(w, h) * (0.12 + progress * 0.35);
 
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        let clear = progress;
+    for (let y = 0; y < h; y += 2) {
+      for (let x = 0; x < w; x += 2) {
+        let clear = clearBase;
         pointers.forEach((p) => {
-          const dx = x - p.x;
-          const dy = y - p.y;
-          const dist = Math.hypot(dx, dy);
-          clear = Math.max(clear, Math.min(1, 1 - dist / clearR));
+          const dist = Math.hypot(x - p.x, y - p.y);
+          clear = Math.max(clear, Math.min(1, 1 - dist / pointerRadius));
         });
-
-        const dens = mistAt(x, y, time) * (1 - clear);
-        const c = palette[Math.floor((x / w + y / h) * 2) % palette.length];
-        const i = (y * w + x) * 4;
-        data[i] = c[0];
-        data[i + 1] = c[1];
-        data[i + 2] = c[2];
-        data[i + 3] = Math.floor(dens * 235);
+        const n = noise(x / w, y / h, tick);
+        const alpha = Math.floor((0.35 + n * 0.25) * (1 - clear) * 255);
+        for (let dy = 0; dy < 2 && y + dy < h; dy++) {
+          for (let dx = 0; dx < 2 && x + dx < w; dx++) {
+            const i = ((y + dy) * w + (x + dx)) * 4;
+            data[i + 3] = Math.max(data[i + 3], alpha);
+          }
+        }
       }
     }
     ctx.putImageData(img, 0, 0);
+
+    const frost = ctx.createLinearGradient(0, 0, w, h);
+    frost.addColorStop(0, `rgba(241, 245, 243, ${0.08 * (1 - progress)})`);
+    frost.addColorStop(1, `rgba(51, 93, 79, ${0.06 * (1 - progress)})`);
+    ctx.fillStyle = frost;
+    ctx.fillRect(0, 0, w, h);
+
     if (progress < 0.995 || pointers.size) raf = requestAnimationFrame(draw);
   }
 
@@ -89,24 +106,19 @@ export function initMist(canvas, options = {}) {
   }
 
   function onPointer(ev) {
-    const id = ev.pointerId ?? 0;
-    pointers.set(id, pointerPos(ev));
-    target = Math.min(1, target + 0.02);
-  }
-
-  function onPointerUp(ev) {
-    pointers.delete(ev.pointerId ?? 0);
+    pointers.set(ev.pointerId ?? 0, pointerPos(ev));
+    target = Math.min(1, target + 0.025);
   }
 
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointerdown', onPointer);
   canvas.addEventListener('pointermove', onPointer);
-  canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('pointercancel', onPointerUp);
+  canvas.addEventListener('pointerup', (ev) => pointers.delete(ev.pointerId ?? 0));
+  canvas.addEventListener('pointercancel', (ev) => pointers.delete(ev.pointerId ?? 0));
   canvas.addEventListener(
     'wheel',
     (ev) => {
-      target = Math.min(1, target + 0.06);
+      target = Math.min(1, target + 0.05);
       ev.preventDefault();
     },
     { passive: false }
@@ -121,9 +133,5 @@ export function initMist(canvas, options = {}) {
       target = Math.min(1, amount);
     },
     getProgress: () => progress,
-    destroy() {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
-    },
   };
 }

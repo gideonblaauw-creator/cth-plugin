@@ -51,6 +51,60 @@ async function assertNoOverflow(page) {
   });
 }
 
+async function assertHudCollision(page) {
+  return page.evaluate(() => {
+    const hud = document.querySelector('.deck-hud');
+    if (!hud) return { ok: false, reason: 'no hud' };
+    const hr = hud.getBoundingClientRect();
+    const slide = document.querySelector('.slide.active');
+    if (!slide) return { ok: false, reason: 'no active slide' };
+    const offenders = [];
+    slide.querySelectorAll('.slide-inner *, .slide-actions *, .footer-slide *').forEach((el) => {
+      const st = getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      const overlap = !(r.bottom < hr.top + 2 || r.top > hr.bottom - 2);
+      if (overlap) offenders.push(`${el.tagName}.${(el.className || '').toString().slice(0, 40)}`);
+    });
+    return { ok: offenders.length === 0, offenders: offenders.slice(0, 8) };
+  });
+}
+
+async function assertSlide3Kpis(page) {
+  return page.evaluate(() => {
+    const cards = [...document.querySelectorAll('#slide-3 .kpi-card')];
+    if (cards.length !== 6) return false;
+    return cards.every((card) => {
+      const title = card.querySelector('.kpi-title:not([hidden])');
+      const ctx = card.querySelector('.kpi-context:not([hidden])');
+      return Boolean(title?.textContent?.trim()) && Boolean(ctx?.textContent?.trim());
+    });
+  });
+}
+
+async function assertEcoLayout(page) {
+  return page.evaluate(() => {
+    const canvas = document.querySelector('#ecosystem-canvas');
+    if (!canvas) return false;
+    const cr = canvas.getBoundingClientRect();
+    const nodesOk = [...document.querySelectorAll('.eco-node')].every((n) => {
+      const r = n.getBoundingClientRect();
+      return r.left >= cr.left - 2 && r.right <= cr.right + 2 && r.top >= cr.top - 2 && r.bottom <= cr.bottom + 2;
+    });
+    const detail = document.getElementById('ecosystem-detail');
+    const detailOpen = detail?.classList.contains('open') && detail.querySelector('.eco-detail-panel');
+    const dr = detail?.getBoundingClientRect();
+    const noNodeDetailOverlap =
+      !detailOpen ||
+      [...document.querySelectorAll('.eco-node')].every((n) => {
+        const nr = n.getBoundingClientRect();
+        return nr.right <= dr.left + 4 || nr.left >= dr.right - 4;
+      });
+    return nodesOk && noNodeDetailOverlap;
+  });
+}
+
 async function collectErrors(page) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -108,7 +162,7 @@ async function stitchContactSheet() {
     },
   })
     .composite(composites)
-    .png()
+    .png({ compressionLevel: 0 })
     .toFile(path.join(REVIEW, 'contact-sheet.png'));
 }
 
@@ -154,7 +208,15 @@ async function main() {
   // 3D overview
   await page.keyboard.press('o');
   await page.waitForTimeout(600);
-  report.checks.overview_3d = await page.evaluate(() => document.body.classList.contains('overview-3d'));
+  report.checks.overview_3d = await page.evaluate(() => {
+    if (!document.body.classList.contains('overview-3d')) return false;
+    const slides = [...document.querySelectorAll('body.overview-3d .slide')];
+    const keys = slides.map((s) => {
+      const r = s.getBoundingClientRect();
+      return `${Math.round(r.left / 24)}-${Math.round(r.top / 24)}`;
+    });
+    return new Set(keys).size >= 8;
+  });
   await page.screenshot({ path: path.join(REVIEW, '_shot-3d.png') });
   await page.keyboard.press('o');
 
@@ -164,9 +226,15 @@ async function main() {
   await page.waitForTimeout(500);
   await page.click('.eco-node[data-hub="Peru"]');
   await page.waitForTimeout(500);
-  report.checks.ecosystem_zoom = await page.evaluate(() =>
-    document.getElementById('ecosystem-canvas')?.classList.contains('is-zoomed')
-  );
+  report.checks.ecosystem_zoom = await page.evaluate(() => {
+    const detail = document.getElementById('ecosystem-detail');
+    return Boolean(
+      detail?.classList.contains('open') &&
+        document.querySelector('.eco-node.is-selected') &&
+        document.querySelector('.eco-detail-kpi')
+    );
+  });
+  report.checks.ecosystem_layout = await assertEcoLayout(page);
   await page.screenshot({ path: path.join(REVIEW, '_shot-eco.png') });
 
   // ES + source drawer
@@ -184,7 +252,8 @@ async function main() {
   const drawer = await page.evaluate(() => {
     const d = document.getElementById('source-drawer');
     const r = d.getBoundingClientRect();
-    return d.classList.contains('open') && r.left >= 0 && r.right <= 1920;
+    const hud = document.querySelector('.deck-hud').getBoundingClientRect();
+    return d.classList.contains('open') && r.right <= 1920 && r.top >= 0 && r.bottom < hud.top - 4;
   });
   report.checks.source_drawer = drawer;
   await page.screenshot({ path: path.join(REVIEW, '_shot-es-drawer.png') });
@@ -209,8 +278,27 @@ async function main() {
     report.checks[`fallback_${q}`] = ok;
   }
 
-  // KPI zeros
+  // HUD collision every slide + slide-3 labels + mist button hidden off cover
+  report.checks.hud_collision_all_slides = true;
+  report.hud_collision_failures = [];
+  for (let i = 1; i <= SLIDES; i++) {
+    await page.goto(`${base}index.html#${i}`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(250);
+    const col = await assertHudCollision(page);
+    if (!col.ok) {
+      report.checks.hud_collision_all_slides = false;
+      report.hud_collision_failures.push({ slide: i, offenders: col.offenders });
+    }
+  }
+  await page.goto(`${base}index.html#2`, { waitUntil: 'networkidle' });
+  report.checks.mist_btn_hidden_slide2 = await page.evaluate(() => {
+    const b = document.getElementById('btn-mist-reveal');
+    return b.hidden || getComputedStyle(b).display === 'none';
+  });
+
+  // KPI zeros + slide 3 labels
   await page.goto(`${base}index.html#3`, { waitUntil: 'networkidle' });
+  report.checks.slide3_kpi_labels = await assertSlide3Kpis(page);
   report.checks.no_kpi_zeros = await page.evaluate(() => {
     const text = document.body.innerText;
     return !/\b0\s+deals\b/.test(text) && !document.querySelector('.hero-kpi')?.textContent?.trim().startsWith('0');

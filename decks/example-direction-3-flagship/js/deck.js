@@ -111,6 +111,7 @@ function setSlide(index, { animate = true } = {}) {
     });
     state.slide = index;
     updateDots();
+    updateHudMistButton();
     if (!printMode && !state.reader) history.replaceState(null, '', `#${index + 1}`);
     if (state.overview3d) layoutOverview3d();
   };
@@ -140,15 +141,29 @@ function toggleReader() {
   }
 }
 
+const OVERVIEW = { cols: 5, cardW: 348, cardH: 196, gapX: 22, gapY: 26, startX: 64, startY: 108 };
+
 function layoutOverview3d() {
   const slides = els.slides();
-  const mid = (slides.length - 1) / 2;
   slides.forEach((s, i) => {
-    const offset = i - mid;
-    s.style.setProperty('--stack-z', String(offset * 48));
-    s.style.setProperty('--stack-rot', `${-offset * 4}deg`);
-    s.style.setProperty('--stack-y', `${offset * -6}px`);
+    const col = i % OVERVIEW.cols;
+    const row = Math.floor(i / OVERVIEW.cols);
+    const x = OVERVIEW.startX + col * (OVERVIEW.cardW + OVERVIEW.gapX);
+    const y = OVERVIEW.startY + row * (OVERVIEW.cardH + OVERVIEW.gapY);
+    s.style.setProperty('--ov-x', `${x}px`);
+    s.style.setProperty('--ov-y', `${y}px`);
+    s.dataset.overviewIndex = String(i + 1);
   });
+}
+
+function updateHudMistButton() {
+  const btn = document.getElementById('btn-mist-reveal');
+  if (!btn) return;
+  const cover = document.querySelector('.slide-cover');
+  const onCover = state.slide === 0 && !state.overview3d;
+  const mistActive = onCover && cover && !cover.classList.contains('mist-revealed');
+  btn.hidden = !mistActive;
+  btn.style.display = mistActive ? '' : 'none';
 }
 
 function toggleOverview3d(force) {
@@ -162,11 +177,12 @@ function toggleOverview3d(force) {
     layoutOverview3d();
   } else {
     els.slides().forEach((s) => {
-      s.style.removeProperty('--stack-z');
-      s.style.removeProperty('--stack-rot');
-      s.style.removeProperty('--stack-y');
+      s.style.removeProperty('--ov-x');
+      s.style.removeProperty('--ov-y');
+      delete s.dataset.overviewIndex;
     });
   }
+  updateHudMistButton();
 }
 
 function openSource(source) {
@@ -191,18 +207,31 @@ function initEcosystem() {
   const resetBtn = document.getElementById('ecosystem-reset');
 
   function showHub(id) {
-    root.classList.add('is-zoomed');
     root.dataset.focus = id;
+    root.querySelectorAll('[data-hub]').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.getAttribute('data-hub') === id);
+    });
     const h = hubs[id];
     if (!detail || !h) return;
     const lang = state.lang;
-    detail.hidden = false;
+    detail.classList.add('open');
+    const extra =
+      id === 'Colombia'
+        ? `80 ClimateLaunchpad 2026 applications`
+        : id === 'Peru'
+          ? `11 ventures in the 2026 incubation portfolio`
+          : id === 'Costa Rica'
+            ? `7 ventures in the 2026 incubation portfolio`
+            : id === 'Guatemala'
+              ? `32 ClimateLaunchpad 2026 applications`
+              : `4 ventures in the 2026 incubation portfolio`;
     detail.innerHTML = `
-      <div class="panel">
+      <div class="eco-detail-panel panel-solid">
         <p class="eyebrow">${id}</p>
-        <p class="hero-kpi">${h.hero_stat}</p>
-        <p class="body">${lang === 'es' ? h.hero_label_es : h.hero_label_en}</p>
-        <button type="button" class="source-chip" data-source='${JSON.stringify(h.source)}'>ⓘ Source</button>
+        <p class="hero-kpi eco-detail-kpi">${h.hero_stat}</p>
+        <p class="eco-detail-label">${lang === 'es' ? h.hero_label_es : h.hero_label_en}</p>
+        <p class="lede eco-detail-extra">${extra}</p>
+        <button type="button" class="source-chip">ⓘ Source</button>
       </div>`;
     detail.querySelector('.source-chip')?.addEventListener('click', () => openSource(h.source));
   }
@@ -211,10 +240,10 @@ function initEcosystem() {
     btn.addEventListener('click', () => showHub(btn.getAttribute('data-hub')));
   });
   resetBtn?.addEventListener('click', () => {
-    root.classList.remove('is-zoomed');
     root.removeAttribute('data-focus');
+    root.querySelectorAll('[data-hub]').forEach((btn) => btn.classList.remove('is-selected'));
     if (detail) {
-      detail.hidden = true;
+      detail.classList.remove('open');
       detail.innerHTML = '';
     }
   });
@@ -255,8 +284,10 @@ function initHud() {
   document.getElementById('btn-overview')?.addEventListener('click', () => toggleOverview3d());
   document.getElementById('btn-mist-reveal')?.addEventListener('click', () => {
     mistCtl?.reveal(1);
-    document.querySelector('.slide-cover')?.classList.add('mist-revealed');
-    document.querySelector('.slide-cover')?.style.setProperty('--mist-clear', '1');
+    const cover = document.querySelector('.slide-cover');
+    cover?.classList.add('mist-revealed');
+    cover?.style.setProperty('--mist-clear', '1');
+    updateHudMistButton();
   });
   document.querySelectorAll('.lang-toggle button').forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
@@ -294,7 +325,10 @@ function initCoverMist() {
     noWebGL,
     onReveal: (p) => {
       cover.style.setProperty('--mist-clear', String(p));
-      if (p > 0.85) cover.classList.add('mist-revealed');
+      if (p > 0.85) {
+        cover.classList.add('mist-revealed');
+        updateHudMistButton();
+      }
     },
   });
 }
@@ -321,6 +355,7 @@ let mistCtl;
   mistCtl = initCoverMist();
   setLang('en');
   setSlide(slideFromHash(), { animate: false });
+  updateHudMistButton();
   scaleStage();
   window.addEventListener('resize', scaleStage);
   window.addEventListener('hashchange', () => {
