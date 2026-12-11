@@ -1,0 +1,636 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cth-harness/run-file/v5",
+  "title": "CTH Harness run file (one row per run)",
+  "description": "Run types: asset | pr | email | socials | whatsapp (extensible). Families: asset; infrastructure (pr); communication (email, socials, whatsapp). Other type dimensions: product_type, asset_type, audience_type, infrastructure_type. Dependency: pr runs list enables_pillars; asset runs list blocked_by. v5 (Gideon GO 8 Dec 2026 13:28): adds knowledge run types research, categorization, data_export; fold rules for checker and health-gate runs.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "run_type",
+    "maker",
+    "status",
+    "timestamps"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "run_type": {
+      "enum": [
+        "asset",
+        "pr",
+        "email",
+        "socials",
+        "whatsapp",
+        "research",
+        "categorization",
+        "data_export"
+      ],
+      "description": "Extensible (Gideon, 8 Dec 2026). asset = presentations/documentation. pr = infrastructure track. Communication run types: email = emails; socials = social posts (LinkedIn, Instagram, Facebook, Ads per Socials desk); whatsapp = WhatsApp messages. Knowledge run types (v5): research = research notes/briefs with traced sources; categorization = sorting/mapping existing items against a map or taxonomy; data_export = data scans/exports to a file."
+    },
+    "product_type": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Pillar plus sub-product, taken from asset-map-2026-12-08.json.",
+      "properties": {
+        "pillar": {
+          "enum": [
+            "programs",
+            "growth",
+            "datalab",
+            "nexus",
+            "others"
+          ]
+        },
+        "sub_product": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pillar",
+        "sub_product"
+      ]
+    },
+    "asset_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "One of the 48 inventory types, or flagged as a new type."
+    },
+    "audience_type": {
+      "enum": [
+        "client",
+        "lead",
+        "startup",
+        "funder",
+        "internal",
+        "mixed",
+        null
+      ]
+    },
+    "client_pillars": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "programs",
+          "datalab",
+          "nexus"
+        ]
+      },
+      "description": "Required when audience_type = client."
+    },
+    "infrastructure_type": {
+      "enum": [
+        "vps",
+        "harness",
+        "ci",
+        "deploy-keys",
+        "dns",
+        "other-supporting-system",
+        null
+      ],
+      "description": "PRs and changes to the VPS, the harness, CI, deploy keys, DNS and other supporting systems behind the build-out. Not tied to an asset or product."
+    },
+    "infra_target": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What is changed, e.g. repo, host, domain."
+    },
+    "pr_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brand": {
+      "enum": [
+        "CTH",
+        "REIN",
+        null
+      ]
+    },
+    "control_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Path to asset.control.json (asset track)."
+    },
+    "maker": {
+      "type": "string"
+    },
+    "checker": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Must differ from maker."
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "making",
+        "made",
+        "checking",
+        "pass",
+        "fail",
+        "held"
+      ]
+    },
+    "timestamps": {
+      "type": "object"
+    },
+    "enables_pillars": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "datalab",
+          "nexus",
+          "programs",
+          "growth"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Infrastructure track: which core pillar build-outs this infra run/PR enables. At least one."
+    },
+    "enables_sub_products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional, infrastructure track: pillar>sub-product keys from the asset map, e.g. datalab>sandbox."
+    },
+    "blocked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Asset track: run_ids of infrastructure runs this build-out waits on. Empty means not blocked."
+    },
+    "infra_status_for_dependents": {
+      "enum": [
+        "pending",
+        "merged",
+        "deployed",
+        "abandoned",
+        null
+      ],
+      "description": "Infrastructure track: dependents are unblocked only at merged or deployed."
+    },
+    "run_mode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional: how the run was triggered (nightly wave, maker-checker loop, reclaim, heavy-tail, closeout, 06:00 sweep, ...), from /opt/claude-files/Ops/run-types-2026-12-08.json."
+    },
+    "run_family": {
+      "enum": [
+        "asset",
+        "infrastructure",
+        "communication",
+        "knowledge"
+      ],
+      "description": "Derived: asset->asset, pr->infrastructure, email/socials/whatsapp->communication, research/categorization/data_export->knowledge."
+    },
+    "channel": {
+      "enum": [
+        "linkedin",
+        "instagram",
+        "facebook",
+        "google-ads",
+        "gmail",
+        "whatsapp",
+        null
+      ],
+      "description": "Communication runs: where it goes out."
+    },
+    "hitl_gate": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        null
+      ],
+      "description": "Communication runs: nothing is sent or posted until Gideon approves (HITL)."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Source paths/URLs every claim traces to (required for research)."
+    },
+    "output_path": {
+      "type": "string",
+      "description": "Archive path of the produced file (/opt/claude-files/...)."
+    },
+    "target_set": {
+      "type": "string",
+      "description": "What is being sorted or mapped (categorization)."
+    },
+    "map_ref": {
+      "type": "string",
+      "description": "Map or taxonomy file used (categorization)."
+    },
+    "data_source": {
+      "type": "string",
+      "description": "System or dataset scanned/exported (data_export)."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "asset"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "product_type",
+          "asset_type",
+          "audience_type",
+          "brand",
+          "control_file"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "const": null
+          },
+          "product_type": {
+            "type": "object"
+          },
+          "audience_type": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "pr"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "infrastructure_type",
+          "enables_pillars"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "type": "string"
+          },
+          "enables_pillars": {
+            "minItems": 1
+          },
+          "product_type": {
+            "const": null
+          },
+          "audience_type": {
+            "const": null
+          },
+          "asset_type": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "enum": [
+              "email",
+              "socials",
+              "whatsapp"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "audience_type",
+          "brand",
+          "channel",
+          "hitl_gate"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "const": null
+          },
+          "audience_type": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "hitl_gate": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "socials"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channel": {
+            "enum": [
+              "linkedin",
+              "instagram",
+              "facebook",
+              "google-ads"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "email"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channel": {
+            "const": "gmail"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "whatsapp"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "channel": {
+            "const": "whatsapp"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "audience_type": {
+            "const": "client"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "client_pillars"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "pr"
+          },
+          "run_mode": {
+            "not": {
+              "enum": [
+                "health-gate",
+                "ops-scan"
+              ]
+            }
+          }
+        },
+        "required": [
+          "run_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "pr_url"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "enum": [
+              "research",
+              "categorization",
+              "data_export"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "output_path"
+        ],
+        "properties": {
+          "infrastructure_type": {
+            "const": null
+          },
+          "channel": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "research"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "categorization"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_set",
+          "map_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "data_export"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data_source"
+        ]
+      }
+    }
+  ],
+  "x-report-rule": "For each core pillar: blocked = asset runs in that pillar with blocked_by pointing to infra runs not yet merged/deployed; also list pending infra runs whose enables_pillars contains the pillar.",
+  "x-run-types": {
+    "asset": {
+      "requires": [
+        "product_type",
+        "asset_type",
+        "audience_type",
+        "brand",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "pr": {
+      "requires": [
+        "infrastructure_type",
+        "enables_pillars",
+        "pr_url (unless run_mode is health-gate or ops-scan)"
+      ],
+      "forbids": [
+        "product_type",
+        "audience_type",
+        "asset_type"
+      ]
+    },
+    "email": {
+      "requires": [
+        "audience_type",
+        "brand",
+        "channel",
+        "hitl_gate"
+      ],
+      "applicable": [
+        "product_type",
+        "asset_type",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "socials": {
+      "requires": [
+        "audience_type",
+        "brand",
+        "channel",
+        "hitl_gate"
+      ],
+      "applicable": [
+        "product_type",
+        "asset_type",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "whatsapp": {
+      "requires": [
+        "audience_type",
+        "brand",
+        "channel",
+        "hitl_gate"
+      ],
+      "applicable": [
+        "product_type",
+        "asset_type",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type"
+      ]
+    },
+    "research": {
+      "requires": [
+        "output_path",
+        "sources"
+      ],
+      "applicable": [
+        "product_type",
+        "audience_type",
+        "brand",
+        "control_file"
+      ],
+      "forbids": [
+        "infrastructure_type",
+        "channel"
+      ]
+    },
+    "categorization": {
+      "requires": [
+        "output_path",
+        "target_set",
+        "map_ref"
+      ],
+      "applicable": [
+        "product_type"
+      ],
+      "forbids": [
+        "infrastructure_type",
+        "channel"
+      ]
+    },
+    "data_export": {
+      "requires": [
+        "output_path",
+        "data_source"
+      ],
+      "applicable": [
+        "product_type"
+      ],
+      "forbids": [
+        "infrastructure_type",
+        "channel"
+      ]
+    },
+    "_extend": "Add a key here and to the run_type enum; state requires/forbids and run_family."
+  },
+  "x-fold-rules": {
+    "checker_reviews": "Not a run row of their own. Recorded on the run they check: checker field + status (checking/pass/fail/held).",
+    "health_gates_and_ops_scans": "run_type pr with infrastructure_type (e.g. vps), run_mode health-gate or ops-scan; pr_url not required; enables_pillars lists the pillars whose night work the gate protects."
+  }
+}

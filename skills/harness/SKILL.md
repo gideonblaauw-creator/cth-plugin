@@ -174,6 +174,10 @@ Desks ticket Cursor Cloud Hands workers. Desks review and escalate. They do not 
 
 Full playbook: **`skills/harness/references/hands-ticket-hard.md`**. Cross-link: **`skills/harness/references/harness-engineering.md`** (maker≠checker, autonomy bands). Model fill-in: `docs/hands-model-routing.md`. Ticket tip: `tickets/TEMPLATE.md` (exclusive write path + bc-id).
 
+### Ops run files (v6 — mandatory 11 Dec 2026)
+
+Every **new** nightly or daytime run row on the VPS run sheet must use **`schema_version: "6.0"`** and validate against **`ops/standards/RUN-FILE-SCHEMA.json`** (deployed to `/opt/claude-files/Ops/standards/`). OPS-AT26 fields include `action_verb`, `scope_plan`, `confidence`, `owner` / `routing_team` / `client_id`, `close_condition`, `outcome`, `batch_id` / `fix_round` / `validation_contract`, and **`session_state`** (`pending`, `active`, `awaitingInput`, `stale`, `error`, `complete`). Use **`session_state`** for Hands visibility — do not overload run **`status=held`** for “agent waiting on Gideon” or stale sessions; reserve `held` for orchestrator policy holds. Max **2** automated fix rounds; after round 2 fail, drop before Gideon HITL (`ops/standards/CONTROL-FILE-SCHEMA.json` `x-g5-fix-loop`). Process: **`ops/nightly-runs-process.md`**; batches: **`ops/standards/NIGHTLY-BATCHES-PROPOSAL.md`**. Validate: `python3 ops/standards/validate-schemas.py`.
+
 **Content waves amend the 12 Oct parallel-jobs rule.** Batch Nexus pages, wiki entries, and Datalab tasks into one job per wave. Do not open one Hands job per content item. Code builds may still split. The seven rules are in **Token budget protocol (22 Oct 2026)** below.
 
 ### Fresh context per task (Gideon usage fix A — 25 Nov 2026)

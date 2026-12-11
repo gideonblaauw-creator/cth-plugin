@@ -4,6 +4,15 @@ All notable changes to the CleantechHUB Cowork Plugin are documented in this fil
 
 ## [Unreleased]
 
+### CTH Ops v6 run schemas (OPS-AT26, 11 Dec 2026)
+
+- New tree: `ops/` — mirror of VPS `/opt/claude-files/Ops/` (schemas, nightly process, validation fixtures).
+- **`schema_version: "6.0"` mandatory** on all new run manifests and nightly/daytime runs (historical v5 rows replay against `RUN-FILE-SCHEMA.v5.json` only).
+- G1–G6: `action_verb`, `scope_plan` / `confidence`, client batching fields, `close_condition` / `outcome`, `batch_id` / `fix_round` / `validation_contract`, Linear-style `session_state`.
+- Updated: `PROTOCOLS.md`, `HARNESS.md`, `skills/harness/SKILL.md` (run-file v6 lock).
+- Validate: `python3 ops/standards/validate-schemas.py`
+- HITL: Gideon merges. Hands does not merge.
+
 ### GO / NO GO inline buttons (22 Nov 2026)
 
 - Gideon lock: every Orchestrator, desk, workbench, tool and bot asks Gideon for GO / NO GO (or any HITL approval) with SendToUser widget buttons, not prose-only.

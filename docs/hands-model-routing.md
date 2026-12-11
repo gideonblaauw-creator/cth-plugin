@@ -4,6 +4,8 @@
 
 Canonical lock for Cloud Hands model fill-in. Playbook surfaces: `skills/harness/SKILL.md` § Token budget protocol, `tickets/TEMPLATE.md`. Desk comms §5 tables that still name Flash keep the 13 Sep record. This file is the launch rule.
 
+**Run row alignment (Ops v6):** VPS run files use `executor: cursor-cloud-hands` and `maker_model` / `checker_model` per `ops/standards/RUN-FILE-SCHEMA.json` (`schema_version: "6.0"` mandatory on all new rows). Ticket `model:` lines remain governed by this doc; map the launched model onto the run row when Orchestrator writes the 21:30 sheet.
+
 ## Token budget protocol (22 Oct 2026)
 
 **Locked:** Gideon **22 Oct 2026**

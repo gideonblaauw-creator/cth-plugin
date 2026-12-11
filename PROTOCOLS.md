@@ -16,6 +16,7 @@ This document is the fleet-wide guardrail set for all **94 bots** (Orchestrator,
 | Secrets SoT pointer | [`skills/infisical/SKILL.md`](skills/infisical/SKILL.md) |
 | Weekly audit (report-only) | [`docs/fleet/activation/weekly-audit-runbook.md`](docs/fleet/activation/weekly-audit-runbook.md) |
 | Activation rollback | [`docs/fleet/activation/ROLLBACK.md`](docs/fleet/activation/ROLLBACK.md) |
+| Nightly run files, batches, schemas (v6) | [`ops/nightly-runs-process.md`](ops/nightly-runs-process.md), [`ops/standards/RUN-FILE-SCHEMA.json`](ops/standards/RUN-FILE-SCHEMA.json), [`ops/standards/NIGHTLY-BATCHES-PROPOSAL.md`](ops/standards/NIGHTLY-BATCHES-PROPOSAL.md) |
 
 ---
 
@@ -112,7 +113,7 @@ Durable cross-harness state belongs on the VPS Archive, not in replayed chat con
 - Curated memory (when adopted): `/opt/claude-files/memory/<agent_id>.md`
 - Desk session handoffs (when adopted): `/opt/claude-files/state/<desk-slug>.md`
 
-`cth-plugin` on GitHub remains the skill and protocol SoT; VPS `/opt/claude-files` is operational Archive SoT ([`CLAUDE.md`](CLAUDE.md)).
+`cth-plugin` on GitHub remains the skill and protocol SoT (including **`ops/`** run schemas synced to the VPS); VPS `/opt/claude-files` is operational Archive SoT ([`CLAUDE.md`](CLAUDE.md), [`ops/README.md`](ops/README.md)).
 
 ---
 
