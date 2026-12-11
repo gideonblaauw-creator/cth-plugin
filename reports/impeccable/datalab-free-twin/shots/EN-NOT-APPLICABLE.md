@@ -1,0 +1,1 @@
+No EN locale or language toggle exists in `decks/datalab-free-twin/` (`html lang="es-CO"` only). EN proof frames were not captured. CTH house rule “ES/EN toggle top right” is **N/A** for this target (web twin, not slide deck).
