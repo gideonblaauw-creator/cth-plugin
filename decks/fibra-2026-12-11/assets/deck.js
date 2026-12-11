@@ -469,7 +469,7 @@
       (L ? op.partners_es : op.partners_en) +
       '</span>' +
       '</div>' +
-      '<h4 style="font-family:var(--heading);font-size:22px;color:var(--rein-green)">' +
+      '<h4 style="font-family:var(--heading);font-size:38px;line-height:1.1;color:var(--rein-green)">' +
       (L ? 'Entregables' : 'Deliverables') +
       '</h4>' +
       '<div class="deliver-grid">' +

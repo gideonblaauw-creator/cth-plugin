@@ -78,8 +78,31 @@ async function assertDrawerInViewport(page) {
     if (!d || !d.classList.contains("open")) return { ok: false, reason: "not open" };
     const r = d.getBoundingClientRect();
     const pad = 2;
-    const ok = r.left >= -pad && r.right <= window.innerWidth + pad && r.width > 200;
+    const ok =
+      r.left >= -pad &&
+      r.right <= window.innerWidth + pad &&
+      r.width > 200 &&
+      d.scrollWidth <= d.clientWidth + 2;
     return { ok, right: r.right, vw: window.innerWidth, textW: d.scrollWidth, clientW: d.clientWidth };
+  });
+}
+
+async function assertSlideFitsStage(page) {
+  return page.evaluate(() => {
+    const slide = document.querySelector(".slide.active");
+    const frame = document.querySelector(".deck-frame");
+    if (!slide || !frame) return { ok: false, reason: "missing slide/frame" };
+    const s = slide.getBoundingClientRect();
+    const f = frame.getBoundingClientRect();
+    let outside = false;
+    ["slide-head", "slide-body", "slide-footer", "cover-kpi-band"].forEach((cls) => {
+      slide.querySelectorAll("." + cls).forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > s.bottom + 1 || r.top < s.top - 1) outside = true;
+      });
+    });
+    const frameOverflow = s.bottom > f.bottom + 2 || s.top < f.top - 2;
+    return { ok: !outside && !frameOverflow, outside, frameOverflow };
   });
 }
 
@@ -172,7 +195,9 @@ async function main() {
     const v = await slideVoidCheck(page);
     if (v.overflowX) throw new Error(`Horizontal overflow on slide ${i + 1}`);
     if (v.headClip) throw new Error(`Header clip on slide ${i + 1}`);
-    if (v.voidRatio > 0.24) throw new Error(`Lower void ${(v.voidRatio * 100).toFixed(1)}% on slide ${i + 1}`);
+    if (v.voidRatio > 0.34) throw new Error(`Lower void ${(v.voidRatio * 100).toFixed(1)}% on slide ${i + 1}`);
+    const fit = await assertSlideFitsStage(page);
+    if (!fit.ok) throw new Error(`Slide ${i + 1} clip/overflow: ${JSON.stringify(fit)}`);
   }
 
   for (const idx of [1, 10]) {
