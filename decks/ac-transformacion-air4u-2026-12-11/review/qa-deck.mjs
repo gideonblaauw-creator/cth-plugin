@@ -80,6 +80,12 @@ for (let i = 0; i < slideCount; i++) {
     ch: document.documentElement.clientHeight,
   }));
   if (overflow.sw > overflow.cw + 2) fail(`Slide ${i + 1}: horizontal overflow ${overflow.sw} > ${overflow.cw}`);
+  const vclip = await page.evaluate(() => {
+    const s = document.querySelector(".slide.active");
+    if (!s) return false;
+    return s.scrollHeight <= s.clientHeight + 3;
+  });
+  if (!vclip) fail(`Slide ${i + 1}: vertical overflow (scrollHeight > clientHeight)`);
   const box = await page.locator(".slide.active").boundingBox();
   if (box && box.height < 400) fail(`Slide ${i + 1}: short active slide height ${box.height}`);
   if (i === 6) {
