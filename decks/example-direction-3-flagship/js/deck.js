@@ -52,6 +52,9 @@ function scaleStage() {
   stage.style.transform = `scale(${scale})`;
 }
 
+let ecosystemShowHub = null;
+let openSourcePayload = null;
+
 function setLang(lang) {
   state.lang = lang;
   document.documentElement.lang = lang === 'es' ? 'es' : 'en';
@@ -69,6 +72,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-toggle button').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
   });
+  const closeBtn = document.getElementById('source-drawer-close');
+  if (closeBtn?.dataset.ariaEn) {
+    closeBtn.setAttribute('aria-label', lang === 'es' ? closeBtn.dataset.ariaEs : closeBtn.dataset.ariaEn);
+  }
+  renderSourceDrawer();
+  const focus = els.ecosystem?.dataset.focus;
+  if (focus && ecosystemShowHub) ecosystemShowHub(focus);
 }
 
 function updateDots() {
@@ -102,7 +112,12 @@ function runLumaTransition(cb) {
 
 function setSlide(index, { animate = true } = {}) {
   const slides = els.slides();
-  if (!slides.length || state.transitioning) return;
+  if (!slides.length) return;
+  if (state.transitioning && animate) return;
+  if (state.transitioning && !animate) {
+    state.transitioning = false;
+    els.curtain?.classList.remove('is-active', 'is-wipe', 'is-reveal');
+  }
   index = Math.max(0, Math.min(slides.length - 1, index));
   const apply = () => {
     slides.forEach((s, i) => {
@@ -185,9 +200,24 @@ function toggleOverview3d(force) {
   updateHudMistButton();
 }
 
+function chapterTitle(source) {
+  if (!source) return state.lang === 'es' ? 'Fuente' : 'Source';
+  if (state.lang === 'es') return source.chapter_es || source.chapter || 'Fuente';
+  return source.chapter_en || source.chapter || 'Source';
+}
+
+function renderSourceDrawer() {
+  if (!els.drawer || !els.drawerBody || !openSourcePayload) return;
+  if (!els.drawer.classList.contains('open')) return;
+  const title = chapterTitle(openSourcePayload);
+  const url = openSourcePayload.url || state.kpis?.meta?.source_deck;
+  els.drawerBody.innerHTML = `<h3>${title}</h3><p><a href="${url}" target="_blank" rel="noopener">${url}</a></p>`;
+}
+
 function openSource(source) {
   if (!els.drawer || !els.drawerBody) return;
-  const title = source.chapter || 'Source';
+  openSourcePayload = source;
+  const title = chapterTitle(source);
   const url = source.url || state.kpis?.meta?.source_deck;
   els.drawerBody.innerHTML = `<h3>${title}</h3><p><a href="${url}" target="_blank" rel="noopener">${url}</a></p>`;
   els.drawer.hidden = false;
@@ -215,26 +245,58 @@ function initEcosystem() {
     if (!detail || !h) return;
     const lang = state.lang;
     detail.classList.add('open');
-    const extra =
-      id === 'Colombia'
-        ? `80 ClimateLaunchpad 2026 applications`
-        : id === 'Peru'
-          ? `11 ventures in the 2026 incubation portfolio`
-          : id === 'Costa Rica'
-            ? `7 ventures in the 2026 incubation portfolio`
-            : id === 'Guatemala'
-              ? `32 ClimateLaunchpad 2026 applications`
-              : `4 ventures in the 2026 incubation portfolio`;
+    const extraEn = {
+      Colombia: '80 ClimateLaunchpad 2026 applications',
+      Peru: '11 ventures in the 2026 incubation portfolio',
+      'Costa Rica': '7 ventures in the 2026 incubation portfolio',
+      Guatemala: '32 ClimateLaunchpad 2026 applications',
+      'El Salvador': '4 ventures in the 2026 incubation portfolio',
+    };
+    const extraEs = {
+      Colombia: '80 postulaciones a ClimateLaunchpad 2026',
+      Peru: '11 ventures en la cartera de incubación 2026',
+      'Costa Rica': '7 ventures en la cartera de incubación 2026',
+      Guatemala: '32 postulaciones a ClimateLaunchpad 2026',
+      'El Salvador': '4 ventures en la cartera de incubación 2026',
+    };
+    const extra = lang === 'es' ? extraEs[id] : extraEn[id];
+    const src = h.source || {};
     detail.innerHTML = `
       <div class="eco-detail-panel panel-solid">
         <p class="eyebrow">${id}</p>
         <p class="hero-kpi eco-detail-kpi">${h.hero_stat}</p>
         <p class="eco-detail-label">${lang === 'es' ? h.hero_label_es : h.hero_label_en}</p>
         <p class="lede eco-detail-extra">${extra}</p>
-        <button type="button" class="source-chip">ⓘ Source</button>
+        <button type="button" class="source-chip eco-detail-source">
+          <span data-en>ⓘ Source</span><span data-es hidden>ⓘ Fuente</span>
+        </button>
       </div>`;
-    detail.querySelector('.source-chip')?.addEventListener('click', () => openSource(h.source));
+    detail.querySelectorAll('[data-en]').forEach((el) => {
+      const show = lang === 'en';
+      el.hidden = !show;
+    });
+    detail.querySelectorAll('[data-es]').forEach((el) => {
+      const show = lang === 'es';
+      el.hidden = !show;
+    });
+    const chapterEsByHub = {
+      Colombia: 'Capítulo 04 · Colombia',
+      Peru: 'Capítulo 05 · Perú',
+      'Costa Rica': 'Capítulo 06 · Costa Rica',
+      Guatemala: 'Capítulo 07 · Guatemala',
+      'El Salvador': 'Capítulo 08 · El Salvador',
+    };
+    detail.querySelector('.eco-detail-source')?.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openSource({
+        url: src.url,
+        chapter_en: src.chapter,
+        chapter_es: chapterEsByHub[id] || src.chapter,
+      });
+    });
   }
+
+  ecosystemShowHub = showHub;
 
   root.querySelectorAll('[data-hub]').forEach((btn) => {
     btn.addEventListener('click', () => showHub(btn.getAttribute('data-hub')));
@@ -359,16 +421,37 @@ let mistCtl;
   scaleStage();
   window.addEventListener('resize', scaleStage);
   window.addEventListener('hashchange', () => {
-    if (!state.reader) setSlide(slideFromHash(), { animate: false });
+    if (!state.reader) {
+      if (state.overview3d) toggleOverview3d(false);
+      setSlide(slideFromHash(), { animate: false });
+    }
   });
 
+  function navigateFromOverviewSlide(slideEl) {
+    if (!slideEl) return;
+    const hit = slideEl.querySelector('.overview-slide-hit');
+    let idx = hit ? parseInt(hit.dataset.slide, 10) : NaN;
+    if (isNaN(idx)) {
+      const m = slideEl.id?.match(/^slide-(\d+)$/);
+      if (m) idx = parseInt(m[1], 10) - 1;
+    }
+    if (!isNaN(idx)) {
+      toggleOverview3d(false);
+      setSlide(idx, { animate: !still });
+    }
+  }
+
   document.querySelectorAll('.overview-slide-hit').forEach((hit) => {
-    hit.addEventListener('click', () => {
-      const idx = parseInt(hit.dataset.slide, 10);
-      if (!isNaN(idx)) {
-        toggleOverview3d(false);
-        setSlide(idx, { animate: !still });
-      }
+    hit.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      navigateFromOverviewSlide(hit.closest('.slide'));
     });
+  });
+
+  els.deck?.addEventListener('click', (ev) => {
+    if (!state.overview3d) return;
+    if (ev.target.closest('.overview-slide-hit')) return;
+    const slideEl = ev.target.closest('.slide');
+    if (slideEl) navigateFromOverviewSlide(slideEl);
   });
 })();

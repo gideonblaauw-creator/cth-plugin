@@ -83,6 +83,39 @@ async function assertSlide3Kpis(page) {
   });
 }
 
+const EN_LEAK_PHRASES = [
+  'Chapter ',
+  'Programmes',
+  'Reset Overview',
+  'documented applications',
+  'network-wide',
+  'What comes next',
+  'What is REIN',
+  'Hub spotlights',
+  'incubation portfolio',
+  'Clear Mist',
+  'ⓘ Source',
+  'entrepreneurship marathon',
+  'Select a hub to view',
+  'CLP 2026 apps',
+  'applications — highest',
+  'of 58 network-wide',
+  '3D Overview',
+  'Reader mode',
+];
+
+async function assertEsNoLeakInDeck(page) {
+  return page.evaluate((phrases) => {
+    const deck = document.querySelector('.deck');
+    if (!deck) return { ok: false, reason: 'no deck' };
+    const enVisible = [...deck.querySelectorAll('[data-en]')].some((el) => !el.hidden);
+    if (enVisible) return { ok: false, reason: 'visible data-en in deck' };
+    const text = deck.innerText;
+    const found = phrases.filter((p) => text.includes(p));
+    return { ok: found.length === 0, found };
+  }, EN_LEAK_PHRASES);
+}
+
 async function assertEcoLayout(page) {
   return page.evaluate(() => {
     const canvas = document.querySelector('#ecosystem-canvas');
@@ -218,13 +251,29 @@ async function main() {
     return new Set(keys).size >= 8;
   });
   await page.screenshot({ path: path.join(REVIEW, '_shot-3d.png') });
-  await page.keyboard.press('o');
+  await page.locator('#slide-5 .overview-slide-hit').click({ force: true });
+  await page.waitForTimeout(450);
+  report.checks.overview_click_nav = await page.evaluate(() => {
+    return (
+      document.querySelector('#slide-5')?.classList.contains('active') &&
+      !document.body.classList.contains('overview-3d')
+    );
+  });
+  if (!report.checks.overview_click_nav) {
+    await page.keyboard.press('o');
+  }
+  await page.waitForTimeout(500);
 
   // Ecosystem zoom
   await page.goto(`${base}index.html#6`, { waitUntil: 'networkidle' });
-  await page.click('.eco-node[data-hub="Colombia"]');
+  await page.evaluate(() => {
+    if (document.body.classList.contains('overview-3d')) document.getElementById('btn-overview')?.click();
+  });
+  await page.waitForTimeout(200);
+  await page.waitForSelector('#slide-6.active', { timeout: 8000 });
+  await page.locator('#slide-6 .eco-node[data-hub="Colombia"]').click({ force: true });
   await page.waitForTimeout(500);
-  await page.click('.eco-node[data-hub="Peru"]');
+  await page.locator('#slide-6 .eco-node[data-hub="Peru"]').click({ force: true });
   await page.waitForTimeout(500);
   report.checks.ecosystem_zoom = await page.evaluate(() => {
     const detail = document.getElementById('ecosystem-detail');
@@ -235,6 +284,13 @@ async function main() {
     );
   });
   report.checks.ecosystem_layout = await assertEcoLayout(page);
+  report.checks.eco_el_salvador_hit = await page.evaluate(() => {
+    const btn = document.querySelector('.eco-node[data-hub="El Salvador"]');
+    if (!btn) return false;
+    const r = btn.getBoundingClientRect();
+    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return el === btn;
+  });
   await page.screenshot({ path: path.join(REVIEW, '_shot-eco.png') });
 
   // ES + source drawer
@@ -246,14 +302,34 @@ async function main() {
     return !enVisible && esVisible;
   });
   report.checks.bilingual_es = bilingual;
+  report.checks.es_no_english_all_slides = true;
+  report.es_leak_failures = [];
+  for (let i = 1; i <= SLIDES; i++) {
+    await page.goto(`${base}index.html#${i}`, { waitUntil: 'networkidle' });
+    await page.click('button[data-lang="es"]');
+    await page.waitForTimeout(200);
+    const leak = await assertEsNoLeakInDeck(page);
+    if (!leak.ok) {
+      report.checks.es_no_english_all_slides = false;
+      report.es_leak_failures.push({ slide: i, ...leak });
+    }
+  }
   await page.goto(`${base}index.html#2`, { waitUntil: 'networkidle' });
+  await page.click('button[data-lang="es"]');
   await page.locator('#slide-2 .source-chip').first().click();
   await page.waitForTimeout(200);
   const drawer = await page.evaluate(() => {
     const d = document.getElementById('source-drawer');
     const r = d.getBoundingClientRect();
     const hud = document.querySelector('.deck-hud').getBoundingClientRect();
-    return d.classList.contains('open') && r.right <= 1920 && r.top >= 0 && r.bottom < hud.top - 4;
+    const title = d.querySelector('h3')?.textContent || '';
+    return (
+      d.classList.contains('open') &&
+      r.right <= 1920 &&
+      r.top >= 0 &&
+      r.bottom < hud.top - 4 &&
+      !title.includes('Chapter')
+    );
   });
   report.checks.source_drawer = drawer;
   await page.screenshot({ path: path.join(REVIEW, '_shot-es-drawer.png') });

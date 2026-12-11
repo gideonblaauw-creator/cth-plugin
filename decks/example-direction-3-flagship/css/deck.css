@@ -384,7 +384,7 @@ h1, h2, h3, .heading { font-family: var(--heading); font-weight: 700; line-heigh
 .eco-node[data-hub='Peru'] { right: 22%; bottom: 16%; }
 .eco-node[data-hub='Costa Rica'] { left: 8%; top: 18%; }
 .eco-node[data-hub='Guatemala'] { left: 6%; top: 48%; }
-.eco-node[data-hub='El Salvador'] { right: 10%; bottom: 8%; }
+.eco-node[data-hub='El Salvador'] { right: 10%; bottom: calc(8% + 40px); }
 
 #ecosystem-detail {
   height: 100%;
@@ -402,8 +402,11 @@ h1, h2, h3, .heading { font-family: var(--heading); font-weight: 700; line-heigh
   text-align: center;
   padding: 24px;
 }
-#ecosystem-detail:not(.open):empty::before {
+body:not(.lang-es) #ecosystem-detail:not(.open):empty::before {
   content: 'Select a hub to view verified YIR 2026 evidence';
+}
+body.lang-es #ecosystem-detail:not(.open):empty::before {
+  content: 'Selecciona un hub para ver la evidencia verificada del YIR 2026';
 }
 #ecosystem-detail.open:empty::before { content: none; }
 .eco-detail-kpi { font-size: clamp(72px, 5vw, 96px) !important; }
@@ -600,7 +603,6 @@ body.overview-3d .slide .hub-split,
 body.overview-3d .slide .close-2027-grid { display: none !important; }
 body.overview-3d .slide .eyebrow { font-size: 10px; margin-bottom: 6px; }
 body.overview-3d .slide .footer-slide,
-body.overview-3d .slide .overview-slide-hit,
 body.overview-3d .slide .logo-mark,
 body.overview-3d .slide .slide-actions,
 body.overview-3d .slide .source-chip,
@@ -613,12 +615,18 @@ body.overview-3d .slide-cover .hero-kpi { font-size: 32px !important; }
 .overview-slide-hit {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 25;
   cursor: pointer;
   background: transparent;
   border: none;
+  margin: 0;
+  padding: 0;
 }
 body:not(.overview-3d) .overview-slide-hit { display: none; }
+body.overview-3d .slide .overview-slide-hit {
+  display: block !important;
+  pointer-events: auto;
+}
 
 /* Reader mode */
 body.reader-mode { overflow: auto; height: auto; }
