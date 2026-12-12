@@ -1,0 +1,49 @@
+{
+  "$schema": "../../nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "schema_version": 5,
+  "run_id": "FB-05",
+  "run_type": "research",
+  "pillar": "others",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "internal",
+  "brand": "REIN",
+  "language": "en",
+  "notion_url": "https://www.notion.com/p/432dfee50be981db9b3dd1e389e12134",
+  "desk": "X Desk (f1a2eba2)",
+  "maker": "Cloud Hands",
+  "checker": "FB-13",
+  "model": "composer-2.5",
+  "fast": false,
+  "retrieval_date": "2026-12-10",
+  "programme_count_verified": 12,
+  "x_research": {
+    "search_posts_all": "unavailable (billing-scope-missing on X MCP)",
+    "methods_used": [
+      "get_users_by_username",
+      "get_users_posts"
+    ],
+    "ecosystem_handles": [
+      "@INEXMODA",
+      "@ALINVESTVerde"
+    ]
+  },
+  "assets": [
+    {
+      "path": "runs/fibra-2026-12-10/benchmark-latam.md",
+      "role": "primary",
+      "mime": "text/markdown",
+      "sha256": "6ca255d4c85c46081a80ade64ec319415e279359560eb307e587ec495f5983bb"
+    },
+    {
+      "path": "runs/fibra-2026-12-10/fb-05.asset.control.json",
+      "role": "control",
+      "mime": "application/json"
+    }
+  ],
+  "pendiente": [
+    "Full X archive search blocked; four programmes lack verified X post URLs",
+    "CircuLAB Sep 2026 impact figures need checker spot-check against AL-INVEST final report",
+    "RUN-FILE-SCHEMA.v5.json planted on branch (missing from main at run time)",
+    "Lab Moda Sustentável Brazil: no verified 2026 open call"
+  ]
+}
