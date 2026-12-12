@@ -1,0 +1,110 @@
+{
+  "schema_version": 5,
+  "schema_ref": "/workspace/nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "run_id": "FB-09",
+  "action_id": "FB-09",
+  "run_type": "asset",
+  "pillar": "others",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "mixed",
+  "brand": "REIN",
+  "language": "en",
+  "model": "composer-2.5",
+  "fast": false,
+  "desk_id": "499a82bc",
+  "desk_name": "Presentations",
+  "owner": "Presentations desk (499a82bc) with FIBRA Desk (1a727fb4-52c7-44e2-b711-9fff61266b66), ticketing Cloud Hands",
+  "notion_url": "https://app.notion.com/p/432dfee50be981fc842dfa7bcbddce02",
+  "wave": "W2",
+  "depends_on": [
+    "FB-04",
+    "FB-05",
+    "FB-06",
+    "FB-07"
+  ],
+  "maker": "Cloud Hands FB-09",
+  "checker": "Hands X (FB-13)",
+  "hitl": "Deck outline only. Awaiting Gideon's approval before external send. Draft PR — do not merge without Presentations + Gideon GO.",
+  "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-11/deck.yaml",
+  "repo_mirror_dir": "decks/fibra-2026-12-11/",
+  "inputs_pack": {
+    "wave1_branches": [
+      "origin/cursor/fibra-fb04-source-dossier-dbac",
+      "origin/cursor/fb-07-accelerator-map-2897",
+      "origin/cursor/fb-05-benchmark-latam-0121",
+      "origin/cursor/fibra-fb-06-benchmark-global-8f1e"
+    ],
+    "staged_path": "/cursor/stores/bot/fibra-2026-12-10/inputs/",
+    "archive_path": "/opt/claude-files/Projects/REIN/fibra-2026-12-10/inputs/"
+  },
+  "canonical_external_figures": {
+    "source": "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf",
+    "sha256": "39dae00b1efba997f639c5e06d74cc0db0adc291cdb0defddf3ee90ae7c09f92",
+    "guardrails": [
+      "US$42.2M capital mobilised (23 deals, 13 ventures, 2021-2026)",
+      "Up to 4.3M t CO2e lifetime (central 2.6M t; ~125,000 t/yr)",
+      "~1,000 green jobs",
+      "5 hubs",
+      "~1,400 programme participants (spoken in notes; stat-band max 4 tiles)"
+    ],
+    "do_not_use": [
+      "5M+ t CO2",
+      "1,500+ green jobs",
+      "25 Nov v2 US$33M / 21 deals",
+      "PVBLIC deck $30M+ / $23M+ / $15M+ set",
+      "Internal deal amounts from deals-expanded.md",
+      "REIN Hubs dollar amounts on sponsor slide"
+    ]
+  },
+  "slide_manifest": [
+    { "n": 1, "type": "cover" },
+    { "n": 2, "type": "statement" },
+    { "n": 3, "type": "stat-band" },
+    { "n": 4, "type": "programme-trio" },
+    { "n": 5, "type": "process" },
+    { "n": 6, "type": "timeline" },
+    { "n": 7, "type": "team-grid" },
+    { "n": 8, "type": "offer" },
+    { "n": 9, "type": "data-table" },
+    { "n": 10, "type": "ecosystem" },
+    { "n": 11, "type": "key-facts" },
+    { "n": 12, "type": "closing" }
+  ],
+  "assets": [
+    {
+      "role": "primary",
+      "kind": "deck-outline",
+      "path": "decks/fibra-2026-12-11/deck.yaml",
+      "sha256": "eb616e594725d2fc00fcc72b3d88a09e48a95461d0fdfbf00b329000532e6a0f",
+      "mime": "text/yaml"
+    },
+    {
+      "role": "sources",
+      "kind": "document",
+      "path": "decks/fibra-2026-12-11/SOURCES.md",
+      "sha256": "9c76173aeaefb8e40114491cdb2f5a7d9a9f855f2bf13a3e72a2bd3ade4e87d9",
+      "mime": "text/markdown"
+    },
+    {
+      "role": "control",
+      "kind": "run-file",
+      "path": "decks/fibra-2026-12-11/fb-09.asset.control.json",
+      "mime": "application/json"
+    }
+  ],
+  "linked_work": {
+    "call": "Fri 11 Dec 2026 09:30-10:00 COT — Valentina Marschik, Kerry Bannigan (PVBLIC)",
+    "handbook_run": "FB-08",
+    "preview_deck_url": "https://decks.cleantechhub.net/fibra-2026-12-11"
+  },
+  "validation": {
+    "tool": "tools/reveal/outline.sh",
+    "validate_only": true,
+    "result": "deck.yaml OK",
+    "exit_code": 0,
+    "invoked": "tools/reveal/outline.sh --validate-only ../../decks/fibra-2026-12-11/deck.yaml"
+  },
+  "status": "draft",
+  "created_at": "2026-12-10T21:30:00Z",
+  "created_by": "Cloud Hands FB-09"
+}
