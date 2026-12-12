@@ -30,6 +30,10 @@ Follow **`skills/harness/SKILL.md`** § Fresh context per task: one task per fre
 - Lane B `{type: machine, name: vps}` for Archive / Drive / HTML packs — no `repo_url` on Lane B
 - Parallel-first micro-Hands (one artifact + one acceptance); see Parallel jobs (above ~8 live per desk, ping Orchestrator)
 
+## Night lane makers (Gideon GO 4 Dec 2026)
+
+On **night** or **nightly-lane maker** tickets only (not day-lane PR ships): follow [`skills/night-lanes/SKILL.md`](skills/night-lanes/SKILL.md). Makers commit and push to their own `cursor/*` branch; never `main`, PR, merge, or force-push. Checkers are a separate agent, read-only on the pushed branch. Unpushed maker work is logged **unpushed** for close-out. A maker is not done until push plus `ls-remote` matches local HEAD and the final report states branch and sha (see **Definition of done (night maker)** in that skill).
+
 ## Plan first (MANDATORY, Gideon 12 Oct 2026)
 Before any Hands launch the desk writes a plan and puts it in the ticket:
 1. Precise restatement in Simplified Technical English (ASD-STE100): approved words with one meaning, sentences of at most about 20 words, one instruction per sentence, active voice, imperative verbs. Fields: Goal / Audience / Deliverable / Done when / Constraints / Out of scope / Open questions.
