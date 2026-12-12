@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REIN Hubs — Energy transition as an enabler</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #335D4F;
+  --orange: #FF6633;
+  --text: #222A27;
+  --gray: #5F6663;
+  --line: #C9D6D1;
+  --bg: #F1F5F3;
+  --pale: #EEF4F1;
+}
+html, body {
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 297mm;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.top-bar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--green) 72%, var(--orange) 72%, var(--orange) 100%);
+}
+header {
+  background: var(--green);
+  color: #fff;
+  padding: 22px 28px 20px;
+}
+.brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+.brand span { color: var(--orange); }
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: end;
+}
+.eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.25;
+  max-width: 420px;
+}
+.audience {
+  text-align: right;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(255,255,255,0.9);
+}
+.audience strong {
+  display: block;
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 2px;
+}
+main {
+  flex: 1;
+  padding: 26px 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.lead p {
+  font-size: 15.5px;
+  color: var(--text);
+  text-align: justify;
+  hyphens: auto;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 12px;
+}
+.stat {
+  text-align: center;
+  border-right: 1px solid var(--line);
+  padding: 0 6px;
+}
+.stat:last-child { border-right: none; }
+.stat-value {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--green);
+  line-height: 1.2;
+}
+.stat-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 4px;
+}
+.operators h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.op-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 14px;
+}
+.op {
+  font-size: 12.5px;
+  color: var(--gray);
+  padding-left: 12px;
+  border-left: 3px solid var(--orange);
+  line-height: 1.4;
+}
+.op strong {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 12px;
+}
+footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 14px 28px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  color: var(--gray);
+  background: var(--bg);
+}
+.credit {
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.04em;
+}
+.date-line { font-size: 9.5px; }
+@media print {
+  html, body { overflow: visible; }
+  .sheet { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top-bar" aria-hidden="true"></div>
+  <header>
+    <div class="brand">REIN <span>Hubs</span></div>
+    <div class="header-grid">
+      <div>
+        <p class="eyebrow">Utility partnership briefing</p>
+        <h1>Energy transition as an enabler for health, education, and the SDGs</h1>
+      </div>
+      <div class="audience">
+        <strong>Howard Forster</strong>
+        Chief Operating Officer<br>
+        Cadent Gas
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="lead avoid-break">
+      <p>For a utility and infrastructure partner such as Cadent Gas, the energy transition is most valuable when it is the enabling layer for health, education, and other Sustainable Development Goals (SDGs) in remote and last-mile communities—not a standalone decarbonisation metric. Reliable, right-sized clean power lets clinics run cold chains, schools sustain connectivity, and local enterprises hold jobs that keep families in place. REIN Hubs, with CleantechHUB, stress-tests and routes proven technologies from hub cohorts into CCE Hub and SDG programmes across Latin America and partner geographies, recycling partner economics into the next deployment wave. Pipeline operators such as SunCompany (last-mile solar), MubOn (metered EV charging), Novatio and SEOS (distributed energy in underserved markets), and Parsons Kinetics (productive-use applications) show how electrons become daily services. The verified REIN portfolio links 23 deals and 13 ventures, up to 4.3M t CO₂e avoided, and roughly 1,000 jobs—an outcomes-led story utilities can help accelerate at the edge of the network.</p>
+    </section>
+    <section class="stats avoid-break" aria-label="Verified portfolio impact">
+      <div class="stat">
+        <div class="stat-value">23</div>
+        <div class="stat-label">Deals linked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">13</div>
+        <div class="stat-label">Ventures</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">4.3M t</div>
+        <div class="stat-label">CO₂e avoided (up to)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">~1,000</div>
+        <div class="stat-label">Jobs supported</div>
+      </div>
+    </section>
+    <section class="operators avoid-break">
+      <h2>Pipeline operators — electrons as daily services</h2>
+      <div class="op-grid">
+        <div class="op"><strong>SunCompany</strong> — last-mile solar</div>
+        <div class="op"><strong>MubOn</strong> — metered EV charging</div>
+        <div class="op"><strong>Novatio &amp; SEOS</strong> — distributed energy in underserved markets</div>
+        <div class="op"><strong>Parsons Kinetics</strong> — productive-use applications</div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="credit">REIN Hubs · PVBLIC × CleantechHUB</div>
+    <div class="date-line">Briefing prepared December 2026</div>
+  </footer>
+</div>
+</body>
+</html>
