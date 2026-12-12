@@ -1,0 +1,39 @@
+{
+  "control_version": "1",
+  "asset": {
+    "name": "AM10-06b Externado Dirección de Innovación HTML Review Brief",
+    "path": "docs/earth-observatory/am10-06b/AM10-06b-externado-html-review-brief.md",
+    "type": "document"
+  },
+  "target": {
+    "asset_map": "/opt/claude-files/Ops/asset-map-2026-12-08.json",
+    "pillar": "programs",
+    "sub_product": "ideation",
+    "audience": "client",
+    "client_pillars": ["programs", "datalab"]
+  },
+  "brand": {
+    "standard": "CTH",
+    "reference": "skills/cleantechhub-brand/SKILL.md (CTH brand tokens; doc-only review brief)",
+    "checker_standard": "/opt/claude-files/Ops/nightly/checker-v5-flashy-standard.md"
+  },
+  "maker": {
+    "agent_id": "bc-ab7aefad-ddc8-5731-8dcd-d1644f0dc643",
+    "model": "composer-2.5",
+    "ticket": "AM10-06b"
+  },
+  "checks": [
+    {
+      "step": "maker-self-check",
+      "result": "pass",
+      "evidence": "jq empty on asset.control.json and run.v5.json; all numbers traced in SOURCES.md; diff scoped to docs/earth-observatory/am10-06b/",
+      "at": "2026-12-10T20:08:02Z"
+    }
+  ],
+  "timestamps": {
+    "ticketed": "2026-12-10T19:59:00Z",
+    "maker_started": "2026-12-10T20:00:00Z",
+    "maker_done": "2026-12-10T20:08:02Z"
+  },
+  "status": "made"
+}
