@@ -1,0 +1,78 @@
+{
+  "schema_version": 5,
+  "run_id": "AC-02",
+  "run_slug": "ac-transformacion-2026-12-10",
+  "run_type": "research",
+  "title": "Source pack + internal pre-read: AC Transformación × Air4U × Datalab",
+  "language": "en",
+  "pillar": "programs",
+  "sub_product": "workshop",
+  "audience": "internal",
+  "brand": "cth",
+  "depends_on": ["AC-01"],
+  "checker_run": "AC-05",
+  "status": "draft",
+  "created_at": "2026-12-10",
+  "timezone": "America/Bogota",
+  "meeting_critical": true,
+  "hitl": {
+    "external_send": false,
+    "note": "No email, Slack, or share to Miguel or Andrea"
+  },
+  "outputs": [
+    "runs/ac-transformacion-2026-12-10/AC-02-source-pack.md",
+    "runs/ac-transformacion-2026-12-10/AC-02-pre-read.md",
+    "runs/ac-transformacion-2026-12-10/ac-02.knowledge.control.json"
+  ],
+  "verified_sources": [
+    {
+      "kind": "calendar",
+      "id": "3oegmg3a7cnvu5cbue26u11l6p",
+      "label": "Datalab & AC Consultores — 11 Dec 2026 10:00–12:00 COT"
+    },
+    {
+      "kind": "calendar",
+      "id": "uq1tgcer2h1n3urm3q5nmc3j5o",
+      "label": "Datalab Air4U & AC Consultores — 3 Dec 2026"
+    },
+    {
+      "kind": "granola",
+      "id": "not_5vjkvorkl8u3js",
+      "url": "https://notes.granola.ai/d/not_5vjkvorkl8u3js"
+    },
+    {
+      "kind": "gmail",
+      "id": "1a25b3732f4ebd51",
+      "label": "Miguel Rozo — Datalab Temas Varios — 9 Dec 2026"
+    },
+    {
+      "kind": "gmail",
+      "id": "1a24177300d7dfcf",
+      "label": "Invite — Datalab & AC Consultores — 4 Dec 2026"
+    },
+    {
+      "kind": "gmail",
+      "id": "1a20f91698a99801",
+      "label": "Luma — Andrea AC — 24 Nov 2026"
+    },
+    {
+      "kind": "github_pr",
+      "id": "245",
+      "url": "https://github.com/gideonblaauw-creator/cth-plugin/pull/245"
+    },
+    {
+      "kind": "internal_doc",
+      "id": "AM-05-air4u-ac-planning-doc-11dec",
+      "path": "inputs/AM-05-air4u-ac-planning-doc-11dec.md"
+    }
+  ],
+  "ac01_decisions": {
+    "canonical_firm_name": "AC Transformación",
+    "external_language": "es",
+    "internal_language": "en",
+    "deck_pr": 245,
+    "commercial_m1_m6": "internal_pre_read_only",
+    "pillar": "programs",
+    "sub_product": "workshop"
+  }
+}
