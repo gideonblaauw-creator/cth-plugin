@@ -1,0 +1,46 @@
+{
+  "$schema": "../../nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "schema_version": 5,
+  "run_id": "FB-07",
+  "run_type": "categorization",
+  "pillar": "programs",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "internal",
+  "brand": "REIN",
+  "language": "en",
+  "notion_url": "https://www.notion.com/p/432dfee50be981208efdd6f99adc1bd6",
+  "map_ref": "https://programs.cleantechhub.net/share/cpvkca2tvt/p/programa-de-aceleracion-fPeH8D7G8Y",
+  "desk": "REIN Hubs (fd48890b)",
+  "maker": "Cloud Hands",
+  "checker": "FB-13",
+  "model": "composer-2.5",
+  "fast": false,
+  "retrieval_date": "2026-12-10",
+  "accelerator_elements_mapped": 63,
+  "assets": [
+    {
+      "path": "runs/fibra-2026-12-10/accelerator-to-fibra-map.md",
+      "role": "primary",
+      "mime": "text/markdown",
+      "sha256": "5c752687ce0e7ea5b9b7af1f558c9d9080e1429b0ffe6bdf59a4596f1ea07112"
+    },
+    {
+      "path": "runs/fibra-2026-12-10/fb-07.asset.control.json",
+      "role": "control",
+      "mime": "application/json"
+    },
+    {
+      "path": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+      "role": "support",
+      "mime": "application/json"
+    }
+  ],
+  "pendiente": [
+    "FIBRA 16-week calendar vs CTH 12+12 week phase split",
+    "Per-hub seat allocation for 10 ventures / 5 countries",
+    "Supporting vs Founding vs Platinum package final names (Kerry 6 Dec rename)",
+    "EU textile regulation dates for Track 2 module (EPR/DPP)",
+    "Accelerator page date inconsistency (2025 call vs 2024 cohort) — do not copy to FIBRA",
+    "Mexico/Argentina in accelerator intro vs 5-hub FIBRA geography"
+  ]
+}
