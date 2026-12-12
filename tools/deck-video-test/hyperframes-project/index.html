@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=720" />
+  <title>CTH public overview — HyperFrames POC</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@700&family=Open+Sans:wght@400;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #0C498A; font-family: "Open Sans", "PT Sans", sans-serif; }
+    .scene {
+      position: absolute; inset: 0; padding: 64px 80px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #B2EEFA 100%);
+      color: #0C498A; opacity: 0;
+    }
+  .wordmark { font-size: 28px; margin-bottom: 12px; }
+    .tag {
+      display: inline-block; background: #9DC384; color: #0C498A;
+      font-weight: 700; padding: 8px 18px; border-radius: 999px; margin-bottom: 24px;
+    }
+    h2 { font-family: Hind, "PT Sans", sans-serif; font-size: 44px; margin-bottom: 16px; }
+    .lead { font-size: 26px; line-height: 1.45; max-width: 780px; }
+    .pills { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill { background: #669348; color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 24px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="cth-public-deck-poc" data-start="0" data-duration="40.999"
+       data-width="1280" data-height="720" data-fps="30">
+    <audio id="narration" src="assets/narration.wav" data-start="0" data-duration="40.999" data-volume="1"></audio>
+
+    <section id="slide-1-cover" class="scene clip" data-start="0.000" data-duration="10.265" data-track-index="1">
+      <p class="wordmark">Cleantech<strong>HUB</strong></p>
+      <span class="tag">Información pública</span>
+      <h2>Innovación verde con impacto regional</h2>
+      <p class="lead">Hub de programas, datos y comunidad para acelerar soluciones climáticas.</p>
+      
+    </section>
+    <section id="slide-2-programs" class="scene clip" data-start="10.265" data-duration="10.346" data-track-index="1">
+      <p class="wordmark">Cleantech<strong>HUB</strong></p>
+      <span class="tag">Programs</span>
+      <h2>Programas y convocatorias</h2>
+      <p class="lead">Mentorías, competencias y rutas que conectan equipos con oportunidades reales.</p>
+      <div class="pills"><span class="pill">ClimateLaunchpad</span><span class="pill">Mentoría</span><span class="pill">Comunidad</span></div>
+    </section>
+    <section id="slide-3-growth" class="scene clip" data-start="20.611" data-duration="10.102" data-track-index="1">
+      <p class="wordmark">Cleantech<strong>HUB</strong></p>
+      <span class="tag">Growth</span>
+      <h2>Escalamiento responsable</h2>
+      <p class="lead">Pilotos con aliados, métricas claras y acompañamiento para crecer con propósito.</p>
+      
+    </section>
+    <section id="slide-4-datalab-nexus" class="scene clip" data-start="30.713" data-duration="10.286" data-track-index="1">
+      <p class="wordmark">Cleantech<strong>HUB</strong></p>
+      <span class="tag">Datalab · Nexus</span>
+      <h2>Datos y portafolio</h2>
+      <p class="lead">Gemelos territoriales y portafolio visible de startups en Nexus.</p>
+      <div class="pills"><span class="pill">cleantechhub.net</span><span class="pill">nexus.cleantechhub.net</span></div>
+    </section>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#slide-1-cover", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 0.000);
+    tl.to("#slide-1-cover", { opacity: 0, duration: 0.35 }, 9.865);
+    tl.fromTo("#slide-2-programs", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 10.265);
+    tl.to("#slide-2-programs", { opacity: 0, duration: 0.35 }, 20.211);
+    tl.fromTo("#slide-3-growth", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 20.611);
+    tl.to("#slide-3-growth", { opacity: 0, duration: 0.35 }, 30.313);
+    tl.fromTo("#slide-4-datalab-nexus", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 30.713);
+    tl.to("#slide-4-datalab-nexus", { opacity: 0, duration: 0.35 }, 40.599);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["cth-public-deck-poc"] = tl;
+  </script>
+</body>
+</html>

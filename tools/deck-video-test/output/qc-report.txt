@@ -1,0 +1,11 @@
+video=/agent/repos/cth-plugin/tools/deck-video-test/output/final.mp4 duration_s=39.950023
+audio=/agent/repos/cth-plugin/tools/deck-video-test/output/narration.wav duration_s=39.949932
+duration_delta_s=0.0001 (max 0.2)
+duration_match=PASS
+--- last SRT cue end vs video ---
+last_cue_end_s=39.533 video_duration_s=39.950
+srt_inside_video=PASS
+--- freezedetect ---
+no_freeze_events
+--- contact sheet ---
+contact_sheet=/agent/repos/cth-plugin/tools/deck-video-test/output/contact-sheet.png
