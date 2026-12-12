@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cleantechhub.net/schemas/graph-hand-return.json",
+  "title": "GraphHandReturn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["node_id", "label", "type", "sources", "candidate_edges", "confidence"],
+  "properties": {
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable id in graph namespace or proposed id for new nodes"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "date"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "date": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "candidate_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_id", "edge_type", "evidence"],
+        "properties": {
+          "target_id": { "type": "string", "minLength": 1 },
+          "edge_type": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1, "maxLength": 500 }
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}
