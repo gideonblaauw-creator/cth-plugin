@@ -13,6 +13,7 @@ This document is the fleet-wide guardrail set for all **94 bots** (Orchestrator,
 | Harness terms, tickets, token gates, secrets | [`skills/harness/SKILL.md`](skills/harness/SKILL.md) |
 | Cloud Hands model launch | [`skills/hands-model-routing/SKILL.md`](skills/hands-model-routing/SKILL.md) |
 | Desk / Workbench → Hands ticketing | [`skills/desks-workbenches-hands-tickets/SKILL.md`](skills/desks-workbenches-hands-tickets/SKILL.md) |
+| Fresh-chat handoff (Gideon GO 3 Dec 2026) | [`skills/desks-workbenches-hands-tickets/references/fresh-chat-handoff.md`](skills/desks-workbenches-hands-tickets/references/fresh-chat-handoff.md) — template [`tickets/HANDOFF_TEMPLATE.md`](tickets/HANDOFF_TEMPLATE.md) |
 | Secrets SoT pointer | [`skills/infisical/SKILL.md`](skills/infisical/SKILL.md) |
 | Weekly audit (report-only) | [`docs/fleet/activation/weekly-audit-runbook.md`](docs/fleet/activation/weekly-audit-runbook.md) |
 | Activation rollback | [`docs/fleet/activation/ROLLBACK.md`](docs/fleet/activation/ROLLBACK.md) |
@@ -111,7 +112,7 @@ Durable cross-harness state belongs on the VPS Archive, not in replayed chat con
 
 - WorkOrders and tickets: per harness `folder:` under `/opt/claude-files/Projects/…`
 - Curated memory (when adopted): `/opt/claude-files/memory/<agent_id>.md`
-- Desk session handoffs (when adopted): `/opt/claude-files/state/<desk-slug>.md`
+- Desk session handoffs: `/opt/claude-files/state/<desk-slug>.md` — use **FRESH-CHAT HANDOFF** (`skills/desks-workbenches-hands-tickets/references/fresh-chat-handoff.md`; fill-in `tickets/HANDOFF_TEMPLATE.md`). Gideon GO per fresh agent and per retired thread.
 
 `cth-plugin` on GitHub remains the skill and protocol SoT (including **`ops/`** run schemas synced to the VPS); VPS `/opt/claude-files` is operational Archive SoT ([`CLAUDE.md`](CLAUDE.md), [`ops/README.md`](ops/README.md)).
 
