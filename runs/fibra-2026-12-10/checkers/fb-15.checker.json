@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "FB-15",
+  "action_id": "FB-15",
+  "run_type": "checker",
+  "verdict": "FAIL",
+  "audited_maker_run": "FB-10",
+  "audited_branch": "cursor/fibra-fb10-deck-build-32f0",
+  "audited_commit": "459e67ca72f383e5ac539eeb1bbda0bb6c5e1bb2",
+  "audited_pr": 261,
+  "inputs_pack": "/cursor/stores/bot/fibra-2026-12-10/inputs/",
+  "checker": "Cloud Hands FB-15",
+  "maker": "Cloud Hands FB-10",
+  "model": "composer-2.5",
+  "fast": false,
+  "checked_at": "2026-12-10T16:40:00Z",
+  "report_md": "runs/fibra-2026-12-10/checkers/fb-15-deck-check.md",
+  "checklist": {
+    "canonical_rein_v3b_figures": {
+      "status": "PASS",
+      "notes": "Slide 3 and PDF show US$42.2M, 23 deals/13 ventures, up to 4.3M t CO2e, ~1,000 jobs. Hubs/participants in notes. No unguarded US$33M, 5M+ t CO2, or 1,500+ jobs."
+    },
+    "brand_and_layout": {
+      "status": "PASS",
+      "notes": "REIN brand, pillar others, CleantechHUB credit; 12 HTML sections; 12 PDF pages; overflowSlides empty; lint OK."
+    },
+    "run_file_schema_v5": {
+      "status": "FAIL",
+      "control_path": "decks/fibra-2026-12-11/fb-10.asset.control.json"
+    },
+    "pendiente_hygiene": {
+      "status": "PASS",
+      "notes": "No invented sponsor fees or forward FIBRA impact numbers; PENDIENTE tags on open items."
+    }
+  },
+  "blockers": [
+    {
+      "code": "RFSchema-v5-role-enum",
+      "message": "assets[] use roles print, source-outline, brand, meta, sources — not in primary|control|support.",
+      "path": "decks/fibra-2026-12-11/fb-10.asset.control.json"
+    },
+    {
+      "code": "RFSchema-v5-retrieval_date",
+      "message": "All assets[] entries missing retrieval_date.",
+      "path": "decks/fibra-2026-12-11/fb-10.asset.control.json"
+    },
+    {
+      "code": "RFSchema-v5-sha256",
+      "message": "SOURCES.md sha256 mismatch: recorded 9c76173aeaefb8e40114491cdb2f5a7d9a9f855f2bf13a3e72a2bd3ade4e87d9; actual ee9626a67d17e3bde2e7b0ab0650011f1c3f6e18d41767a79c822687c25e9627 at audited commit.",
+      "path": "decks/fibra-2026-12-11/SOURCES.md"
+    }
+  ],
+  "minors": [
+    {
+      "code": "control-checker-label",
+      "message": "fb-10.asset.control.json checker field still FB-13; should reflect FB-15 after fix."
+    },
+    {
+      "code": "pdf-retired-figures-context",
+      "message": "Slide 11 PDF text includes $30M/$23M/$15M only as replace-variants checklist; consider notes-only before external PDF."
+    },
+    {
+      "code": "sources-footer-stale",
+      "message": "SOURCES.md footer references FB-13 checker line."
+    }
+  ],
+  "verified_hashes": {
+    "decks/fibra-2026-12-11/index.html": "ff5977a39b65aa8eba07578f3a752e68bb24a4d5db592c88169e2eadc27da3ff",
+    "decks/fibra-2026-12-11/fibra-2026-12-11.pdf": "6a65fb1735ad84191310f3b3cecfd08daa868467aa037ccca9762c741068659a",
+    "decks/fibra-2026-12-11/deck.yaml": "eb616e594725d2fc00fcc72b3d88a09e48a95461d0fdfbf00b329000532e6a0f"
+  },
+  "validation_rerun": {
+    "lint": "tools/reveal/lint.sh fibra-2026-12-11 → lint OK",
+    "overflow": "tools/reveal/lib/overflow-check.mjs fibra-2026-12-11 → overflowSlides: []",
+    "pdf_page_count": 12
+  },
+  "recommendation": "Repair fb-10.asset.control.json on FB-10 branch (v5 roles, retrieval_date, SOURCES sha256). Deck body may proceed to Gideon internal review; no external send until HITL GO."
+}
