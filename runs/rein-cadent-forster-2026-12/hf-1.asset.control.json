@@ -1,0 +1,39 @@
+{
+  "$schema": "../../nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "schema_version": 5,
+  "run_id": "HF-01",
+  "run_type": "asset",
+  "pillar": "programs",
+  "sub_product": "REIN Hubs — Cadent Gas / Howard Forster briefing",
+  "audience": "external",
+  "brand": "REIN",
+  "language": "en",
+  "desk": "REIN Hubs (fd48890b)",
+  "maker": "HF-1",
+  "checker": "HF-2",
+  "model": "composer-2.5",
+  "fast": false,
+  "retrieval_date": "2026-12-10",
+  "assets": [
+    {
+      "path": "runs/rein-cadent-forster-2026-12/HF-1-cadent-forster-energy-enabler-brief.md",
+      "role": "primary",
+      "mime": "text/markdown",
+      "sha256": "bf63da6dd9398cc9ac96fe547022cd49cc179974526bac3130d46725dc06fbf3"
+    },
+    {
+      "path": "runs/rein-cadent-forster-2026-12/hf-1.asset.control.json",
+      "role": "control",
+      "mime": "application/json"
+    },
+    {
+      "path": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+      "role": "support",
+      "mime": "application/json"
+    }
+  ],
+  "pendiente": [
+    "Gideon approval before Laurence emails Howard Forster",
+    "Cadent Gas programme vs partnership intent after Nov 2026 call (Sebastian follow-up)"
+  ]
+}
