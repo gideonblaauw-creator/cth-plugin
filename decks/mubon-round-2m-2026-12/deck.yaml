@@ -1,0 +1,357 @@
+# Meeting outline for tools/reveal/outline.sh.
+# Slide fields sit next to type and notes. library/schema.json sets
+# additionalProperties: false, so a nested "fields" key would fail validation.
+meta:
+  slug: mubon-round-2m-2026-12
+  lang: en
+  title: "A USD 2,000,000 round into Mubon SAS"
+  client: Mubon
+  date: "2026-12"
+
+slides:
+  - type: cover
+    title: "A USD 2,000,000 round into Mubon SAS"
+    subtitle: "30% equity, first loss. 70% senior debt in COP. For the meeting with Nelson Padilla and Jop Blom."
+    client: Mubon
+    date: "December 2026"
+    notes: |
+      SPEAKER: Jop Blom. The meeting day is not set in the sources. The cover date is December 2026, the same month as meta.date.
+      The round is the desk ask of 4 December 2026. It is not a term from Nelson and not a lender offer.
+      Spell the company Mubon. Keep "MubOn" only when quoting a source title or a clause.
+      Do not add a photograph. The cover template's Example placeholder is removed in the deck HTML.
+
+  - type: stat-band
+    title: "The ask is USD 2,000,000 into Mubon SAS only"
+    stats:
+      - value: "USD 2,000,000"
+        label: "Whole round. Desk ask of 4 December 2026. Not a figure from the October calls."
+        source: "Mubon_Debt_Structure_2026-12.md:7"
+      - value: "USD 600,000"
+        label: "Equity, 30%. Cash into Mubon SAS. First loss if the chargers sit on Mubon's balance sheet and the loan is senior."
+        source: "Mubon_Debt_Structure_2026-12.md:140; Mubon_Debt_Structure_2026-12.md:195"
+      - value: "USD 1,400,000"
+        label: "Debt, 70%. Senior COP term loan. One obligor, one facility, two draws. No USD drawing."
+        source: "Mubon_Debt_Structure_2026-12.md:197"
+    notes: |
+      Line 7 states the 70/30 split and says it is not a lender advance rate.
+      Line 195 states USD 600,000 and that it is the first loss. The condition, if the chargers sit on Mubon's balance sheet and the loan is senior, is line 140. Who funds it is not in the sources.
+      Line 197 states USD 1,400,000 equivalent, a Colombian bank as lender of record, and no USD drawing.
+      The same split is in Mubon_Lead_List_2026-12.md:11-13, which says the amount is "about" USD 600k and "about" USD 1.4M.
+      The debt note writes the digits USD 600,000 and USD 1,400,000. Use those digits. Do not treat the October calls as this split.
+
+  - type: key-facts
+    title: "The round sits in Mubon SAS, and the October papers described something else"
+    items:
+      - icon: "1"
+        label: "Obligor"
+        text: "Mubon SAS only. Axioma and Oasis Urbanos are not borrowers, not guarantors, and not the owners of this debt."
+      - icon: "2"
+        label: "Equity is first loss"
+        text: "USD 600,000 is spent on the same chargers as the debt. It is not a loan, not Axioma's borrowing, and not a debt-service reserve. Who writes the cheque is not in the sources."
+      - icon: "3"
+        label: "Debt is COP"
+        text: "USD 1,400,000 equivalent, drawn in two amounts of USD 700,000. Revenue in the Pool Nº1 model is in COP. This shape has no USD drawing."
+      - icon: "4"
+        label: "Not the October ask"
+        text: "The October 2026 calls discussed about USD 2 million for a first batch of about 50 charge points. An earlier pack discussed a USD 10 million charging tranche inside an Axioma or Oasis vehicle. This 30/70 round is neither of those papers."
+    notes: |
+      Items 1–3: Mubon_Debt_Structure_2026-12.md:5, :195, :197, :203 and the draw table at :224-225.
+      Item 4: Mubon_Lead_List_2026-12.md:15. Those two older figures are not this round's sizing.
+      The 30/70 split is also not a term from Nelson (Mubon_Angel_Round_2026-12.md:124).
+
+  - type: map
+    title: "On 4 December 2026 the public map listed 104 stations and 21 city strings"
+    region: colombia
+    pins:
+      - name: "Bogotá"
+        note: "49 stations in the folded city count"
+      - name: "Cali"
+        note: "15 stations"
+      - name: "Medellín"
+        note: "12 stations"
+      - name: "Barranquilla"
+        note: "5 stations"
+    stats:
+      - value: "104"
+        label: "Public-access map stations written from the API. Not a charge-point count."
+        source: "Mubon_App_Data_2026-12.md:107"
+      - value: "21"
+        label: "City strings after folding accents. The API returned 23 strings. Folding is not an API field."
+        source: "Mubon_App_Data_2026-12.md:139"
+      - value: "65"
+        label: "Of the 104, type PUBLIC. Also 32 residential-complex and 7 unknown."
+        source: "Mubon_App_Data_2026-12.md:107"
+    notes: |
+      Endpoint: GET https://backend.mubon.co/mubon/v1/stations/web/map/?limit=1000 on 4 December 2026.
+      105 records returned. 104 written with access PUBLIC. 1 private row withheld and not named.
+      Folded counts: Bogotá 49, Cali 15, Medellín 12, Barranquilla 5, and 17 smaller strings, including the city string "ecuador" (2) and Atuntaqui (1). Those three are not in Colombia.
+      Do not read 104 as 160, 92, or 115. Those counts are on the reconcile slide.
+      The live P4G page says 9 cities and the homepage says "más de 17". Those are on the reconcile slide too.
+      The stock map template does not print stat sources. The deck HTML must print each source under the stat.
+
+  - type: stat-band
+    title: "H2 2025 gross revenue and EBITDA, as the P4G dashboard charts them"
+    stats:
+      - value: "USD 69,314"
+        label: "H2 2025 gross revenue, actual. The KPI also prints $69K. The live page prints $69K USD."
+        source: "Mubon_App_Data_2026-12.md:133; Mubon_App_Data_2026-12.md:134; Mubon_App_Data_2026-12.md:136"
+      - value: "USD 4,146"
+        label: "H2 2025 EBITDA, actual. H1 EBITDA on that chart is null."
+        source: "Mubon_App_Data_2026-12.md:135"
+      - value: "USD 42,800"
+        label: "H1 2025 gross revenue, estimated, on the same chart."
+        source: "Mubon_App_Data_2026-12.md:134"
+      - value: "62%"
+        label: "The card says +62% YoY. 69,314 / 42,800 − 1 rounds to 62%. The chart has no prior year."
+        source: "Mubon_App_Data_2026-12.md:134"
+    notes: |
+      Dashboard: https://mubon-p4g-dashboard.vercel.app/ fetched 4 December 2026. Footer says generated April 2026. KPI section says as of grant close, 31 March 2026.
+      USD 69,314 is app-data line 134. The KPI phrase $69K is line 133. The live page phrase $69K USD, and +62% YoY, is line 136. https://data.cleantechhub.net/projects/mubon/
+      The card also prints "~$75M COP/month run-rate". The page does not show the FX. Do not convert that line into dollars.
+      These are grant-dashboard figures. They are not a 2026 year-to-date extract from Mubon's own app.
+
+  - type: data-table
+    title: "Use of funds follows the desk unit cost, and three other plans are not this round"
+    columns:
+      - "Item"
+      - "Figure"
+      - "How to read it"
+    rows:
+      - ["Unit cost used for sizing", "USD 50,000 per charger plus grid connection", "Nelson’s 13 Oct 2026 email, quoted on debt-structure line 32. That line’s figure cell says about USD 50,000 per charger, including grid. Not a quotation is the workshop sentence on the same line."]
+      - ["Chargers at that cost", "40", "DERIVED. USD 2,000,000 / USD 50,000. Matches the brief's 40 or more only at this unit cost."]
+      - ["Debt per charger", "USD 35,000", "DERIVED. 70 percent of USD 50,000."]
+      - ["Equity per charger", "USD 15,000", "DERIVED. 30 percent of USD 50,000."]
+      - ["Cost base not used", "USD 77,000–97,000 per charger before grid", "A separate CTH estimate in findings.md. Not in the schedule."]
+      - ["October 2024 one-pager", "40% marketing, 35% product, 10% operations, 15% equipment", "A plan for a hoped-for pre-seed. Not this charger round."]
+      - ["October 2026 calls", "about USD 2 million for about 50 charge points", "A different batch. Not the 40-charger sizing above."]
+      - ["Earlier pack", "USD 10 million charging tranche", "Inside an Axioma or Oasis vehicle. Not this Mubon SAS round."]
+    source: "Mubon_Debt_Structure_2026-12.md:32; Mubon_Debt_Structure_2026-12.md:39; Mubon_Lead_List_2026-12.md:15; Mubon_Angel_Round_2026-12.md:67"
+    note: "A higher all-in cost buys fewer chargers out of the same USD 2,000,000. No board resolution sets this use of funds."
+    notes: |
+      The email excerpt on debt-structure line 32 is "USD 50,000 per charger plus grid connection." The figure cell on that line says "about USD 50,000 per charger, including grid." Not a quotation is the workshop sentence on line 32. The 40, USD 35,000, and USD 15,000 arithmetic is line 39.
+      The October 2024 split is fact 14 of the angel note, line 67. The desk brief says not to use that one-pager as current.
+      Equity is not modelled as a reserve. Using it as capex and again as a reserve would overstate coverage (debt-structure line 195).
+
+  - type: timeline
+    title: "Deployment is two quarters of 20 chargers, and the start date is not set"
+    items:
+      - date: "Q1"
+        label: "20 installed, none producing"
+        text: "Debt draw USD 700,000. Equity draw USD 300,000. Interest only. Q1 means the quarter of the first draw."
+      - date: "Q2"
+        label: "20 installed, 20 producing"
+        text: "Debt draw USD 700,000. Equity draw USD 300,000. Interest only on the full facility."
+      - date: "Q3–Q40"
+        label: "40 producing, no further draws"
+        text: "Installs are zero. A level payment runs on the full balance for 38 quarters."
+    notes: |
+      Draw table: Mubon_Debt_Structure_2026-12.md:220-226.
+      The one-quarter production lag is ILUSTRATIVE. It is not an operating fact (line 228).
+      The pace of about 20 points per quarter is what Juan Sebastián said on 7 October 2026 (line 203).
+      COP draws in the schedule use the 4 December 2026 TRM for every draw. A real draw uses the TRM that day.
+
+  - type: data-table
+    title: "The debt to request is a senior COP loan on the Findeter rediscount, and it is not a term sheet"
+    columns:
+      - "Term"
+      - "Figure in this meeting"
+      - "Status"
+    rows:
+      - ["Borrower", "Mubon SAS", "Axioma and Oasis are not the obligor."]
+      - ["Facility", "USD 1,400,000 equivalent, in COP", "Two draws of USD 700,000. No USD drawing."]
+      - ["Tag to request", "Findeter Circular Externa 02 of 30 January 2025", "Rediscount. Desde IBR − 2% M.V. Intermediary margin up to 400 bp. Bounds, not a quote."]
+      - ["Tenor", "10 years from the first draw", "The circular's maximum. ILUSTRATIVE shape inside that maximum."]
+      - ["Grace on principal", "First 2 quarters, 6 months", "Inside the circular's up to 2 years. Interest is paid during grace. The circular does not say interest capitalizes."]
+      - ["Rate input", "IBR overnight 11.410% nominal on 3 December 2026", "The circular does not name the IBR tenor. Overnight is the Banrep print used."]
+      - ["FX print", "COP 3,517.43 per USD on 4 December 2026", "Facility COP 4,924,402,000 at that TRM. DERIVED. A real draw uses the day's TRM."]
+      - ["Fallback tag", "Bancóldex Modernización Empresarial", "Only if the bank accepts the use as equipment."]
+      - ["Not this close", "FDN / CO-L1287", "Published minimum sub-loan USD 2.5 million. Above this debt slice."]
+    source: "Mubon_Debt_Structure_2026-12.md:58-59; Mubon_Debt_Structure_2026-12.md:158-159; Mubon_Debt_Structure_2026-12.md:197-228"
+    note: "ILLUSTRATIVE shape inside the circular's maximum. Collateral, the bank's margin inside 400 bp, and a DSCR covenant are not published. Do not write 1.25x as if a lender had set it."
+    notes: |
+      Desde IBR − 2% M.V. and the intermediary margin up to 400 bp are lines 58–59, restated at lines 242–243. IBR overnight 11.410% on 3 December 2026 is lines 159 and 240. TRM COP 3,517.43 is line 158. Facility COP 4,924,402,000 is line 228. Equity at the same TRM is COP 2,110,458,000 (same line).
+      CO-L1287 minimum is in the loan proposal, confirmed in the debt note section 2.2 and in CHECK_leads_debt_2026-12-04.md. The public project page does not restate the floor.
+      FNG coverage and fee are not on the pages read. Do not put a coverage percentage on this slide.
+      Case A and Case B rates are on the next two slides, not here.
+
+  - type: chart-proof
+    title: "ILLUSTRATIVE DSCR, both cases: Pool Nº1 volumes and the 1,800 kWh network average"
+    chart:
+      type: bar
+      data:
+        - 3.53
+        - 3.28
+        - 0.64
+        - 0.59
+    proof: "Bars in this order. Case A at 10,000 kWh, 3.53x. Case B at 10,000 kWh, 3.28x. Case A at 1,800 kWh, 0.64x. Case B at 1,800 kWh, 0.59x. All four are ILLUSTRATIVE. The 3.53x and 3.28x lines are the ceiling from Q3 through Q40 before uncited costs, on Pool Nº1 volume of 10,000 kWh per producing charger-month. The schedule CSV prints 3.5342 and 3.2765 for those two. The debt note rounds them to 3.53 and 3.28. At 1,800 kWh, which is 288,000 kWh/month divided by 160 points, the debt does not cover. Pool Nº1 is six stations. It is not a 40-unit track record. This is not a covenant and not a quote."
+    source: "Mubon_Debt_Structure_2026-12.md:41; Mubon_Debt_Structure_2026-12.md:275; Mubon_Debt_Structure_2026-12.md:289-291; Mubon_Debt_Structure_2026-12.md:295; Mubon_Debt_Schedule_ILUSTRATIVO_2026-12.csv:4; Mubon_Debt_Schedule_ILUSTRATIVO_2026-12.csv:44"
+    notes: |
+      The library chart template sets bar height from the bar index, not from chart.data.
+      In the deck HTML only, set heights to 100%, 92.92%, 18.13%, and 16.71% (value / 3.53).
+      Label each bar with the case name and the multiple. Do not leave the bars unlabeled.
+      The data-table on the next slide is the figure of record if a bar cannot be labelled.
+      288,000 kWh/month divided by 160 points is debt-structure line 41. Pool Nº1 is six stations, and not a 40-unit track record, on line 295.
+      Case A is compensation passed through and the bank at the 400 bp cap: 13.410% nominal mes vencido.
+      Case B is no compensation, 400 bp on top of overnight IBR: 15.410% nominal mes vencido.
+      Both start from IBR 11.410% on 3 December 2026. The −2.00 and +4.00 points are circular bounds, not an offer.
+
+  - type: data-table
+    title: "ILLUSTRATIVE yield and coverage for a debt funder, Case A and Case B"
+    columns:
+      - "Line"
+      - "Case A"
+      - "Case B"
+    rows:
+      - ["All-in, nominal mes vencido", "13.410%", "15.410%"]
+      - ["Effective annual", "14.27%", "16.55%"]
+      - ["Quarterly effective", "3.390%", "3.902%"]
+      - ["Q1 DSCR", "0.00x", "0.00x"]
+      - ["Q2 DSCR", "2.46x", "2.14x"]
+      - ["Q3–Q40 DSCR at 10,000 kWh", "3.53x", "3.28x"]
+      - ["DSCR at 1,800 kWh", "0.64x", "0.59x"]
+      - ["DSCR on the operator fee only", "0.20x", "0.19x"]
+    source: "Mubon_Debt_Structure_2026-12.md:247-249; Mubon_Debt_Structure_2026-12.md:268; Mubon_Debt_Structure_2026-12.md:272-275; Mubon_Debt_Structure_2026-12.md:291-292"
+    note: "ILLUSTRATIVE. Not an offer. Q1 interest to be paid from somewhere else is COP 83,471,168 (A) and COP 96,079,621 (B). The level payment from Q3 is COP 232,415,681 (A) and COP 250,692,656 (B). Coverage is a ceiling before maintenance, insurance, VAT, and the other costs the sources do not give for an owned charger."
+    notes: |
+      Case A assumes the compensated rediscount is passed through and the bank takes the full 400 bp cap.
+      Case B assumes no compensation is passed through. The bank's add-on equals the 400 bp cap, on top of overnight IBR.
+      "Desde" means the rediscount can be higher than IBR − 2%. "Hasta" means the add-on can be lower than 400 bp. Neither rate has been offered to Mubon.
+      The operator fee is COP 139,000 platform plus COP 250,000 admin per charger-month, which is COP 389,000. That fee is what Mubon earns when someone else owns the charger. It does not service this debt (lines 37 and 292).
+      Fees, a commitment commission, an FNG premium, and a debt-service reserve are not in the schedule.
+      The lender's return is this interest. The 15% figure on the Axioma deck is an equity hurdle. It is not a debt yield.
+      Several quarters in the CSV are off by one peso. The coverage ratios use the flat payment and the flat cash flow. Do not change them.
+
+  - type: data-table
+    title: "SAFE conversion depends on which base is the contract's Valoración"
+    columns:
+      - "Base, labelled"
+      - "DeepSea USD 150,000"
+      - "Unnamed row USD 300,000"
+    rows:
+      - ["Own cap: investment / cap", "7.14% at the USD 2,100,000 post-money cap", "6% at the USD 5,000,000 cap cell"]
+      - ["Valoración USD 2,000,000, pre-round fully diluted count", "7.5%", "15%"]
+      - ["Same Valoración, after a primary that is 30% of the post-issue company", "5.25% of the post-round company", "10.5% of the post-round company"]
+      - ["Valoración USD 1,400,000, pre-round fully diluted count", "10.71%", "21.43%"]
+      - ["Same Valoración, after that 30% primary", "7.5% of the post-round company", "15% of the post-round company"]
+    source: "Mubon_Angel_Round_2026-12.md:126-135"
+    note: "DERIVED, and only if the 30% is a primary issue that is 30% of the post-money. Then post-money is USD 2,000,000 and pre-money is USD 1,400,000, because 600,000 / 0.30 = 2,000,000. Both sit under the USD 2,100,000 cap. The two SAFEs add. They do not dilute each other. At USD 2,000,000 they are 22.5% of the pre-round count and 15.75% after that primary. At USD 1,400,000 the post-round stakes add to 22.5%. A new investor cannot be promised 30% of the fully diluted company until the base is chosen. The SAFE copy has blank signature lines, so these rows apply only if the instruments are live."
+    notes: |
+      Issued shares on the 5 March 2025 workbook, before any conversion: Nicolás Eduardo Velásquez 14,775, Nelson David Padilla 14,775, Ángeles de Occidente S.A.S. 450, total 30,000.
+      49.25% and 1.50% are derived, not workbook figures: 14,775 / 30,000 and 450 / 30,000. The angel note prints those two percentages in its own table at lines 84–86. Line 89 says the workbook does not print them.
+      The sheet's own conversion prints DeepSea at 6.313131% of 33,942.85714 shares. That is a different formula from the contract. Counsel has to say which one a signed paper uses (line 63).
+      The unnamed row's label says CAP 15MM and the cap cell is 5,000,000. The name, the signature, and the cash are not in the files.
+      DeepSea clause 2.2 delivers USD 150,000 by a transfer of "Software MubOn" and "marca MubOn". Footnote 1 of the same text says a foreign-currency amount is paid in pesos at the TRM. The two sentences conflict. No discount and no pro-rata are in the clauses read. Both SAFE rows are marked pro-rata N.
+      There is no priced equity round of Mubon SAS closed in the files read.
+
+  - type: data-table
+    title: "Ten funders to discuss, with the published ticket and the open test"
+    columns:
+      - "Rank"
+      - "Name"
+      - "What is published"
+    rows:
+      - ["1", "Bancolombia, línea sostenible", "COP debt. The policy names electric-vehicle charging stations. Amount is set by the bank. Tenor on the product page is 12–180 months."]
+      - ["2", "Bancóldex, Modernización Empresarial", "Equipment rediscount, any company size, up to 10 years. Grace up to 3 years in COP and up to 1 year in USD."]
+      - ["3", "a2censo (BVC)", "Crowd-debt from COP 100 million. Sales floor COP 900 million a year. Mubon revenue against that test is not in the files."]
+      - ["4", "Findeter, línea KfW Sostenible EMUA", "USD 150 million line, press of 17 March 2026. A public charging operator is not named. Per-borrower maximum is not published."]
+      - ["5", "Proeza Ventures", "Equity. First cheques USD 500,000–2,000,000. Mobility only. A Colombia office is not on the pages read."]
+      - ["6", "Nazca", "Equity. A 12 January 2026 interview: initial cheques from about USD 500,000 up to USD 3–5 million. Identity with Mountain Nazca is not confirmed. A secondary profile excludes pure hardware."]
+      - ["7", "FDN, via IDB CO-L1287", "Debt. Sub-loan minimum USD 2.5 million in the loan proposal. Above this USD 1,400,000 slice. The project page does not restate the floor."]
+      - ["8", "Epic Angels", "Equity cheques USD 50,000–250,000. Requires a woman in the C-suite. That test is not answered for Mubon in the files."]
+      - ["9", "VCA / Red de Ángeles Inversionistas", "Colombia angel route on the 2023 chamber note. Cheque size is not sourced. vca.com.co did not resolve on 4 December 2026."]
+      - ["10", "German Net-Zero Fund", "Article 6 pre-finance. Pilot envelope EUR 50 million. Operations at the start of 2027. Not a December 2026 close. Not debt service."]
+    source: "Mubon_Lead_List_2026-12.md:42-51; Mubon_Lead_List_2026-12.md:59; Mubon_Lead_List_2026-12.md:72; Mubon_Lead_List_2026-12.md:96; Mubon_Lead_List_2026-12.md:112; Mubon_Lead_List_2026-12.md:121; Mubon_Lead_List_2026-12.md:124; Mubon_Lead_List_2026-12.md:162; Mubon_Lead_List_2026-12.md:167; Mubon_Lead_List_2026-12.md:176; Mubon_Debt_Structure_2026-12.md:152"
+    note: "Research list of 4 December 2026. No one was contacted. No personal email is on this slide. Ranks 11–36 stay off the slide."
+    notes: |
+      Rank names are lead-list lines 42–51. The cell facts that those lines do not hold: tenor 12–180 months is line 59; grace up to 3 years in COP and up to 1 year in USD is line 72; the 17 March 2026 launch and the unpublished per-borrower maximum are line 96; a Colombia office is not on the pages read is line 112; the Nazca ceiling and the hardware exclusion are lines 121 and 124; vca.com.co did not resolve is lines 162 and 167. Not debt service is lead-list line 176 and debt-structure line 152.
+      Do not cite an 84-month cap for Bancolombia. The check found that sentence was not on the cited page. The tenor to use is 12–180 months.
+      Do not cite "more than 80 investments" or "about USD 20 million" for VCA. The check marked both unsourced.
+      Do not use Empresas Conscientes. That cupo ended on 31 December 2023.
+      The German fund's timetable is the IKI page. Do not add a BMZ sentence. That page was not read.
+      This slide is a discussion list for the meeting. It is not an instruction to write to anyone.
+
+  - type: title-bullets
+    title: "Five conditions sit in front of any bank file"
+    eyebrow: "Risks and conditions"
+    bullets:
+      - "Title to the new chargers, the host contracts, and the collection account must sit with Mubon SAS. The October decks put ownership in a fund. If Axioma or Oasis owns the chargers, the operator-fee row on the coverage table is the cash flow, and that row does not service the debt."
+      - "Use NIT 901.839.827-4. It is the number on the RUT, the DeepSea SAFE, and the privacy policy. 901.349.148-1 fails the check digit. The digit that does match, 9, is GRUPO MADO S.A.S. en liquidación, matrícula 1071386, not Mubon."
+      - "The data room still lacks a signed SAFE, a share register, and a Cámara certificate. Savant scored the corporate-structure section 2.08% complete and listed the SAFE as a gap. The 5 March 2025 workbook is not a register."
+      - "Both coverage cases are ILLUSTRATIVE. They are not a lender covenant. Do not write 1.25x into a term sheet. Findeter has not confirmed that a merchant public charging network is an eligible use, and the bank's margin inside 400 bp is not published."
+      - "The figure page is open. Do not send 160 points, 1.2 MW, or any raised-amount line to a lender until Nelson reconciles that page."
+    notes: |
+      Ownership: Mubon_Debt_Structure_2026-12.md:5 and :193.
+      NIT: Mubon_Angel_Round_2026-12.md:30 and :97-113. Check digit recomputed in CHECK_angel_round_2026-12-04.md.
+      Data room: Mubon_Angel_Round_2026-12.md:61. The 2.08% is Savant line 140, as that fact states.
+      Covenant: Mubon_Debt_Structure_2026-12.md:205. The workshop draft of 1.25x is a CleantechHUB sentence, not a market term.
+      Constitution date and address also conflict (7 June 2024 versus 20 May 2024; Calle 50 versus AV 5 N 37 A 74). They are questions for Nelson, not facts to pick.
+
+  - type: data-table
+    title: "Figures for Nelson to reconcile. This page does not pick one."
+    columns:
+      - "Topic"
+      - "Figures in the sources"
+      - "What they are"
+    rows:
+      - ["Points", "160 and 160+", "7 October 2026 call. Public charge points. app.js field pts."]
+      - ["Points", "92", "Dashboard at grant close, 31 March 2026. 4 DC and 88 AC."]
+      - ["Points", "115", "Live P4G page. Hero, case-stat, and MRV."]
+      - ["Points, other counts", "104 public map stations; 153 connectors; 65 locations; 99 map sites; homepage Más de 150 estaciones", "104 is not a point count. 153, 65, and 99 are in the same workshop sentence as 160. The homepage is a floor, not a count."]
+      - ["Users", "30,000+ registered; about 15,000 MAU; dashboard 8,000; live page 14,000; homepage Más del 35.000 usuarios al mes", "MAU is only in the workshop prefill. The homepage is a monthly claim."]
+      - ["Power", "1.2 MW; 3.2 MW; 800+ kW; 2,944.3 kW", "1.2 MW is the 7 October call. 3.2 MW is the deck cited in the same workshop sentence. 800+ kW is the live page. 2,944.3 kW is the sum of max_power_kw on the 104 rows. The API does not label that sum as MW."]
+      - ["Cities", "21 folded map strings; 9 on the live page; homepage más de 17", "21 is a normalisation, not an API field. The API returned 23 city strings."]
+      - ["Energy", "288,000 kWh/month; about 500,000 kWh spoken on the same call; dashboard 250K cumulative; live page 411,752 cumulative", "The monthly figures and the cumulative figures are not the same series. Do not divide one into the other on this page."]
+      - ["Raised, SAFE text", "USD 150,000", "DeepSea SAFE text, cap USD 2,100,000, dated 20 May 2024. Signature lines are blank. Not proof the instrument was signed."]
+      - ["Raised, cap table", "USD 300,000", "Unnamed row, cap cell USD 5,000,000, label CAP 15MM. Name, signature, and cash are not in the files."]
+      - ["Raised, one-pager", "US $350,000k in SAFE", "The string on the October 2024 page. Not reconciled. 150,000 + 300,000 = 450,000, which is neither reading of that string."]
+      - ["Raised, brief", "USD 20,000 angel debt", "Internal brief of 29 April 2026. No lender named."]
+      - ["Raised, P4G page", "USD 282,000", "Once quasi-equity, and later angel debt and quasi-debt, for the same figure. No names."]
+      - ["Grant, not equity", "US $338,000", "P4G grant on that page. Vault ceiling USD 339,726. Do not add it to a raised-equity total."]
+      - ["H2 2025 result", "Gross USD 69,314; EBITDA USD 4,146", "Dashboard chart. The card's +62% YoY is H2 actual versus H1 estimated USD 42,800, not a prior year."]
+    source: "Mubon_App_Data_2026-12.md:97-139; Mubon_Angel_Round_2026-12.md:27; Mubon_Angel_Round_2026-12.md:41; Mubon_Angel_Round_2026-12.md:46-47; Mubon_Angel_Round_2026-12.md:60-70"
+    note: "No priced equity round is closed in the files read. Sessions also conflict (about 500 a day on the 7 October call, versus cumulative totals on the public pages) and are not a row here. October 2024 one-pager traction of 140 users and 10 charge points is marked not current."
+    notes: |
+      Point rows: app-data lines 101, 102, 105, 107, 108.
+      Users: lines 122, 123, 124, 127, 128.
+      Power: lines 97, 98, 99, 100.
+      Cities: lines 137, 138, 139.
+      Energy: lines 109, 110, 113, 114.
+      Raised: angel note lines 27, 41, 46, 47, 60, 62, 67, 69, 70.
+      The 450,000 sum is the angel note's own arithmetic at line 67. It is not a fourth raised amount.
+      If this table overflows, split it into two data-table slides, operating figures then raised amounts. Do not drop a row and do not merge two conflicting figures into one chosen number.
+
+  - type: process
+    title: "What this meeting can close, and what it cannot"
+    steps:
+      - label: "Reconcile"
+        text: "Nelson marks one figure, or leaves the conflict, on the points, users, power, cities, energy, and raised-amount rows."
+      - label: "Title"
+        text: "Confirm the 40 chargers, the host contracts, and the collections will sit in Mubon SAS, not in Axioma or Oasis."
+      - label: "Paper"
+        text: "Put the RUT, a signed SAFE if one exists, the share register, and two years of statements into the data room. The NIT to use is 901.839.827-4."
+      - label: "Then a bank"
+        text: "Only after those three. The Findeter tag is a request, not a commitment. This meeting does not contact a funder."
+    notes: |
+      These four steps are the open items in debt-structure section 6 and the angel note's questions for Nelson.
+      Do not add a fifth step that sends an email, a WhatsApp, or a LinkedIn message.
+      Who provides the USD 600,000 remains unanswered. Do not fill a name.
+
+  - type: contact
+    title: "The room"
+    people:
+      - name: "Nelson David Padilla Hernández"
+        role: "Mubon SAS"
+      - name: "Jop Blom"
+        role: "CleantechHUB"
+    links:
+      - kind: "https://mubon.co/"
+        url: "https://mubon.co/"
+      - kind: "https://cleantechhub.net"
+        url: "https://cleantechhub.net"
+    notes: |
+      No email and no phone are printed. None was taken from the sources for this meeting.
+      The SAFE text names Nelson David Padilla Hernández as the company's representative (angel note line 60).
+      The October 2024 one-pager calls him co-founder and CEO. The 13 October 2026 desk brief says not to use that one-pager as current, so the slide does not use the title.
+      A job title for Jop Blom is not in the files read for this deck. The role line stays CleantechHUB.
+      cleantechhub.net is the site name in skills/cleantechhub-brand. Do not link a decks.cleantechhub.net URL. This deck is gated and is not published.
+      The contact template prints kind, not url. kind is set to the URL so the chip shows the address.
