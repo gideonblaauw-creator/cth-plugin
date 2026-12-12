@@ -18,12 +18,21 @@ Orchestrator · Desks · Workbench · Cloud Hands. Tools and Tickets are not cha
 ## Fresh context per task (25 Nov 2026)
 Follow **`skills/harness/SKILL.md`** § Fresh context per task: one task per fresh agent, desk thread cap with handover notes, no polling on running Hands, craft still tickets to Hands. Rollout: `docs/rollout/2026-11-25-fresh-context-per-task.md`.
 
+## AGENT-CHATTER CAP (Gideon GO 3 Dec 2026 13:52 COT)
+
+Fleet rule in [`PROTOCOLS.md` §8](../../PROTOCOLS.md#8-agent-chatter-cap-gideon-go-3-dec-2026-1352-cot). **Rationale (relayed, GrokBot Token Usage / vartekx):** each agent-to-agent message bills tokens and each reply re-reads the full thread history.
+
+1. **Two checker rounds max** per job between maker and checker. After two failed review loops, set desk state **`FAILED-JUDGE`**, attach the gap list, and escalate to Gideon — same cap as the cross-provider judge in open draft PR [#227](https://github.com/gideonblaauw-creator/cth-plugin/pull/227) (reference only; do not duplicate that rubric here).
+2. **One completion handoff** — a single message with the finished result: outcome, paths, PR URL or bc-id, verification. No interim progress pings to Orchestrator, parent desk, or peer agents.
+3. **Wake on Hands completion** — the desk that launched a Hands job is revived when that job finishes. The Orchestrator routine **`desk-15-min-chase`** is **retired** (was paused); do not re-enable timed desk chases for running Hands.
+4. **Reply only when useful** — answer direct questions or send actionable content (blocker, HITL, deliverable). No acknowledgements, thanks, or filler replies to other agents.
+
 ## What the agent keeps
 - Own the subject / channel
 - Write Hands tickets (outcome, sources, exclusive write path, acceptance, model from [hands-model-routing](sand-workflow:hands-model-routing))
 - Review Hands output (maker ≠ checker)
 - HITL gates before send / post / pay / activate / cutover; GO / NO GO asks to Gideon use inline widget buttons (`HARNESS.md`, 22 Nov 2026)
-- Ready-ping Orchestrator with PR/URL/bc-id/paths — not process notes
+- One completion handoff to Orchestrator (PR/URL/bc-id/paths) per AGENT-CHATTER CAP — not process notes or progress pings
 
 ## What Hands does
 - Lane A allowlist repos (e.g. `cth-plugin`) for code/skills
@@ -82,6 +91,9 @@ Channel I/O (Gmail, Calendar, LinkedIn, Instagram, Facebook, Ads, WhatsApp/Babo,
 - Working one job and queuing the rest
 - Logging blockers quietly instead of alerting Gideon
 - Redrawing or regenerating the CTH letterhead instead of building on the archived template
+- Progress pings, “still working”, or ack-only replies between agents
+- More than two maker↔checker review rounds on one job (escalate per §8 / PR #227 cap)
+- Re-enabling `desk-15-min-chase` or other timer polls on running Hands instead of completion wakes
 
 ## Mail Finder
 Also follow [Mail Finder Hands tickets](sand-workflow:mail-finder-hands-tickets).
