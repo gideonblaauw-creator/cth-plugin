@@ -1,7 +1,7 @@
 fleet_registry:
   version: 2026-11-25-active
   source: cth-bot-org-chart v1 + build-plan-2026-11-25.md Part 3.1
-  bot_count: 95
+  bot_count: 96
   tier_targets:
     '0': 2
     1a: 33
@@ -3184,6 +3184,41 @@ fleet_registry:
     stateless: false
     budget_share_cap: 67%
     routines: []
+    enforcement: report_only
+  # PROPOSED — Pre-Checker standing agent (Action Item Protocol v2.2). Replace id/id_full when Gideon registers the bot.
+  - id: b8e4a901
+    id_full: b8e4a901-7c2d-4f1a-9e3b-0a1c2d3e4f50
+    name: Pre-Checker
+    tier: '4'
+    type: cloud_hands
+    org_layer: Cloud Hands
+    parent:
+      id: 5dc64ea4
+    status: proposed
+    tools_whitelist:
+    - archive
+    - control_tower
+    max_context_tokens: 0
+    reset:
+      max_turns: 0
+      at_tokens: 0
+      clone_and_reset: false
+      enforcement: report_only
+    model:
+      model_tier: tier-execution
+      provider: cursor
+      slug: composer-2.5
+      fast: false
+      enforcement: report_only
+    hitl:
+      mode: proposals_only
+      enforcement: report_only
+    stateless: false
+    budget_share_cap: 67%
+    routines:
+    - name: daily_pre_check
+      schedule_ref: ops/schedules/pre-checker.yaml
+      enforcement: report_only
     enforcement: report_only
   activation:
     status: active

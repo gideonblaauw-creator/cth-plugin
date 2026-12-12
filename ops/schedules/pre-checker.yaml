@@ -1,0 +1,47 @@
+# Pre-Checker daily schedule (Action Item Protocol v2.2)
+# Canonical agent: FLEET_REGISTRY.yaml → Pre-Checker (b8e4a901)
+# Skill: skills/pre-checker/SKILL.md
+
+schedule:
+  name: daily_pre_check
+  agent: Pre-Checker
+  fleet_id: b8e4a901
+  parent: Orchestrator
+  parent_id_full: 5dc64ea4-b416-4da3-bc8b-12fb507256f7
+  timezone: America/Bogota
+
+  # Standing cadence starts Saturday 5 Dec 2026 16:20 COT.
+  standing_start: "2026-12-05T16:20:00-05:00"
+
+  # One-off dry run before standing schedule (no production Note writes).
+  dry_run:
+    at: "2026-12-04T09:00:00-05:00"
+    note: "Dry run only—validate handoff paths and run-file shape; proposals not applied to Notion."
+
+  # Scheduler MUST skip cron fires before effective_from (no standing run on 2026-12-04 from cron).
+  cron: "20 16 * * *"
+  effective_from: "2026-12-05T16:20:00-05:00"
+  cron_note: "16:20 America/Bogota daily after 16:00 close-out; effective_from equals standing_start"
+
+  depends_on:
+    - name: orchestrator_1600_close_out
+      must_complete_before: "2026-12-05T16:20:00-05:00"
+      handoff_path: "/workspace/nightly-lanes/{date}/candidates-1600.md"
+      description: >
+        Orchestrator finishes 16:00 COT close-out and publishes candidates-1600.md
+        for the lane date before Pre-Checker starts.
+
+  sla:
+    finish_by: "16:45"
+    finish_by_tz: America/Bogota
+    orchestrator_alert_if_missing_run_file:
+      at: "17:15"
+      run_file_glob: "/opt/claude-files/Ops/pre-check/pre-check-{date}.md"
+      alert_to: Gideon
+      via: Orchestrator
+
+  outputs:
+    proposals: "Note-column proposals for 17:00 walkthrough (never direct Notion write)"
+    run_file: "/opt/claude-files/Ops/pre-check/pre-check-{date}.md"
+
+enforcement: report_only
