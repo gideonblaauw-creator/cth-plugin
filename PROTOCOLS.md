@@ -73,6 +73,8 @@ WorkOrder fields (minimum): **Outcome**, **Target paths**, **Constraints**, **Ve
 
 No agent approves its own production code, legal redlines, financial filings, infrastructure fixes, or client-facing deliverables without a separate checker. Route outputs through **Control Tower Infra** or the owning Desk checker. Hands never merges, activates n8n, sends, or deploys without HITL ([`skills/harness/SKILL.md`](skills/harness/SKILL.md), [`skills/harness/references/harness-engineering.md`](skills/harness/references/harness-engineering.md)).
 
+**Research and grant packs:** After the maker (`composer-2.5`, Fast OFF) produces a pack, ticket a **cross-provider judge**—a separate read-only Hands job on a **different provider** (default judge: `claude-sonnet-5-5-medium`; fallbacks in the reference). The judge scores against the brief rubric; failing packs get a numbered gap list and up to **two** maker reruns, then **`FAILED-JUDGE`** to the desk with gaps attached. Judge reads only the brief and pack paths with a read budget. Does **not** replace checkers for code, deploys, or merges. Canonical: [`skills/desks-workbenches-hands-tickets/references/cross-provider-judge-checker-ticket.md`](skills/desks-workbenches-hands-tickets/references/cross-provider-judge-checker-ticket.md).
+
 ### 2.3 Zero browser CUA and zero group-chat engineering
 
 Do not open browser UIs (`grok-bot-cua`) when `gh`, `curl`, Python, n8n, or MCP connectors can do the job. Do not coordinate engineering inside multi-bot group chats.

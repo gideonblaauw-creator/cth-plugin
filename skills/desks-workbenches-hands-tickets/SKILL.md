@@ -22,6 +22,7 @@ Follow **`skills/harness/SKILL.md`** § Fresh context per task: one task per fre
 - Own the subject / channel
 - Write Hands tickets (outcome, sources, exclusive write path, acceptance, model from [hands-model-routing](sand-workflow:hands-model-routing))
 - Review Hands output (maker ≠ checker)
+- For **research packs** and **grant packs**, run the **cross-provider judge** after the maker finishes (separate Hands job, different provider than `composer-2.5`). Canonical rubric, loop cap, and checker ticket block: [cross-provider-judge-checker-ticket.md](references/cross-provider-judge-checker-ticket.md). Code, deploy, and merge tickets keep existing checker-by-risk rules; the judge step does not replace them.
 - HITL gates before send / post / pay / activate / cutover; GO / NO GO asks to Gideon use inline widget buttons (`HARNESS.md`, 22 Nov 2026)
 - Ready-ping Orchestrator with PR/URL/bc-id/paths — not process notes
 
@@ -72,8 +73,21 @@ Channel I/O (Gmail, Calendar, LinkedIn, Instagram, Facebook, Ads, WhatsApp/Babo,
 2. **All WhatsApp I/O goes through the WhatsApp agent (d280b734).** Desks and Hands request via the WhatsApp agent or the Orchestrator; they never read or send WhatsApp directly. Read-only pulls of the babo-wa store for briefs (e.g. Daily Note) are routed through or cleared with the WhatsApp agent.
 3. **Send is unlocked** (sendEnabled stays true; it resets to false if babo restarts). Sends Gideon asks for himself go out without a confirm step. Messages another agent wants sent still need Gideon's own request in the WhatsApp chat first.
 
+## Cross-provider judge (research and grant packs)
+
+**Scope:** Applies only to **research packs** and **grant packs** handed to the desk. It does **not** apply to code tickets, Lane A PRs, deploys, merges, or mechanical file jobs; those keep `PROTOCOLS.md` §2.2 and harness **checker by risk**.
+
+After the maker Hands job delivers a pack, the desk tickets a **read-only judge** on a model from a **different provider** than the maker (`composer-2.5`, Fast OFF). The judge scores the pack against the ticket brief using a written rubric (six criteria, 1–5, pass when no score &lt; 3 and mean ≥ 4.0). On fail, the judge returns a numbered gap list; the maker reruns against that list only (**max 2 judge loops**). After two failed loops, mark **`FAILED-JUDGE`**, attach the gap list and bc-ids, and escalate—never silent drop. Only **passing** packs reach the desk review queue as normal.
+
+**Spend:** Zero new paid APIs by default. Judge primary: `claude-sonnet-5-5-medium`; fallbacks: `gemini-4-neon-medium`, then `gpt-6.2-sol-medium` (all already in Cursor). Options that need a paid key or subscription outside Cursor require **Gideon pay GO** (see reference).
+
+**Read budget:** Judge reads only the brief/plan and named pack paths; cap files and bytes on the judge ticket.
+
+Full template: [references/cross-provider-judge-checker-ticket.md](references/cross-provider-judge-checker-ticket.md).
+
 ## Anti-patterns
 - Spawning a local executor to crawl, scrape, research, or draft packs
+- Sending a research or grant pack to the desk without a cross-provider judge PASS (or `FAILED-JUDGE` escalation after loop cap)
 - Capability agents doing first-draft file trees in the Grok chat instead of Hands
 - Blind-copying work that belongs on VPS Archive or a GitHub PR into chat-only artifacts
 - Claiming “reviewed” without Hands evidence paths / bc-ids
