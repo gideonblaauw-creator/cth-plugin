@@ -1,0 +1,121 @@
+{
+  "schema_version": 5,
+  "run_id": "FB-14",
+  "run_type": "research",
+  "pillar": "others",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "internal",
+  "brand": "REIN",
+  "language": "en",
+  "retrieval_date": "2026-12-10",
+  "checker": "Cloud Hands FB-14 (independent; maker ≠ checker)",
+  "maker_runs": [
+    {
+      "run_id": "FB-08",
+      "pr": 259,
+      "branch": "cursor/fb-08-fibra-handbook-6b78",
+      "verdict": "FAIL",
+      "content_verdict": "PASS",
+      "control_verdict": "FAIL",
+      "blockers": [
+        {
+          "file": "runs/fibra-2026-12-10/fb-08.asset.control.json",
+          "line": null,
+          "issue": "Missing required property retrieval_date for RUN-FILE-SCHEMA v5"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/fb-08.asset.control.json",
+          "line": null,
+          "issue": "assets[1].role is 'rendered'; schema allows only primary | control | support"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/fb-08.asset.control.json",
+          "line": null,
+          "issue": "assets[2].sha256 mismatch: recorded 75b015983519f9495cd25185d519360e7cd217d96dd7b3e1d6ce03e8aeb75dc5; actual 0f88ea1bf96a456755629ac9df1593a5ad93f29ba3a1cc81c6b4cdcce926f8d0"
+        }
+      ],
+      "minors": [
+        {
+          "file": "runs/fibra-2026-12-10/FIBRA-Handbook.pdf",
+          "line": null,
+          "issue": "Print footer exposes file:// path to FIBRA-Handbook-print.html"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/FIBRA-Handbook.md",
+          "line": 464,
+          "issue": "~1,400 vs 1,550 participants headline still [PENDIENTE]"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/FIBRA-Handbook.md",
+          "line": 308,
+          "issue": "Oct USD 50k/25k tiers from stale Founding Partner HTML — refresh with Supporting label before external send"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/fb-08.asset.control.json",
+          "line": null,
+          "issue": "checker metadata still references FB-13; update after gate clears"
+        },
+        {
+          "file": "runs/fibra-2026-12-10/FIBRA-Handbook.md",
+          "line": 646,
+          "issue": "§12 Kerry [PENDIENTE] vs FB-01 invite done — reconcile to confirm-on-call wording"
+        }
+      ],
+      "acceptance": {
+        "handbook_md_sha256_verified": true,
+        "handbook_pdf_sha256_verified": true,
+        "pdf_page_count": 20,
+        "control_self_sha256_verified": false,
+        "control_json_schema_v5": false,
+        "rein_v3b_guardrail_scan_pass": true
+      }
+    }
+  ],
+  "gates": {
+    "fb_08_handbook": {
+      "runs": ["FB-08"],
+      "verdict": "FAIL",
+      "reason": "Handbook content clears v3b/brand/HITL; fb-08.asset.control.json fails RUN-FILE-SCHEMA v5"
+    }
+  },
+  "rein_v3b_guardrail_scan": {
+    "unguarded_usd_33m": false,
+    "unguarded_5m_plus_co2": false,
+    "unguarded_1500_jobs": false,
+    "canonical_figures_in_handbook": {
+      "capital_usd": "42.2M",
+      "deals": 23,
+      "ventures": 13,
+      "co2_annual_central": "~125,000 t/yr",
+      "co2_lifetime_up_to": "4.3M t",
+      "co2_lifetime_central": "~2.6M t",
+      "green_jobs": "~1,000",
+      "hubs": 5,
+      "participants": "~1,400"
+    },
+    "v3b_factsheet_sha256": "39dae00b1efba997f639c5e06d74cc0db0adc291cdb0defddf3ee90ae7c09f92"
+  },
+  "inputs_pack": {
+    "staged_path": "/cursor/stores/bot/fibra-2026-12-10/inputs/",
+    "manifest": "MANIFEST.sha256"
+  },
+  "context": {
+    "fb_01_invite": "DONE",
+    "fb_18_preread_email": "skipped_per_gideon"
+  },
+  "schema_ref_used": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json@origin/cursor/fb-07-accelerator-map-2897",
+  "report_markdown": "runs/fibra-2026-12-10/checkers/fb-14-handbook-check.md",
+  "artifacts": [
+    {
+      "role": "primary",
+      "path": "runs/fibra-2026-12-10/checkers/fb-14-handbook-check.md",
+      "mime": "text/markdown"
+    },
+    {
+      "role": "control",
+      "path": "runs/fibra-2026-12-10/checkers/fb-14.checker.json",
+      "mime": "application/json"
+    }
+  ],
+  "created_at": "2026-12-10T16:40:00Z"
+}
