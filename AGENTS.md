@@ -29,6 +29,7 @@ Edit skills in `skills/<name>/SKILL.md` (see `CLAUDE.md`). Stubs only need a des
 - **Production / client LangGraph agent graphs** use `langgraph-production` (`langgraph: yes` on the ticket). OpenCode is OSS experiments only.
 - **Hands model routing:** **Token budget protocol (22 Oct 2026)** — every Cloud Hands job runs on `composer-2.5` with `model_params` `{fast:false}` (Fast OFF, Gideon 17 Nov 2026). Private residency stays local Ollama `LFM2.5-VL-3B`. Canonical: `docs/hands-model-routing.md`.
 - **Wire diagrams, diagramas, diagrama de cables, diagrama de flujo, explainer video, image, or MD from a loose ask:** run `wire-brief` first (STE-80 intake + optional G0 for voice/strategy only), then `diagram-design` (`wire.py`) or `multi-agent-team-report` when the deliverable is a harness team report MD.
+- **Desk Brief PDFs (new or refresh, all desks):** follow `docs/standards/DESK-BRIEF-PROTOCOL.md` (A4 `page-shell`, Pillow letterhead band crops, **20mm** left/right body margins, visual PNG QA on every page). Reference HTML: `runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.html`.
 
 ## HITL: GO / NO GO inline buttons
 
@@ -53,6 +54,8 @@ The closest thing to lint/test/build is validating that the content is well-form
 
 - JSON manifests: `jq empty .claude-plugin/plugin.json .mcp.json`
 - Skill frontmatter + stub/canonical parity: parse every `SKILL.md` frontmatter with `python3` + `pyyaml`, assert `name` matches its directory, and assert every canonical skill has a matching `.cursor/skills/` stub. Note: `skills/secrets` intentionally has **no** Cursor stub (see the Skip list above), so exclude it from the stub-parity check.
+
+Desk Brief PDFs must pass the PNG QA checklist in `docs/standards/DESK-BRIEF-PROTOCOL.md` §8 before merge (full-width letterhead bands, **20mm** side margins on body content, no header overlap).
 
 To preview an HTML artifact produced by a skill (e.g. `cleantechhub-brand`, `nexus-onepager`, `cth-proposal-build`), render it headlessly:
 `google-chrome-stable --headless --no-sandbox --disable-gpu --screenshot=out.png --window-size=820,860 file:///abs/path.html`

@@ -58,6 +58,7 @@ Every CTH letter, agreement, MOU or other formal document starts from the offici
 - Body in Open Sans, A4.
 - Checker QA: render to PDF and PNG and inspect the header and footer crops. The wave touches the top and left edges, the bar touches the bottom, the text clears the bar and nothing is clipped. `pdffonts` shows only Open Sans and the media sha256 matches the source.
 - Details are in the [cleantechhub-brand](sand-workflow:cleantechhub-brand) skill's "Official letterhead" section.
+- **Desk Brief PDFs** (internal / partner-review desk packs): follow **`docs/standards/DESK-BRIEF-PROTOCOL.md`** — Pillow band crops, `page-shell` spacers (**54mm** top / **18mm** bottom), **20mm** left/right body margins, mandatory PNG QA on every page. Reference HTML: `runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.html`.
 
 ## Protocol changes
 Every change to this protocol ships as a PR to main in cth-plugin (HITL merge by Gideon).

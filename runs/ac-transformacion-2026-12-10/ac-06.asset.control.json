@@ -1,0 +1,147 @@
+{
+  "$schema": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "schema_version": 5,
+  "run_id": "AC-06",
+  "run_type": "asset",
+  "pillar": "programs",
+  "sub_product": "workshop",
+  "audience": "internal",
+  "brand": "cth",
+  "language": "en",
+  "desk": "AC Transformación (draft — HITL-2)",
+  "maker": "Cloud Hands",
+  "checker": "AC-09",
+  "model": "composer-2.5",
+  "fast": false,
+  "retrieval_date": "2026-12-10",
+  "depends_on": ["AC-05"],
+  "parent_initiative": "ac-transformacion-2026-12-10",
+  "hitl": {
+    "external_send": false,
+    "desk_bot": "blocked_until_HITL-2_AC-13",
+    "pr": "draft_only"
+  },
+  "wave1_citations": [
+    "runs/ac-transformacion-2026-12-10/AC-02-source-pack.md",
+    "runs/ac-transformacion-2026-12-10/AC-03-x-desk-research.md",
+    "runs/ac-transformacion-2026-12-10/AC-04-packaging-benchmark.md"
+  ],
+  "assets": [
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC-06-AC-Transformacion-Desk-Brief.pdf",
+      "role": "primary",
+      "mime": "application/pdf",
+      "sha256": "e66f545e7532c6eacd7c77b571e47e02f7ead82907afb15b06aa8c65d6723494"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.html",
+      "role": "primary",
+      "mime": "text/html",
+      "sha256": "f0627cc8cd2568c48acefc439370f983a425fe2a54d7c76688cb915dd9cef64e"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC_Transformacion_Desk_Brief.md",
+      "role": "support",
+      "mime": "text/markdown",
+      "sha256": "017bdc4ae9678fad987994ca1cc99558302bef2f8b26ae82fa45d086e3740fe1"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC-06-AC-Transformacion-Desk-Brief-page1.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "78995ce0aa0a4d0084d63d4a3221caa0181181d74bed47aea11a249f592fe453"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC-06-AC-Transformacion-Desk-Brief-page2.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "3760923bb00c359f8a4332573098714cd2889a168ce3dd0907936780359bd0ea"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC-06-AC-Transformacion-Desk-Brief-page3.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "d9e82e2222977e594e38fc8f17439493158c4d5935f445b2e60b101620927176"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/AC-06-AC-Transformacion-Desk-Brief-page4.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "acfb3f05737c86d81a9fac3bf95028ce1079e62901e474a5f90ba04f9a6936c6"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/brand-assets/CTH_header_band.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "2895554772136770147f9a015476c08396f63dbde342372935caa2e91cd40737"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/brand-assets/CTH_footer_band.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "03e47ba049f68789a47e540b62d8bda807cf366c853b096a9831b161ed00b0ce"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/brand-assets/CTH_header.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "81501befc9c8c130029455f5c43bb8e73da2d04c02004b85282b5d887209febe"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/brand-assets/CTH_footer.png",
+      "role": "support",
+      "mime": "image/png",
+      "sha256": "37bee903900a5e630ab8be471f414cbf9233ccbe578a71c0994f1e3d545f2668"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/export-desk-brief-pdf.py",
+      "role": "support",
+      "mime": "text/x-python",
+      "sha256": "55ebb0883e904e087beb223219d0ccb801791fb5d8caf43e8a84cf096c47a880"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/verify-desk-brief-margins.py",
+      "role": "support",
+      "mime": "text/x-python",
+      "sha256": "9c6e44199e2aff9ab1123ee25bf2bdb3248ac43f118c13bf2812383a4a73d22b"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/ac-transformacion-desk-profile-draft.yaml",
+      "role": "support",
+      "mime": "text/yaml",
+      "sha256": "ff4533b430d4ffa68f14027eadf3d10df27b4687593b12d968f4ff0bfd50d731"
+    },
+    {
+      "path": "runs/ac-transformacion-2026-12-10/ac-06.asset.control.json",
+      "role": "control",
+      "mime": "application/json"
+    },
+    {
+      "path": "nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+      "role": "support",
+      "mime": "application/json",
+      "sha256": "ac179384611b2dfa24409dcac688e293e252660afb9e2eddcef907e33ac65be7"
+    },
+    {
+      "path": "docs/standards/DESK-BRIEF-PROTOCOL.md",
+      "role": "support",
+      "mime": "text/markdown",
+      "sha256": "b1b0c7ffea464493d725f3ba5267eba5764a4808be5b44cc4f2914d50c1a473d"
+    },
+    {
+      "path": "nightly-lanes/standards/README.md",
+      "role": "support",
+      "mime": "text/markdown",
+      "sha256": "618a11d5a304ff4225921e5f418fe88910225f9617c433b2f65427046684e944"
+    }
+  ],
+  "pendiente": [
+    "Fees to be determined with Andrea (Honorarios por definir con Andrea)",
+    "Andrea surname and AC Transformación legal entity",
+    "Sustainability specialist name for 11 Dec and workshop role",
+    "Room booking confirmation Holland House / Virey",
+    "Commercial alignment with Andrea — internal Gideon only",
+    "Fleet bot UUID allocation and FLEET_REGISTRY merge — HITL-2 after 11 Dec meeting",
+    "Odoo not consulted for money section"
+  ]
+}
