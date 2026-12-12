@@ -1,0 +1,132 @@
+/**
+ * FIBRA meeting deck — REIN Hubs primary identity with CleantechHUB delivery credit.
+ * Palette: skills/rein-hubs-brand
+ */
+.reveal .cth-slide {
+  position: relative;
+  background: #f1f5f3;
+  color: #222a27;
+}
+
+.reveal .cth-slide::after {
+  content: "REIN Hubs · with CleantechHUB";
+  position: absolute;
+  right: 2.2rem;
+  bottom: 0.55rem;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5f6663;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.reveal .cth-eyebrow {
+  color: #ff6633;
+}
+
+.reveal .cth-title,
+.reveal .cth-title--center {
+  color: #335d4f;
+}
+
+.reveal .cth-wordmark {
+  color: #335d4f;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.reveal .cth-wordmark--cth-credit {
+  margin-top: 0.35rem;
+  font-size: 0.55em;
+  font-weight: 600;
+  color: #5f6663;
+}
+
+.reveal .cth-wordmark--cth-credit strong {
+  color: #335d4f;
+}
+
+.reveal .cth-stat-tile {
+  background: #335d4f;
+}
+
+.reveal .cth-stat-tile__value {
+  color: #ff6633;
+}
+
+.reveal .cth-card__num {
+  background: #ff6633;
+  color: #222a27;
+}
+
+.reveal .cth-process-step__num {
+  background: #335d4f;
+}
+
+.reveal .cth-timeline__dot {
+  background: #ff6633;
+  border-color: #335d4f;
+}
+
+.reveal .cth-table-wrap th {
+  background: #335d4f;
+}
+
+.reveal .cth-ecosystem__centre {
+  background: #335d4f;
+  border-color: #ff6633;
+}
+
+.reveal .cth-ecosystem__node {
+  border-color: #c9d6d1;
+}
+
+.reveal .cth-key-fact__icon {
+  color: #ff6633;
+}
+
+.reveal .cth-offer__price {
+  color: #335d4f;
+}
+
+.reveal .cth-cover__hero {
+  min-height: 14rem;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #335d4f 0%, #222a27 55%, #ff6633 120%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.reveal .cth-cover__hero-mark {
+  margin: 0;
+  font-size: 2.4em;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reveal .cth-closing__url {
+  font-size: 0.52em;
+  color: #335d4f;
+  word-break: break-all;
+  max-width: 90%;
+  margin: 0.75rem auto 0;
+}
+
+.reveal .cth-badge-example,
+.reveal .cth-ph-img {
+  display: none !important;
+}
+
+.reveal .cth-slide--offer .cth-offer {
+  grid-template-columns: 1fr;
+}
+
+.reveal .cth-slide--offer .cth-panel {
+  max-width: 100%;
+}

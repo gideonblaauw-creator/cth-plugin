@@ -1,0 +1,136 @@
+{
+  "schema_version": 5,
+  "schema_ref": "/workspace/nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "run_id": "FB-10",
+  "action_id": "FB-10",
+  "run_type": "asset",
+  "pillar": "others",
+  "sub_product": "REIN Hubs - FIBRA",
+  "audience": "mixed",
+  "brand": "REIN",
+  "language": "en",
+  "model": "composer-2.5",
+  "fast": false,
+  "desk_id": "499a82bc",
+  "desk_name": "Presentations",
+  "owner": "Presentations desk (499a82bc) with FIBRA Desk, Cloud Hands FB-10",
+  "notion_url": "https://app.notion.com/p/432dfee50be981fc842dfa7bcbddce02",
+  "wave": "W2",
+  "depends_on": ["FB-09"],
+  "retrieval_date": "2026-12-10",
+  "maker": "Cloud Hands FB-10",
+  "checker": "FB-15, FB-16",
+  "hitl": "External GO (Gideon, 10 Dec 2026) for PVBLIC call 11 Dec 2026 09:30 COT. Merge/deploy still HITL per Infra.",
+  "archive_primary": "/opt/claude-files/Projects/REIN/fibra-2026-12-11/",
+  "repo_mirror_dir": "decks/fibra-2026-12-11/",
+  "build_pipeline": {
+    "outline": "tools/reveal/outline.sh --force decks/fibra-2026-12-11/deck.yaml",
+    "brand_patch": "node decks/fibra-2026-12-11/apply-fibra-brand.mjs",
+    "build": "tools/reveal/build.sh fibra-2026-12-11",
+    "lint": "tools/reveal/lint.sh fibra-2026-12-11"
+  },
+  "canonical_external_figures": {
+    "source": "REIN-FIBRA-factsheet-valentina-2026-11-26-v3b.pdf",
+    "sha256": "39dae00b1efba997f639c5e06d74cc0db0adc291cdb0defddf3ee90ae7c09f92",
+    "guardrails": [
+      "US$42.2M capital mobilised (23 deals, 13 ventures, 2021–2026)",
+      "Up to 4.3M t CO2e lifetime (central 2.6M t; ~125,000 t/yr)",
+      "~1,000 green jobs",
+      "5 hubs; ~1,400 participants (speaker notes)"
+    ],
+    "do_not_use": [
+      "5M+ t CO2",
+      "1,500+ green jobs",
+      "25 Nov v2 US$33M / 21 deals",
+      "PVBLIC deck $30M+ / $23M+ / $15M+ set"
+    ]
+  },
+  "slide_manifest": [
+    { "n": 1, "type": "cover" },
+    { "n": 2, "type": "statement" },
+    { "n": 3, "type": "stat-band" },
+    { "n": 4, "type": "programme-trio" },
+    { "n": 5, "type": "process" },
+    { "n": 6, "type": "timeline" },
+    { "n": 7, "type": "team-grid" },
+    { "n": 8, "type": "offer" },
+    { "n": 9, "type": "data-table" },
+    { "n": 10, "type": "ecosystem" },
+    { "n": 11, "type": "key-facts" },
+    { "n": 12, "type": "closing" }
+  ],
+  "assets": [
+    {
+      "role": "primary",
+      "kind": "deck-html",
+      "path": "decks/fibra-2026-12-11/index.html",
+      "sha256": "2db6808afd53a67d83db8ccf4e4b6c2988c8adbcc7b9962a5682c5d51f23955c",
+      "mime": "text/html",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "pdf",
+      "path": "decks/fibra-2026-12-11/fibra-2026-12-11.pdf",
+      "sha256": "697b05a0d8612b2671c3bde21af91cec0439e008be088f2a9efec231d2772e9a",
+      "mime": "application/pdf",
+      "page_count": 12,
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "deck-outline",
+      "path": "decks/fibra-2026-12-11/deck.yaml",
+      "sha256": "7bb44d186adc9a6738485a244cc7a477ba85a9ba1be83da2be266af1d030ff47",
+      "mime": "text/yaml",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "stylesheet",
+      "path": "decks/fibra-2026-12-11/assets/rein-fibra-skin.css",
+      "sha256": "f35a58f17f75c3027888c11199155eb18276238641fa499289507a79bc58b68f",
+      "mime": "text/css",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "json",
+      "path": "decks/fibra-2026-12-11/deck-meta.json",
+      "sha256": "92bb0203322a0ba841770b8ae586436d7c9cff3bc329fbfa6701971edcb4f7f3",
+      "mime": "application/json",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "support",
+      "kind": "document",
+      "path": "decks/fibra-2026-12-11/SOURCES.md",
+      "sha256": "ee9626a67d17e3bde2e7b0ab0650011f1c3f6e18d41767a79c822687c25e9627",
+      "mime": "text/markdown",
+      "retrieval_date": "2026-12-10"
+    },
+    {
+      "role": "control",
+      "kind": "run-file",
+      "path": "decks/fibra-2026-12-11/fb-10.asset.control.json",
+      "mime": "application/json",
+      "retrieval_date": "2026-12-10"
+    }
+  ],
+  "linked_work": {
+    "call": "Fri 11 Dec 2026 09:30-10:00 COT — Valentina Marschik, Kerry Bannigan (PVBLIC); k@pvblic.org on invite (FB-01 done)",
+    "handbook_run": "FB-08",
+    "pre_read_email": "FB-18 skipped per Gideon",
+    "preview_deck_url": "https://decks.cleantechhub.net/fibra-2026-12-11"
+  },
+  "validation": {
+    "tool": "tools/reveal/lint.sh",
+    "overflow": "tools/reveal/lib/overflow-check.mjs",
+    "result": "lint OK; overflowSlides: []",
+    "pdf_pages": 12,
+    "slide_count": 12
+  },
+  "status": "external-ready",
+  "created_at": "2026-12-10T21:40:00Z",
+  "created_by": "Cloud Hands FB-10"
+}
