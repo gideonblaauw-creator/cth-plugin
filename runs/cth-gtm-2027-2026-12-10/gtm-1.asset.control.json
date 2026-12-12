@@ -1,0 +1,70 @@
+{
+  "schema_version": 5,
+  "schema_ref": "origin/cursor/fb-07-accelerator-map-2897:nightly-lanes/standards/RUN-FILE-SCHEMA.v5.json",
+  "run_id": "GTM-01",
+  "action_id": "GTM-1",
+  "run_type": "asset",
+  "pillar": "cross-pillar",
+  "sub_product": "GTM Strategy 2027",
+  "audience": "mixed",
+  "brand": "CTH",
+  "language": "en",
+  "model": "composer-2.5",
+  "fast": false,
+  "desk_id": "462857ec",
+  "desk_name": "CTH GTM Strategy",
+  "owner": "CTH GTM Strategy desk, ticketing Cloud Hands",
+  "notion_url": "https://www.notion.so/432dfee50be9819da981fe20a84ff9a1",
+  "parent_action": "J-6",
+  "depends_on": [],
+  "maker": "GTM-1",
+  "checker": "GTM-1-CHK",
+  "retrieval_date": "2026-12-10",
+  "hitl": "Awaiting Gideon's approval before external send to Jop Blom (GTM-2). Partner PDF: CTH-2027-GTM-Strategy.pdf — Manual de Marca Jan 2024 letterhead (embedded PNGs), no repo links.",
+  "repo_mirror_dir": "runs/cth-gtm-2027-2026-12-10/",
+  "assets": [
+    {
+      "role": "primary",
+      "kind": "document",
+      "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.md",
+      "sha256": "3b9a005b4a717dfb06896a08c7aadf3dcb55b5042c969fda88a197385e70c0ba",
+      "mime": "text/markdown"
+    },
+    {
+      "role": "support",
+      "kind": "html",
+      "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.html",
+      "sha256": "06e773b66fa367fca8131e296b12f6810b4fde9b9f4b87eed9bd24a98b2bdbac",
+      "mime": "text/html"
+    },
+    {
+      "role": "support",
+      "kind": "pdf",
+      "path": "runs/cth-gtm-2027-2026-12-10/CTH-2027-GTM-Strategy.pdf",
+      "sha256": "782a999a7266c60036a6d2c5cb8b7f3134a26c9bec86eb7f5bfea6f1868b0706",
+      "mime": "application/pdf",
+      "page_count": 6
+    },
+    {
+      "role": "control",
+      "kind": "run-file",
+      "path": "runs/cth-gtm-2027-2026-12-10/gtm-1.asset.control.json",
+      "mime": "application/json"
+    }
+  ],
+  "pendiente": [
+    "J-P1 hub ranking",
+    "J-P2 ideation pricing scope",
+    "J-P3 consulting SKU price bands",
+    "J-P4 grant vs consult mix",
+    "J-P5 Nexus monetisation",
+    "J-P6 baseline bridge",
+    "UNON contract value",
+    "GIZ GreenTech USD 500K confirmation",
+    "Greentec 2027 commercial SKU"
+  ],
+  "status": "draft",
+  "created_at": "2026-12-10T18:15:00Z",
+  "updated_at": "2026-12-10T19:13:00Z",
+  "created_by": "Cloud Hands GTM-1"
+}
