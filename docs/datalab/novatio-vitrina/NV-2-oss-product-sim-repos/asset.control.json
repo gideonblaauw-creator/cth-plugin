@@ -1,0 +1,30 @@
+{
+  "schema_version": 5,
+  "run_id": "NV-2",
+  "run_type": "research",
+  "product_line": "datalab",
+  "sub_product": "vitrina-product-sim",
+  "audience": "internal",
+  "brand": "CTH",
+  "hitl_gate": "pending",
+  "blocked_by": [],
+  "depends_on": ["NV-1"],
+  "executor": "cursor-cloud-hands",
+  "maker_model": "composer-2.5",
+  "status": "made",
+  "notion_row": "432dfee5-0be9-813a-80b6-c3dfe853533b",
+  "outputs": [
+    {
+      "path": "docs/datalab/novatio-vitrina/NV-2-oss-product-sim-repos/NV-2-oss-repos.md",
+      "kind": "report",
+      "language": "en"
+    },
+    {
+      "path": "docs/datalab/novatio-vitrina/NV-2-oss-product-sim-repos/asset.control.json",
+      "kind": "control",
+      "language": "json"
+    }
+  ],
+  "verified_repo_count": 21,
+  "verification_date": "2026-12-10"
+}
