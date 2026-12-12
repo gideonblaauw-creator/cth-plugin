@@ -1,0 +1,53 @@
+{
+  "schema_version": 5,
+  "run_id": "AC-08",
+  "run_type": "asset",
+  "pillar": "programs",
+  "sub_product": "workshop",
+  "audience": "external",
+  "brand": "CTH",
+  "language": "es",
+  "desk": "Presentations",
+  "maker": "AC-08",
+  "checker": "AC-11",
+  "retrieval_date": "2026-12-10",
+  "parent_initiative": "ac-transformacion-2026-12-10",
+  "depends_on": [
+    "AC-04",
+    "AC-02",
+    "AC-05"
+  ],
+  "extends_pr": 245,
+  "title": "AC-08 \u2014 Spanish gated deck extension for 11 Dec 2026 planning session",
+  "hitl": "Draft PR only \u2014 do not merge, deploy, or send externally.",
+  "pendiente": [
+    "Sede taller Universidad Externado",
+    "Responsables convocatoria piloto Q1"
+  ],
+  "assets": [
+    {
+      "path": "decks/cth-air4u-actransformacion-2026-12-11/cth-air4u-actransformacion-2026-12-11.pdf",
+      "role": "primary",
+      "mime": "application/pdf",
+      "sha256": "ba58ef6355b1608ee9416deacda571f8301065fa1abfbb41cc0e4a27c068073d"
+    },
+    {
+      "path": "decks/cth-air4u-actransformacion-2026-12-11/index.html",
+      "role": "primary",
+      "mime": "text/html",
+      "sha256": "9c425013360d051e2f37ba4c2a84031c4e5977cb95962d5d3080adcb55fbfc71"
+    },
+    {
+      "path": "decks/cth-air4u-actransformacion-2026-12-11/deck.yaml",
+      "role": "control",
+      "mime": "text/yaml",
+      "sha256": "f04173b6f4d9c825365e2091f0725ce7a5356e061e6952cfcf458793877e04a0"
+    },
+    {
+      "path": "decks/cth-air4u-actransformacion-2026-12-11/deck-meta.json",
+      "role": "support",
+      "mime": "application/json",
+      "sha256": "4a355e82b04a56cfb068be6942ed57b183ee9fbefd9a8095992810b61611502f"
+    }
+  ]
+}
