@@ -22,6 +22,7 @@ Follow **`skills/harness/SKILL.md`** § Fresh context per task: one task per fre
 - Own the subject / channel
 - Write Hands tickets (outcome, sources, exclusive write path, acceptance, model from [hands-model-routing](sand-workflow:hands-model-routing))
 - Review Hands output (maker ≠ checker)
+- **High-stakes drafts only:** optional **arena** (2–3 parallel contestants + blind cross-provider judge). Canonical: [`references/arena-competing-hands.md`](references/arena-competing-hands.md) (requires [judge PR #227](https://github.com/gideonblaauw-creator/cth-plugin/pull/227)).
 - HITL gates before send / post / pay / activate / cutover; GO / NO GO asks to Gideon use inline widget buttons (`HARNESS.md`, 22 Nov 2026)
 - Ready-ping Orchestrator with PR/URL/bc-id/paths — not process notes
 
