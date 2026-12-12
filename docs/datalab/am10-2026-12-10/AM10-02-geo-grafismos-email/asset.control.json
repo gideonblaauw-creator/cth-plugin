@@ -1,0 +1,19 @@
+{
+  "schema_version": 5,
+  "run_id": "AM10-02",
+  "run_type": "email",
+  "product_line": "datalab",
+  "sub_product": "vitrina",
+  "audience": "startup",
+  "brand": "CTH",
+  "hitl_gate": "pending",
+  "blocked_by": ["AM10-12"],
+  "executor": "cursor-cloud-hands",
+  "maker_model": "composer-2.5",
+  "status": "made",
+  "deliverables": {
+    "email_draft": "email-draft.md",
+    "attachment_placeholder": "/opt/claude-files/Projects/Datalab-MOUs/2026-12-09-geo-grafismos-mou/MOU.pdf"
+  },
+  "gate_note": "Legal AM10-12 PASS required before attach/send; MOU 2026-12-09 has [PENDIENTE] party fields and Air4U clause leak in sections 6.2-6.3"
+}
