@@ -1,0 +1,39 @@
+{
+  "control_version": "1",
+  "asset": {
+    "name": "AM10-06 Observatorio de la Tierra paper v2",
+    "path": "drafts/cee-externado/2026-12-10/AM10-06/AM10-06-observatorio-paper-v2.md",
+    "type": "document"
+  },
+  "target": {
+    "asset_map": "/opt/claude-files/Ops/asset-map-2026-12-08.json",
+    "pillar": "programs",
+    "sub_product": "ideation",
+    "audience": "client",
+    "client_pillars": ["programs"]
+  },
+  "brand": {
+    "standard": "CTH",
+    "reference": "docs/brand-rules.md (Observatorio de la Tierra EO v3); skills/cleantechhub-brand/SKILL.md",
+    "checker_standard": "/opt/claude-files/Ops/nightly/checker-v5-flashy-standard.md"
+  },
+  "maker": {
+    "agent_id": "bc-97e94123-9588-5c07-bfe6-d525efcf7f2f",
+    "model": "composer-2.5",
+    "ticket": "AM10-06"
+  },
+  "checks": [
+    {
+      "step": "maker-self-check",
+      "result": "pass",
+      "evidence": "jq empty on asset.control.json; AM10-06b findings folded into paper v2 §3.3–§9.3; SOURCES.md cites AM10-06b brief; Excluded committee person (9 Dec Marlene request): 0 hits across AM10-06 folder; scope drafts/cee-externado/2026-12-10/AM10-06/ only",
+      "at": "2026-12-10T20:20:00Z"
+    }
+  ],
+  "timestamps": {
+    "ticketed": "2026-12-10T19:00:00Z",
+    "maker_started": "2026-12-10T20:02:00Z",
+    "maker_done": "2026-12-10T20:20:00Z"
+  },
+  "status": "made"
+}
