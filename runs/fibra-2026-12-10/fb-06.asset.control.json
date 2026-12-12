@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 5,
+  "runId": "FB-06",
+  "actionId": "FB-06",
+  "runType": "research",
+  "productLine": "REIN Hubs",
+  "subProduct": "FIBRA",
+  "pillar": "others",
+  "audience": "internal",
+  "brand": "REIN",
+  "language": "en",
+  "desk": "X Desk",
+  "ownerDeskId": "f1a2eba2",
+  "wave": "W1",
+  "maker": "Cloud Hands (composer-2.5, Fast OFF)",
+  "checker": "FB-13",
+  "model": "composer-2.5",
+  "fast": false,
+  "notionPageUrl": "https://app.notion.com/p/432dfee50be981cbae5cf808fea52f9d",
+  "retrievalDate": "2026-12-10",
+  "lane": "github-pr",
+  "hitl": "Internal research only. Not sent, posted, or published without Gideon GO.",
+  "outputs": [
+    {
+      "kind": "markdown",
+      "role": "primary",
+      "path": "runs/fibra-2026-12-10/benchmark-global.md",
+      "mime": "text/markdown",
+      "description": "Global apparel / fast fashion / textile circularity acceleration programme benchmark for FIBRA"
+    },
+    {
+      "kind": "control",
+      "role": "manifest",
+      "path": "runs/fibra-2026-12-10/fb-06.asset.control.json",
+      "mime": "application/json"
+    }
+  ],
+  "acceptance": {
+    "minProgrammes": 10,
+    "programmesDocumented": 15,
+    "sourcesPerProgrammeMin": 2,
+    "includesSponsorTierTable": true,
+    "includesWhatToCopySynthesis": true
+  },
+  "xDesk": {
+    "platform": "X",
+    "fullArchiveSearchCompleted": false,
+    "searchBlocker": "search_posts_all returned developer.billing.write scope missing on this agent token",
+    "handlesVerifiedViaXApi": [
+      {
+        "handle": "@hmfoundation",
+        "name": "H&M Foundation",
+        "followers": 414,
+        "verified": false
+      },
+      {
+        "handle": "@CircularFibres",
+        "name": "MakeFashionCircular",
+        "followers": 3032,
+        "verified": false
+      }
+    ],
+    "handlesCitedFromPublisherSites": [
+      "@fashionforgood",
+      "@acceleratingcircularity"
+    ],
+    "handleApiMismatchNotes": "@FashionforGood resolves to an unrelated low-activity account in X API; publisher site lists @fashionforgood — treat official account as [PENDIENTE] until desk verifies"
+  },
+  "schemaSource": "[PENDIENTE: canonical RUN-FILE-SCHEMA.v5.json not present in cth-plugin; fields aligned to FB-06 Notion ticket and W1 fibra-batch acceptance]"
+}
