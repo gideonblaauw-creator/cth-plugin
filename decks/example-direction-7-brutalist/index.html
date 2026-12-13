@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>REIN 2026 · Direction 7 Neo-Brutalist Zine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-room lang-en">
+  <header class="deck-hud" id="deck-hud" aria-label="Deck controls">
+    <div class="deck-hud__brand">REIN · D7</div>
+    <nav class="deck-hud__nav" id="hud-dots" aria-label="Posters"></nav>
+    <div class="deck-hud__controls">
+      <button type="button" id="btn-room" class="hud-btn" data-i18n="hud.room">Room</button>
+      <button type="button" id="btn-reader" class="hud-btn" data-i18n="hud.reader">Reader</button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="on">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <button type="button" id="btn-prev" aria-label="Previous">←</button>
+      <button type="button" id="btn-next" aria-label="Next">→</button>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <div class="stage-scaler" id="stage-scaler">
+      <article class="poster poster--ink is-visible" id="poster-01" data-poster="1">
+        <span class="poster-tag" data-i18n="p01.tag">POSTER 01 · DEPARTURE COVER</span>
+        <div class="cover-grid">
+          <div>
+            <h1 class="poster-title poster-title--mega" data-i18n="p01.title">REIN HUBS<br />2026 WRAPPED</h1>
+            <p class="poster-lead" data-i18n="p01.lead">Five university hubs. One climate venture network. Mechanical departure board — tap to flip.</p>
+            <button type="button" class="cta-brut" id="btn-flip-cover" data-i18n="p01.flip">[ FLIP BOARD ]</button>
+            <button type="button" class="source-sticker" data-source="manifesto">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+          </div>
+          <div class="cover-board">
+            <div class="split-flap-board" id="cover-flap-board" aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="poster" id="poster-02" data-poster="2">
+        <span class="poster-tag" data-i18n="p02.tag">POSTER 02 · MANIFESTO</span>
+        <h2 class="poster-title" data-i18n="p02.title">WHAT IS REIN?</h2>
+        <p class="poster-lead" data-i18n="p02.lead">Resilience, Entrepreneurship, Innovation &amp; Nature — from a U.S. Department of State pilot to a permanent multilateral platform with CleantechHUB.</p>
+        <div class="manifesto-stack">
+          <div class="poster-block poster-block--lime" data-i18n="p02.b1">STATE PILOT → PVBLIC + CLEANTECHHUB</div>
+          <div class="poster-block" data-i18n="p02.b2">5 UNIVERSITY HUBS · LATIN AMERICA</div>
+          <div class="poster-block poster-block--verm" data-i18n="p02.b3">BIO-ECONOMY · CLEAN ENERGY · CIRCULAR · AI · AG</div>
+        </div>
+        <button type="button" class="source-sticker" data-source="manifesto">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+
+      <article class="poster poster--lime" id="poster-03" data-poster="3">
+        <span class="poster-tag" data-i18n="p03.tag">POSTER 03 · SPLIT-FLAP SCOREBOARD</span>
+        <h2 class="poster-title" data-i18n="p03.title">HEADLINE KPIs</h2>
+        <div class="kpi-board split-flap-board" id="kpi-flap-board"></div>
+        <button type="button" class="cta-brut cta-brut--lime" id="btn-reflip" data-i18n="p03.reflip">[ RE-FLIP ]</button>
+      </article>
+
+      <article class="poster" id="poster-04" data-poster="4">
+        <span class="poster-tag" data-i18n="p04.tag">POSTER 04 · CAPITAL IMPACT</span>
+        <h2 class="poster-title" data-i18n="p04.title">CAPITAL IMPACT</h2>
+        <p class="poster-lead"><span data-i18n="p04.lead">23 deals at 13 ventures.</span> <strong id="capital-exact">US$42,210,151</strong></p>
+        <div class="bar-chart" id="capital-bars"></div>
+        <button type="button" class="source-sticker" data-source="capital">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+
+      <article class="poster poster--split" id="poster-05" data-poster="5">
+        <div class="poster--lime">
+          <span class="poster-tag" data-i18n="p05.tag">POSTER 05 · 2026 NUMBERS</span>
+          <div class="split-stat">
+            <span class="split-stat__num" id="stat-incubation">58</span>
+            <p class="split-stat__lbl" data-i18n="p05.incubation">ventures in the 2026 incubation portfolio</p>
+          </div>
+        </div>
+        <div class="poster--ink">
+          <div class="split-stat">
+            <span class="split-stat__num" id="stat-clp">313</span>
+            <p class="split-stat__lbl" data-i18n="p05.clp">documented ClimateLaunchpad 2026 applications</p>
+          </div>
+        </div>
+        <button type="button" class="source-sticker" style="position:absolute;bottom:48px;left:56px;" data-source="programs2026">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+
+      <article class="poster" id="poster-06" data-poster="6">
+        <span class="poster-tag" data-i18n="p06.tag">POSTER 06 · STACKABLE ZINE (5 HUBS)</span>
+        <h2 class="poster-title" data-i18n="p06.title">PICK A HUB</h2>
+        <div class="zine-tabs" id="zine-tabs"></div>
+        <div class="zine-stage" id="zine-stage"></div>
+        <button type="button" class="cta-brut" id="btn-shuffle" data-i18n="p06.shuffle">[ SHUFFLE STACK ]</button>
+      </article>
+
+      <article class="poster poster--ink" id="poster-07" data-poster="7">
+        <span class="poster-tag" data-i18n="p07.tag">POSTER 07 · COLOMBIA</span>
+        <h2 class="poster-title">COLOMBIA</h2>
+        <div class="spotlight-num" id="co-num">26</div>
+        <p class="poster-lead" data-i18n="p07.lead">ventures in the 2026 incubation portfolio — largest cohort</p>
+        <p class="poster-lead" data-i18n="p07.clp">80 ClimateLaunchpad 2026 applications</p>
+        <button type="button" class="source-sticker" data-source="programs2026">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+
+      <article class="poster poster--lime" id="poster-08" data-poster="8">
+        <span class="poster-tag" data-i18n="p08.tag">POSTER 08 · PERU</span>
+        <h2 class="poster-title" data-i18n="p08.country">PERU</h2>
+        <div class="spotlight-num" id="pe-num">94</div>
+        <p class="poster-lead" data-i18n="p08.lead">ClimateLaunchpad 2026 applications — busiest call across the network</p>
+        <p class="poster-lead" data-i18n="p08.inc">11 ventures in the 2026 incubation portfolio</p>
+        <button type="button" class="source-sticker" data-source="programs2026">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+
+      <article class="poster" id="poster-09" data-poster="9">
+        <span class="poster-tag" data-i18n="p09.tag">POSTER 09 · CENTRAL AMERICA TRIPTYCH</span>
+        <h2 class="poster-title" data-i18n="p09.title">CENTROAMÉRICA</h2>
+        <div class="triptych" id="triptych"></div>
+        <button type="button" class="source-sticker" data-source="programs2026">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+
+      <article class="poster poster--ink" id="poster-10" data-poster="10">
+        <span class="poster-tag" data-i18n="p10.tag">POSTER 10 · 2027 NEXT STOP</span>
+        <h2 class="poster-title" data-i18n="p10.title">NEXT DEPARTURES</h2>
+        <div class="split-flap-board" id="next-flap-board"></div>
+        <p class="poster-lead" id="next-window" data-i18n="p10.window">March–September 2027 programme window</p>
+        <p class="poster-lead" id="next-support" data-i18n="p10.support">US$50,000 in support to continue</p>
+        <button type="button" class="cta-brut cta-brut--lime" id="btn-flip-next" data-i18n="p10.flip">[ FLIP BOARD ]</button>
+        <button type="button" class="source-sticker" data-source="next">ⓘ <span data-i18n="source.label">SOURCE</span></button>
+      </article>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside id="source-drawer" aria-labelledby="drawer-title" aria-hidden="true">
+    <h2 id="drawer-title"></h2>
+    <div class="drawer-body" id="drawer-body"></div>
+    <p class="drawer-url" id="drawer-url"></p>
+    <button type="button" class="cta-brut drawer-close" id="drawer-close" data-i18n="drawer.close">[ CLOSE ]</button>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
