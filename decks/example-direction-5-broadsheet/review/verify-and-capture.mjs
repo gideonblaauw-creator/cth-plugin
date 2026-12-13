@@ -83,12 +83,28 @@ async function assertNoHudOverlap(page) {
   if (viewport.bottom > hudBottom.top + 1) throw new Error("viewport under bottom HUD");
 }
 
+async function waitFlatCapture(page) {
+  await page.waitForFunction(() => window.__broadsheet?.isCaptureFlat?.());
+}
+
 async function captureEdition(page, n, outPath) {
-  await page.evaluate((num) => window.__broadsheet.goEdition(num), n);
-  await page.waitForTimeout(still ? 50 : 400);
+  await page.evaluate(
+    (num) => window.__broadsheet.goEdition(num, { force: true }),
+    n
+  );
+  await waitFlatCapture(page);
   await assertNoHudOverlap(page);
+  const flat = await page.evaluate(() => {
+    const active = document.querySelector(".edition.is-active");
+    if (!active) return false;
+    const t = getComputedStyle(active).transform;
+    return t === "none" || t === "matrix(1, 0, 0, 1, 0, 0)";
+  });
+  if (!flat) throw new Error(`edition ${n} not flat at capture time`);
   await page.screenshot({ path: outPath, fullPage: false });
 }
+
+const fitFrame = (p) => sharp(p).resize(960, 540, { fit: "fill" }).png().toBuffer();
 
 const still = process.env.STILL === "1";
 
@@ -112,7 +128,7 @@ async function main() {
       if (u.startsWith(base) && res.status() === 404) failedReq.push(u);
     });
 
-    await page.goto(`${base}index.html`, { waitUntil: "networkidle", timeout: 120000 });
+    await page.goto(`${base}index.html?still=1`, { waitUntil: "networkidle", timeout: 120000 });
     await page.waitForFunction(() => document.documentElement.dataset.broadsheetReady === "1");
 
     for (let i = 1; i <= EDITIONS; i += 1) {
@@ -177,45 +193,51 @@ async function main() {
 
     const collageParts = [];
     const front = path.join(REVIEW, "slide-01.png");
-    await page.evaluate(() => window.__broadsheet.goEdition(6));
-    await page.locator('.classifieds-toolbar button[data-sort="ventures"]').click();
-    await page.locator('.classifieds-list li[data-hub="colombia"] .hub-row').click();
-    await page.waitForTimeout(250);
+    await page.evaluate(() => window.__broadsheet.goEdition(6, { force: true }));
+    await waitFlatCapture(page);
+    await page.evaluate(() => {
+      window.__broadsheet.setClassifiedSort("ventures");
+      window.__broadsheet.expandHub("colombia");
+    });
+    await page.waitForSelector('.classifieds-list li[data-hub="colombia"] .hub-dispatch.is-open');
     const classifiedsShot = path.join(REVIEW, "_classifieds.png");
-    await page.screenshot({ path: classifiedsShot });
+    await page.screenshot({ path: classifiedsShot, fullPage: false });
 
-    await page.evaluate(() => window.__broadsheet.goEdition(4));
-    await page.locator('.lang-toggle button[data-lang="en"]').click();
-    await page.evaluate(() => document.querySelector("#edition-4 [data-footnote=\"3\"]").click());
+    await page.evaluate(() => {
+      window.__broadsheet.goEdition(4, { force: true });
+      document.querySelector('.lang-toggle button[data-lang="en"]').click();
+      document.querySelector("#edition-4 [data-footnote=\"3\"]").click();
+    });
     await page.waitForSelector("#source-drawer.is-open");
+    await waitFlatCapture(page);
     const drawerEnShot = path.join(REVIEW, "_drawer-en.png");
-    await page.screenshot({ path: drawerEnShot });
+    await page.screenshot({ path: drawerEnShot, fullPage: false });
 
     await page.locator('.lang-toggle button[data-lang="es"]').click();
-    await page.waitForTimeout(200);
+    await page.waitForFunction(
+      () => /capital movilizado/i.test(document.querySelector("#drawer-title")?.textContent || "")
+    );
     const drawerEsShot = path.join(REVIEW, "_drawer-es.png");
-    await page.screenshot({ path: drawerEsShot });
+    await page.screenshot({ path: drawerEsShot, fullPage: false });
 
-    const tile = 960;
-    const resize = (p) => sharp(p).resize(tile, tile, { fit: "cover" }).png().toBuffer();
-    const grid = await sharp({
+    const panelW = 960;
+    const panelH = 540;
+    await sharp({
       create: {
-        width: tile * 2,
-        height: tile * 2,
+        width: panelW * 2,
+        height: panelH * 2,
         channels: 3,
-        background: "#f5f1e6",
+        background: "#f5f1e8",
       },
     })
       .composite([
-        { input: await resize(front), left: 0, top: 0 },
-        { input: await resize(classifiedsShot), left: tile, top: 0 },
-        { input: await resize(drawerEnShot), left: 0, top: tile },
-        { input: await resize(drawerEsShot), left: tile, top: tile },
+        { input: await fitFrame(front), left: 0, top: 0 },
+        { input: await fitFrame(classifiedsShot), left: panelW, top: 0 },
+        { input: await fitFrame(drawerEnShot), left: 0, top: panelH },
+        { input: await fitFrame(drawerEsShot), left: panelW, top: panelH },
       ])
       .png()
       .toFile(path.join(REVIEW, "interactive-proof.png"));
-
-    void grid;
 
     const thumbs = [];
     for (let i = 1; i <= EDITIONS; i += 1) {

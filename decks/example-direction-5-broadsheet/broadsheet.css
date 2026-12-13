@@ -1,5 +1,5 @@
 :root {
-  --newsprint: #f5f1e6;
+  --newsprint: #f5f1e8;
   --archival: #ece6d6;
   --ink: #141413;
   --rein-green: #2d5a47;
@@ -37,7 +37,7 @@ body {
 body.room-mode {
   overflow: hidden;
   height: 100vh;
-  background: #1a1917;
+  background: var(--newsprint);
 }
 
 body.reader-mode {
@@ -51,9 +51,11 @@ body.print-mode #source-drawer {
 }
 
 body.still .sheet-fold,
-body.still .edition {
+body.still .edition,
+body.rm-mode .edition {
   transition: none !important;
   animation: none !important;
+  transform: none !important;
 }
 
 .hud-top,
@@ -140,8 +142,14 @@ body.reader-mode .hud-bottom {
   transform: translateX(-50%);
   width: min(100vw, var(--room-w));
   max-height: var(--room-h);
+  background: var(--newsprint);
   perspective: 2200px;
   perspective-origin: 50% 40%;
+}
+
+body.still .room-viewport,
+body.rm-mode .room-viewport {
+  perspective: none;
 }
 
 body.reader-mode .room-viewport {
@@ -162,6 +170,12 @@ body.reader-mode .room-viewport {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  background: var(--newsprint);
+}
+
+body.still .sheet-stack,
+body.rm-mode .sheet-stack {
+  transform-style: flat;
 }
 
 body.reader-mode .sheet-stack {
@@ -176,14 +190,28 @@ body.reader-mode .sheet-stack {
   inset: 0;
   background: var(--newsprint);
   border: var(--hairline);
-  box-shadow: 8px 12px 40px rgba(20, 20, 19, 0.22);
+  box-shadow: 8px 12px 40px rgba(20, 20, 19, 0.12);
   padding: 36px 44px 32px;
   overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: none;
+  transform-origin: left center;
+  z-index: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0.85s;
+}
+
+body.room-mode:not(.still):not(.rm-mode) .edition.is-entering {
+  visibility: visible;
   opacity: 0;
   pointer-events: none;
   transform: rotateY(-88deg) translateZ(-120px);
-  transform-origin: left center;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transition-delay: 0s;
+  z-index: 1;
 }
 
 body.reader-mode .edition {
@@ -197,21 +225,84 @@ body.reader-mode .edition {
 }
 
 .edition.is-active {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  transform: none;
+  z-index: 3;
+  transition-delay: 0s;
+}
+
+body.room-mode:not(.still):not(.rm-mode) .edition.is-active {
   transform: rotateY(0deg) translateZ(0);
-  z-index: 2;
 }
 
 .edition.is-leaving {
-  transform: rotateY(88deg) translateZ(-80px);
+  visibility: visible;
   opacity: 0;
-  z-index: 1;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0.85s;
 }
 
-body.still .edition.is-active,
-body.still .edition.is-leaving {
-  transform: none;
+body.room-mode:not(.still):not(.rm-mode) .edition.is-leaving {
+  transform: rotateY(88deg) translateZ(-80px);
+}
+
+body.room-mode .edition:not(.is-active):not(.is-leaving):not(.is-entering) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: none !important;
+  z-index: 0 !important;
+}
+
+.fold-below {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.fold-col {
+  padding: 0 20px;
+  border-right: var(--hairline);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.fold-col:last-child {
+  border-right: none;
+}
+
+.fold-col .fold-head {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+
+.fold-col .fold-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--rein-green);
+  white-space: nowrap;
+}
+
+.fold-roster {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 8px 0 0;
+  line-height: 1.5;
 }
 
 .masthead {
@@ -554,6 +645,15 @@ body.still .edition.is-leaving {
   .columns-3,
   .hub-dispatch {
     column-count: 1;
+  }
+  .fold-below {
+    grid-template-columns: 1fr;
+  }
+  .fold-col {
+    border-right: none;
+    border-bottom: var(--hairline);
+    padding-bottom: 14px;
+    margin-bottom: 8px;
   }
   .ledger-grid {
     grid-template-columns: 1fr;

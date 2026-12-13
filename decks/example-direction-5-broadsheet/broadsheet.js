@@ -6,10 +6,16 @@ const reduceMotion =
   params.has("rm") ||
   params.has("print") ||
   matchMedia("(prefers-reduced-motion: reduce)").matches;
-const still = reduceMotion || params.has("still");
+const still =
+  reduceMotion || params.has("still") || params.get("still") === "1";
 
 if (still) document.body.classList.add("still");
+if (params.has("rm") || params.get("rm") === "1") document.body.classList.add("rm-mode");
 if (params.has("print")) document.body.classList.add("print-mode");
+
+const FOLD_MS = 850;
+let transitionTimer = null;
+let settleResolvers = [];
 
 const I18N = {
   en: {
@@ -29,6 +35,11 @@ const I18N = {
     "e1.col2":
       "This annual broadsheet distils verified 2026 outcomes: capital mobilised, incubation cohorts, ClimateLaunchpad applications, and the path toward 2027 expansion.",
     "e1.stamp": "VERIFIED 2026",
+    "e1.fold1head": "5 University Hubs",
+    "e1.fold2head": "58 Incubation Ventures · 313 CLP Applications",
+    "e1.fold3head": "2027 Expansion · US$50,000 Support · FIBRA",
+    "e1.fold3body":
+      "Programme continuation March–September 2027; expand hubs into Africa and the Middle East; FIBRA track for sustainable fashion innovation.",
     "e2.kicker": "Edition 02 · Editorial",
     "e2.head": "What is REIN?",
     "e2.p1":
@@ -98,6 +109,11 @@ const I18N = {
     "e1.col2":
       "Este periódico de formato amplio destila resultados verificados de 2026: capital movilizado, cohortes de incubación, solicitudes de ClimateLaunchpad y el rumbo hacia la expansión en 2027.",
     "e1.stamp": "VERIFICADO 2026",
+    "e1.fold1head": "5 hubs universitarios",
+    "e1.fold2head": "58 empresas en incubación · 313 solicitudes CLP",
+    "e1.fold3head": "Expansión 2027 · US$50.000 de apoyo · FIBRA",
+    "e1.fold3body":
+      "Continuidad del programa marzo–septiembre de 2027; ampliar hubs hacia África y Oriente Medio; ruta FIBRA para innovación en moda sostenible.",
     "e2.kicker": "Edición 02 · Editorial",
     "e2.head": "¿Qué es REIN?",
     "e2.p1":
@@ -170,8 +186,35 @@ function applyI18n() {
   });
   document.documentElement.lang = lang === "es" ? "es" : "en";
   buildEditionIndex();
-  if (kpiData) renderClassifieds();
+  if (kpiData) {
+    renderClassifieds();
+    renderFrontFold();
+  }
   refreshDrawerIfOpen();
+}
+
+function renderFrontFold() {
+  const el = $("#e1-fold");
+  if (!el || !kpiData) return;
+  const roster = kpiData.network.countries.join(" · ");
+  const n = kpiData.network;
+  el.innerHTML = `
+    <div class="fold-col">
+      <h3 class="fold-head">${t("e1.fold1head")}</h3>
+      <p class="fold-num">${n.hubs}</p>
+      <p class="fold-roster">${roster}</p>
+    </div>
+    <div class="fold-col">
+      <h3 class="fold-head">${t("e1.fold2head")}</h3>
+      <p class="fold-num">${n.incubation2026}</p>
+      <p class="folio-label">${t("e5.inc")}</p>
+      <p class="fold-num" style="font-size:2.2rem">${n.clpApps2026}</p>
+      <p class="folio-label">${t("e5.clp")}</p>
+    </div>
+    <div class="fold-col">
+      <h3 class="fold-head">${t("e1.fold3head")}</h3>
+      <p>${t("e1.fold3body")}</p>
+    </div>`;
 }
 
 function buildEditionIndex() {
@@ -189,23 +232,83 @@ function buildEditionIndex() {
   $("#edition-counter").textContent = `${String(activeEdition).padStart(2, "0")} / 10`;
 }
 
-function goEdition(n) {
+function flushSettle() {
+  settleResolvers.splice(0).forEach((r) => r());
+}
+
+function settleFlat(activeN) {
+  $$(".edition").forEach((el, i) => {
+    el.classList.remove("is-active", "is-leaving", "is-entering");
+    if (i + 1 === activeN) el.classList.add("is-active");
+  });
+  flushSettle();
+}
+
+function whenEditionSettled() {
+  if (still || !document.body.classList.contains("room-mode")) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const pending = $$(".edition.is-leaving, .edition.is-entering");
+    if (!pending.length) {
+      resolve();
+      return;
+    }
+    settleResolvers.push(resolve);
+  });
+}
+
+function goEdition(n, { force = false } = {}) {
   const next = Math.max(1, Math.min(10, n));
-  if (next === activeEdition) return;
+  if (next === activeEdition && !force) return Promise.resolve();
   const editions = $$(".edition");
   const prevEl = editions[activeEdition - 1];
   const nextEl = editions[next - 1];
-  prevEl.classList.remove("is-active");
-  if (!still && document.body.classList.contains("room-mode")) {
-    prevEl.classList.add("is-leaving");
-    setTimeout(() => prevEl.classList.remove("is-leaving"), still ? 0 : 900);
+  const animate =
+    !still &&
+    document.body.classList.contains("room-mode") &&
+    next !== activeEdition;
+
+  if (transitionTimer) {
+    clearTimeout(transitionTimer);
+    transitionTimer = null;
   }
-  nextEl.classList.add("is-active");
+
+  if (!animate) {
+    settleFlat(next);
+    activeEdition = next;
+    buildEditionIndex();
+    return Promise.resolve();
+  }
+
+  editions.forEach((el) => {
+    if (el !== prevEl && el !== nextEl) {
+      el.classList.remove("is-active", "is-leaving", "is-entering");
+    }
+  });
+
+  prevEl.classList.remove("is-active");
+  prevEl.classList.add("is-leaving");
+  nextEl.classList.add("is-entering");
+  requestAnimationFrame(() => {
+    nextEl.classList.remove("is-entering");
+    nextEl.classList.add("is-active");
+  });
+
   activeEdition = next;
   buildEditionIndex();
-  if (document.body.classList.contains("room-mode")) {
-    nextEl.scrollIntoView({ block: "nearest", behavior: "auto" });
-  }
+
+  transitionTimer = setTimeout(() => {
+    prevEl.classList.remove("is-leaving");
+    editions.forEach((el, i) => {
+      if (i + 1 !== next) el.classList.remove("is-leaving", "is-entering", "is-active");
+    });
+    nextEl.classList.add("is-active");
+    transitionTimer = null;
+    flushSettle();
+  }, FOLD_MS);
+
+  return whenEditionSettled();
 }
 
 function openDrawer(footnoteId) {
@@ -414,6 +517,9 @@ async function init() {
   renderCapitalBars();
   renderClassifieds();
   renderCentralAmerica();
+  renderFrontFold();
+  settleFlat(1);
+  activeEdition = 1;
   buildEditionIndex();
   applyI18n();
 
@@ -436,6 +542,7 @@ async function init() {
       renderLedger();
       renderCapitalBars();
       renderCentralAmerica();
+      renderFrontFold();
     });
   });
 
@@ -444,10 +551,19 @@ async function init() {
   document.documentElement.dataset.broadsheetReady = "1";
   window.__broadsheet = {
     goEdition,
+    whenEditionSettled,
     overlapCheck,
     openDrawer,
     lang: () => lang,
     kpiData,
+    isCaptureFlat: () =>
+      document.querySelectorAll(".edition.is-leaving, .edition.is-entering").length === 0 &&
+      document.querySelectorAll(".edition.is-active").length === 1 &&
+      [...document.querySelectorAll(".edition")].every((el) => {
+        if (el.classList.contains("is-active")) return true;
+        const s = getComputedStyle(el);
+        return s.visibility === "hidden" && Number(s.opacity) === 0;
+      }),
     setClassifiedSort: (key) => {
       classifiedSort = key;
       renderClassifieds();
