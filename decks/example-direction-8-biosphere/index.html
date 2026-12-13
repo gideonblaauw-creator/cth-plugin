@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>REIN Hubs 2026 · Living Biosphere (Direction 8)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="biosphere-canvas" aria-hidden="true" width="1920" height="1080"></canvas>
+
+  <header class="hud-bar" role="banner">
+    <span class="hud-brand">REIN · Biosphere</span>
+    <span id="hud-chapter" class="hud-chapter">01 / 10</span>
+    <nav class="hud-dots" aria-label="Chapters">
+      <button type="button" aria-label="Chapter 1" aria-current="true"></button>
+      <button type="button" aria-label="Chapter 2"></button>
+      <button type="button" aria-label="Chapter 3"></button>
+      <button type="button" aria-label="Chapter 4"></button>
+      <button type="button" aria-label="Chapter 5"></button>
+      <button type="button" aria-label="Chapter 6"></button>
+      <button type="button" aria-label="Chapter 7"></button>
+      <button type="button" aria-label="Chapter 8"></button>
+      <button type="button" aria-label="Chapter 9"></button>
+      <button type="button" aria-label="Chapter 10"></button>
+    </nav>
+    <div class="hud-controls">
+      <button type="button" id="btn-prev" data-i18n="nav_prev">Previous</button>
+      <button type="button" id="btn-next" data-i18n="nav_next">Next</button>
+      <button type="button" id="btn-mode" data-i18n="mode_reader">Reader</button>
+      <button type="button" id="btn-lang" aria-label="Toggle language">ES</button>
+    </div>
+  </header>
+
+  <div class="deck-viewport">
+    <div class="deck-frame">
+      <div class="deck-stage">
+        <main class="deck">
+          <section class="chapter active" data-ch="1" data-formation="living_swarm">
+            <div class="plaque plaque--card plaque--wide">
+              <p class="ch-kicker" data-ch="kicker">CHAPTER 01 · LIVING SWARM (COVER)</p>
+              <h1 class="ch-title" data-ch="title">REIN Hubs 2026</h1>
+              <p class="ch-subtitle" data-ch="subtitle">Our year in climate ventures, wrapped.</p>
+              <p class="ch-kpi" data-ch="kpi">US$42.2M</p>
+              <p class="ch-kpi-note" data-ch="kpi-note">raised by ventures in our network across 23 deals, 2021–2026</p>
+              <p class="ch-body" data-ch="body"></p>
+              <div class="ch-actions">
+                <button type="button" class="btn-bio" id="btn-pulse" data-i18n="pulse_ecosystem">PULSE ECOSYSTEM</button>
+              </div>
+              <button type="button" class="info-chip" data-evidence="cover" aria-label="Evidence">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="2" data-formation="origin_constellation">
+            <div class="plaque">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <button type="button" class="info-chip" data-evidence="origin">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="3" data-formation="network_equilibrium">
+            <div class="plaque plaque--wide">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <div class="kpi-grid" id="kpi-grid"></div>
+              <button type="button" class="info-chip" data-evidence="network">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="4" data-formation="capital_streams">
+            <div class="plaque">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <div id="capital-breakdown"></div>
+              <button type="button" class="info-chip" data-evidence="capital">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="5" data-formation="cohort_bloom">
+            <div class="plaque">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <div class="ring-stats" id="cohort-rings"></div>
+              <button type="button" class="info-chip" data-evidence="cohort">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="6" data-formation="gravity_sandbox">
+            <div class="layout-sandbox">
+              <div class="plaque">
+                <p class="ch-kicker" data-ch="kicker"></p>
+                <h2 class="ch-title" data-ch="title"></h2>
+                <p class="ch-subtitle" data-ch="subtitle"></p>
+                <p class="ch-body" data-ch="body"></p>
+                <div class="hub-pills">
+                  <button type="button" class="hub-pill" data-hub-btn="colombia" data-hub-label="colombia">Colombia</button>
+                  <button type="button" class="hub-pill" data-hub-btn="peru" data-hub-label="peru">Peru</button>
+                  <button type="button" class="hub-pill" data-hub-btn="guatemala" data-hub-label="guatemala">Guatemala</button>
+                  <button type="button" class="hub-pill" data-hub-btn="costa_rica" data-hub-label="costa_rica">Costa Rica</button>
+                  <button type="button" class="hub-pill" data-hub-btn="el_salvador" data-hub-label="el_salvador">El Salvador</button>
+                </div>
+                <div class="ch-actions">
+                  <button type="button" class="btn-bio btn-bio--amber" id="btn-scatter" data-i18n="scatter">SCATTER</button>
+                  <button type="button" class="btn-bio" id="btn-regroup" data-i18n="regroup">REGROUP</button>
+                </div>
+                <button type="button" class="info-chip" data-evidence="sandbox">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+              </div>
+              <aside class="plaque plaque--right" id="hub-dossier" hidden>
+                <h3 class="ch-subtitle" data-hub="name">—</h3>
+                <p><strong data-hub="ventures">—</strong> <span data-hub="ventures-lbl"></span></p>
+                <p><strong data-hub="clp">—</strong> <span data-hub="clp-lbl"></span></p>
+              </aside>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="7" data-formation="colombia_cluster">
+            <div class="plaque">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <button type="button" class="info-chip" data-evidence="colombia">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="8" data-formation="peru_cluster">
+            <div class="plaque">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <button type="button" class="info-chip" data-evidence="peru">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="9" data-formation="central_america_triad">
+            <div class="plaque plaque--wide">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <button type="button" class="info-chip" data-evidence="central">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="10" data-formation="expansion_burst">
+            <div class="plaque">
+              <p class="ch-kicker" data-ch="kicker"></p>
+              <h2 class="ch-title" data-ch="title"></h2>
+              <p class="ch-subtitle" data-ch="subtitle"></p>
+              <p class="ch-body" data-ch="body"></p>
+              <button type="button" class="info-chip" data-evidence="expansion">ⓘ <span data-i18n="evidence_heading">Evidence</span></button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <aside id="source-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <button type="button" id="drawer-close" class="btn-bio" data-i18n="drawer_close">Close</button>
+    <p class="ch-kicker" data-i18n="evidence_heading">Evidence</p>
+    <h2 id="drawer-title" data-drawer="title"></h2>
+    <p data-drawer="body"></p>
+    <p class="drawer-source" data-drawer="source"></p>
+  </aside>
+
+  <script src="js/biosphere.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
