@@ -180,7 +180,7 @@ function renderPanels() {
       } else if (i === 2) {
         inner = `<p class="lead">${stop.lead}</p><div class="kpi-grid">${stop.kpis
           .map(
-            (k) => `<article class="kpi-card"><div class="kpi-value"${k.nowrap ? ' style="white-space:nowrap"' : ""}>${k.value}</div><div class="kpi-label">${k.label}</div></article>`
+            (k) => `<article class="kpi-card"><div class="kpi-value">${k.value}</div><div class="kpi-label">${k.label}</div></article>`
           )
           .join("")}</div>
           <button type="button" class="coord-badge source-badge" data-evidence="greenJobs">ⓘ ${c.sourceBadge}</button>`;

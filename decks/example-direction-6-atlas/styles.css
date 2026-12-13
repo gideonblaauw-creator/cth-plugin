@@ -216,17 +216,28 @@ body.print-mode .hub-pin circle.pin-glow {
   }
 }
 
-.horizon-vector {
-  stroke: var(--brass);
-  stroke-width: 2;
+.horizon-arc {
+  fill: none;
+  stroke: #d97736;
+  stroke-width: 2.5;
   stroke-dasharray: 8 6;
+  vector-effect: non-scaling-stroke;
   opacity: 0;
   transition: opacity 0.6s ease;
 }
 
-body[data-stop="9"] .horizon-vector,
-.stage.stop-10 .horizon-vector {
-  opacity: 0.85;
+.horizon-arrow {
+  fill: var(--brass);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body[data-stop="9"] .horizon-arc,
+body[data-stop="9"] .horizon-arrow,
+.stage.stop-10 .horizon-arc,
+.stage.stop-10 .horizon-arrow {
+  opacity: 0.9;
 }
 
 .ui-layer {
@@ -413,24 +424,30 @@ body.print-mode .stop-panel {
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
   margin-top: 12px;
+  padding-right: 8px;
+  overflow: hidden;
 }
 
 .kpi-card {
   background: #f7f5f0;
   border: 1px solid rgba(217, 107, 56, 0.25);
   border-radius: 8px;
-  padding: 16px;
+  padding: 14px 16px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
-.kpi-value {
+.kpi-grid .kpi-value {
   font-family: var(--font-display);
-  font-size: 72px;
-  line-height: 1;
+  font-size: clamp(1.6rem, 2.2vw, 2.3rem);
+  line-height: 1.1;
   color: var(--moss);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .kpi-label {
@@ -661,12 +678,6 @@ body.print-mode .stop-panel {
 body.reader-mode .nav-rail,
 body.print-mode .nav-rail {
   display: none;
-}
-
-@media (max-width: 1280px) {
-  .kpi-grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media print {
