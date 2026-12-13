@@ -14,7 +14,7 @@ const isRoomParam = params.has("rm");
 const forceReader = params.has("reader");
 
 let DATA;
-let lang = localStorage.getItem("atlas-lang") || (navigator.language.startsWith("es") ? "es" : "en");
+let lang = localStorage.getItem("atlas-lang") || "en";
 let stopIndex = 0;
 let mode = forceReader ? "reader" : "room";
 let activeHubId = null;
@@ -109,10 +109,17 @@ function buildHubPins() {
     pin.setAttribute("tabindex", "0");
     pin.setAttribute("role", "button");
     pin.setAttribute("transform", `translate(${x}, ${y})`);
+    const pinLabels = {
+      "el-salvador": "EL",
+      guatemala: "GU",
+      "costa-rica": "CR",
+      colombia: "CO",
+      peru: "PE",
+    };
     pin.innerHTML = `
       <circle class="pin-glow" r="16"/>
       <circle class="pin-core" r="8"/>
-      <text y="24" text-anchor="middle">${hub.id === "costa-rica" ? "CR" : hub.id.slice(0, 2).toUpperCase()}</text>
+      <text y="24" text-anchor="middle">${pinLabels[hub.id] || "??"}</text>
     `;
     pin.addEventListener("click", (e) => {
       e.stopPropagation();

@@ -174,40 +174,33 @@ async function assertDrawerEs(page) {
   }
 }
 
-async function composite2x2(paths, outPath) {
-  const require = createRequire(import.meta.url);
-  let sharp;
-  try {
-    sharp = require("sharp");
-  } catch {
-    const { execSync } = await import("node:child_process");
-    if (fs.existsSync("/usr/bin/montage")) {
-      execSync(
-        `montage ${paths.map((p) => `"${p}"`).join(" ")} -tile 2x2 -geometry 960x540+0+0 -background "#0D1E18" "${outPath}"`,
-        { stdio: "inherit" }
-      );
-      return;
-    }
-    fs.copyFileSync(paths[0], outPath);
-    return;
+const require = createRequire(import.meta.url);
+const sharp = require("sharp");
+
+/**
+ * @param {string[]} paths row-major tile paths (length must equal cols * rows)
+ */
+async function stitchGrid(paths, cols, rows, tileW, tileH, outPath, gap = 4) {
+  if (paths.length !== cols * rows) {
+    throw new Error(`stitchGrid expected ${cols * rows} tiles, got ${paths.length}`);
   }
-  const tileW = 960;
-  const tileH = 540;
   const composites = [];
-  const positions = [
-    [0, 0],
-    [tileW, 0],
-    [0, tileH],
-    [tileW, tileH],
-  ];
   for (let i = 0; i < paths.length; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
     const buf = await sharp(paths[i]).resize(tileW, tileH, { fit: "cover" }).png().toBuffer();
-    composites.push({ input: buf, left: positions[i][0], top: positions[i][1] });
+    composites.push({
+      input: buf,
+      left: col * (tileW + gap),
+      top: row * (tileH + gap),
+    });
   }
+  const width = cols * tileW + (cols - 1) * gap;
+  const height = rows * tileH + (rows - 1) * gap;
   await sharp({
     create: {
-      width: tileW * 2,
-      height: tileH * 2,
+      width,
+      height,
       channels: 3,
       background: "#0D1E18",
     },
@@ -215,6 +208,28 @@ async function composite2x2(paths, outPath) {
     .composite(composites)
     .png()
     .toFile(outPath);
+  return { width, height };
+}
+
+async function assertCollageGrid(collagePath, referencePath, cols, rows, tileW, tileH, gap = 0) {
+  const expectedW = cols * tileW + (cols - 1) * gap;
+  const expectedH = rows * tileH + (rows - 1) * gap;
+  const collage = await sharp(collagePath).metadata();
+  if (collage.width !== expectedW || collage.height !== expectedH) {
+    throw new Error(
+      `Collage ${path.basename(collagePath)} must be ${expectedW}×${expectedH} (${cols}×${rows} grid); got ${collage.width}×${collage.height}`
+    );
+  }
+  const ref = await sharp(referencePath).metadata();
+  if (collage.width === ref.width && collage.height === ref.height) {
+    const a = await sharp(collagePath).raw().resize(128, 128).toBuffer();
+    const b = await sharp(referencePath).raw().resize(128, 128).toBuffer();
+    let same = 0;
+    for (let i = 0; i < a.length; i++) if (a[i] === b[i]) same++;
+    if (same / a.length > 0.98) {
+      throw new Error(`Collage ${path.basename(collagePath)} is a single-slide copy, not a ${cols}×${rows} grid`);
+    }
+  }
 }
 
 async function main() {
@@ -253,15 +268,8 @@ async function main() {
     }
 
     const contactPath = path.join(REVIEW, "contact-sheet.png");
-    const { execSync } = await import("node:child_process");
-    if (fs.existsSync("/usr/bin/montage")) {
-      execSync(
-        `montage ${slidePaths.map((p) => `"${p}"`).join(" ")} -tile 2x5 -geometry 384x216+4+4 -background "#0D1E18" "${contactPath}"`,
-        { stdio: "inherit" }
-      );
-    } else {
-      await composite2x2(slidePaths.slice(0, 4), contactPath);
-    }
+    await stitchGrid(slidePaths, 2, 5, 384, 216, contactPath, 4);
+    await assertCollageGrid(contactPath, slidePaths[0], 2, 5, 384, 216, 4);
 
     await page.evaluate(() => window.__ATLAS__.setStop(0));
     await page.waitForTimeout(500);
@@ -286,12 +294,14 @@ async function main() {
     });
     await page.waitForTimeout(400);
     await page.locator(".stop-panel.active .source-badge").first().click();
+    await page.waitForSelector("#source-drawer.open", { timeout: 5000 });
     await page.waitForTimeout(300);
     const esShot = path.join(REVIEW, "_proof-es.png");
     await page.screenshot({ path: esShot });
 
     const interactiveProof = path.join(REVIEW, "interactive-proof.png");
-    await composite2x2([coverShot, stop6Shot, stop10Shot, esShot], interactiveProof);
+    await stitchGrid([coverShot, stop6Shot, stop10Shot, esShot], 2, 2, 960, 540, interactiveProof, 0);
+    await assertCollageGrid(interactiveProof, coverShot, 2, 2, 960, 540, 0);
 
     for (const tmp of [coverShot, stop6Shot, stop10Shot, esShot]) {
       if (fs.existsSync(tmp)) fs.unlinkSync(tmp);

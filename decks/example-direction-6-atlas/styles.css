@@ -119,16 +119,19 @@ body.print-mode .map-layer {
   background: linear-gradient(165deg, #0a1814 0%, #0d1e18 45%, #122820 100%);
 }
 
-.land {
-  fill: rgba(47, 125, 87, 0.22);
-  stroke: rgba(47, 125, 87, 0.55);
-  stroke-width: 1.5;
+.land-silhouette {
+  fill: rgba(47, 125, 87, 0.28);
+  stroke: #2f7d57;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
-.coast {
+.coast-highlight {
   fill: none;
-  stroke: rgba(243, 239, 230, 0.35);
-  stroke-width: 2;
+  stroke: rgba(243, 239, 230, 0.42);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
 }
 
 .contour {
@@ -336,24 +339,26 @@ body[data-stop="9"] .horizon-vector,
 .stop-panel {
   position: absolute;
   left: 28px;
-  top: calc(var(--hud-h) + 14px);
-  bottom: 28px;
+  top: 50%;
+  bottom: auto;
+  height: auto;
   max-width: 720px;
+  max-height: calc(100% - var(--hud-h) - 80px);
   background: var(--panel-light);
   color: var(--panel-dark);
   border-radius: 12px;
-  padding: 28px 32px 24px;
+  padding: 48px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
   border-left: 6px solid var(--copper);
   display: none;
-  transform: translateY(12px);
+  transform: translateY(-50%);
   pointer-events: none;
   overflow: auto;
+  align-self: center;
 }
 
 .stop-panel.active {
   display: block;
-  transform: translateY(0);
   pointer-events: auto;
 }
 
@@ -520,18 +525,20 @@ body.print-mode .stop-panel {
 .field-dossier {
   position: absolute;
   right: 28px;
-  top: calc(var(--hud-h) + 14px);
-  bottom: 28px;
+  top: 50%;
+  bottom: auto;
+  height: auto;
+  max-height: calc(100% - var(--hud-h) - 80px);
   width: 380px;
+  padding: 28px 24px;
   background: var(--panel-light);
   color: var(--ink);
   border-radius: 12px;
-  padding: 20px 22px;
   border-right: 5px solid var(--moss);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(16px);
+  transform: translate(16px, -50%);
   transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
   overflow: auto;
 }
@@ -539,7 +546,7 @@ body.print-mode .stop-panel {
 .field-dossier.visible {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
+  transform: translate(0, -50%);
 }
 
 .field-dossier h2 {
