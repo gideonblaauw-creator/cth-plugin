@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REIN Hubs 2026 · Climate Telemetry Command Deck</title>
+<meta name="description" content="REIN Hubs 2026 year in review — interactive climate telemetry command deck. Five university hubs. US$42.2M capital mobilised across 23 deals, 2021–2026.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070D0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+<div class="deck-viewport">
+  <div class="deck-frame">
+    <div class="deck-stage">
+      <div class="hud-ticker hud-ticker--top" aria-hidden="true">
+        <div class="hud-ticker__track">
+          <span id="ticker-text" data-i18n="ticker"></span>
+          <span id="ticker-dup" data-i18n="ticker"></span>
+        </div>
+      </div>
+      <div class="hud-ticker hud-ticker--bottom" aria-hidden="true">
+        <div class="hud-ticker__track" style="animation-duration:52s">
+          <span class="bottom-ticker-text"></span>
+          <span class="bottom-ticker-text"></span>
+        </div>
+      </div>
+
+      <!-- 01 BOOT -->
+      <section class="slide active" data-scene="01" aria-label="Boot cover">
+        <p class="scene-tag" data-i18n="scene01.tag"></p>
+        <div class="boot-grid">
+          <div>
+            <h1 data-i18n="scene01.title"></h1>
+            <p class="body-text" style="margin-top:1rem" data-i18n="scene01.sub"></p>
+            <div class="node-stat" style="margin-top:2rem">
+              <p class="scene-tag" data-i18n="scene01.kpi"></p>
+              <p class="kpi-num kpi-num--accent">US$42.2M</p>
+              <button type="button" class="audit-chip" data-audit="capital" style="margin-top:12px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+            </div>
+            <div class="boot-badges" aria-label="Hub status">
+              <span class="hub-badge"><span class="hub-name" data-hub-id="colombia">Colombia</span></span>
+              <span class="hub-badge"><span class="hub-name" data-hub-id="peru">Peru</span></span>
+              <span class="hub-badge"><span class="hub-name" data-hub-id="costa-rica">Costa Rica</span></span>
+              <span class="hub-badge"><span class="hub-name" data-hub-id="guatemala">Guatemala</span></span>
+              <span class="hub-badge"><span class="hub-name" data-hub-id="el-salvador">El Salvador</span></span>
+            </div>
+          </div>
+          <div>
+            <p class="scene-tag" data-i18n="scene01.wave"></p>
+            <svg class="waveform" viewBox="0 0 800 200" aria-hidden="true">
+              <path class="wave-path" d="M0,100 Q50,40 100,100 T200,100 T300,100 T400,100 T500,100 T600,100 T700,100 T800,100"></path>
+              <path class="wave-path" d="M0,120 Q40,160 80,120 T160,120 T240,120 T320,120 T400,120 T480,120 T560,120 T640,120 T720,120 T800,120" style="opacity:0.45;animation-delay:-1s"></path>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 NETWORK -->
+      <section class="slide" data-scene="02" aria-label="Network brief">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene02.tag"></p>
+          <h2 data-i18n="scene02.title"></h2>
+        </div>
+        <div class="slide-body slide-body--2col">
+          <div>
+            <p class="body-text"><em data-i18n="scene02.acronym"></em></p>
+            <p class="body-text" data-i18n="scene02.p1"></p>
+            <p class="body-text" data-i18n="scene02.p2"></p>
+            <button type="button" class="audit-chip" data-audit="rein-about" style="margin-top:1rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+          <div>
+            <p class="scene-tag" data-i18n="scene02.sectors"></p>
+            <div class="sector-pills" id="sector-pills"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 MATRIX -->
+      <section class="slide" data-scene="03" aria-label="Telemetry matrix">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene03.tag"></p>
+          <h2 data-i18n="scene03.title"></h2>
+        </div>
+        <div class="slide-body">
+        <div class="kpi-matrix">
+          <article class="kpi-card">
+            <header><span class="kpi-label" data-i18n="scene03.hubs"></span><button type="button" class="audit-chip" data-audit="hubs"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
+            <p class="kpi-num">5</p>
+            <div class="status-bar"><i style="--w:100%"></i></div>
+          </article>
+          <article class="kpi-card">
+            <header><span class="kpi-label" data-i18n="scene03.participants"></span><button type="button" class="audit-chip" data-audit="participants"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
+            <p class="kpi-num">~1,400</p>
+            <div class="status-bar"><i style="--w:88%" data-w="88%"></i></div>
+          </article>
+          <article class="kpi-card">
+            <header><span class="kpi-label" data-i18n="scene03.capital"></span><button type="button" class="audit-chip" data-audit="capital"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
+            <p class="kpi-num kpi-num--accent">US$42.2M</p>
+            <div class="status-bar"><i style="--w:100%"></i></div>
+          </article>
+          <article class="kpi-card">
+            <header><span class="kpi-label" data-i18n="scene03.deals"></span><button type="button" class="audit-chip" data-audit="deals"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
+            <p class="kpi-num">23</p>
+            <div class="status-bar"><i style="--w:76%" data-w="76%"></i></div>
+          </article>
+          <article class="kpi-card">
+            <header><span class="kpi-label" data-i18n="scene03.jobs"></span><button type="button" class="audit-chip" data-audit="jobs"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
+            <p class="kpi-num">~1,000</p>
+            <div class="status-bar"><i style="--w:82%" data-w="82%"></i></div>
+          </article>
+          <article class="kpi-card">
+            <header><span class="kpi-label" data-i18n="scene03.co2"></span><button type="button" class="audit-chip" data-audit="co2e"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
+            <p class="kpi-num kpi-num--amber" data-i18n="scene03.co2Value">up to 4.3M t</p>
+            <div class="status-bar"><i style="--w:95%" data-w="95%"></i></div>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <!-- 04 CAPITAL -->
+      <section class="slide" data-scene="04" aria-label="Capital flow">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene04.tag"></p>
+          <h2 data-i18n="scene04.title"></h2>
+          <p class="body-text" data-i18n="scene04.head"></p>
+          <p class="body-text" style="font-family:var(--font-mono);font-size:20px">$42,210,151</p>
+        </div>
+        <div class="slide-body">
+        <div class="cap-bars">
+          <div class="cap-row"><span data-i18n="scene04.rowAll">All 23 deals</span><div class="cap-track"><div class="cap-fill" style="--w:100%"></div></div><span>US$42.2M</span></div>
+          <div class="cap-row"><span>SunCompany</span><div class="cap-track"><div class="cap-fill" style="--w:35.54%"></div></div><span>US$15M <button type="button" class="audit-chip" data-audit="suncompany" style="margin-left:6px;padding:2px 6px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></span></div>
+          <div class="cap-row"><span>Glasst</span><div class="cap-track"><div class="cap-fill" style="--w:13.03%"></div></div><span>US$5.5M <button type="button" class="audit-chip" data-audit="glasst" style="margin-left:6px;padding:2px 6px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></span></div>
+          <div class="cap-row"><span>Bioeutectics</span><div class="cap-track"><div class="cap-fill" style="--w:6.69%"></div></div><span>US$2.825M <button type="button" class="audit-chip" data-audit="bioeutectics" style="margin-left:6px;padding:2px 6px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></span></div>
+        </div>
+        <p class="body-text" style="font-size:20px;opacity:0.8" data-i18n="scene04.note"></p>
+        </div>
+      </section>
+
+      <!-- 05 PROGRAMMES -->
+      <section class="slide" data-scene="05" aria-label="2026 programmes">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene05.tag"></p>
+          <h2 data-i18n="scene05.title"></h2>
+        </div>
+        <div class="slide-body">
+        <div class="prog-duo">
+          <div class="prog-panel">
+            <p class="kpi-num" style="font-size:88px">58</p>
+            <p class="body-text" data-i18n="scene05.inc"></p>
+            <button type="button" class="audit-chip" data-audit="incubation58" style="margin-top:12px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+            <p class="scene-tag" style="margin-top:1.25rem" data-i18n="scene05.hubBreak"></p>
+            <ul class="hbar-list">
+              <li class="prog-hub-row"><span data-hub-key="colombia">Colombia</span><span class="track"><i style="--w:100%"></i></span><b>26</b></li>
+              <li class="prog-hub-row"><span data-hub-key="peru">Peru</span><span class="track"><i style="--w:42.3%"></i></span><b>11</b></li>
+              <li class="prog-hub-row"><span data-hub-key="guatemala">Guatemala</span><span class="track"><i style="--w:38.5%"></i></span><b>10</b></li>
+              <li class="prog-hub-row"><span data-hub-key="costa-rica">Costa Rica</span><span class="track"><i style="--w:26.9%"></i></span><b>7</b></li>
+              <li class="prog-hub-row"><span data-hub-key="el-salvador">El Salvador</span><span class="track"><i style="--w:15.4%"></i></span><b>4</b></li>
+            </ul>
+          </div>
+          <div class="prog-panel">
+            <p class="kpi-num" style="font-size:88px">313</p>
+            <p class="body-text" data-i18n="scene05.clp"></p>
+            <button type="button" class="audit-chip" data-audit="clp313" style="margin-top:12px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+            <ul class="hbar-list" style="margin-top:1.25rem">
+              <li class="prog-hub-row"><span data-hub-key="peru">Peru</span><span class="track"><i style="--w:100%"></i></span><b>94</b></li>
+              <li class="prog-hub-row"><span data-hub-key="colombia">Colombia</span><span class="track"><i style="--w:85.1%"></i></span><b>80</b></li>
+              <li class="prog-hub-row"><span data-hub-key="costa-rica">Costa Rica</span><span class="track"><i style="--w:68.1%"></i></span><b>64</b></li>
+              <li class="prog-hub-row"><span data-hub-key="el-salvador">El Salvador</span><span class="track"><i style="--w:45.7%"></i></span><b>43</b></li>
+              <li class="prog-hub-row"><span data-hub-key="guatemala">Guatemala</span><span class="track"><i style="--w:34%"></i></span><b>32</b></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- 06 HUB MATRIX -->
+      <section class="slide" data-scene="06" aria-label="Hub command matrix">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene06.tag"></p>
+          <h2 data-i18n="scene06.title"></h2>
+          <p class="body-text" style="font-size:22px" data-i18n="scene06.sub"></p>
+        </div>
+        <div class="slide-body">
+        <div class="hub-matrix-wrap">
+          <div>
+            <div class="hub-controls">
+              <label><span data-i18n="filter"></span> <input type="search" id="hub-filter" autocomplete="off"></label>
+              <label><span data-i18n="sort"></span>
+                <select id="hub-sort">
+                  <option value="ventures" data-i18n="sortVentures"></option>
+                  <option value="clp" data-i18n="sortClp"></option>
+                  <option value="name" data-i18n="sortName"></option>
+                </select>
+              </label>
+            </div>
+            <div class="hub-table">
+              <table>
+                <thead><tr><th>ID</th><th>Hub</th><th>INC</th><th>CLP</th><th>STS</th></tr></thead>
+                <tbody id="hub-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="inspector" id="hub-inspector" aria-live="polite">
+            <h3 data-i18n="inspector"></h3>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- 07 COLOMBIA -->
+      <section class="slide" data-scene="07" data-hub="colombia" aria-label="Colombia node">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene07.tag"></p>
+          <h2 data-i18n="scene07.title"></h2>
+        </div>
+        <div class="slide-body slide-body--node">
+          <div class="node-panel">
+            <p class="kpi-num kpi-num--accent">26</p>
+            <p class="body-text" data-i18n="scene07.stat"></p>
+            <p class="body-text"><strong>80</strong> <span data-i18n="scene07.clp"></span></p>
+          </div>
+          <div>
+            <p class="body-text" style="font-size:28px;line-height:1.35" data-i18n="scene07.story"></p>
+            <button type="button" class="audit-chip" data-audit="colombia" style="margin-top:1.5rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 PERU -->
+      <section class="slide" data-scene="08" data-hub="peru" aria-label="Peru node">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene08.tag"></p>
+          <h2 data-i18n="scene08.title"></h2>
+        </div>
+        <div class="slide-body slide-body--node">
+          <div class="node-panel">
+            <p class="kpi-num kpi-num--amber">94</p>
+            <p class="body-text" data-i18n="scene08.stat"></p>
+            <p class="body-text"><strong>11</strong> <span data-i18n="scene08.vent"></span></p>
+          </div>
+          <div>
+            <p class="body-text" style="font-size:28px;line-height:1.35" data-i18n="scene08.story"></p>
+            <button type="button" class="audit-chip" data-audit="peru" style="margin-top:1.5rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 CENTRAL AMERICA -->
+      <section class="slide" data-scene="09" aria-label="Central America cluster">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene09.tag"></p>
+          <h2 data-i18n="scene09.title"></h2>
+        </div>
+        <div class="slide-body">
+        <div class="ca-cluster">
+          <article class="ca-card">
+            <h3 style="font-size:36px;margin-bottom:0.5rem" data-i18n="scene09.cr"></h3>
+            <p class="kpi-num" style="font-size:64px">64</p>
+            <p class="body-text" style="font-size:22px" data-i18n-ca="crLine"></p>
+          </article>
+          <article class="ca-card">
+            <h3 style="font-size:36px;margin-bottom:0.5rem" data-i18n="scene09.gt"></h3>
+            <p class="kpi-num" style="font-size:64px">10</p>
+            <p class="body-text" style="font-size:22px" data-i18n-ca="gtLine"></p>
+            <p class="body-text" style="margin-top:0.75rem;font-size:18px" data-i18n="scene09.winner"></p>
+          </article>
+          <article class="ca-card">
+            <h3 style="font-size:36px;margin-bottom:0.5rem" data-i18n="scene09.sv"></h3>
+            <p class="kpi-num" style="font-size:64px">43</p>
+            <p class="body-text" style="font-size:22px" data-i18n-ca="svLine"></p>
+          </article>
+        </div>
+        <button type="button" class="audit-chip" data-audit="central-america"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        </div>
+      </section>
+
+      <!-- 10 UPLINK -->
+      <section class="slide" data-scene="10" aria-label="2027 mission uplink">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene10.tag"></p>
+          <h2 data-i18n="scene10.title"></h2>
+        </div>
+        <div class="slide-body uplink-grid">
+          <div>
+            <p class="body-text" style="font-size:32px;font-weight:600;line-height:1.25" data-i18n="scene10.head"></p>
+            <p class="body-text" data-i18n="scene10.body"></p>
+            <button type="button" class="audit-chip" data-audit="mission2027" style="margin-top:1.25rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+          <div class="uplink-aside">
+            <p class="scene-tag" data-i18n="scene10.supportLock">2027 · SUPPORT LOCK</p>
+            <p class="kpi-num kpi-num--accent" style="font-size:72px">US$50,000</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<nav class="deck-chrome" aria-label="Deck controls">
+  <button type="button" id="btn-cmd" data-i18n="openCmd">Command ⌘K</button>
+  <div class="dots" role="tablist" aria-label="Slides"></div>
+  <button type="button" id="btn-lang" data-i18n="langToggle">ES</button>
+  <button type="button" id="btn-reader" data-i18n="readerMode">Reader mode</button>
+</nav>
+
+<div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden aria-hidden="true">
+  <div class="cmd-panel">
+    <input type="text" id="cmd-input" data-i18n-placeholder="cmdPlaceholder" placeholder="Jump to scene, hub, or toggle…" autocomplete="off">
+    <p class="cmd-hint" data-i18n="cmdHint"></p>
+    <ul class="cmd-list" id="cmd-list"></ul>
+  </div>
+</div>
+
+<aside id="source-drawer" aria-label="Audit evidence">
+  <button type="button" class="close-drawer" id="close-drawer">✕</button>
+  <h2 id="drawer-title"></h2>
+  <p id="drawer-body"></p>
+  <p style="margin-top:1.25rem" id="drawer-chapter-label">Chapter:</p>
+  <a id="drawer-chapter" href="https://decks.cleantechhub.net/rein-yir-2026/" target="_blank" rel="noopener"></a>
+</aside>
+
+<script src="js/deck.js"></script>
+</body>
+</html>
