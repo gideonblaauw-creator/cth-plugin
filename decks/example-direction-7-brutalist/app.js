@@ -118,6 +118,7 @@ function applyI18n() {
   });
   if (DATA) {
     renderKpiBoard();
+    renderCapitalBars();
     renderZineTabs();
     renderZineCards();
     renderTriptych();
@@ -378,7 +379,9 @@ function openDrawer(key, refreshOnly = false) {
   const backdrop = document.getElementById("drawer-backdrop");
   document.getElementById("drawer-title").textContent = lang === "es" ? src.titleEs : src.titleEn;
   document.getElementById("drawer-body").textContent = lang === "es" ? src.bodyEs : src.bodyEn;
-  document.getElementById("drawer-url").textContent = DATA.canonicalUrl;
+  const urlEl = document.getElementById("drawer-url");
+  urlEl.href = DATA.canonicalUrl;
+  urlEl.textContent = DATA.canonicalUrl;
   drawer.setAttribute("aria-hidden", "false");
   drawer.classList.add("is-open");
   backdrop.hidden = false;

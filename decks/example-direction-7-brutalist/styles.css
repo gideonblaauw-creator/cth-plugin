@@ -653,12 +653,24 @@ body.still-mode .drawer-backdrop {
 }
 
 #source-drawer .drawer-url {
+  display: block;
   margin-top: 24px;
   font-size: 14px;
   word-break: break-all;
-  border: 2px solid var(--ink);
+  border: 3px solid var(--ink);
   padding: 12px;
-  background: var(--white);
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+#source-drawer .drawer-url:hover {
+  background: var(--vermilion);
+  color: var(--white);
 }
 
 #source-drawer .drawer-close {

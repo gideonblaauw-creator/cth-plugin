@@ -235,8 +235,21 @@ await page.waitForSelector("#source-drawer.is-open");
 const drawerEs = await page.locator("#drawer-body").innerText();
 if (/mobilised across 23 deals/i.test(drawerEs)) throw new Error("Drawer stuck in English");
 
+const drawerUrlTag = await page.evaluate(() => document.getElementById("drawer-url")?.tagName);
+const drawerUrlHref = await page.getAttribute("#drawer-url", "href");
+if (drawerUrlTag !== "A" || !drawerUrlHref?.includes("rein-yir-2026")) {
+  throw new Error(`drawer-url must be <a href>; got ${drawerUrlTag} ${drawerUrlHref}`);
+}
+
 await page.click("#drawer-close");
 await page.waitForSelector("#source-drawer:not(.is-open)");
+await page.evaluate(() => window.goPoster(4));
+await page.waitForTimeout(150);
+const barEs = await page.locator("#capital-bars .bar-label").first().innerText();
+if (!/Las 23|operaciones/i.test(barEs)) {
+  throw new Error(`Poster 04 capital bars not translated: "${barEs}"`);
+}
+
 await page.click('button[data-lang="en"]');
 await page.waitForTimeout(200);
 const drawerEn = await page.locator("#drawer-body").innerText();
