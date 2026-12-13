@@ -299,6 +299,13 @@ await page.evaluate(() => window.goPoster(1));
 await page.click('button[data-lang="es"]');
 await page.click('#poster-01 .source-sticker[data-source="manifesto"]');
 await page.waitForSelector("#source-drawer.is-open");
+await page.waitForFunction(() => {
+  const d = document.getElementById("source-drawer");
+  if (!d?.classList.contains("is-open")) return false;
+  const r = d.getBoundingClientRect();
+  return r.width >= 400 && Math.abs(r.right - window.innerWidth) < 4;
+});
+await page.waitForTimeout(400);
 const drawerEsTitle = await page.locator("#drawer-title").innerText();
 if (!/REIN|¿Qué/i.test(drawerEsTitle)) throw new Error("ES drawer title not translated");
 await page.screenshot({

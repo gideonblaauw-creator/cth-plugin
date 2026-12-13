@@ -288,7 +288,7 @@ function renderZineCards() {
     const depth = zineOrder.length - 1 - stackIndex;
     const isFront = stackIndex === zineFront;
     if (isFront) card.classList.add("is-front");
-    card.style.transform = `translate(${depth * 14}px, ${depth * 12}px) rotate(${depth * -1.2}deg)`;
+    card.style.transform = `translate(${depth * 10}px, ${depth * 6}px) rotate(${depth * -0.7}deg)`;
     card.style.zIndex = String(10 + stackIndex);
     card.innerHTML = `
       <h3 style="font-family:var(--display);font-size:48px;margin:0 0 12px;">${lang === "es" ? hub.nameEs : hub.nameEn}</h3>
