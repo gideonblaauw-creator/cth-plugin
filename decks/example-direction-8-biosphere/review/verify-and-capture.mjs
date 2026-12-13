@@ -207,6 +207,18 @@ async function main() {
   await page.waitForTimeout(300);
   await page.locator('.chapter.active [data-evidence="cover"]').click();
   await page.waitForTimeout(200);
+  const sourceHref = await page.getAttribute('[data-drawer="source"]', "href");
+  const sourceTag = await page.evaluate(
+    () => document.querySelector('[data-drawer="source"]')?.tagName
+  );
+  const yir = "https://decks.cleantechhub.net/rein-yir-2026/";
+  if (sourceTag !== "A" || sourceHref !== yir) {
+    failures.push(`Drawer source link invalid: tag=${sourceTag} href=${sourceHref}`);
+  }
+  const linkBox = await page.locator('[data-drawer="source"]').boundingBox();
+  if (!linkBox || linkBox.width < 10 || linkBox.height < 10) {
+    failures.push("Drawer source link not visible/clickable");
+  }
   await page.evaluate(() => window.__BIOSPHERE_DECK__.setLang("es"));
   await page.waitForTimeout(400);
   const drawerTitle = await page.textContent("[data-drawer='title']");

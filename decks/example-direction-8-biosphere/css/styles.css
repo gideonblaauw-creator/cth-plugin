@@ -482,10 +482,17 @@ body.reader-mode .chapter:not(.active) {
 }
 
 .drawer-source {
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: 14px;
   word-break: break-all;
   color: #0a5c42;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drawer-source:hover {
+  color: #2ee6a6;
 }
 
 #drawer-close {

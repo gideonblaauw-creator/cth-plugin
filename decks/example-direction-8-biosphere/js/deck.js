@@ -100,6 +100,11 @@
     document.getElementById('btn-lang').textContent = ch.lang_toggle;
     var modeBtn = document.getElementById('btn-mode');
     if (modeBtn) modeBtn.textContent = state.reader ? ch.mode_room : ch.mode_reader;
+    var sourceLink = document.querySelector('[data-drawer="source"]');
+    if (sourceLink && state.data && state.data.source_url) {
+      sourceLink.href = state.data.source_url;
+      if (!sourceLink.textContent) sourceLink.textContent = state.data.source_url;
+    }
   }
 
   function refreshCapitalPlaque() {
@@ -143,7 +148,9 @@
       state.lang === 'es' ? ev.title_es : ev.title_en;
     drawer.querySelector('[data-drawer="body"]').textContent =
       state.lang === 'es' ? ev.body_es : ev.body_en;
-    drawer.querySelector('[data-drawer="source"]').textContent = state.data.source_url;
+    var sourceEl = drawer.querySelector('[data-drawer="source"]');
+    sourceEl.href = state.data.source_url;
+    sourceEl.textContent = state.data.source_url;
   }
 
   function openDrawer(key) {
@@ -234,6 +241,7 @@
       state.reader = !state.reader;
       document.body.classList.toggle('reader-mode', state.reader);
       scaleStage();
+      applyI18n();
     });
 
     document.getElementById('btn-prev').addEventListener('click', function () {
