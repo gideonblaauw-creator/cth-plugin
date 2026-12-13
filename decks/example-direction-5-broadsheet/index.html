@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The REIN Chronicle · 2026 Annual Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="broadsheet.css">
+</head>
+<body class="room-mode">
+  <header class="hud-top" id="hud-top" aria-label="Edition index">
+    <span class="dateline" data-i18n="hud.chronicle">REIN Chronicle</span>
+    <nav class="edition-index" id="edition-index" aria-label="Editions"></nav>
+  </header>
+
+  <footer class="hud-bottom" id="hud-bottom">
+    <div class="hud-controls">
+      <button type="button" id="btn-room" aria-pressed="true" data-i18n="hud.room">Room</button>
+      <button type="button" id="btn-reader" aria-pressed="false" data-i18n="hud.reader">Reader</button>
+    </div>
+    <span id="edition-counter" aria-live="polite">01 / 10</span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <div class="hud-controls">
+      <button type="button" id="btn-prev" data-i18n="hud.prev">Prev</button>
+      <button type="button" id="btn-next" data-i18n="hud.next">Next</button>
+    </div>
+  </footer>
+
+  <aside id="source-drawer" aria-labelledby="drawer-title" aria-hidden="true">
+    <button type="button" class="close-drawer" id="drawer-close" data-i18n="drawer.close">Close</button>
+    <p class="dateline" data-i18n="drawer.label">Margin note</p>
+    <h3 id="drawer-title"></h3>
+    <p id="drawer-body"></p>
+    <a id="drawer-link" class="src-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+  </aside>
+
+  <main class="room-viewport" id="viewport">
+    <div class="sheet-stack" id="sheet-stack">
+
+      <article class="edition is-active" id="edition-1" data-edition="1" aria-labelledby="e1-title">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e1.kicker">Edition 01 · Front page</p>
+          <h1 class="masthead-title" id="e1-title" data-i18n="e1.masthead">THE REIN CHRONICLE · 2026 ANNUAL EDITION</h1>
+          <p class="masthead-sub" data-i18n="e1.tagline">Five university hubs. One climate venture network.</p>
+        </header>
+        <p class="lead-banner" data-i18n="e1.banner">US$42.2M MOBILISED ACROSS FIVE UNIVERSITY HUBS</p>
+        <div class="columns">
+          <p data-i18n="e1.col1">What began as a U.S. Department of State pilot has become REIN—a permanent, multilateral platform managed by PVBLIC Foundation with CleantechHUB, operating five fully active hubs across Latin America.</p>
+          <p data-i18n="e1.col2">This annual broadsheet distils verified 2026 outcomes: capital mobilised, incubation cohorts, ClimateLaunchpad applications, and the path toward 2027 expansion.</p>
+        </div>
+        <span class="stamp" data-i18n="e1.stamp">VERIFIED 2026</span>
+      </article>
+
+      <article class="edition" id="edition-2" data-edition="2">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e2.kicker">Edition 02 · Editorial</p>
+          <h2 class="headline-lg" data-i18n="e2.head">What is REIN?</h2>
+        </header>
+        <div class="columns">
+          <p data-i18n="e2.p1"><strong>REIN</strong> stands for Resilience, Entrepreneurship, Innovation &amp; Nature. The programme turns environmental challenges into investment-ready opportunities across bio-economy, renewable energy, circular economy, AI, data, and agriculture.</p>
+          <p data-i18n="e2.p2">REIN currently operates university hubs in Colombia, Peru, Costa Rica, Guatemala, and El Salvador—building a connected network of environmental innovation and entrepreneurship hubs worldwide.</p>
+          <blockquote class="pull-quote" data-i18n="e2.quote">“A resilient future is built hub by hub, deal by deal, founder by founder.”</blockquote>
+        </div>
+        <button type="button" class="info-btn" data-footnote="2" aria-label="Source">ⓘ</button>
+      </article>
+
+      <article class="edition" id="edition-3" data-edition="3">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e3.kicker">Edition 03 · The ledger</p>
+          <h2 class="headline-lg" data-i18n="e3.head">Verified headline numbers</h2>
+        </header>
+        <div class="ledger-grid" id="ledger-grid"></div>
+      </article>
+
+      <article class="edition" id="edition-4" data-edition="4">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e4.kicker">Edition 04 · Capital dispatch</p>
+          <h2 class="headline-md" data-i18n="e4.head">US$42.2M across 23 deals at 13 ventures</h2>
+        </header>
+        <p class="folio-label" data-i18n="e4.sub">2021–2026 · publicly reported equity, debt, grants, and prizes</p>
+        <p class="folio-kpi" id="capital-exact">US$42,210,151</p>
+        <div class="bar-chart" id="capital-bars" aria-label="Capital bar chart"></div>
+        <button type="button" class="footnote-sup" data-footnote="3">[3]</button>
+      </article>
+
+      <article class="edition" id="edition-5" data-edition="5">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e5.kicker">Edition 05 · 2026 cohort gazette</p>
+          <h2 class="headline-lg" data-i18n="e5.head">What ran in 2026, hub by hub</h2>
+        </header>
+        <div class="columns">
+          <div class="ledger-cell" style="display:block;border:none;background:transparent;padding:0">
+            <p class="folio-label" data-i18n="e5.inc">Incubation ventures</p>
+            <p class="folio-kpi" id="kpi-inc">58</p>
+          </div>
+          <div class="ledger-cell" style="display:block;border:none;background:transparent;padding:0">
+            <p class="folio-label" data-i18n="e5.clp">ClimateLaunchpad 2026 applications (documented)</p>
+            <p class="folio-kpi" id="kpi-clp">313</p>
+          </div>
+        </div>
+        <p data-i18n="e5.note">Every hub country ran an incubation cohort this year. Selected 2026 ClimateLaunchpad teams remain in progress; no 2026 Climathon is in the register yet.</p>
+        <button type="button" class="footnote-sup" data-footnote="6">[6]</button>
+      </article>
+
+      <article class="edition" id="edition-6" data-edition="6">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e6.kicker">Edition 06 · Five-hub classifieds</p>
+          <h2 class="headline-md" data-i18n="e6.head">Network index &amp; hub clippings</h2>
+        </header>
+        <section class="classifieds" id="classifieds" aria-label="Hub classifieds"></section>
+      </article>
+
+      <article class="edition" id="edition-7" data-edition="7">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e7.kicker">Edition 07 · Colombia dispatch</p>
+          <h2 class="headline-lg">Colombia</h2>
+        </header>
+        <p class="folio-kpi" id="co-ventures">26</p>
+        <p class="folio-label" data-i18n="e7.vent">ventures in the 2026 incubation portfolio</p>
+        <p><span data-i18n="e7.clp">80 ClimateLaunchpad 2026 applications</span> <button type="button" class="footnote-sup" data-footnote="6">[6]</button></p>
+        <p data-i18n="e7.story">The biggest cohort of the year: Colombia holds 26 of the 58 network incubation ventures.</p>
+      </article>
+
+      <article class="edition" id="edition-8" data-edition="8">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e8.kicker">Edition 08 · Peru dispatch</p>
+          <h2 class="headline-lg">Perú</h2>
+        </header>
+        <p class="folio-kpi" id="pe-clp">94</p>
+        <p class="folio-label" data-i18n="e8.clp">ClimateLaunchpad 2026 applications</p>
+        <p><span data-i18n="e8.vent">11 ventures in the 2026 incubation portfolio</span></p>
+        <p data-i18n="e8.story">The busiest call of the year across the five hubs.</p>
+      </article>
+
+      <article class="edition" id="edition-9" data-edition="9">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e9.kicker">Edition 09 · Central America supplement</p>
+          <h2 class="headline-md" data-i18n="e9.head">Three-country spread</h2>
+        </header>
+        <div class="columns columns-3" id="ca-supplement"></div>
+      </article>
+
+      <article class="edition" id="edition-10" data-edition="10">
+        <header class="masthead">
+          <p class="masthead-kicker" data-i18n="e10.kicker">Edition 10 · 2027 manifesto</p>
+          <h2 class="headline-lg" data-i18n="e10.head">Keep the network running</h2>
+        </header>
+        <div class="columns">
+          <p id="manifesto-body"></p>
+          <p data-i18n="e10.col2">Objective: expand the number of hubs, enter new regions—including Africa and the Middle East—and open focused tracks such as <strong>FIBRA</strong> for sustainable fashion innovation.</p>
+        </div>
+        <p class="colophon" data-i18n="e10.colophon">Set in newsprint ivory · REIN forest spot ink · Composed for room &amp; reader modes</p>
+      </article>
+
+    </div>
+  </main>
+
+  <script src="broadsheet.js" type="module"></script>
+</body>
+</html>
