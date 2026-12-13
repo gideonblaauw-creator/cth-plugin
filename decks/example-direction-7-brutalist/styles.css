@@ -268,63 +268,77 @@ body.mode-reader .poster {
 }
 
 .flap-tile {
-  display: inline-flex;
-  width: 0.62em;
-  min-width: 36px;
-  height: 1.1em;
-  min-height: 64px;
-  perspective: 200px;
+  width: 58px;
+  height: 80px;
+  background: #141414;
+  color: #c8f135;
+  border: 3px solid #c8f135;
   font-family: var(--mono);
-  font-size: clamp(48px, 5vw, 72px);
+  font-size: 48px;
+  line-height: 1;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
-.flap-tile--wide { min-width: 28px; font-size: 56px; }
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: rgba(200, 241, 53, 0.55);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flap-tile--space {
+  width: 14px !important;
+  min-width: 14px !important;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.flap-tile--space::after {
+  display: none;
+}
 
 .flap-inner {
   width: 100%;
   height: 100%;
-  border: var(--border);
-  background: var(--ink);
-  color: var(--lime);
-  position: relative;
-  overflow: hidden;
-}
-
-.poster--ink .flap-inner,
-.cover-board .flap-inner {
-  background: var(--lime);
-  color: var(--ink);
-}
-
-.flap-face {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background: inherit;
-  backface-visibility: hidden;
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  border: none;
 }
 
-.flap-top { top: 0; border-bottom: 2px solid var(--ink); }
-.flap-bottom { bottom: 0; align-items: flex-end; padding-bottom: 2px; }
-
-.flap-inner.is-flipping .flap-top {
-  animation: flap-snap 0.08s steps(1) infinite;
+.flap-glyph {
+  display: block;
+  line-height: 1;
+  transform: translateY(-1px);
+  z-index: 1;
 }
 
-@keyframes flap-snap {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0.85; }
+.flap-inner.is-flipping .flap-glyph {
+  animation: flap-flicker 0.07s steps(2) infinite;
 }
 
-body.still-mode .flap-inner.is-flipping,
-body.still-mode .flap-inner.is-flipping .flap-top {
+@keyframes flap-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+body.still-mode .flap-inner.is-flipping .flap-glyph {
   animation: none;
 }
 
@@ -333,8 +347,7 @@ body.still-mode .flap-inner.is-flipping .flap-top {
 }
 
 .kpi-board .flap-tile {
-  font-size: 68px;
-  min-height: 80px;
+  font-size: 44px;
 }
 
 .kpi-board .split-flap-label {

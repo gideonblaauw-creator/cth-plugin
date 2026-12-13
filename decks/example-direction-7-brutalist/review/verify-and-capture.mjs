@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { chromium } from "playwright";
+import sharp from "sharp";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -107,23 +108,76 @@ async function rowFlapValues(page, selector) {
   );
 }
 
-async function montage(files, outPath, tile) {
-  const { execFile } = await import("node:child_process");
-  const { promisify } = await import("node:util");
-  const exec = promisify(execFile);
-  try {
-    await exec("montage", [
-      ...files,
-      "-tile",
-      tile,
-      "-geometry",
-      "384x216+4+4",
-      "-background",
-      "#EFECE6",
-      outPath,
-    ]);
-  } catch (e) {
-    fs.copyFileSync(files[0], outPath);
+/**
+ * @param {string[]} filePaths
+ * @param {number} cols
+ * @param {number} rows
+ * @param {string} outPath
+ * @param {number} cellW
+ * @param {number} cellH
+ * @param {number} gap
+ */
+async function stitchGrid(filePaths, cols, rows, outPath, cellW, cellH, gap = 4) {
+  if (filePaths.length !== cols * rows) {
+    throw new Error(`stitchGrid expected ${cols * rows} images, got ${filePaths.length}`);
+  }
+  const composites = [];
+  for (let i = 0; i < filePaths.length; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const resized = await sharp(filePaths[i])
+      .resize(cellW, cellH, { fit: "cover", position: "centre" })
+      .png()
+      .toBuffer();
+    composites.push({
+      input: resized,
+      left: col * (cellW + gap),
+      top: row * (cellH + gap),
+    });
+  }
+  const width = cols * cellW + (cols - 1) * gap;
+  const height = rows * cellH + (rows - 1) * gap;
+  await sharp({
+    create: {
+      width,
+      height,
+      channels: 3,
+      background: "#EFECE6",
+    },
+  })
+    .composite(composites)
+    .png()
+    .toFile(outPath);
+}
+
+async function assertContactSheet(outPath) {
+  const meta = await sharp(outPath).metadata();
+  const w = meta.width ?? 0;
+  const h = meta.height ?? 0;
+  if (w < 1800 || h > 480 || h < 400) {
+    throw new Error(`contact-sheet must be 2×5 grid; got ${w}×${h}`);
+  }
+}
+
+async function assertInteractiveProof(outPath) {
+  const meta = await sharp(outPath).metadata();
+  const w = meta.width ?? 0;
+  const h = meta.height ?? 0;
+  if (w < 1900 || h < 1050) {
+    throw new Error(`interactive-proof must be 2×2 grid; got ${w}×${h}`);
+  }
+  const halfW = Math.floor(w / 2) - 2;
+  const halfH = Math.floor(h / 2) - 2;
+  const tl = await sharp(outPath)
+    .extract({ left: 0, top: 0, width: halfW, height: halfH })
+    .raw()
+    .toBuffer();
+  const br = await sharp(outPath)
+    .extract({ left: halfW + 4, top: halfH + 4, width: halfW, height: halfH })
+    .raw()
+    .toBuffer();
+  if (tl.equals(br)) {
+    throw new Error("interactive-proof quadrants look identical (not a real 2×2)");
   }
 }
 
@@ -226,7 +280,9 @@ for (let n = 1; n <= 10; n++) {
 const slidePaths = Array.from({ length: 10 }, (_, i) =>
   path.join(REVIEW, `slide-${String(i + 1).padStart(2, "0")}.png`)
 );
-await montage(slidePaths, path.join(REVIEW, "contact-sheet.png"), "5x2");
+const contactOut = path.join(REVIEW, "contact-sheet.png");
+await stitchGrid(slidePaths, 5, 2, contactOut, 384, 216, 4);
+await assertContactSheet(contactOut);
 
 await page.evaluate(() => window.goPoster(1));
 await page.locator("#poster-01").screenshot({ path: path.join(REVIEW, "_proof-a.png") });
@@ -235,19 +291,27 @@ await page.locator("#poster-03").screenshot({ path: path.join(REVIEW, "_proof-b.
 await page.evaluate(() => window.goPoster(6));
 await page.click('#zine-tabs button[data-hub="colombia"]');
 await page.locator("#poster-06").screenshot({ path: path.join(REVIEW, "_proof-c.png") });
-await page.goto(`${serverUrl}/?still`, { waitUntil: "networkidle" });
-await page.click("#btn-reader");
+await page.goto(`${serverUrl}/?rm&still`, { waitUntil: "networkidle" });
+await page.evaluate(() => {
+  document.getElementById("stage-scaler").style.transform = "scale(1)";
+});
+await page.evaluate(() => window.goPoster(1));
 await page.click('button[data-lang="es"]');
-await page.locator("#poster-02").scrollIntoViewIfNeeded();
-await page.click('#poster-02 .source-sticker');
+await page.click('#poster-01 .source-sticker[data-source="manifesto"]');
 await page.waitForSelector("#source-drawer.is-open");
-await page.locator("#poster-02").screenshot({ path: path.join(REVIEW, "_proof-d.png") });
+const drawerEsTitle = await page.locator("#drawer-title").innerText();
+if (!/REIN|¿Qué/i.test(drawerEsTitle)) throw new Error("ES drawer title not translated");
+await page.screenshot({
+  path: path.join(REVIEW, "_proof-d.png"),
+  clip: { x: 0, y: 0, width: 1920, height: 1080 },
+});
 
-await montage(
-  ["_proof-a.png", "_proof-b.png", "_proof-c.png", "_proof-d.png"].map((f) => path.join(REVIEW, f)),
-  path.join(REVIEW, "interactive-proof.png"),
-  "2x2"
+const proofPaths = ["_proof-a.png", "_proof-b.png", "_proof-c.png", "_proof-d.png"].map((f) =>
+  path.join(REVIEW, f)
 );
+const interactiveOut = path.join(REVIEW, "interactive-proof.png");
+await stitchGrid(proofPaths, 2, 2, interactiveOut, 960, 540, 4);
+await assertInteractiveProof(interactiveOut);
 
 fs.mkdirSync("/opt/cursor/artifacts", { recursive: true });
 fs.copyFileSync(path.join(REVIEW, "contact-sheet.png"), "/opt/cursor/artifacts/contact-sheet.png");

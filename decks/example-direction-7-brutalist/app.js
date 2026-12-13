@@ -135,21 +135,16 @@ function buildFlapTiles(text) {
     const tile = document.createElement("span");
     tile.className = "flap-tile" + (ch === " " ? " flap-tile--space" : "");
     if (ch === " ") {
-      tile.style.minWidth = "16px";
-      tile.style.width = "16px";
       frag.appendChild(tile);
       continue;
     }
     const inner = document.createElement("span");
     inner.className = "flap-inner";
     inner.dataset.target = ch;
-    const top = document.createElement("span");
-    top.className = "flap-face flap-top";
-    top.textContent = ch;
-    const bottom = document.createElement("span");
-    bottom.className = "flap-face flap-bottom";
-    bottom.textContent = ch;
-    inner.append(top, bottom);
+    const glyph = document.createElement("span");
+    glyph.className = "flap-glyph";
+    glyph.textContent = ch;
+    inner.appendChild(glyph);
     tile.appendChild(inner);
     frag.appendChild(tile);
   }
@@ -158,12 +153,13 @@ function buildFlapTiles(text) {
 
 function settleFlap(inner, ch) {
   inner.classList.remove("is-flipping");
-  inner.querySelector(".flap-top").textContent = ch;
-  inner.querySelector(".flap-bottom").textContent = ch;
+  const glyph = inner.querySelector(".flap-glyph");
+  if (glyph) glyph.textContent = ch;
 }
 
 function animateFlap(inner, duration = 900) {
   const target = inner.dataset.target;
+  const glyph = inner.querySelector(".flap-glyph");
   if (stillMode) {
     settleFlap(inner, target);
     return Promise.resolve();
@@ -172,11 +168,7 @@ function animateFlap(inner, duration = 900) {
   const start = performance.now();
   return new Promise((resolve) => {
     function tick(now) {
-      const top = inner.querySelector(".flap-top");
-      const bottom = inner.querySelector(".flap-bottom");
-      const c = randomChar();
-      top.textContent = c;
-      bottom.textContent = c;
+      if (glyph) glyph.textContent = randomChar();
       if (now - start >= duration) {
         settleFlap(inner, target);
         resolve();
