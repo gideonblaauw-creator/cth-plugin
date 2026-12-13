@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>REIN Hubs · Living Topographic Botanical Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-stop="0" data-lang="en" data-mode="room">
+  <div id="deck-root">
+    <div class="viewport-fit" id="viewport-fit">
+      <div class="stage" id="stage">
+        <div class="map-layer" id="map-camera" aria-hidden="true">
+          <svg class="topo-svg" id="topo-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topographic map Mesoamerica and Andes">
+            <defs>
+              <pattern id="latGrid" width="120" height="90" patternUnits="userSpaceOnUse">
+                <path class="grid-line" d="M120 0 V90 M0 90 H120" fill="none"/>
+              </pattern>
+              <radialGradient id="terrainGlow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#2f7d57" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#0d1e18" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#terrainGlow)"/>
+            <rect width="1920" height="1080" fill="url(#latGrid)" opacity="0.4"/>
+            <!-- Lat/lon grid labels -->
+            <g id="grid-labels">
+              <text class="grid-label" x="40" y="120">25°N</text>
+              <text class="grid-label" x="40" y="360">10°N</text>
+              <text class="grid-label" x="40" y="600">5°S</text>
+              <text class="grid-label" x="40" y="840">15°S</text>
+              <text class="grid-label" x="280" y="1040">95°W</text>
+              <text class="grid-label" x="640" y="1040">85°W</text>
+              <text class="grid-label" x="1000" y="1040">75°W</text>
+              <text class="grid-label" x="1360" y="1040">65°W</text>
+            </g>
+            <!-- Moss land silhouette (under contour copper rings) -->
+            <g id="landmasses">
+              <path class="land-silhouette" d="M 600 220 L 690 205 L 770 235 L 830 290 L 860 355 L 845 430 L 790 475 L 720 490 L 650 460 L 610 390 L 590 310 Z"/>
+              <path class="land-silhouette" d="M 650 460 L 735 445 L 820 470 L 870 520 L 855 580 L 785 610 L 710 585 L 655 535 Z"/>
+              <path class="land-silhouette" d="M 820 470 L 910 455 L 1005 485 L 1085 540 L 1120 610 L 1105 680 L 1045 740 L 960 760 L 875 715 L 830 650 L 820 580 Z"/>
+              <path class="land-silhouette" d="M 875 715 L 955 740 L 1005 820 L 1010 930 L 980 1000 L 915 1010 L 870 940 L 860 830 Z"/>
+              <path class="coast-highlight" d="M 600 220 L 690 205 L 770 235 L 830 290 L 860 355 L 845 430 L 790 475 L 720 490 L 650 460 L 610 390 L 590 310 Z"/>
+              <path class="coast-highlight" d="M 650 460 L 735 445 L 820 470 L 870 520 L 855 580 L 785 610 L 710 585 L 655 535 Z"/>
+              <path class="coast-highlight" d="M 820 470 L 910 455 L 1005 485 L 1085 540 L 1120 610 L 1105 680 L 1045 740 L 960 760 L 875 715 L 830 650 L 820 580 Z"/>
+              <path class="coast-highlight" d="M 875 715 L 955 740 L 1005 820 L 1010 930 L 980 1000 L 915 1010 L 870 940 L 860 830 Z"/>
+            </g>
+            <!-- Copper contour elevation rings -->
+            <g id="contours">
+              <ellipse class="contour" cx="1035" cy="560" rx="200" ry="125"/>
+              <ellipse class="contour" cx="1035" cy="560" rx="255" ry="160"/>
+              <ellipse class="contour" cx="1035" cy="560" rx="310" ry="195"/>
+              <ellipse class="contour" cx="1005" cy="505" rx="115" ry="72"/>
+              <ellipse class="contour" cx="1005" cy="505" rx="155" ry="98"/>
+              <ellipse class="contour" cx="700" cy="295" rx="85" ry="52"/>
+              <ellipse class="contour" cx="700" cy="295" rx="125" ry="78"/>
+              <ellipse class="contour" cx="680" cy="290" rx="48" ry="34"/>
+              <ellipse class="contour" cx="810" cy="420" rx="70" ry="45"/>
+              <ellipse class="contour" cx="960" cy="860" rx="90" ry="120"/>
+              <ellipse class="contour" cx="960" cy="860" rx="130" ry="165"/>
+            </g>
+            <!-- 2027 horizon vectors -->
+            <g id="horizon-vectors">
+              <path class="horizon-arc" fill="none" stroke="#D97736" stroke-width="2.5" stroke-dasharray="8 6" d="M 960 400 C 1200 200 1500 150 1750 120"/>
+              <path class="horizon-arc" fill="none" stroke="#D97736" stroke-width="2.5" stroke-dasharray="8 6" d="M 1000 480 C 1350 350 1650 280 1820 260"/>
+              <polygon class="horizon-arrow" fill="var(--brass)" points="1750,120 1740,112 1742,128" />
+              <polygon class="horizon-arrow" fill="var(--brass)" points="1820,260 1810,252 1812,268" />
+            </g>
+            <g class="compass" transform="translate(1740,160)">
+              <circle cx="0" cy="0" r="42"/>
+              <line x1="0" y1="-32" x2="0" y2="32"/>
+              <line x1="-32" y1="0" x2="32" y2="0"/>
+              <text class="compass-fill" x="-6" y="-46" id="compass-n">N</text>
+            </g>
+            <g id="hub-pins"></g>
+          </svg>
+        </div>
+        <div class="ui-layer">
+          <header class="hud" id="hud">
+            <div class="hud-brand">
+              <strong id="hud-title">Living Topographic Botanical Atlas</strong>
+              <span id="hud-subtitle">REIN Hubs · 2026 Year in Review</span>
+            </div>
+            <div class="hud-stop-label" id="hud-stop-label">STOP 01 · HEMISPHERE OVERVIEW</div>
+            <div class="hud-controls">
+              <button type="button" class="btn btn-ghost" id="btn-mode" aria-pressed="true">Reader</button>
+              <button type="button" class="btn btn-ghost" id="btn-lang">ES</button>
+              <button type="button" class="btn" id="btn-prev">Previous</button>
+              <button type="button" class="btn btn-primary" id="btn-next">Next</button>
+            </div>
+          </header>
+          <nav class="nav-rail" id="nav-rail" aria-label="Stops"></nav>
+          <div id="stop-panels" aria-live="polite"></div>
+          <aside class="field-dossier" id="field-dossier" aria-labelledby="dossier-title">
+            <h2 id="dossier-title">—</h2>
+            <div class="coords" id="dossier-coords"></div>
+            <p class="stat-line" id="dossier-line-1"></p>
+            <p class="stat-line" id="dossier-line-2"></p>
+            <p class="stat-line" id="dossier-highlight"></p>
+            <button type="button" class="btn reset-map-btn" id="btn-reset-map" hidden>Reset map</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside id="source-drawer" aria-hidden="true" aria-labelledby="drawer-heading">
+    <div class="drawer-head">
+      <h2 id="drawer-heading">Field-note evidence</h2>
+      <button type="button" class="btn" id="drawer-close">Close</button>
+    </div>
+    <div class="drawer-body">
+      <p id="drawer-topic"></p>
+      <p><strong id="drawer-source-label">Canonical source</strong></p>
+      <p><a id="drawer-url" href="https://decks.cleantechhub.net/rein-yir-2026/" rel="noopener noreferrer">https://decks.cleantechhub.net/rein-yir-2026/</a></p>
+    </div>
+  </aside>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

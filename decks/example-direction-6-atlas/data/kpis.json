@@ -1,0 +1,377 @@
+{
+  "sourceUrl": "https://decks.cleantechhub.net/rein-yir-2026/",
+  "network": {
+    "hubs": 5,
+    "hubCountries": ["Colombia", "Peru", "Costa Rica", "Guatemala", "El Salvador"],
+    "participantsSince2019": "~1,400",
+    "participantsExact": 1440,
+    "capitalHeadline": "US$42.2M",
+    "capitalExact": 42210151,
+    "deals": 23,
+    "venturesInRegister": 13,
+    "greenJobsHeadline": "~1,000",
+    "greenJobsCentral": 1026,
+    "greenJobsRange": [809, 1388],
+    "co2Headline": "up to 4.3M t",
+    "co2Central": 2600000,
+    "co2Range": [1718310, 4314050],
+    "co2Annual": 125000
+  },
+  "capitalDeals": {
+    "total": "US$42.2M",
+    "totalExact": 42210151,
+    "deals": 23,
+    "ventures": 13,
+    "lines": [
+      {
+        "id": "total",
+        "label": { "en": "All 23 deals 2021–2026", "es": "Las 23 operaciones 2021–2026" },
+        "amount": 42210151,
+        "display": { "en": "US$42.2M", "es": "US$42,2M" }
+      },
+      {
+        "id": "suncompany",
+        "label": { "en": "SunCompany 2025", "es": "SunCompany 2025" },
+        "amount": 15000000,
+        "display": { "en": "US$15M", "es": "US$15M" }
+      },
+      {
+        "id": "glasst",
+        "label": { "en": "Glasst 2026", "es": "Glasst 2026" },
+        "amount": 5500000,
+        "display": { "en": "US$5.5M", "es": "US$5,5M" }
+      },
+      {
+        "id": "bioeutectics",
+        "label": { "en": "Bioeutectics 2021–2024, combined", "es": "Bioeutectics 2021–2024, combinado" },
+        "amount": 2825000,
+        "display": { "en": "US$2.825M", "es": "US$2,825M" }
+      }
+    ],
+    "methodNote": "Sum of publicly reported equity, debt, grants and prizes at ventures in our network, 2021–2026 (FIBRA fact sheet v3f, 26 Nov 2026)."
+  },
+  "cohort2026": {
+    "incubationTotal": 58,
+    "incubationByHub": {
+      "colombia": 26,
+      "peru": 11,
+      "guatemala": 10,
+      "costaRica": 7,
+      "elSalvador": 4
+    },
+    "clpApplicationsTotal": 313,
+    "clpApplicationsByHub": {
+      "peru": 94,
+      "colombia": 80,
+      "costaRica": 64,
+      "elSalvador": 43,
+      "guatemala": 32
+    }
+  },
+  "horizon2027": {
+    "window": "March–September 2027",
+    "support": "US$50,000",
+    "regions": ["Africa", "Middle East"],
+    "tracks": ["FIBRA"]
+  },
+  "hubs": [
+    {
+      "id": "el-salvador",
+      "country": { "en": "El Salvador", "es": "El Salvador" },
+      "lat": 13.6929,
+      "lon": -89.2182,
+      "latDisplay": "13.69°N",
+      "lonDisplay": "89.22°W",
+      "incubation2026": 4,
+      "clp2026": 43,
+      "order": 1
+    },
+    {
+      "id": "guatemala",
+      "country": { "en": "Guatemala", "es": "Guatemala" },
+      "lat": 14.6349,
+      "lon": -90.5069,
+      "latDisplay": "14.63°N",
+      "lonDisplay": "90.51°W",
+      "incubation2026": 10,
+      "clp2026": 32,
+      "highlight": { "en": "Piña & Kakaw — Winner, REIN Central America Mini-final", "es": "Piña & Kakaw — Ganador, minifinal REIN Centroamérica" },
+      "order": 2
+    },
+    {
+      "id": "costa-rica",
+      "country": { "en": "Costa Rica", "es": "Costa Rica" },
+      "lat": 9.9281,
+      "lon": -84.0907,
+      "latDisplay": "9.93°N",
+      "lonDisplay": "84.09°W",
+      "incubation2026": 7,
+      "clp2026": 64,
+      "order": 3
+    },
+    {
+      "id": "colombia",
+      "country": { "en": "Colombia", "es": "Colombia" },
+      "lat": 4.711,
+      "lon": -74.0721,
+      "latDisplay": "4.71°N",
+      "lonDisplay": "74.07°W",
+      "incubation2026": 26,
+      "clp2026": 80,
+      "order": 4
+    },
+    {
+      "id": "peru",
+      "country": { "en": "Peru", "es": "Perú" },
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "latDisplay": "12.05°S",
+      "lonDisplay": "77.04°W",
+      "incubation2026": 11,
+      "clp2026": 94,
+      "order": 5
+    }
+  ],
+  "copy": {
+    "en": {
+      "deckTitle": "Living Topographic Botanical Atlas",
+      "deckSubtitle": "REIN Hubs · 2026 Year in Review",
+      "reinAcronym": "Resilience, Entrepreneurship, Innovation & Nature",
+      "langToggle": "ES",
+      "modeRoom": "Room",
+      "modeReader": "Reader",
+      "prev": "Previous",
+      "next": "Next",
+      "resetMap": "Reset map",
+      "sourceBadge": "Field note",
+      "drawerTitle": "Field-note evidence",
+      "drawerClose": "Close",
+      "drawerSource": "Canonical source",
+      "hudStop": "Stop",
+      "compassN": "N",
+      "stops": [
+        {
+          "id": "01",
+          "label": "STOP 01 · HEMISPHERE OVERVIEW",
+          "title": "REIN Hubs 2026, wrapped.",
+          "lead": "Five university hubs, one climate venture network. Mesoamerica and the Andes on one living atlas.",
+          "coverKpi": "US$42.2M"
+        },
+        {
+          "id": "02",
+          "label": "STOP 02 · PLATFORM ORIGIN",
+          "title": "What is REIN?",
+          "lead": "REIN stands for Resilience, Entrepreneurship, Innovation & Nature.",
+          "body": "What began as a U.S. Department of State pilot to expand the pipeline of clean technology and green startups has evolved into REIN, a permanent, multilateral platform managed by PVBLIC Foundation in partnership with CleantechHUB.",
+          "bullets": [
+            "Five fully active university hubs in Colombia, Peru, Costa Rica, Guatemala and El Salvador",
+            "Focus: bio-economy, renewable energy, circular economy, AI, data and agriculture",
+            "Goal: a resilient future through connected environmental innovation hubs worldwide"
+          ]
+        },
+        {
+          "id": "03",
+          "label": "STOP 03 · NETWORK ELEVATION",
+          "title": "Network headline KPIs",
+          "lead": "Six numbers that define the REIN venture network.",
+          "kpis": [
+            { "value": "5", "label": "university hubs across Latin America" },
+            { "value": "~1,400", "label": "selected since 2019 (programmes)" },
+            { "value": "US$42.2M", "label": "capital mobilised, 2021–2026", "nowrap": true },
+            { "value": "23", "label": "deals at ventures in our network" },
+            { "value": "~1,000", "label": "green jobs created" },
+            { "value": "up to 4.3M t", "label": "CO₂e avoidable over asset lifetimes" }
+          ]
+        },
+        {
+          "id": "04",
+          "label": "STOP 04 · CAPITAL WATERSHED",
+          "title": "US$42.2M across 23 deals",
+          "lead": "US$42,210,151 mobilised by ventures in our network across 23 deals and facilities at 13 ventures, 2021–2026.",
+          "chartCaption": "Bar length is each line's share of the US$42.2M total (public deals register)."
+        },
+        {
+          "id": "05",
+          "label": "STOP 05 · 2026 COHORT SURVEY",
+          "title": "What ran in 2026, hub by hub",
+          "lead": "Every hub country ran an incubation cohort. ClimateLaunchpad 2026 applications are documented across all five hubs.",
+          "incubationLabel": "ventures in the 2026 incubation portfolio",
+          "clpLabel": "documented ClimateLaunchpad 2026 applications"
+        },
+        {
+          "id": "06",
+          "label": "STOP 06 · FREE-FLIGHT INTERACTIVE ATLAS",
+          "title": "Free-flight interactive atlas",
+          "lead": "Pan, zoom, or click any hub pin on the relief map to fly the camera and open its verified field dossier.",
+          "dossierEmpty": "Select a hub beacon on the map.",
+          "dossierIncubation": "ventures · 2026 incubation",
+          "dossierClp": "ClimateLaunchpad 2026 applications"
+        },
+        {
+          "id": "07",
+          "label": "STOP 07 · COLOMBIA FLIGHT",
+          "title": "Colombia",
+          "coord": "4.71°N · 74.07°W",
+          "lead": "The biggest cohort of the year — 26 of 58 ventures in the network's 2026 incubation portfolio.",
+          "statPrimary": "26",
+          "statPrimaryLabel": "ventures · 2026 incubation",
+          "statSecondary": "80",
+          "statSecondaryLabel": "ClimateLaunchpad 2026 applications"
+        },
+        {
+          "id": "08",
+          "label": "STOP 08 · PERU FLIGHT",
+          "title": "Peru",
+          "coord": "12.05°S · 77.04°W",
+          "lead": "The busiest call of the year — 94 of 313 documented ClimateLaunchpad 2026 applications.",
+          "statPrimary": "94",
+          "statPrimaryLabel": "ClimateLaunchpad 2026 applications",
+          "statSecondary": "11",
+          "statSecondaryLabel": "ventures · 2026 incubation"
+        },
+        {
+          "id": "09",
+          "label": "STOP 09 · MESOAMERICA CORRIDOR",
+          "title": "Mesoamerica corridor",
+          "lead": "Three Central American hubs on one cartographic sweep.",
+          "hubsLine": "Costa Rica · Guatemala · El Salvador"
+        },
+        {
+          "id": "10",
+          "label": "STOP 10 · 2027 HORIZON",
+          "title": "2027 horizon — global expansion",
+          "lead": "Programme continuation March–September 2027 with US$50,000 in support, while expanding hubs into Africa and the Middle East and focused tracks such as FIBRA (sustainable fashion innovation).",
+          "vectors": "Trajectory vectors · 2027"
+        }
+      ],
+      "evidence": {
+        "capital": "US$42.2M (US$42,210,151) mobilised across 23 deals and facilities at 13 ventures, 2021–2026. Method: publicly reported equity, debt, grants and prizes. Register: 21 public deals plus 2 cleared Teclogi facilities.",
+        "participants": "About 1,400 selected since 2019: 1,112 Climathon attendees, 233 ClimateLaunchpad teams, 95 ClimAccelerator teams (1,440 mixed units).",
+        "greenJobs": "Central estimate 1,026 green jobs; range 809 to 1,388 from public company data and the venture register.",
+        "co2": "Modelled lifetime projection up to 4.3M t CO₂e (central 2.6M t); ~125,000 t per year at current run-rate.",
+        "cohort2026": "58 ventures in 2026 incubation; 313 documented ClimateLaunchpad 2026 applications.",
+        "horizon2027": "2027 continuation March–September with US$50,000 support; expand hubs to Africa and Middle East; tracks such as FIBRA."
+      }
+    },
+    "es": {
+      "deckTitle": "Atlas botánico topográfico vivo",
+      "deckSubtitle": "REIN Hubs · Balance 2026",
+      "reinAcronym": "Resiliencia, Emprendimiento, Innovación y Naturaleza",
+      "langToggle": "EN",
+      "modeRoom": "Sala",
+      "modeReader": "Lectura",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "resetMap": "Restablecer mapa",
+      "sourceBadge": "Nota de campo",
+      "drawerTitle": "Evidencia · nota de campo",
+      "drawerClose": "Cerrar",
+      "drawerSource": "Fuente canónica",
+      "hudStop": "Parada",
+      "compassN": "N",
+      "stops": [
+        {
+          "id": "01",
+          "label": "PARADA 01 · VISTA HEMISFÉRICA",
+          "title": "REIN Hubs 2026, en resumen.",
+          "lead": "Cinco hubs universitarios, una red de ventures climáticas. Mesoamérica y los Andes en un atlas vivo.",
+          "coverKpi": "US$42,2M"
+        },
+        {
+          "id": "02",
+          "label": "PARADA 02 · ORIGEN DE LA PLATAFORMA",
+          "title": "¿Qué es REIN?",
+          "lead": "REIN significa Resiliencia, Emprendimiento, Innovación y Naturaleza.",
+          "body": "Lo que comenzó como piloto del Departamento de Estado de EE. UU. para ampliar el pipeline de startups verdes y cleantech evolucionó hacia REIN, plataforma multilateral permanente gestionada por PVBLIC Foundation en alianza con CleantechHUB.",
+          "bullets": [
+            "Cinco hubs universitarios plenamente activos en Colombia, Perú, Costa Rica, Guatemala y El Salvador",
+            "Enfoque: bioeconomía, energía renovable, economía circular, IA, datos y agricultura",
+            "Meta: un futuro resiliente mediante hubs conectados de innovación ambiental en el mundo"
+          ]
+        },
+        {
+          "id": "03",
+          "label": "PARADA 03 · ELEVACIÓN DE LA RED",
+          "title": "KPIs headline de la red",
+          "lead": "Seis cifras que definen la red de ventures REIN.",
+          "kpis": [
+            { "value": "5", "label": "hubs universitarios en Latinoamérica" },
+            { "value": "~1.400", "label": "seleccionados desde 2019 (programas)" },
+            { "value": "US$42,2M", "label": "capital movilizado, 2021–2026", "nowrap": true },
+            { "value": "23", "label": "operaciones en ventures de la red" },
+            { "value": "~1.000", "label": "empleos verdes creados" },
+            { "value": "hasta 4,3M t", "label": "CO₂e evitables en vida útil de activos" }
+          ]
+        },
+        {
+          "id": "04",
+          "label": "PARADA 04 · CUENCA DE CAPITAL",
+          "title": "US$42,2M en 23 operaciones",
+          "lead": "US$42.210.151 movilizados por ventures de la red en 23 operaciones e instalaciones en 13 ventures, 2021–2026.",
+          "chartCaption": "La barra muestra la participación de cada línea en el total US$42,2M (registro público)."
+        },
+        {
+          "id": "05",
+          "label": "PARADA 05 · LEVANTAMIENTO COHORTE 2026",
+          "title": "Lo que corrió en 2026, hub por hub",
+          "lead": "Todos los países hub ejecutaron cohorte de incubación. Las postulaciones ClimateLaunchpad 2026 están documentadas en los cinco hubs.",
+          "incubationLabel": "ventures en la cartera de incubación 2026",
+          "clpLabel": "postulaciones ClimateLaunchpad 2026 documentadas"
+        },
+        {
+          "id": "06",
+          "label": "PARADA 06 · ATLAS INTERACTIVO EN VUELO LIBRE",
+          "title": "Atlas interactivo en vuelo libre",
+          "lead": "Desplaza, amplía o haz clic en cualquier pin hub en el mapa de relieve para volar la cámara y abrir su dosier de campo verificado.",
+          "dossierEmpty": "Selecciona un faro hub en el mapa.",
+          "dossierIncubation": "ventures · incubación 2026",
+          "dossierClp": "postulaciones ClimateLaunchpad 2026"
+        },
+        {
+          "id": "07",
+          "label": "PARADA 07 · VUELO COLOMBIA",
+          "title": "Colombia",
+          "coord": "4,71°N · 74,07°O",
+          "lead": "La cohorte más grande del año: 26 de 58 ventures en la cartera de incubación 2026 de la red.",
+          "statPrimary": "26",
+          "statPrimaryLabel": "ventures · incubación 2026",
+          "statSecondary": "80",
+          "statSecondaryLabel": "postulaciones ClimateLaunchpad 2026"
+        },
+        {
+          "id": "08",
+          "label": "PARADA 08 · VUELO PERÚ",
+          "title": "Perú",
+          "coord": "12,05°S · 77,04°O",
+          "lead": "La convocatoria más intensa del año: 94 de 313 postulaciones ClimateLaunchpad 2026 documentadas.",
+          "statPrimary": "94",
+          "statPrimaryLabel": "postulaciones ClimateLaunchpad 2026",
+          "statSecondary": "11",
+          "statSecondaryLabel": "ventures · incubación 2026"
+        },
+        {
+          "id": "09",
+          "label": "PARADA 09 · CORREDOR MESOAMÉRICA",
+          "title": "Corredor Mesoamérica",
+          "lead": "Tres hubs centroamericanos en un solo barrido cartográfico.",
+          "hubsLine": "Costa Rica · Guatemala · El Salvador"
+        },
+        {
+          "id": "10",
+          "label": "PARADA 10 · HORIZONTE 2027",
+          "title": "Horizonte 2027 — expansión global",
+          "lead": "Continuidad del programa de marzo a septiembre de 2027 con US$50.000 de apoyo, ampliando hubs hacia África y Oriente Medio y rutas focalizadas como FIBRA (innovación en moda sostenible).",
+          "vectors": "Vectores de trayectoria · 2027"
+        }
+      ],
+      "evidence": {
+        "capital": "US$42,2M (US$42.210.151) movilizados en 23 operaciones e instalaciones en 13 ventures, 2021–2026. Método: equity, deuda, grants y premios reportados públicamente. Registro: 21 operaciones públicas más 2 instalaciones Teclogi depuradas.",
+        "participants": "Unos 1.400 seleccionados desde 2019: 1.112 asistentes Climathon, 233 equipos ClimateLaunchpad, 95 equipos ClimAccelerator (1.440 unidades mixtas).",
+        "greenJobs": "Estimación central 1.026 empleos verdes; rango 809 a 1.388 según datos públicos y registro de ventures.",
+        "co2": "Proyección modelada de vida útil hasta 4,3M t CO₂e (central 2,6M t); ~125.000 t al año al ritmo actual.",
+        "cohort2026": "58 ventures en incubación 2026; 313 postulaciones ClimateLaunchpad 2026 documentadas.",
+        "horizon2027": "Continuidad 2027 marzo–septiembre con US$50.000 de apoyo; expansión a África y Oriente Medio; rutas como FIBRA."
+      }
+    }
+  }
+}
