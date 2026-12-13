@@ -189,6 +189,11 @@
 
   function updateHubCard(hubId) {
     var card = document.getElementById('hub-dossier');
+    document.querySelectorAll('[data-hub-btn]').forEach(function (btn) {
+      var on = !!hubId && btn.getAttribute('data-hub-btn') === hubId;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     if (!card || !state.data) return;
     if (!hubId) {
       card.hidden = true;

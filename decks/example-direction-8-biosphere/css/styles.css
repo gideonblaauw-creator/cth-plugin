@@ -257,6 +257,17 @@ body.reader-mode .chapter:not(.active) {
   filter: brightness(1.08);
 }
 
+.plaque--card #btn-pulse {
+  background: #0b4f38;
+  color: #ffffff;
+  border: 1px solid #0b4f38;
+  font-weight: 600;
+}
+
+.plaque--card #btn-pulse:hover {
+  filter: brightness(1.12);
+}
+
 .chapter[data-ch="6"] .layout-sandbox {
   display: grid;
   grid-template-columns: 1fr 380px;
@@ -274,12 +285,24 @@ body.reader-mode .chapter:not(.active) {
 
 .hub-pill {
   font-size: 16px;
-  padding: 8px 12px;
+  font-weight: 600;
+  padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--amber);
-  background: rgba(255, 122, 51, 0.12);
+  border: 1px solid #2ee6a6;
+  background: #102920;
+  color: #f4f7f5;
   cursor: pointer;
   font-family: var(--font-mono);
+}
+
+.hub-pill.active {
+  background: #ff7a33;
+  color: #050e0b;
+  border-color: #ff7a33;
+}
+
+.hub-pill:hover:not(.active) {
+  background: #0c231c;
 }
 
 #hub-dossier {

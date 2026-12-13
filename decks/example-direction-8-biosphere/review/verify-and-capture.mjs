@@ -7,7 +7,7 @@ import path from "path";
 import http from "http";
 import { fileURLToPath } from "url";
 import { chromium } from "playwright";
-import { execSync } from "child_process";
+import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DECK_ROOT = path.resolve(__dirname, "..");
@@ -47,8 +47,55 @@ function startStaticServer(rootDir) {
   });
 }
 
-function rectsOverlap(a, b) {
-  return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+async function stitchContactSheet(slidePaths, outPath) {
+  const tileW = 384;
+  const tileH = 216;
+  const cols = 5;
+  const rows = 2;
+  const gap = 2;
+  const composites = [];
+  for (let i = 0; i < slidePaths.length; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const buf = await sharp(slidePaths[i]).resize(tileW, tileH, { fit: "cover" }).png().toBuffer();
+    composites.push({
+      input: buf,
+      left: col * (tileW + gap),
+      top: row * (tileH + gap),
+    });
+  }
+  const width = cols * tileW + (cols - 1) * gap;
+  const height = rows * tileH + (rows - 1) * gap;
+  await sharp({
+    create: { width, height, channels: 3, background: { r: 5, g: 14, b: 11 } },
+  })
+    .composite(composites)
+    .png()
+    .toFile(outPath);
+  return { width, height };
+}
+
+async function stitchInteractive2x2(quadrants, outPath) {
+  const w = 1920;
+  const h = 1080;
+  const order = [
+    { file: quadrants.cover, left: 0, top: 0 },
+    { file: quadrants.bloom, left: w, top: 0 },
+    { file: quadrants.sandbox, left: 0, top: h },
+    { file: quadrants.es, left: w, top: h },
+  ];
+  const composites = [];
+  for (const q of order) {
+    const buf = await sharp(q.file).resize(w, h, { fit: "cover" }).png().toBuffer();
+    composites.push({ input: buf, left: q.left, top: q.top });
+  }
+  await sharp({
+    create: { width: w * 2, height: h * 2, channels: 3, background: { r: 5, g: 14, b: 11 } },
+  })
+    .composite(composites)
+    .png()
+    .toFile(outPath);
+  return { width: w * 2, height: h * 2 };
 }
 
 async function waitDeckReady(page) {
@@ -188,46 +235,50 @@ async function main() {
   if (http404.length) failures.push(`HTTP 404: ${http404.join(" | ")}`);
 
   const contactPath = path.join(REVIEW, "contact-sheet.png");
-  try {
-    execSync(
-      `montage ${slidePaths.map((f) => `"${f}"`).join(" ")} -tile 5x2 -geometry 384x216+2+2 -background "#050E0B" "${contactPath}"`,
-      { stdio: "pipe" }
-    );
-  } catch {
-    fs.copyFileSync(slidePaths[0], contactPath);
+  const contactMeta = await stitchContactSheet(slidePaths, contactPath);
+  if (contactMeta.width < 1900 || contactMeta.height < 430) {
+    failures.push(`Contact sheet dimensions too small: ${contactMeta.width}x${contactMeta.height}`);
   }
 
+  await page.evaluate(() => window.__BIOSPHERE_DECK__.setLang("en"));
   await page.evaluate((i) => window.__BIOSPHERE_DECK__.setChapter(i), 0);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(400);
   const coverShot = path.join(REVIEW, "_tmp-cover.png");
   await page.screenshot({ path: coverShot });
-
-  await page.evaluate((i) => window.__BIOSPHERE_DECK__.setChapter(i), 5);
-  await page.click('[data-hub-btn="colombia"]');
-  await page.waitForTimeout(400);
-  const sandboxShot = path.join(REVIEW, "_tmp-sandbox.png");
-  await page.screenshot({ path: sandboxShot });
 
   await page.evaluate((i) => window.__BIOSPHERE_DECK__.setChapter(i), 4);
   await page.waitForTimeout(400);
   const bloomShot = path.join(REVIEW, "_tmp-bloom.png");
   await page.screenshot({ path: bloomShot });
 
+  await page.evaluate((i) => window.__BIOSPHERE_DECK__.setChapter(i), 5);
+  await page.click('[data-hub-btn="colombia"]');
+  await page.waitForTimeout(500);
+  const sandboxShot = path.join(REVIEW, "_tmp-sandbox.png");
+  await page.screenshot({ path: sandboxShot });
+
   await page.evaluate(() => window.__BIOSPHERE_DECK__.setLang("es"));
   await page.evaluate((i) => window.__BIOSPHERE_DECK__.setChapter(i), 0);
-  await page.click('[data-evidence="cover"]');
-  await page.waitForTimeout(300);
+  await page.locator(".chapter.active [data-evidence='cover']").click();
+  await page.waitForTimeout(400);
   const esShot = path.join(REVIEW, "_tmp-es.png");
   await page.screenshot({ path: esShot });
 
   const interactivePath = path.join(REVIEW, "interactive-proof.png");
-  try {
-    execSync(
-      `montage "${coverShot}" "${sandboxShot}" "${bloomShot}" "${esShot}" -tile 2x2 -geometry 1920x1080+0+0 -background "#050E0B" "${interactivePath}"`,
-      { stdio: "pipe" }
-    );
-  } catch {
-    fs.copyFileSync(sandboxShot, interactivePath);
+  const interactiveMeta = await stitchInteractive2x2(
+    { cover: coverShot, bloom: bloomShot, sandbox: sandboxShot, es: esShot },
+    interactivePath
+  );
+  if (interactiveMeta.width < 3800 || interactiveMeta.height < 2100) {
+    failures.push(`Interactive proof dimensions too small: ${interactiveMeta.width}x${interactiveMeta.height}`);
+  }
+
+  for (const tmp of [coverShot, bloomShot, sandboxShot, esShot]) {
+    try {
+      fs.unlinkSync(tmp);
+    } catch {
+      /* ignore */
+    }
   }
 
   fs.mkdirSync(ARTIFACTS, { recursive: true });
