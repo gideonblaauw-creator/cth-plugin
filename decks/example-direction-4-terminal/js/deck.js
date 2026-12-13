@@ -213,12 +213,17 @@
     cmdFilter = "";
     if (cmdInput) cmdInput.value = "";
     renderCmdList();
-    palette?.classList.add("open");
+    palette.classList.add("open");
+    palette.removeAttribute("hidden");
+    palette.setAttribute("aria-hidden", "false");
     cmdInput?.focus();
   }
 
   function closePalette() {
-    palette?.classList.remove("open");
+    if (!palette) return;
+    palette.classList.remove("open");
+    palette.setAttribute("hidden", "");
+    palette.setAttribute("aria-hidden", "true");
   }
 
   /* Audit drawer */

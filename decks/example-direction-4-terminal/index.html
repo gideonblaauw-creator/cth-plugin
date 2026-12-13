@@ -61,21 +61,32 @@
 
       <!-- 02 NETWORK -->
       <section class="slide" data-scene="02" aria-label="Network brief">
-        <p class="scene-tag" data-i18n="scene02.tag"></p>
-        <h2 data-i18n="scene02.title"></h2>
-        <p class="body-text" style="margin-top:1rem"><em data-i18n="scene02.acronym"></em></p>
-        <p class="body-text" style="margin-top:1rem" data-i18n="scene02.p1"></p>
-        <p class="body-text" style="margin-top:1rem" data-i18n="scene02.p2"></p>
-        <p class="scene-tag" style="margin-top:1.25rem" data-i18n="scene02.sectors"></p>
-        <div class="sector-pills" id="sector-pills"></div>
-        <button type="button" class="audit-chip" data-audit="rein-about" style="margin-top:1.25rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene02.tag"></p>
+          <h2 data-i18n="scene02.title"></h2>
+        </div>
+        <div class="slide-body slide-body--2col">
+          <div>
+            <p class="body-text"><em data-i18n="scene02.acronym"></em></p>
+            <p class="body-text" data-i18n="scene02.p1"></p>
+            <p class="body-text" data-i18n="scene02.p2"></p>
+            <button type="button" class="audit-chip" data-audit="rein-about" style="margin-top:1rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+          <div>
+            <p class="scene-tag" data-i18n="scene02.sectors"></p>
+            <div class="sector-pills" id="sector-pills"></div>
+          </div>
+        </div>
       </section>
 
       <!-- 03 MATRIX -->
       <section class="slide" data-scene="03" aria-label="Telemetry matrix">
-        <p class="scene-tag" data-i18n="scene03.tag"></p>
-        <h2 data-i18n="scene03.title"></h2>
-        <div class="kpi-matrix" style="margin-top:1rem">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene03.tag"></p>
+          <h2 data-i18n="scene03.title"></h2>
+        </div>
+        <div class="slide-body">
+        <div class="kpi-matrix">
           <article class="kpi-card">
             <header><span class="kpi-label" data-i18n="scene03.hubs"></span><button type="button" class="audit-chip" data-audit="hubs"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
             <p class="kpi-num">5</p>
@@ -103,31 +114,39 @@
           </article>
           <article class="kpi-card">
             <header><span class="kpi-label" data-i18n="scene03.co2"></span><button type="button" class="audit-chip" data-audit="co2e"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></header>
-            <p class="kpi-num kpi-num--amber">up to 4.3M t</p>
+            <p class="kpi-num kpi-num--amber" data-i18n="scene03.co2Value">up to 4.3M t</p>
             <div class="status-bar"><i style="--w:95%" data-w="95%"></i></div>
           </article>
+        </div>
         </div>
       </section>
 
       <!-- 04 CAPITAL -->
       <section class="slide" data-scene="04" aria-label="Capital flow">
-        <p class="scene-tag" data-i18n="scene04.tag"></p>
-        <h2 data-i18n="scene04.title"></h2>
-        <p class="body-text" style="margin-top:0.75rem" data-i18n="scene04.head"></p>
-        <p class="body-text" style="margin-top:0.5rem;font-family:var(--font-mono);font-size:20px">$42,210,151</p>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene04.tag"></p>
+          <h2 data-i18n="scene04.title"></h2>
+          <p class="body-text" data-i18n="scene04.head"></p>
+          <p class="body-text" style="font-family:var(--font-mono);font-size:20px">$42,210,151</p>
+        </div>
+        <div class="slide-body">
         <div class="cap-bars">
           <div class="cap-row"><span data-i18n="scene04.rowAll">All 23 deals</span><div class="cap-track"><div class="cap-fill" style="--w:100%"></div></div><span>US$42.2M</span></div>
           <div class="cap-row"><span>SunCompany</span><div class="cap-track"><div class="cap-fill" style="--w:35.54%"></div></div><span>US$15M <button type="button" class="audit-chip" data-audit="suncompany" style="margin-left:6px;padding:2px 6px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></span></div>
           <div class="cap-row"><span>Glasst</span><div class="cap-track"><div class="cap-fill" style="--w:13.03%"></div></div><span>US$5.5M <button type="button" class="audit-chip" data-audit="glasst" style="margin-left:6px;padding:2px 6px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></span></div>
           <div class="cap-row"><span>Bioeutectics</span><div class="cap-track"><div class="cap-fill" style="--w:6.69%"></div></div><span>US$2.825M <button type="button" class="audit-chip" data-audit="bioeutectics" style="margin-left:6px;padding:2px 6px"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button></span></div>
         </div>
-        <p class="body-text" style="margin-top:1rem;font-size:20px;opacity:0.8" data-i18n="scene04.note"></p>
+        <p class="body-text" style="font-size:20px;opacity:0.8" data-i18n="scene04.note"></p>
+        </div>
       </section>
 
       <!-- 05 PROGRAMMES -->
       <section class="slide" data-scene="05" aria-label="2026 programmes">
-        <p class="scene-tag" data-i18n="scene05.tag"></p>
-        <h2 data-i18n="scene05.title"></h2>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene05.tag"></p>
+          <h2 data-i18n="scene05.title"></h2>
+        </div>
+        <div class="slide-body">
         <div class="prog-duo">
           <div class="prog-panel">
             <p class="kpi-num" style="font-size:88px">58</p>
@@ -155,14 +174,18 @@
             </ul>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- 06 HUB MATRIX -->
       <section class="slide" data-scene="06" aria-label="Hub command matrix">
-        <p class="scene-tag" data-i18n="scene06.tag"></p>
-        <h2 data-i18n="scene06.title"></h2>
-        <p class="body-text" style="font-size:22px;margin-top:0.25rem" data-i18n="scene06.sub"></p>
-        <div class="hub-matrix-wrap" style="margin-top:0.75rem">
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene06.tag"></p>
+          <h2 data-i18n="scene06.title"></h2>
+          <p class="body-text" style="font-size:22px" data-i18n="scene06.sub"></p>
+        </div>
+        <div class="slide-body">
+        <div class="hub-matrix-wrap">
           <div>
             <div class="hub-controls">
               <label><span data-i18n="filter"></span> <input type="search" id="hub-filter" autocomplete="off"></label>
@@ -185,34 +208,54 @@
             <h3 data-i18n="inspector"></h3>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- 07 COLOMBIA -->
       <section class="slide" data-scene="07" data-hub="colombia" aria-label="Colombia node">
-        <p class="scene-tag" data-i18n="scene07.tag"></p>
-        <h2 data-i18n="scene07.title"></h2>
-        <p class="kpi-num kpi-num--accent">26</p>
-        <p class="body-text" data-i18n="scene07.stat"></p>
-        <p class="body-text" style="margin-top:0.75rem"><strong>80</strong> <span data-i18n="scene07.clp"></span></p>
-        <p class="body-text" style="margin-top:1rem" data-i18n="scene07.story"></p>
-        <button type="button" class="audit-chip" data-audit="colombia" style="margin-top:1rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene07.tag"></p>
+          <h2 data-i18n="scene07.title"></h2>
+        </div>
+        <div class="slide-body slide-body--node">
+          <div class="node-panel">
+            <p class="kpi-num kpi-num--accent">26</p>
+            <p class="body-text" data-i18n="scene07.stat"></p>
+            <p class="body-text"><strong>80</strong> <span data-i18n="scene07.clp"></span></p>
+          </div>
+          <div>
+            <p class="body-text" style="font-size:28px;line-height:1.35" data-i18n="scene07.story"></p>
+            <button type="button" class="audit-chip" data-audit="colombia" style="margin-top:1.5rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+        </div>
       </section>
 
       <!-- 08 PERU -->
       <section class="slide" data-scene="08" data-hub="peru" aria-label="Peru node">
-        <p class="scene-tag" data-i18n="scene08.tag"></p>
-        <h2 data-i18n="scene08.title"></h2>
-        <p class="kpi-num kpi-num--amber">94</p>
-        <p class="body-text" data-i18n="scene08.stat"></p>
-        <p class="body-text" style="margin-top:0.75rem"><strong>11</strong> <span data-i18n="scene08.vent"></span></p>
-        <p class="body-text" style="margin-top:1rem" data-i18n="scene08.story"></p>
-        <button type="button" class="audit-chip" data-audit="peru" style="margin-top:1rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene08.tag"></p>
+          <h2 data-i18n="scene08.title"></h2>
+        </div>
+        <div class="slide-body slide-body--node">
+          <div class="node-panel">
+            <p class="kpi-num kpi-num--amber">94</p>
+            <p class="body-text" data-i18n="scene08.stat"></p>
+            <p class="body-text"><strong>11</strong> <span data-i18n="scene08.vent"></span></p>
+          </div>
+          <div>
+            <p class="body-text" style="font-size:28px;line-height:1.35" data-i18n="scene08.story"></p>
+            <button type="button" class="audit-chip" data-audit="peru" style="margin-top:1.5rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+        </div>
       </section>
 
       <!-- 09 CENTRAL AMERICA -->
       <section class="slide" data-scene="09" aria-label="Central America cluster">
-        <p class="scene-tag" data-i18n="scene09.tag"></p>
-        <h2 data-i18n="scene09.title"></h2>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene09.tag"></p>
+          <h2 data-i18n="scene09.title"></h2>
+        </div>
+        <div class="slide-body">
         <div class="ca-cluster">
           <article class="ca-card">
             <h3 style="font-size:36px;margin-bottom:0.5rem" data-i18n="scene09.cr"></h3>
@@ -231,17 +274,27 @@
             <p class="body-text" style="font-size:22px" data-i18n-ca="svLine"></p>
           </article>
         </div>
-        <button type="button" class="audit-chip" data-audit="central-america" style="margin-top:1rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        <button type="button" class="audit-chip" data-audit="central-america"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        </div>
       </section>
 
       <!-- 10 UPLINK -->
       <section class="slide" data-scene="10" aria-label="2027 mission uplink">
-        <p class="scene-tag" data-i18n="scene10.tag"></p>
-        <h2 data-i18n="scene10.title"></h2>
-        <p class="body-text" style="margin-top:1rem;font-size:32px;font-weight:600" data-i18n="scene10.head"></p>
-        <p class="body-text" style="margin-top:1.25rem" data-i18n="scene10.body"></p>
-        <p class="kpi-num kpi-num--accent" style="margin-top:1.5rem;font-size:72px">US$50,000</p>
-        <button type="button" class="audit-chip" data-audit="mission2027" style="margin-top:1rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+        <div class="slide-head">
+          <p class="scene-tag" data-i18n="scene10.tag"></p>
+          <h2 data-i18n="scene10.title"></h2>
+        </div>
+        <div class="slide-body uplink-grid">
+          <div>
+            <p class="body-text" style="font-size:32px;font-weight:600;line-height:1.25" data-i18n="scene10.head"></p>
+            <p class="body-text" data-i18n="scene10.body"></p>
+            <button type="button" class="audit-chip" data-audit="mission2027" style="margin-top:1.25rem"><span class="audit-label" data-i18n="auditLabel"></span> ⓘ</button>
+          </div>
+          <div class="uplink-aside">
+            <p class="scene-tag" data-i18n="scene10.supportLock">2027 · SUPPORT LOCK</p>
+            <p class="kpi-num kpi-num--accent" style="font-size:72px">US$50,000</p>
+          </div>
+        </div>
       </section>
     </div>
   </div>
@@ -254,7 +307,7 @@
   <button type="button" id="btn-reader" data-i18n="readerMode">Reader mode</button>
 </nav>
 
-<div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+<div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden aria-hidden="true">
   <div class="cmd-panel">
     <input type="text" id="cmd-input" data-i18n-placeholder="cmdPlaceholder" placeholder="Jump to scene, hub, or toggle…" autocomplete="off">
     <p class="cmd-hint" data-i18n="cmdHint"></p>

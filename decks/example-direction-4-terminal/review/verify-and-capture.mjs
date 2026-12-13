@@ -64,6 +64,8 @@ const EN_LEAK_PATTERNS = [
   /\bHub inspector\b/i,
   /\bincubation ventures\b/i,
   /\bAll 23 deals\b/i,
+  /\bup to\b/i,
+  /\bSUPPORT LOCK\b/i,
 ];
 
 async function assertNoHudOverlap(page) {
@@ -163,7 +165,7 @@ page.on("response", (res) => {
 });
 
 try {
-  await page.goto(`${baseUrl}index.html`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${baseUrl}index.html?still=1`, { waitUntil: "networkidle", timeout: 60000 });
   await page.waitForFunction(() => document.documentElement.dataset.deckReady === "1", null, { timeout: 15000 });
 
   const slideFiles = [];
@@ -206,22 +208,33 @@ try {
 
   // Audit drawer EN
   await page.evaluate(() => localStorage.setItem("rein-terminal-lang", "en"));
-  await page.reload({ waitUntil: "networkidle" });
+  await page.reload({ waitUntil: "networkidle", url: `${baseUrl}index.html?still=1` });
   await page.waitForFunction(() => document.documentElement.dataset.deckReady === "1");
   await page.evaluate(() => {
     document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === 2));
   });
   await page.click('.slide.active [data-audit="capital"]');
   await page.waitForSelector("#source-drawer.open");
+  await page.waitForTimeout(350);
   const drawerEn = await page.locator("#drawer-body").innerText();
   if (!/US\$42/.test(drawerEn)) errors.push("Audit drawer EN missing capital text");
 
   // ES toggle with drawer open
   await page.click("#btn-lang");
   await page.waitForFunction(() => document.documentElement.lang === "es");
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(200);
   const drawerEs = await page.locator("#drawer-body").innerText();
   if (/mobilised/i.test(drawerEs)) errors.push("Audit drawer still English after ES toggle");
+
+  const drawerBox = await page.evaluate(() => {
+    const el = document.getElementById("source-drawer");
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+  });
+  if (!drawerBox || drawerBox.right > 1920.5 || drawerBox.left < -0.5) {
+    errors.push(`Drawer out of viewport: ${JSON.stringify(drawerBox)}`);
+  }
 
   const esLeaks = await assertEsNoLeak(page);
   if (esLeaks.length) errors.push(...esLeaks.map((l) => `ES leak: ${l}`));
@@ -237,6 +250,14 @@ try {
   const proof1 = path.join(REVIEW, "_proof-cmd.png");
   await page.screenshot({ path: proof1 });
   await page.keyboard.press("Escape");
+  await page.waitForTimeout(120);
+  const paletteClosed = await page.evaluate(() => {
+    const p = document.getElementById("cmd-palette");
+    if (!p) return false;
+    const style = getComputedStyle(p);
+    return !p.classList.contains("open") && p.hasAttribute("hidden") && style.display === "none" && style.visibility === "hidden";
+  });
+  if (!paletteClosed) errors.push("Command palette backdrop still active after Escape");
 
   await page.evaluate(() => {
     document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === 5));
@@ -246,12 +267,21 @@ try {
   await page.screenshot({ path: proof2 });
 
   await page.evaluate(() => {
+    document.getElementById("source-drawer")?.classList.remove("open");
     document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("active", j === 2));
   });
   await page.locator('.slide.active [data-audit="hubs"]').click();
   await page.waitForSelector("#source-drawer.open");
+  await page.waitForTimeout(350);
   const proof3 = path.join(REVIEW, "_proof-audit-en.png");
   await page.screenshot({ path: proof3 });
+  const drawerProofBox = await page.evaluate(() => {
+    const r = document.getElementById("source-drawer").getBoundingClientRect();
+    return { left: r.left, right: r.right };
+  });
+  if (drawerProofBox.right > 1920 || drawerProofBox.left < 0) {
+    errors.push(`Drawer proof clipping: ${JSON.stringify(drawerProofBox)}`);
+  }
 
   await page.click("#btn-lang");
   await page.waitForFunction(() => document.documentElement.lang === "es");
