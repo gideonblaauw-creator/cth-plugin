@@ -217,7 +217,7 @@ def build_struts_frame() -> cq.Workplane:
     global STRUT_SEGMENTS
     STRUT_SEGMENTS = []
     z_bot = _z_base_top()
-    z_top = _z_ring() + P.ring_h
+    z_top = _z_ring()
     struts: cq.Workplane | None = None
     for cx, cy in _corner_top_xy():
         rx, ry = _ring_point_xy(cx, cy)
@@ -447,15 +447,36 @@ def run_assembly_sanity(parts: Dict[str, cq.Workplane]) -> None:
     dome_bb = _bbox(parts["dome"])
     dome_cx = (dome_bb[0] + dome_bb[1]) / 2
     dome_cy = (dome_bb[2] + dome_bb[3]) / 2
+    dome_xlen = dome_bb[1] - dome_bb[0]
+    dome_ylen = dome_bb[3] - dome_bb[2]
+    dome_zlen = dome_bb[5] - dome_bb[4]
     if abs(dome_cx) > P.sanity_dome_xy_tol_mm or abs(dome_cy) > P.sanity_dome_xy_tol_mm:
         errors.append(f"dome: centre XY ({dome_cx:.2f},{dome_cy:.2f}) not within {P.sanity_dome_xy_tol_mm} mm of origin")
 
     z_bot = _z_base_top()
-    z_ring_top = _z_ring() + P.ring_h
+    z_ring = _z_ring()
+    z_ring_top = z_ring + P.ring_h
+    if dome_bb[4] < z_bot - tol:
+        errors.append(f"dome: zmin {dome_bb[4]:.2f} below base top {z_bot:.2f}")
+    if dome_bb[4] > z_ring_top + tol:
+        errors.append(f"dome: gap above base — zmin {dome_bb[4]:.2f} vs base/ring stack up to {z_ring_top:.2f}")
+
+    structural_zmax = max(_bbox(wp)[5] for name, wp in parts.items() if name != "pet_bottle")
+    apex_stack_z = max(dome_bb[5], _bbox(parts["camera_pcb"])[5])
+    if structural_zmax > apex_stack_z + tol:
+        errors.append(
+            f"dome/camera stack z {apex_stack_z:.2f} below structural zmax {structural_zmax:.2f}"
+        )
+    if abs(dome_bb[5] - _z_dome_apex()) > 8.0:
+        errors.append(f"dome: bbox zmax {dome_bb[5]:.2f} vs expected apex {_z_dome_apex():.2f}")
+    if dome_zlen >= min(dome_xlen, dome_ylen) - tol:
+        errors.append(
+            f"dome: bbox not wider than tall (XY {dome_xlen:.1f}×{dome_ylen:.1f} vs Z {dome_zlen:.1f}) — not a Z-up hemisphere?"
+        )
     for i, (p0, p1) in enumerate(STRUT_SEGMENTS):
         for label, pt, target_z in (
             ("base", p0, z_bot),
-            ("ring", p1, z_ring_top),
+            ("ring", p1, z_ring),
         ):
             if abs(pt[2] - target_z) > tol:
                 errors.append(f"strut[{i}] {label} Z {pt[2]:.2f} vs {target_z:.2f}")
@@ -480,8 +501,16 @@ def run_assembly_sanity(parts: Dict[str, cq.Workplane]) -> None:
     iris_bb = _bbox(parts["iris_ring"])
     icx = (iris_bb[0] + iris_bb[1]) / 2
     icy = (iris_bb[2] + iris_bb[3]) / 2
+    iris_zmid = (iris_bb[4] + iris_bb[5]) / 2
     if math.hypot(icx, icy) > 5:
         errors.append(f"iris_ring: XY centre ({icx:.1f},{icy:.1f}) off axis")
+    if iris_zmid >= _z_dome_apex() - tol:
+        errors.append(f"iris_ring: too high (z centre {iris_zmid:.1f})")
+    rotor_z = _z_rotor_pivot()
+    if rotor_z <= z_bot + tol:
+        errors.append(f"rotor pivot Z {rotor_z:.2f} not above base top {z_bot:.2f}")
+    if rotor_z >= iris_zmid - tol:
+        errors.append(f"rotor pivot Z {rotor_z:.2f} not below iris (z {iris_zmid:.2f})")
 
     total_h = dome_bb[5]
     if abs(total_h - P.overall_height_mm) > 15:
@@ -525,18 +554,142 @@ def export_step_stl(parts: Dict[str, cq.Workplane], out_dir: Path) -> None:
     assy.save(str(out_dir / "step" / "kuo_sigr_assembly.step"))
 
 
+def _normalize_vec(v: Tuple[float, float, float]) -> Tuple[float, float, float]:
+    mag = math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2)
+    if mag < 1e-12:
+        return (0.0, 0.0, 1.0)
+    return (v[0] / mag, v[1] / mag, v[2] / mag)
+
+
+def _cross(a: Tuple[float, float, float], b: Tuple[float, float, float]) -> Tuple[float, float, float]:
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def _projection_axes(stem: str) -> Tuple[Tuple[float, float, float], Tuple[float, float, float]]:
+    """Return (view_normal, x_in_plane) so global +Z is screen-up after SVG Y flip."""
+    if stem == "front":
+        return (0, -1, 0), (1, 0, 0)
+    if stem == "side":
+        return (-1, 0, 0), (0, -1, 0)
+    if stem == "top":
+        return (0, 0, -1), (1, 0, 0)
+    if stem in ("iso", "exploded_iso"):
+        n = _normalize_vec((1, -1, 1))
+        z = (0.0, 0.0, 1.0)
+        dot_zn = z[0] * n[0] + z[1] * n[1] + z[2] * n[2]
+        vy = _normalize_vec((z[0] - dot_zn * n[0], z[1] - dot_zn * n[1], z[2] - dot_zn * n[2]))
+        if math.hypot(*vy) < 1e-6:
+            vx = (1.0, 0.0, 0.0)
+        else:
+            vx = _normalize_vec(_cross(vy, n))
+        return n, vx
+    raise KeyError(stem)
+
+
+def _export_svg_z_up(shape: cq.Shape, path: Path, stem: str, opts: Dict[str, object]) -> None:
+    """HLR SVG export with explicit in-plane X axis so model Z reads vertical."""
+    from cadquery.occ_impl.exporters.svg import getPaths
+    from cadquery.occ_impl.shapes import Shape, Compound, TOLERANCE
+    from OCP.BRepLib import BRepLib
+    from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
+    from OCP.HLRAlgo import HLRAlgo_Projector
+    from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
+
+    proj_n, proj_x = _projection_axes(stem)
+    coordinate_system = gp_Ax2(gp_Pnt(), gp_Dir(*proj_n), gp_Dir(*proj_x))
+
+    hlr = HLRBRep_Algo()
+    hlr.Add(shape.wrapped)
+    projector = HLRAlgo_Projector(coordinate_system)
+    hlr.Projector(projector)
+    hlr.Update()
+    hlr.Hide()
+
+    hlr_shapes = HLRBRep_HLRToShape(hlr)
+    visible = []
+    for attr in ("VCompound", "Rg1LineVCompound", "OutLineVCompound"):
+        compound = getattr(hlr_shapes, attr)()
+        if not compound.IsNull():
+            visible.append(compound)
+    hidden = []
+    for attr in ("HCompound", "OutLineHCompound"):
+        compound = getattr(hlr_shapes, attr)()
+        if not compound.IsNull():
+            hidden.append(compound)
+
+    for el in visible:
+        BRepLib.BuildCurves3d_s(el, TOLERANCE)
+    for el in hidden:
+        BRepLib.BuildCurves3d_s(el, TOLERANCE)
+
+    visible = list(map(Shape, visible))
+    hidden = list(map(Shape, hidden))
+    (hidden_paths, visible_paths) = getPaths(visible, hidden)
+
+    bb = Compound.makeCompound(hidden + visible).BoundingBox()
+    width = float(opts["width"])
+    height = float(opts["height"])
+    margin_left = float(opts["marginLeft"])
+    margin_top = float(opts["marginTop"])
+    bb_scale = 0.75
+    unit_scale = min(width / bb.xlen * bb_scale, height / bb.ylen * bb_scale)
+    stroke_width = float(opts.get("strokeWidth", 0.6))
+    if stroke_width <= 0:
+        stroke_width = 1.0 / unit_scale
+
+    x_translate = (0 - bb.xmin) + margin_left / unit_scale
+    y_translate = (0 - bb.ymax) - margin_top / unit_scale
+
+    hidden_content = ""
+    if opts.get("showHidden", True):
+        for p in hidden_paths:
+            hidden_content += f'\t\t\t<path d="{p}" />\n'
+    visible_content = ""
+    for p in visible_paths:
+        visible_content += f'\t\t\t<path d="{p}" />\n'
+
+    stroke_color = opts.get("strokeColor", (0, 0, 0))
+    hidden_color = opts.get("hiddenColor", (160, 160, 160))
+    svg = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">\n'
+        '  <g transform="scale({us}, -{us}) translate({xt},{yt})" stroke-width="{sw}" fill="none">\n'
+        '    <g stroke="rgb({hc})" fill="none" stroke-dasharray="{sw},{sw}">\n{hid}\n    </g>\n'
+        '    <g stroke="rgb({sc})" fill="none">\n{vis}\n    </g>\n'
+        "  </g>\n"
+        "</svg>\n"
+    ).format(
+        w=width,
+        h=height,
+        us=unit_scale,
+        xt=x_translate,
+        yt=y_translate,
+        sw=stroke_width,
+        hc=",".join(str(int(c)) for c in hidden_color),
+        sc=",".join(str(int(c)) for c in stroke_color),
+        hid=hidden_content,
+        vis=visible_content,
+    )
+    path.write_text(svg, encoding="utf-8")
+
+
 def export_svg_views(shape: cq.Workplane, svg_dir: Path, stem: str) -> Path:
     svg_dir.mkdir(parents=True, exist_ok=True)
-    opts = {"width": 900, "height": 900, "marginLeft": 40, "marginTop": 40, "showAxes": False, "strokeWidth": 0.6}
-    directions = {
-        "front": (0, -1, 0),
-        "side": (1, 0, 0),
-        "top": (0, 0, 1),
-        "iso": (1, -1, 1),
-        "exploded_iso": (1, -1, 1),
+    opts: Dict[str, object] = {
+        "width": 900,
+        "height": 900,
+        "marginLeft": 40,
+        "marginTop": 40,
+        "showAxes": False,
+        "strokeWidth": 0.6,
+        "showHidden": True,
     }
     path = svg_dir / f"view_{stem}.svg"
-    exporters.export(shape.val(), str(path), opt={**opts, "projectionDir": directions[stem]})
+    _export_svg_z_up(shape.val(), path, stem, opts)
     return path
 
 
