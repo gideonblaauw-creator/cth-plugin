@@ -1,0 +1,32 @@
+{
+  "parts": [
+    "base_shell",
+    "cable",
+    "camera_pcb",
+    "chute",
+    "dividers",
+    "dome",
+    "floor_label_non_usable",
+    "floor_label_potential",
+    "floor_label_quadrant_4",
+    "floor_label_usable",
+    "funnel",
+    "iris_blade_01",
+    "iris_blade_02",
+    "iris_blade_03",
+    "iris_blade_04",
+    "iris_blade_05",
+    "iris_blade_06",
+    "iris_ring",
+    "pet_bottle",
+    "struts_frame"
+  ],
+  "assembly_step": "/agent/repos/cth-plugin/tools/kuo-sigr-cad/exports/step/kuo_sigr_assembly.step",
+  "assembly_glb": "/agent/repos/cth-plugin/tools/kuo-sigr-cad/exports/glb/kuo_sigr_assembly.glb",
+  "review_png": [
+    "/agent/repos/cth-plugin/docs/datalab/kuo-sigr-rebuild/cad-review/png/view_front.png",
+    "/agent/repos/cth-plugin/docs/datalab/kuo-sigr-rebuild/cad-review/png/view_side.png",
+    "/agent/repos/cth-plugin/docs/datalab/kuo-sigr-rebuild/cad-review/png/view_top.png",
+    "/agent/repos/cth-plugin/docs/datalab/kuo-sigr-rebuild/cad-review/png/view_iso.png"
+  ]
+}

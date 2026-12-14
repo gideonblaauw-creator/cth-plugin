@@ -1,0 +1,61 @@
+{
+  "schema_version": "5.1",
+  "run_id": "KUO-SIGR-2026-12-14-02",
+  "run_type": "asset",
+  "run_family": "asset",
+  "title": "KUO SIGR rebuild — Phase 1 parametric CAD (CadQuery)",
+  "product_type": {
+    "pillar": "datalab",
+    "sub_product": "Vitrina de innovación / Product Sandbox"
+  },
+  "product_line": "Datalab",
+  "sub_product_label": "Vitrina de innovación / Product Sandbox",
+  "audience_type": "internal",
+  "brand": "CTH",
+  "maker": "Cursor Cloud Hands",
+  "executor": "cursor-cloud-hands",
+  "maker_model": "cursor-composer-2.5",
+  "fast": false,
+  "status": "made",
+  "read_only": false,
+  "output_path": "tools/kuo-sigr-cad/exports",
+  "control_file": "docs/datalab/kuo-sigr-rebuild/run.control.json",
+  "sources": [
+    {
+      "id": "ref-store",
+      "kind": "agent-store",
+      "path": "/cursor/stores/bot/kuo-sigr-ref/",
+      "note": "prototype sim mp4, frames, pitch PDF — read-only"
+    },
+    {
+      "id": "workbench-inventory",
+      "kind": "git-branch",
+      "path": "origin/cursor/kuo-sigr-workbench-inventory-3907:docs/datalab/kuo-sigr-rebuild/2026-12-14-workbench-tool-inventory.md"
+    },
+    {
+      "id": "blender-skill",
+      "kind": "repo",
+      "path": "skills/blender-headless-video/SKILL.md"
+    },
+    {
+      "id": "render-template",
+      "kind": "repo",
+      "path": "skills/blender-headless-video/scripts/render_template.py"
+    },
+    {
+      "id": "proposal",
+      "kind": "agent-store",
+      "path": "/cursor/stores/bot/kuo-sigr-ref/proposal.md"
+    },
+    {
+      "id": "run-schema",
+      "kind": "repo",
+      "path": "ops/standards/RUN-FILE-SCHEMA.json"
+    }
+  ],
+  "timestamps": {
+    "queued": "2026-12-14T22:58:00Z",
+    "made": "2026-12-14T23:05:00Z"
+  },
+  "notes": "Phase 1 CAD only. No Blender render, deploy, or live-site changes. Draft PR. Illustrative simulation labelling required on all video deliverables."
+}
