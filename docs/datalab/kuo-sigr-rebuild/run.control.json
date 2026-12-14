@@ -1,0 +1,45 @@
+{
+  "schema_version": "5.1",
+  "run_id": "KUO-SIGR-2026-12-14-01",
+  "run_type": "research",
+  "run_family": "knowledge",
+  "title": "KUO SIGR rebuild — workbench tool inventory (read-only)",
+  "product_type": {
+    "pillar": "datalab",
+    "sub_product": "Vitrina de innovación / Product Sandbox"
+  },
+  "product_line": "Datalab",
+  "sub_product_label": "Vitrina de innovación / Product Sandbox",
+  "audience_type": "internal",
+  "brand": "CTH",
+  "infrastructure_type": null,
+  "maker": "Cursor Cloud Hands (read-only research)",
+  "checker": null,
+  "executor": "cursor-cloud-hands",
+  "maker_model": "cursor-composer-2.5",
+  "fast": false,
+  "status": "made",
+  "read_only": true,
+  "output_path": "docs/datalab/kuo-sigr-rebuild/2026-12-14-workbench-tool-inventory.md",
+  "control_file": "docs/datalab/kuo-sigr-rebuild/run.control.json",
+  "sources": [
+    "brand/datalab-logo-2026-11/README.md",
+    "decks/datalab-free-twin/README.md",
+    "decks/cth-estrategia-2027/SOURCES.md",
+    "tools/twin-render/README.md",
+    "tools/datalab-engine-scene/README.md",
+    "tools/datalab-engine-scene/scenes/three-engine.html",
+    "skills/blender-headless-video/SKILL.md",
+    "origin/cursor/nv-2-oss-product-sim-repos-982c:docs/datalab/novatio-vitrina/NV-2-oss-product-sim-repos/NV-2-oss-repos.md",
+    "origin/cursor/datalab-sim-video-strategy-4c92:docs/datalab/sim-video-strategy.md",
+    "origin/cursor/datalab-video-template-8476:tools/datalab-video-template/README.md",
+    "gideonblaauw-creator/cth-datalab:README.md",
+    "gideonblaauw-creator/cth-datalab:app/app/js/vitrina.js",
+    "ops/standards/RUN-FILE-SCHEMA.json"
+  ],
+  "timestamps": {
+    "queued": "2026-12-14T22:45:00Z",
+    "made": "2026-12-14T22:55:00Z"
+  },
+  "notes": "No deploy, merge to live sites, or VPS changes. cth-datalab clone blocked on VM; partial inventory via GitHub API."
+}
