@@ -6,7 +6,7 @@ description: >
   tier, token budget. Read before any Cloud Hands ticket.
 license: MIT
 metadata:
-  version: "3.9.0"
+  version: "3.10.0"
   category: infrastructure
   adopted: "2026-08-16"
 ---
@@ -190,6 +190,43 @@ This amends the Token budget protocol (22 Oct 2026) and BUILDING model-lock text
 2. **Desk thread cap.** Before a desk chat gets long (proxy: about 40 turns, or any context-compaction notice), the desk must: **(a)** write a handover note of 15 lines or fewer covering open items, decisions (with dates, ids, and paths), and what each item waits on — store it in the desk's tracked tasks or memory, never in secrets; **(b)** tell Gideon in one line that the thread is ready to be cleared or summarised. After a clear, resume from the handover note and the task list only.
 3. **Waiting.** Wait for completion wakes. Do not run polling loops or repeated status checks on running Hands or subagents.
 4. **Craft still goes to Hands.** Ticket file, research, code, and copy to Cursor Cloud Hands; do not grind locally.
+
+### Grok tool-round cap per user turn (fix 1 — 14 Dec 2026, pending Gideon GO)
+
+**Goal:** Cut Grok cached-prompt re-reads. Each extra tool round in one Grok Bot turn re-bills the full warm context (~50k–200k cached tokens per event on `grok-bot-default`; **92.3%** of Grok tokens are cached re-reads in the 7–14 Dec export). **Rollout:** Gideon GO on `docs/rollout/` entry + profile paste (see `/opt/claude-files/Infra/usage-review/2026-12-14/fix1-tool-round-cap.md`).
+
+**Applies to:** Orchestrator and every Desk (and capability agents that run in Grok Bot chats). **Does not** apply to Cursor Cloud Hands (Hands keep the ~60 **step** cap in Token budget protocol).
+
+**Hard cap:** **5 tool rounds per user message** (one Gideon or system-initiated user turn).
+
+**Counting rules:**
+1. **Tool round** = one assistant generation in the same user turn that invokes one or more tools. Parallel tool calls in a single generation count as **one** round.
+2. Reset the counter when a **new user message** arrives in that chat.
+3. At round **5**, **stop calling tools**. Do not start round 6 on Grok. Finish with a short user-visible summary and either (a) a Cursor Cloud Hands ticket for the rest, or (b) a single clarifying question if the user must choose before Hands can run.
+
+**Exceptions (no cap on that turn):**
+1. **HITL GO relay** — Orchestrator (or owning Desk) relaying Gideon’s yes/no/go/hold on send, post, pay, activate, or cutover, including reading the minimum channel/thread context to phrase the relay.
+2. **Single-skill card turn** — the user opened one skill workflow card and the turn stays inside that skill’s steps only (one skill name in the turn; no cross-skill grind).
+3. **Pure route / ping** — Orchestrator names the Desk or Hands lane with no file read, no research, and no ticket body draft (typically ≤2 tool rounds; if more are needed, default cap applies).
+4. **Workbench connector I/O** — narrow harness exception (Gmail, Calendar, social, WhatsApp, Monday stamps) **only when Hands cannot**, per § Hands-ticket HARD; never for crawl, research, or pack grind.
+
+**Overflow → Hands (mandatory when cap binds before done-when):** Write a Cloud Hands ticket (do not continue tooling on Grok). The ticket **`context:`** must include a block:
+
+```
+overflow: grok-tool-round-cap
+grok_rounds_used: <1–5>
+handover: <≤15 lines — decisions, paths, ids, what was verified>
+remaining_work: <bullets — only what Grok did not do>
+blocked_on: <HITL question id OR none>
+```
+
+Plus the normal ASD-STE100 plan, `done-when`, `files:`, `read-budget:`, `lane:`, `model:` (`composer-2.5`, `fast:false`), and exclusive write path. Launch Hands fresh (§ Fresh context). Ready-ping with **bc-id** when Hands finishes.
+
+**Orchestrator verify:** Treat local grind past the cap as a **protocol miss** — same as Hands-ticket HARD miss: stop Grok tools, re-ticket Hands, patch profile if the bot ignored the cap.
+
+**Profile one-liner (paste into Orchestrator + Desk Grok profiles; do not fan out other rules):**
+
+> Grok tool-round cap: max **5** tool rounds per user message (parallel tools = 1 round). At cap, stop tools and ticket Cursor Cloud Hands with `overflow: grok-tool-round-cap` handover. Exceptions: HITL GO relay, single-skill card turn, pure Orchestrator route, Workbench connector I/O when Hands cannot.
 
 ### Fleet proactiveness (draft — 2 Dec 2026)
 
