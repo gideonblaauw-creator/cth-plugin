@@ -24,19 +24,20 @@ Outputs land in `exports/` and orthographic review sheets in `docs/datalab/kuo-s
 
 Edit the `Params` dataclass in `build_kuo_sigr.py`. Snapshot written to `exports/params.snapshot.json` on each build.
 
-### Dimensional assumptions (all **[PENDIENTE confirmar con KUO]**)
+**Height (sourced):** `overall_height_mm = 900` from `09_Presentacion_KUO_Pitch_Dataton.pdf` — *Simulación del modelo 3D armado · ~90 cm de alto*.
+
+### Dimensional assumptions (**[PENDIENTE confirmar con KUO]** except height)
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| `base_w` × `base_d` | 600 × 600 mm | ~60 cm footprint, public-space bin |
-| `base_h` | 450 mm | Cube-proportion base in ref frames |
-| `frame_rise` | 380 mm | Strut tower to dome |
-| `dome_r` | 265 mm | Hemisphere scale vs base |
-| `top_opening_d` | 110 mm | Hand deposit opening |
-| `iris_outer_d` | 210 mm | Scan platform |
+| `overall_height_mm` | 900 mm | Pitch sim slide (cited above) |
+| `base_w` × `base_d` | 520 × 520 mm | Proportion to ~90 cm height |
+| `base_h` + `frame_rise` + `dome_r` | 360 + 270 + 270 mm | Sums to 900 mm |
+| `top_opening_d` | 100 mm | Hand deposit opening |
+| `iris_outer_d` | 185 mm | Scan platform |
 | `iris_blade_count` | 6 | Camera-shutter metaphor |
-| Overall height | ~1080 mm | ~110 cm total envelope |
-| Pitch deck caneca height | ~90 cm cited | Slightly smaller than model — reconcile with KUO |
+
+`build_kuo_sigr.py` runs **assembly sanity checks** (writes `exports/assembly_sanity.json`) and exits non-zero on failure.
 
 ## Named parts (animation-ready)
 

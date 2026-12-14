@@ -20,7 +20,7 @@ Legend: **Match** = topology/role aligns; **Guess** = parametric placeholder; **
 | Orange chute (brazo) | Half-pipe to quadrant | `chute` box-profile segment | **Guess** — true half-pipe sweep |
 | Rotor aims at POTENTIAL (~90°) | frame_04 caption | `rotor_angle_deg=90` on funnel+chute | **Match** |
 | PET bottle on iris | Translucent bottle, blue cap | `pet_bottle` single material | **Guess** — cap colour separate in phase 2 |
-| Overall scale ~90 cm pitch / ~60 cm footprint | Deck ~90 cm; frames look desk-scale cube | 600×600×~1080 mm envelope | **Guess** — **[PENDIENTE confirmar con KUO]** |
+| Overall scale ~90 cm (pitch sim slide) | Deck ~90 cm; frames look desk-scale cube | **900 mm** tall (`overall_height_mm`; pitch PDF cited in `README`) | **Match** (footprint still **Guess**) |
 | Animation beats (6-step UI) | UI pills 1/6–6/6 | Not in CAD — see `phase-2-blender-handoff.md` | **Gap** (phase 2) |
 
 ## View alignment notes

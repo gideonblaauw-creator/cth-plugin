@@ -32,7 +32,20 @@ SIGR_ROOT (0,0,0)  Z-up, units = mm, scale 0.001 for Blender metres optional
 └── pet_bottle
 ```
 
-**Pivot:** `ROTOR` rotates only on Z through `rotor_angle_deg` (0 = chute toward +Y front). Iris blades animate `iris_open` 0→1 (see `params.snapshot.json`).
+**Pivot:** `ROTOR` rotates only on Z at `_z_rotor_pivot()` (see `params.snapshot.json`). Chute built along +local +X; parent empty applies `rotor_angle_deg`.
+
+### Rotor angles per quadrant (pitch: **Potential · 90°**)
+
+Overall height **~900 mm** per `09_Presentacion_KUO_Pitch_Dataton.pdf` — *Simulación del modelo 3D armado · ~90 cm de alto*.
+
+| Floor part | Compartment (ref) | `rotor_angle_deg` |
+|------------|-------------------|-------------------|
+| `floor_label_usable` | USABLE (front-left) | **270°** |
+| `floor_label_potential` | Potential (front-right) | **90°** |
+| `floor_label_non_usable` | NON-USABLE (back-right) | **180°** |
+| `floor_label_quadrant_4` | [PENDIENTE] name | **0°** |
+
+Iris blades animate `iris_open` 0→1.
 
 ## Timeline (seamless loop, ~23 s @ 30 fps, 900→1080 square master)
 
@@ -45,7 +58,7 @@ SIGR_ROOT (0,0,0)  Z-up, units = mm, scale 0.001 for Blender metres optional
 | 180–210 | Open | Iris blades `iris_open` 0→1 |
 | 210–270 | Drop | Bottle rigid-body or keyframed Z down funnel → chute → quadrant; ease-in gravity + small settle bounce |
 | 270–330 | Return | Iris close; `ROTOR` ease back to 0°; bottle hidden/reset |
-| 330–690 | Repeat | Same sequence for USABLE (270° or -90°), NON-USABLE (180°), quadrant_4 **[PENDIENTE angle]** |
+| 330–690 | Repeat | Same sequence for USABLE **270°**, NON-USABLE **180°**, quadrant_4 **0°** [PENDIENTE name] |
 | 690–720 | Loop | Camera返回起点; no closing slate |
 
 Loop must end on frame 0 pose for seamless cycle. **Label every deliverable** with on-screen chip: `Simulación ilustrativa / Illustrative simulation`.
