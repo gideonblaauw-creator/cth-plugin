@@ -91,6 +91,7 @@ COLORS = {
 
 # Strut endpoint metadata for sanity checks (filled by build_struts_frame)
 STRUT_SEGMENTS: List[Tuple[Tuple[float, float, float], Tuple[float, float, float]]] = []
+LAST_SIDE_PROJ: Dict[str, float] = {}
 
 
 def _inner_w() -> float:
@@ -121,8 +122,13 @@ def _z_iris() -> float:
     return _z_dome_apex() - P.dome_r * 0.42
 
 
+def _z_funnel_top() -> float:
+    return _z_iris() - 8.0
+
+
 def _z_rotor_pivot() -> float:
-    return _z_iris() - 35.0
+    """Throat pivot: funnel outlet / chute inlet (below iris)."""
+    return _z_funnel_top() - P.funnel_h
 
 
 def _quarter_offset() -> Tuple[float, float]:
@@ -155,14 +161,51 @@ def _ring_point_xy(cx: float, cy: float) -> Tuple[float, float]:
     return cx * s, cy * s
 
 
-def _strut_solid(p0: Tuple[float, float, float], p1: Tuple[float, float, float], sec: float) -> cq.Workplane:
-    start = cq.Vector(*p0)
-    end = cq.Vector(*p1)
-    delta = end.sub(start)
-    if delta.Length < 1e-3:
+def _strut_solid(
+    p0: Tuple[float, float, float],
+    p1: Tuple[float, float, float],
+    sec_x: float,
+    sec_y: float | None = None,
+) -> cq.Workplane:
+    """Prismatic bar along the 3D segment p0→p1 (CadQuery XY sweep ignores 3D path elevation)."""
+    sec_y = sec_x if sec_y is None else sec_y
+    dx = p1[0] - p0[0]
+    dy = p1[1] - p0[1]
+    dz = p1[2] - p0[2]
+    length = math.sqrt(dx * dx + dy * dy + dz * dz)
+    if length < 1e-3:
         return cq.Workplane("XY")
-    path = cq.Wire.assembleEdges([cq.Edge.makeLine(start, end)])
-    return cq.Workplane("XY").rect(sec, sec).sweep(path)
+    bar = cq.Workplane("XY").box(sec_x, sec_y, length, centered=(True, True, False))
+    ux, uy, uz = dx / length, dy / length, dz / length
+    z_hat = (0.0, 0.0, 1.0)
+    cx = _cross(z_hat, (ux, uy, uz))
+    cx_len = math.hypot(*cx)
+    if cx_len < 1e-9:
+        if uz < 0:
+            bar = bar.rotate((0, 0, 0), (1, 0, 0), 180)
+    else:
+        cx = tuple(c / cx_len for c in cx)
+        dot_zu = max(-1.0, min(1.0, z_hat[0] * ux + z_hat[1] * uy + z_hat[2] * uz))
+        angle = math.degrees(math.acos(dot_zu))
+        bar = bar.rotate((0, 0, 0), cx, angle)
+    return bar.translate(p0)
+
+
+def _shape_vertices(wp: cq.Workplane) -> List[Tuple[float, float, float]]:
+    return [(v.Center().x, v.Center().y, v.Center().z) for v in wp.val().Vertices()]
+
+
+def build_strut_bars_only() -> cq.Workplane:
+    """Union of the four corner strut bars (no ring / pads)."""
+    z_bot = _z_base_top()
+    z_top = _z_ring()
+    out: cq.Workplane | None = None
+    for cx, cy in _corner_top_xy():
+        rx, ry = _ring_point_xy(cx, cy)
+        seg = _strut_solid((cx, cy, z_bot), (rx, ry, z_top), P.strut_section)
+        out = seg if out is None else out.union(seg)
+    assert out is not None
+    return out
 
 
 def build_base_shell() -> cq.Workplane:
@@ -284,9 +327,15 @@ def build_camera_pcb() -> cq.Workplane:
 def build_cable() -> cq.Workplane:
     cx, cy = _corner_top_xy()[1]  # back-right
     rx, ry = _ring_point_xy(cx, cy)
-    z1 = _z_ring() + P.ring_h
-    z2 = _z_base_top() + 30
-    return cq.Workplane("XY").circle(P.cable_r).extrude(z2 - z1).translate((rx - 8, ry - 8, z1))
+    z_top = _z_base_top() + 30
+    z_bot = _z_ring() + P.ring_h
+    return (
+        cq.Workplane("XY")
+        .workplane(offset=z_bot)
+        .center(rx - 8, ry - 8)
+        .circle(P.cable_r)
+        .extrude(z_top - z_bot)
+    )
 
 
 def _iris_blade(i: int, n: int, open_amt: float) -> cq.Workplane:
@@ -331,26 +380,31 @@ def _rotor_offset_xy(angle_deg: float) -> Tuple[float, float]:
 
 
 def build_funnel() -> cq.Workplane:
-    z_top = _z_rotor_pivot() + 10
-    z_bot = z_top - P.funnel_h
+    z_bot, z_top = _funnel_z_bounds()
     return (
         cq.Workplane("XY")
         .workplane(offset=z_bot)
         .circle(P.funnel_bot_r)
-        .workplane(offset=P.funnel_h)
+        .workplane(offset=z_top - z_bot)
         .circle(P.funnel_top_r)
         .loft(combine=True)
     )
 
 
+def _funnel_z_bounds() -> Tuple[float, float]:
+    return _z_rotor_pivot(), _z_funnel_top()
+
+
 def build_chute() -> cq.Workplane:
-    """Angled half-pipe along +X; rotor Z rotation aims at quadrant."""
-    z = _z_rotor_pivot() - P.funnel_h * 0.55
-    return (
-        cq.Workplane("XY")
-        .box(P.chute_len, P.chute_width, P.chute_width * 0.28, centered=(False, True, True))
-        .translate((P.funnel_bot_r, 0, z))
-    )
+    """Trough below funnel throat; pitched down along +X (rotor 90° slews toward +Y)."""
+    z_throat, _ = _funnel_z_bounds()
+    pitch = math.radians(P.chute_drop_deg)
+    reach = P.chute_len
+    # Pre-rotor −X so rotor +90° CCW slews discharge toward +Y (Potential quadrant).
+    p0 = (0.0, 0.0, z_throat)
+    p1 = (-reach * math.cos(pitch), 0.0, z_throat - reach * math.sin(pitch))
+    depth = P.chute_width * 0.32
+    return _strut_solid(p0, p1, depth, P.chute_width)
 
 
 def build_pet_bottle() -> cq.Workplane:
@@ -473,17 +527,37 @@ def run_assembly_sanity(parts: Dict[str, cq.Workplane]) -> None:
         errors.append(
             f"dome: bbox not wider than tall (XY {dome_xlen:.1f}×{dome_ylen:.1f} vs Z {dome_zlen:.1f}) — not a Z-up hemisphere?"
         )
-    for i, (p0, p1) in enumerate(STRUT_SEGMENTS):
-        for label, pt, target_z in (
-            ("base", p0, z_bot),
-            ("ring", p1, z_ring),
-        ):
-            if abs(pt[2] - target_z) > tol:
-                errors.append(f"strut[{i}] {label} Z {pt[2]:.2f} vs {target_z:.2f}")
-            if label == "base":
-                hx_c, hy_c = P.base_w / 2, P.base_d / 2
-                if abs(abs(pt[0]) - hx_c) > tol + 2 or abs(abs(pt[1]) - hy_c) > tol + 2:
-                    errors.append(f"strut[{i}] base XY not on corner ({pt[0]:.1f},{pt[1]:.1f})")
+    bars = build_strut_bars_only()
+    bar_verts = _shape_vertices(bars)
+    vz = [v[2] for v in bar_verts]
+    sec = P.strut_section
+    if min(vz) < z_bot - sec - tol:
+        errors.append(f"strut solids: vertex zmin {min(vz):.2f} far below base top {z_bot:.2f}")
+    if max(vz) < z_ring - tol:
+        errors.append(f"strut solids: vertex zmax {max(vz):.2f} short of ring plane {z_ring:.2f}")
+    if min(vz) > z_bot + sec + tol:
+        errors.append(f"strut solids: vertex zmin {min(vz):.2f} above base top+thickness")
+    if max(vz) > z_ring + sec + tol:
+        errors.append(f"strut solids: vertex zmax {max(vz):.2f} above ring plane {z_ring:.2f}")
+    hx_c, hy_c = P.base_w / 2.0, P.base_d / 2.0
+    for i, (cx, cy) in enumerate(_corner_top_xy()):
+        rx, ry = _ring_point_xy(cx, cy)
+        seg_verts = _shape_vertices(_strut_solid((cx, cy, z_bot), (rx, ry, z_ring), P.strut_section))
+        low = [v for v in seg_verts if v[2] <= z_bot + 12]
+        high = [v for v in seg_verts if v[2] >= z_ring - 12]
+        if not low or not high:
+            errors.append(f"strut[{i}]: missing low/high vertices (z_bot/ring)")
+            continue
+        for v in low:
+            if abs(v[0] - cx) > 14 or abs(v[1] - cy) > 14:
+                errors.append(f"strut[{i}] low vertex ({v[0]:.1f},{v[1]:.1f}) not at corner ({cx},{cy})")
+                break
+        for v in high:
+            if math.hypot(v[0] - rx, v[1] - ry) > 18:
+                errors.append(f"strut[{i}] high vertex ({v[0]:.1f},{v[1]:.1f}) off ring ({rx:.1f},{ry:.1f})")
+                break
+    if len(STRUT_SEGMENTS) != 4:
+        errors.append(f"strut segments: expected 4, got {len(STRUT_SEGMENTS)}")
 
     iw, id_ = _inner_w(), _inner_d()
     lim_x, lim_y = iw / 2 - P.inner_margin, id_ / 2 - P.inner_margin
@@ -497,7 +571,6 @@ def run_assembly_sanity(parts: Dict[str, cq.Workplane]) -> None:
     fcy = (funnel_bb[2] + funnel_bb[3]) / 2
     if math.hypot(fcx, fcy) > 8:
         errors.append(f"funnel: not centred on axis ({fcx:.1f},{fcy:.1f})")
-
     iris_bb = _bbox(parts["iris_ring"])
     icx = (iris_bb[0] + iris_bb[1]) / 2
     icy = (iris_bb[2] + iris_bb[3]) / 2
@@ -511,6 +584,19 @@ def run_assembly_sanity(parts: Dict[str, cq.Workplane]) -> None:
         errors.append(f"rotor pivot Z {rotor_z:.2f} not above base top {z_bot:.2f}")
     if rotor_z >= iris_zmid - tol:
         errors.append(f"rotor pivot Z {rotor_z:.2f} not below iris (z {iris_zmid:.2f})")
+
+    z_fn_bot, z_fn_top = _funnel_z_bounds()
+    if funnel_bb[5] > iris_bb[4] + 5:
+        errors.append(f"funnel top {funnel_bb[5]:.1f} above iris ring bottom {iris_bb[4]:.1f}")
+    chute_bb = _bbox(parts["chute"])
+    if chute_bb[5] > z_fn_bot + P.chute_width * 0.2 + tol:
+        errors.append(f"chute top {chute_bb[5]:.1f} above funnel throat {z_fn_bot:.1f}")
+    if chute_bb[3] < P.funnel_bot_r + 40:
+        errors.append(f"chute ymax {chute_bb[3]:.1f} not over +Y target quadrant after rotor")
+    if chute_bb[4] < z_bot - 25:
+        errors.append(f"chute zmin {chute_bb[4]:.1f} far below base top {z_bot:.1f}")
+    if chute_bb[5] > iris_bb[4] - 5:
+        errors.append("chute intersects iris zone (should be below iris)")
 
     total_h = dome_bb[5]
     if abs(total_h - P.overall_height_mm) > 15:
@@ -590,7 +676,7 @@ def _projection_axes(stem: str) -> Tuple[Tuple[float, float, float], Tuple[float
     raise KeyError(stem)
 
 
-def _export_svg_z_up(shape: cq.Shape, path: Path, stem: str, opts: Dict[str, object]) -> None:
+def _export_svg_z_up(shape: cq.Shape, path: Path, stem: str, opts: Dict[str, object]) -> Dict[str, float]:
     """HLR SVG export with explicit in-plane X axis so model Z reads vertical."""
     from cadquery.occ_impl.exporters.svg import getPaths
     from cadquery.occ_impl.shapes import Shape, Compound, TOLERANCE
@@ -675,6 +761,66 @@ def _export_svg_z_up(shape: cq.Shape, path: Path, stem: str, opts: Dict[str, obj
         vis=visible_content,
     )
     path.write_text(svg, encoding="utf-8")
+    return {
+        "unit_scale": unit_scale,
+        "x_translate": x_translate,
+        "y_translate": y_translate,
+        "width": width,
+        "height": height,
+    }
+
+
+def _side_model_to_svg_xy(x: float, y: float, z: float) -> Tuple[float, float]:
+    """Match side-view HLR axes: svg_x = −world_y, svg_y = world_z."""
+    return (-y, z)
+
+
+def _svg_to_png_row(svg_y: float, meta: Dict[str, float]) -> int:
+    us = meta["unit_scale"]
+    yt = meta["y_translate"]
+    return int(round(-us * (svg_y + yt)))
+
+
+def assert_side_strut_band_pixels(png_path: Path, meta: Dict[str, float]) -> None:
+    """Fail if the base-top→ring band lacks visible strut strokes (side view)."""
+    from PIL import Image
+
+    im = Image.open(png_path).convert("L")
+    w, h = im.size
+    z_lo = _z_base_top() + 12.0
+    z_hi = _z_ring() - 12.0
+    _, sy_lo = _side_model_to_svg_xy(0, 0, z_lo)
+    _, sy_hi = _side_model_to_svg_xy(0, 0, z_hi)
+    row_a = _svg_to_png_row(sy_lo, meta)
+    row_b = _svg_to_png_row(sy_hi, meta)
+    r0, r1 = sorted((max(0, row_a), min(h - 1, row_b)))
+    if r1 <= r0:
+        raise SystemExit(f"SIDE PIXEL GATE: invalid band rows {r0}..{r1}")
+
+    px = im.load()
+    cx, cy = _corner_top_xy()[1]
+    rx, ry = _ring_point_xy(cx, cy)
+    cable_svg_x, _ = _side_model_to_svg_xy(rx - 8, ry, _z_ring())
+    us = meta["unit_scale"]
+    cable_px = int(round(us * (cable_svg_x + meta["x_translate"])))
+    cable_bin = cable_px // 10
+
+    bins: Dict[int, int] = {}
+    for row in range(r0, r1 + 1):
+        for col in range(w):
+            if px[col, row] < 200:
+                b = col // 10
+                bins[b] = bins.get(b, 0) + 1
+
+    strut_bins = {b: c for b, c in bins.items() if c >= 6 and b != cable_bin}
+  # Allow cable neighbour bins to merge — drop bins within 2 of cable if only thin
+    strut_bins = {b: c for b, c in strut_bins.items() if abs(b - cable_bin) > 2 or c > 40}
+
+    if len(strut_bins) < 2:
+        raise SystemExit(
+            f"SIDE PIXEL GATE: need >=2 strut x-bins in Z band {z_lo:.0f}..{z_hi:.0f}; "
+            f"got {len(strut_bins)} (bins={sorted(strut_bins.keys())}, cable_bin={cable_bin})"
+        )
 
 
 def export_svg_views(shape: cq.Workplane, svg_dir: Path, stem: str) -> Path:
@@ -689,7 +835,10 @@ def export_svg_views(shape: cq.Workplane, svg_dir: Path, stem: str) -> Path:
         "showHidden": True,
     }
     path = svg_dir / f"view_{stem}.svg"
-    _export_svg_z_up(shape.val(), path, stem, opts)
+    meta = _export_svg_z_up(shape.val(), path, stem, opts)
+    if stem == "side":
+        global LAST_SIDE_PROJ
+        LAST_SIDE_PROJ = meta
     return path
 
 
@@ -753,6 +902,7 @@ def main() -> int:
     for stem in ("front", "side", "top", "iso"):
         export_svg_views(compound, review_svg, stem)
         svg_to_png(review_svg / f"view_{stem}.svg", review_png / f"view_{stem}.png")
+    assert_side_strut_band_pixels(review_png / "view_side.png", LAST_SIDE_PROJ)
     export_svg_views(exploded, review_svg, "exploded_iso")
     svg_to_png(review_svg / "view_exploded_iso.svg", review_png / "view_exploded_iso.png")
 
