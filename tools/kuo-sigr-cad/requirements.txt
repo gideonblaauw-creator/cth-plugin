@@ -1,0 +1,17 @@
+# KUO SIGR parametric CAD — Phase 1 (headless, CPU)
+# Pin for reproducible exports; Hands/VPS should use same versions.
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+trimesh==5.2.5
+numpy-stl==4.1.4
+cairosvg==2.9.1
+Pillow>=10.0.0
+
+# Transitive / runtime (recorded for licence audit):
+# OCP (LGPL-2.1) via cadquery-ocp — Open CASCADE geometry kernel
+# vtk (BSD) — CadQuery optional backends
+# scipy, numpy (BSD) — trimesh / cadquery deps
+# matplotlib (PSF) — cadquery dep
+# casadi, nlopt — cadquery dep
+# ezdxf (MIT) — cqkit/cadquery DXF
+# cairocffi (MIT), cffi (MIT) — cairosvg
