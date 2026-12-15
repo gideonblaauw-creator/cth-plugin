@@ -31,24 +31,46 @@ for sid, h2, body, tag, pills in slides_meta:
     seg = meta_by_id[sid]
     start = float(seg["video_start"])
     dur = float(seg["video_duration"])
-    pill_html = "".join(f'<span class="pill">{p}</span>' for p in pills)
+    pill_html = "".join(f'<span class="pill anim-item">{p}</span>' for p in pills)
     pills_block = f'<div class="pills">{pill_html}</div>' if pills else ""
     html_scenes.append(
         f"""
     <section id="{sid}" class="scene clip" data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="1">
+      <div class="bg-drift"></div>
+      <div class="glow-orb"></div>
       <div class="inner">
-        <p class="wordmark">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
-        <span class="tag">{tag}</span>
-        <div class="bar"></div>
-        <h2>{h2}</h2>
-        <p class="lead">{body}</p>
+        <p class="wordmark anim-item">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
+        <span class="tag anim-item">{tag}</span>
+        <div class="bar anim-item"><span class="bar-fill"></span></div>
+        <h2 class="anim-item">{h2}</h2>
+        <p class="lead anim-item">{body}</p>
         {pills_block}
       </div>
     </section>"""
     )
+    enter = start + 0.2
+    hold_dur = max(0.5, dur - 0.5)
     gsap_lines.append(f'    tl.fromTo("#{sid}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45 }}, {start:.3f});')
+    gsap_lines.append(f'    tl.to("#{sid}", {{ opacity: 0, duration: 0.35 }}, {start + dur - 0.4:.3f});')
     gsap_lines.append(
-        f'    tl.to("#{sid}", {{ opacity: 0, duration: 0.35 }}, {start + dur - 0.4:.3f});'
+        f'    tl.fromTo("#{sid} .bg-drift", {{ backgroundPosition: "0% 40%" }}, '
+        f'{{ backgroundPosition: "100% 60%", duration: {hold_dur:.3f}, ease: "none" }}, {enter:.3f});'
+    )
+    gsap_lines.append(
+        f'    tl.fromTo("#{sid} .glow-orb", {{ x: -30, y: 10, scale: 0.9 }}, '
+        f'{{ x: 40, y: -20, scale: 1.08, duration: {hold_dur:.3f}, ease: "none" }}, {enter:.3f});'
+    )
+    gsap_lines.append(
+        f'    tl.fromTo("#{sid} .bar-fill", {{ scaleX: 0.05 }}, '
+        f'{{ scaleX: 1, duration: {hold_dur:.3f}, ease: "none" }}, {enter:.3f});'
+    )
+    gsap_lines.append(
+        f'    tl.fromTo("#{sid} .anim-item", {{ autoAlpha: 0, y: 18 }}, '
+        f'{{ autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power2.out" }}, {enter:.3f});'
+    )
+    gsap_lines.append(
+        f'    tl.fromTo("#{sid} h2.anim-item", {{ x: -6 }}, '
+        f'{{ x: 10, duration: {hold_dur:.3f}, ease: "none" }}, {enter:.3f});'
     )
 
 content = f"""<!DOCTYPE html>
@@ -65,18 +87,37 @@ content = f"""<!DOCTYPE html>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
     body {{ overflow: hidden; background: #0C498A; font-family: "Open Sans", "PT Sans", sans-serif; }}
     .scene {{
-      position: absolute; inset: 0; opacity: 0;
+      position: absolute; inset: 0; opacity: 0; overflow: hidden;
       background: linear-gradient(155deg, #FFFFFF 0%, #B2EEFA 55%, #69B5FA 130%);
       color: #0C498A;
     }}
+    .bg-drift {{
+      position: absolute; inset: -20%;
+      background: linear-gradient(115deg, #B2EEFA 0%, #FFFFFF 35%, #9DC384 70%, #69B5FA 100%);
+      background-size: 220% 220%;
+      opacity: 0.45;
+    }}
+    .glow-orb {{
+      position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(178,238,250,0.85) 0%, rgba(105,181,250,0) 70%);
+      top: 18%; right: 8%;
+    }}
     .inner {{
+      position: relative; z-index: 2;
       height: 100%; padding: 48px 64px 56px;
       display: flex; flex-direction: column; justify-content: center;
       max-width: 1180px;
     }}
     .wordmark {{ font-family: "PT Sans", sans-serif; font-size: 34px; font-weight: 700; margin-bottom: 10px; }}
     .wordmark .city {{ font-weight: 600; color: #669348; }}
-    .bar {{ height: 10px; width: 160px; background: #69B5FA; border-radius: 6px; margin: 8px 0 22px; }}
+    .bar {{
+      height: 10px; width: 200px; background: rgba(12,73,138,0.12); border-radius: 6px;
+      margin: 8px 0 22px; overflow: hidden;
+    }}
+    .bar-fill {{
+      display: block; height: 100%; width: 100%; background: #69B5FA;
+      transform: scaleX(0.05); transform-origin: left center;
+    }}
     .tag {{
       display: inline-block; align-self: flex-start;
       background: #9DC384; color: #0C498A;
