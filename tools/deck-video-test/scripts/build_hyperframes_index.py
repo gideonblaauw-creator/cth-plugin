@@ -8,45 +8,42 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SEG = json.loads((ROOT / "output/slide_segments.json").read_text(encoding="utf-8"))
 HF = ROOT / "hyperframes-project/index.html"
-pad = SEG["slide_pad_s"]
 total = SEG["timeline_duration_s"]
 
 slides_meta = [
-    ("slide-1-cover", "CleantechHUB · Bogotá", "Innovación verde con impacto regional",
-     "Hub de programas, datos y comunidad para acelerar soluciones climáticas.", "Información pública", []),
-    ("slide-2-programs", "Programs", "Programas y convocatorias",
-     "Mentorías, competencias y rutas que conectan equipos con oportunidades reales.", "Programs",
+    ("slide-1-cover", "Innovación verde con impacto regional",
+     "Hub de programas, datos y comunidad para acelerar soluciones climáticas en Colombia y la región.", "Información pública", []),
+    ("slide-2-programs", "Programas y convocatorias",
+     "Mentorías, competencias y rutas que conectan equipos con oportunidades reales de mercado.", "Programs",
      ["ClimateLaunchpad", "Mentoría", "Comunidad"]),
-    ("slide-3-growth", "Growth", "Escalamiento responsable",
-     "Pilotos con aliados, métricas claras y acompañamiento para crecer con propósito.", "Growth", []),
-    ("slide-4-datalab-nexus", "Datalab · Nexus", "Datos y portafolio",
-     "Gemelos territoriales y portafolio visible de startups en Nexus.", "Datalab · Nexus",
+    ("slide-3-growth", "Escalamiento responsable",
+     "Pilotos con aliados, métricas claras y acompañamiento para crecer con propósito climático.", "Growth", []),
+    ("slide-4-datalab-nexus", "Datalab y Nexus",
+     "Gemelos territoriales útiles para decisiones públicas y portafolio visible de startups.", "Datalab · Nexus",
      ["cleantechhub.net", "nexus.cleantechhub.net"]),
 ]
 
-# Map segment durations
-dur_by_id = {s["id"]: s["duration"] for s in SEG["segments"]}
-
-t = 0.0
-scene_specs = []
-for i, (sid, *rest) in enumerate(slides_meta):
-    dur = dur_by_id[sid] + (pad if i < len(slides_meta) - 1 else 0)
-    scene_specs.append((sid, t, dur, rest))
-    t += dur
+meta_by_id = {s["id"]: s for s in SEG["segments"]}
 
 html_scenes = []
 gsap_lines = []
-for sid, start, dur, (kicker, h2, body, tag, pills) in scene_specs:
+for sid, h2, body, tag, pills in slides_meta:
+    seg = meta_by_id[sid]
+    start = float(seg["video_start"])
+    dur = float(seg["video_duration"])
     pill_html = "".join(f'<span class="pill">{p}</span>' for p in pills)
     pills_block = f'<div class="pills">{pill_html}</div>' if pills else ""
     html_scenes.append(
         f"""
     <section id="{sid}" class="scene clip" data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="1">
-      <p class="wordmark">Cleantech<strong>HUB</strong></p>
-      <span class="tag">{tag}</span>
-      <h2>{h2}</h2>
-      <p class="lead">{body}</p>
-      {pills_block}
+      <div class="inner">
+        <p class="wordmark">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
+        <span class="tag">{tag}</span>
+        <div class="bar"></div>
+        <h2>{h2}</h2>
+        <p class="lead">{body}</p>
+        {pills_block}
+      </div>
     </section>"""
     )
     gsap_lines.append(f'    tl.fromTo("#{sid}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45 }}, {start:.3f});')
@@ -68,19 +65,29 @@ content = f"""<!DOCTYPE html>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
     body {{ overflow: hidden; background: #0C498A; font-family: "Open Sans", "PT Sans", sans-serif; }}
     .scene {{
-      position: absolute; inset: 0; padding: 64px 80px;
-      background: linear-gradient(145deg, #FFFFFF 0%, #B2EEFA 100%);
-      color: #0C498A; opacity: 0;
+      position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(155deg, #FFFFFF 0%, #B2EEFA 55%, #69B5FA 130%);
+      color: #0C498A;
     }}
-  .wordmark {{ font-size: 28px; margin-bottom: 12px; }}
+    .inner {{
+      height: 100%; padding: 48px 64px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+      max-width: 1180px;
+    }}
+    .wordmark {{ font-family: "PT Sans", sans-serif; font-size: 34px; font-weight: 700; margin-bottom: 10px; }}
+    .wordmark .city {{ font-weight: 600; color: #669348; }}
+    .bar {{ height: 10px; width: 160px; background: #69B5FA; border-radius: 6px; margin: 8px 0 22px; }}
     .tag {{
-      display: inline-block; background: #9DC384; color: #0C498A;
-      font-weight: 700; padding: 8px 18px; border-radius: 999px; margin-bottom: 24px;
+      display: inline-block; align-self: flex-start;
+      background: #9DC384; color: #0C498A;
+      font-family: "PT Sans", sans-serif;
+      font-weight: 700; padding: 10px 22px; border-radius: 999px; margin-bottom: 18px;
+      font-size: 22px;
     }}
-    h2 {{ font-family: Hind, "PT Sans", sans-serif; font-size: 44px; margin-bottom: 16px; }}
-    .lead {{ font-size: 26px; line-height: 1.45; max-width: 780px; }}
-    .pills {{ margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }}
-    .pill {{ background: #669348; color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 24px; }}
+    h2 {{ font-family: Hind, "PT Sans", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.12; margin-bottom: 22px; }}
+    .lead {{ font-size: 32px; line-height: 1.4; max-width: 1050px; font-weight: 600; }}
+    .pills {{ margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; }}
+    .pill {{ background: #669348; color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 26px; }}
   </style>
 </head>
 <body>

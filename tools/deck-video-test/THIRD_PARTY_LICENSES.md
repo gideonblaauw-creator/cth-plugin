@@ -5,8 +5,8 @@ Full texts are in `licences/`.
 | Software | Version | Licence file |
 |----------|---------|--------------|
 | Hyperframes (`hyperframes` npm) | 0.10.10 | `licences/Hyperframes-Apache-2.0.txt` |
-| WhisperX | 3.8.6 | `licences/WhisperX-BSD-2-Clause.txt` |
-| Piper (`piper-tts`) | 1.9.0 | `licences/Piper-MIT.txt` |
-| Voice `es_ES-davefx-medium` | piper-voices v1.0.0 | Hugging Face model card (not vendored) |
-| Whisper `base` (faster-whisper) | bundled | MIT (Systran) |
-| Wav2Vec2 ES aligner | torchaudio hub | **CC BY-NC 4.0** — see `licences/VOICE-AND-ALIGNMENT-NOTES.md` |
+| Piper (`piper-tts`) | 1.9.x | `licences/Piper-MIT.txt` |
+| Piper phoneme alignments | ONNX inference | MIT (Piper engine; see `licences/VOICE-AND-ALIGNMENT-NOTES.md`) |
+| Voice `es_ES-davefx-medium` | piper-voices v1.0.0 | Hugging Face model card (weights not vendored) |
+
+**Not used after fix pass:** WhisperX / NC Spanish wav2vec2 aligner (archival copy: `licences/WhisperX-BSD-2-Clause.txt`).

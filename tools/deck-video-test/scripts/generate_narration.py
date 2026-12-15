@@ -3,38 +3,22 @@
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 import sys
+import wave
 from pathlib import Path
+
+from piper_tts import PiperVoice
+
+SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+from narration_script import SLIDES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VOICE = ROOT / "assets/piper-voices/es_ES-davefx-medium.onnx"
 OUT_DIR = ROOT / "output"
 SEGMENTS_JSON = OUT_DIR / "slide_segments.json"
-
-SLIDES = [
-    (
-        "slide-1-cover",
-        "Bienvenido a CleantechHUB. Somos un hub de innovación verde con sede en Bogotá. "
-        "Conectamos programas, talento y datos para acelerar la transición climática en la región.",
-    ),
-    (
-        "slide-2-programs",
-        "En Programs reunimos convocatorias, mentorías y competencias como ClimateLaunchpad. "
-        "Abrimos puertas para que equipos pasen de la idea al mercado con apoyo práctico y comunidad.",
-    ),
-    (
-        "slide-3-growth",
-        "Growth impulsa escalamiento: pilotos con aliados, métricas claras y rutas hacia inversión responsable. "
-        "Acompañamos startups cuando necesitan crecer sin perder impacto.",
-    ),
-    (
-        "slide-4-datalab-nexus",
-        "Datalab convierte territorios y sensores en gemelos útiles para decisiones públicas. "
-        "Nexus muestra el portafolio de startups y su impacto. Visítanos en cleantechhub punto net.",
-    ),
-]
 
 
 def ffprobe_duration(path: Path) -> float:
@@ -54,36 +38,55 @@ def ffprobe_duration(path: Path) -> float:
     return float(out)
 
 
+def write_wav(path: Path, sample_rate: int, audio_float) -> None:
+    import numpy as np
+
+    pcm = (np.clip(audio_float, -1.0, 1.0) * 32767.0).astype(np.int16)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm.tobytes())
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    piper = "/home/ubuntu/.local/bin/piper"
-    if not Path(piper).exists():
-        piper = "piper"
+    voice = PiperVoice.load(str(VOICE))
+    sr = voice.config.sample_rate
 
     slide_wavs: list[Path] = []
     segments: list[dict] = []
-    t_cursor = 0.0
-    pad = 0.35  # short pause between slides
+    video_t = 0.0
+    audio_t = 0.0
+    pad = 0.35
 
-    for slide_id, text in SLIDES:
+    for i, (slide_id, text) in enumerate(SLIDES):
         wav = OUT_DIR / f"{slide_id}.wav"
-        subprocess.run(
-            [piper, "--model", str(VOICE), "--output_file", str(wav)],
-            input=text.encode("utf-8"),
-            check=True,
-        )
-        dur = ffprobe_duration(wav)
+        audio_parts = []
+        for chunk in voice.synthesize(text, include_alignments=True):
+            audio_parts.append(chunk.audio_float_array)
+        import numpy as np
+
+        audio = np.concatenate(audio_parts) if audio_parts else np.zeros(0, dtype=np.float32)
+        write_wav(wav, sr, audio)
+        dur = len(audio) / sr
         segments.append(
             {
                 "id": slide_id,
                 "text": text,
                 "file": wav.name,
-                "start": round(t_cursor, 3),
+                "audio_start": round(audio_t, 3),
+                "audio_duration": round(dur, 3),
+                "audio_end": round(audio_t + dur, 3),
+                "video_start": round(video_t, 3),
+                "video_duration": round(dur + (pad if i < len(SLIDES) - 1 else 0), 3),
                 "duration": round(dur, 3),
-                "end": round(t_cursor + dur, 3),
+                "start": round(video_t, 3),
+                "end": round(video_t + dur, 3),
             }
         )
-        t_cursor += dur + pad
+        audio_t += dur
+        video_t += dur + (pad if i < len(SLIDES) - 1 else 0)
         slide_wavs.append(wav)
 
     list_file = OUT_DIR / "concat_list.txt"
@@ -100,7 +103,7 @@ def main() -> int:
             "-i",
             str(list_file),
             "-ar",
-            "22050",
+            str(sr),
             "-ac",
             "1",
             str(narration),
@@ -109,12 +112,8 @@ def main() -> int:
         capture_output=True,
     )
 
-    # Re-measure full narration and fix segment ends to match concat (no pad in file)
     total = ffprobe_duration(narration)
-    # Timeline for video uses padded scene durations (audio plays continuously without inter-slide silence in concat)
-    # For hyperframes we use segment durations from individual files + pad between scenes visually only
-    segments[-1]["end"] = segments[-1]["start"] + segments[-1]["duration"]
-    timeline_dur = sum(s["duration"] + (pad if i < len(segments) - 1 else 0) for i, s in enumerate(segments))
+    timeline_dur = video_t
 
     meta = {
         "narration_wav": str(narration.relative_to(ROOT)),

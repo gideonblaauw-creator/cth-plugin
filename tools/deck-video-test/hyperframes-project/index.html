@@ -12,65 +12,87 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { overflow: hidden; background: #0C498A; font-family: "Open Sans", "PT Sans", sans-serif; }
     .scene {
-      position: absolute; inset: 0; padding: 64px 80px;
-      background: linear-gradient(145deg, #FFFFFF 0%, #B2EEFA 100%);
-      color: #0C498A; opacity: 0;
+      position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(155deg, #FFFFFF 0%, #B2EEFA 55%, #69B5FA 130%);
+      color: #0C498A;
     }
-  .wordmark { font-size: 28px; margin-bottom: 12px; }
+    .inner {
+      height: 100%; padding: 48px 64px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+      max-width: 1180px;
+    }
+    .wordmark { font-family: "PT Sans", sans-serif; font-size: 34px; font-weight: 700; margin-bottom: 10px; }
+    .wordmark .city { font-weight: 600; color: #669348; }
+    .bar { height: 10px; width: 160px; background: #69B5FA; border-radius: 6px; margin: 8px 0 22px; }
     .tag {
-      display: inline-block; background: #9DC384; color: #0C498A;
-      font-weight: 700; padding: 8px 18px; border-radius: 999px; margin-bottom: 24px;
+      display: inline-block; align-self: flex-start;
+      background: #9DC384; color: #0C498A;
+      font-family: "PT Sans", sans-serif;
+      font-weight: 700; padding: 10px 22px; border-radius: 999px; margin-bottom: 18px;
+      font-size: 22px;
     }
-    h2 { font-family: Hind, "PT Sans", sans-serif; font-size: 44px; margin-bottom: 16px; }
-    .lead { font-size: 26px; line-height: 1.45; max-width: 780px; }
-    .pills { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .pill { background: #669348; color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 24px; }
+    h2 { font-family: Hind, "PT Sans", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.12; margin-bottom: 22px; }
+    .lead { font-size: 32px; line-height: 1.4; max-width: 1050px; font-weight: 600; }
+    .pills { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .pill { background: #669348; color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 26px; }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="cth-public-deck-poc" data-start="0" data-duration="40.999"
+  <div id="root" data-composition-id="cth-public-deck-poc" data-start="0" data-duration="40.837"
        data-width="1280" data-height="720" data-fps="30">
-    <audio id="narration" src="assets/narration.wav" data-start="0" data-duration="40.999" data-volume="1"></audio>
+    <audio id="narration" src="assets/narration.wav" data-start="0" data-duration="40.837" data-volume="1"></audio>
 
-    <section id="slide-1-cover" class="scene clip" data-start="0.000" data-duration="10.265" data-track-index="1">
-      <p class="wordmark">Cleantech<strong>HUB</strong></p>
-      <span class="tag">Información pública</span>
-      <h2>Innovación verde con impacto regional</h2>
-      <p class="lead">Hub de programas, datos y comunidad para acelerar soluciones climáticas.</p>
-      
+    <section id="slide-1-cover" class="scene clip" data-start="0.000" data-duration="10.427" data-track-index="1">
+      <div class="inner">
+        <p class="wordmark">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
+        <span class="tag">Información pública</span>
+        <div class="bar"></div>
+        <h2>Innovación verde con impacto regional</h2>
+        <p class="lead">Hub de programas, datos y comunidad para acelerar soluciones climáticas en Colombia y la región.</p>
+        
+      </div>
     </section>
-    <section id="slide-2-programs" class="scene clip" data-start="10.265" data-duration="10.346" data-track-index="1">
-      <p class="wordmark">Cleantech<strong>HUB</strong></p>
-      <span class="tag">Programs</span>
-      <h2>Programas y convocatorias</h2>
-      <p class="lead">Mentorías, competencias y rutas que conectan equipos con oportunidades reales.</p>
-      <div class="pills"><span class="pill">ClimateLaunchpad</span><span class="pill">Mentoría</span><span class="pill">Comunidad</span></div>
+    <section id="slide-2-programs" class="scene clip" data-start="10.427" data-duration="10.300" data-track-index="1">
+      <div class="inner">
+        <p class="wordmark">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
+        <span class="tag">Programs</span>
+        <div class="bar"></div>
+        <h2>Programas y convocatorias</h2>
+        <p class="lead">Mentorías, competencias y rutas que conectan equipos con oportunidades reales de mercado.</p>
+        <div class="pills"><span class="pill">ClimateLaunchpad</span><span class="pill">Mentoría</span><span class="pill">Comunidad</span></div>
+      </div>
     </section>
-    <section id="slide-3-growth" class="scene clip" data-start="20.611" data-duration="10.102" data-track-index="1">
-      <p class="wordmark">Cleantech<strong>HUB</strong></p>
-      <span class="tag">Growth</span>
-      <h2>Escalamiento responsable</h2>
-      <p class="lead">Pilotos con aliados, métricas claras y acompañamiento para crecer con propósito.</p>
-      
+    <section id="slide-3-growth" class="scene clip" data-start="20.727" data-duration="10.172" data-track-index="1">
+      <div class="inner">
+        <p class="wordmark">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
+        <span class="tag">Growth</span>
+        <div class="bar"></div>
+        <h2>Escalamiento responsable</h2>
+        <p class="lead">Pilotos con aliados, métricas claras y acompañamiento para crecer con propósito climático.</p>
+        
+      </div>
     </section>
-    <section id="slide-4-datalab-nexus" class="scene clip" data-start="30.713" data-duration="10.286" data-track-index="1">
-      <p class="wordmark">Cleantech<strong>HUB</strong></p>
-      <span class="tag">Datalab · Nexus</span>
-      <h2>Datos y portafolio</h2>
-      <p class="lead">Gemelos territoriales y portafolio visible de startups en Nexus.</p>
-      <div class="pills"><span class="pill">cleantechhub.net</span><span class="pill">nexus.cleantechhub.net</span></div>
+    <section id="slide-4-datalab-nexus" class="scene clip" data-start="30.899" data-duration="9.938" data-track-index="1">
+      <div class="inner">
+        <p class="wordmark">Cleantech<strong>HUB</strong> <span class="city">· Bogotá</span></p>
+        <span class="tag">Datalab · Nexus</span>
+        <div class="bar"></div>
+        <h2>Datalab y Nexus</h2>
+        <p class="lead">Gemelos territoriales útiles para decisiones públicas y portafolio visible de startups.</p>
+        <div class="pills"><span class="pill">cleantechhub.net</span><span class="pill">nexus.cleantechhub.net</span></div>
+      </div>
     </section>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#slide-1-cover", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 0.000);
-    tl.to("#slide-1-cover", { opacity: 0, duration: 0.35 }, 9.865);
-    tl.fromTo("#slide-2-programs", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 10.265);
-    tl.to("#slide-2-programs", { opacity: 0, duration: 0.35 }, 20.211);
-    tl.fromTo("#slide-3-growth", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 20.611);
-    tl.to("#slide-3-growth", { opacity: 0, duration: 0.35 }, 30.313);
-    tl.fromTo("#slide-4-datalab-nexus", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 30.713);
-    tl.to("#slide-4-datalab-nexus", { opacity: 0, duration: 0.35 }, 40.599);
+    tl.to("#slide-1-cover", { opacity: 0, duration: 0.35 }, 10.027);
+    tl.fromTo("#slide-2-programs", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 10.427);
+    tl.to("#slide-2-programs", { opacity: 0, duration: 0.35 }, 20.327);
+    tl.fromTo("#slide-3-growth", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 20.727);
+    tl.to("#slide-3-growth", { opacity: 0, duration: 0.35 }, 30.499);
+    tl.fromTo("#slide-4-datalab-nexus", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 30.899);
+    tl.to("#slide-4-datalab-nexus", { opacity: 0, duration: 0.35 }, 40.437);
     window.__timelines = window.__timelines || {};
     window.__timelines["cth-public-deck-poc"] = tl;
   </script>

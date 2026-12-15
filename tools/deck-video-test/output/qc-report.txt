@@ -1,11 +1,16 @@
-video=/agent/repos/cth-plugin/tools/deck-video-test/output/final.mp4 duration_s=39.950023
-audio=/agent/repos/cth-plugin/tools/deck-video-test/output/narration.wav duration_s=39.949932
-duration_delta_s=0.0001 (max 0.2)
+video=output/final.mp4 duration_s=39.786984
+audio=/agent/repos/cth-plugin/tools/deck-video-test/output/narration.wav duration_s=39.787392
+duration_delta_s=0.0004 (max 0.2)
 duration_match=PASS
---- last SRT cue end vs video ---
-last_cue_end_s=39.533 video_duration_s=39.950
+--- SRT cue checks ---
+cue_count=9
+cue_overlap_violations=0 (PASS)
+cue_length_violations=0 (PASS)
+cue_orphan_line_violations=0 (PASS)
+last_cue_end_s=39.787 video_duration_s=39.787
 srt_inside_video=PASS
 --- freezedetect ---
 no_freeze_events
---- contact sheet ---
+--- contact sheet (6 frames evenly across duration) ---
+contact_sheet_times_s=0.00,7.96,15.91,23.87,31.83,39.79
 contact_sheet=/agent/repos/cth-plugin/tools/deck-video-test/output/contact-sheet.png
